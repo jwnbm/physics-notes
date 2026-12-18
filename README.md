@@ -1,0 +1,60 @@
+# 物理ノート
+
+物理の基本法則から具体的な現象を導く日本語の講義ノートです。力学ではニュートンの三法則と基本量、運動方程式と初期条件を順に扱い、自由落下と空気抵抗を応用例とします。ベクトル、微積分、変数分離法は物理数学で解説します。
+
+## 初回起動
+
+[Python 3.12](https://www.python.org/downloads/) と [Quarto CLI](https://quarto.org/docs/get-started/) を用意し、ターミナルで `python --version` と `quarto --version` を確認します。Quarto は 1.8.27 で確認しています。Python は標準ライブラリだけを使います。
+
+リポジトリのルートで `python -m venv .venv` を実行して、プロジェクト内に仮想環境を作成します。Windows PowerShell では `.\.venv\Scripts\Activate.ps1`、macOS や Linux の Bash では `source .venv/bin/activate` で有効化します。
+
+仮想環境を有効化した状態で次のコマンドを実行します。
+
+~~~sh
+python -m unittest discover -s tests -v
+python build_lab.py
+quarto render site
+quarto preview site
+~~~
+
+端末に表示されるローカル URL を開き、トップページまたはサイドバーの「力学」から記事に移動します。プレビューの終了は Ctrl+C です。
+
+Python を [uv](https://docs.astral.sh/uv/) で管理する場合は、`uv python install 3.12` と `uv venv --python 3.12 .venv` で同じ場所に仮想環境を作成できます。Quarto をポータブル ZIP で用意した場合は、`quarto` の代わりに展開先の `bin/quarto`（Windows では `bin/quarto.exe`）を指定できます。
+
+Windows の検証環境ではツールを作業フォルダー内の `.cache/` に配置し、PowerShell で次のように実行しました。通常のインストールで上のコマンドが使える環境ではこの設定は不要です。
+
+~~~powershell
+$env:LOCALAPPDATA = Join-Path $PWD '.cache\quarto-local'
+$env:APPDATA = Join-Path $PWD '.cache\quarto-roaming'
+& '.venv\Scripts\python.exe' -m unittest discover -s tests -v
+& '.venv\Scripts\python.exe' build_lab.py
+& '.cache\quarto\bin\quarto.exe' render site
+& '.cache\quarto\bin\quarto.exe' preview site --no-browser --host 127.0.0.1 --port 4310
+~~~
+
+## 実験の操作とオフライン利用
+
+再生または時刻のスライダーで球の位置と速度・変位のグラフを同時に確認します。点は0.2秒ごとの位置を示します。自由落下では初期の高さと速度を選び、上向きを正とします。空気抵抗の実験では下向きを正とし、質量を変えて比例抵抗（実線・丸）と二乗抵抗（破線・ひし形）を比べます。
+
+`site/labs/free-fall.html` と `site/labs/drag.html` はブラウザで直接開くとオフラインで動作します。記事に埋め込む実験も同じファイルです。本文の全文検索には HTTP での表示（Quarto プレビューなど）を使います。既定の数式表示では MathJax を CDN から読み込むため、本文の数式を初回から整形表示するにはネット接続が必要です。
+
+## 再生成と検算
+
+- 物理計算は `models/fall.py`、両実験に共通の操作画面と描画は `templates/fall.html.in` にあります。
+- モデルや画面を変更したら、`python build_lab.py` で実験 HTML を再生成します。解析解を 0.01 秒刻みで計算し、自由落下では着地の瞬間も含めます。生成元と両方の生成物を一緒に管理します。
+- `python -m unittest discover -s tests -v` で、着地条件、終端速度、抵抗を受ける運動の方程式と記事の数値を検証します。
+- `quarto render site` の出力は `site/_site/` です。プレビューでも、条件の変更、時刻指定、別タブ、検索、数式と式参照を PC 幅とスマートフォン幅で確認します。
+
+## 次の記事を追加する
+
+1. `templates/topic.qmd` をコピーし、例えば `site/mechanics/energy.qmd` として保存します。法則と基本量の定義から始め、物理的な原理、モデルの仮定、数学的な扱いを区別して書き、導いた式を応用例に適用します。一般的な数学の解説は `site/math/` に置きます。
+2. `site/_quarto.yml` の `website.sidebar.contents` に記事のパスを追加します。トップからも案内する場合は `site/index.qmd` に記事へのリンクを追加します。
+3. `quarto preview site` を実行し、サイドバーから開けること、式ラベルと本文中の参照が一致すること、図表が狭い画面で読めることを確認します。
+
+## 公開前の確認
+
+- リポジトリの公開範囲とライセンスを決めます。公開リポジトリでは、サイト外の追跡ファイルや過去の Git 履歴も閲覧できます。現在の追跡対象と履歴を確認し、個人メモや認証情報が含まれていないことを確かめます。`private/`、仮想環境、キャッシュ、Quarto のビルド出力は Git の対象外です。
+- テスト、再生成、ビルドを順に実行し、`site/_site/` にトップページ、記事、検索データ、実験 HTML がそろっていることを確認します。記事内の相対リンクはリポジトリ名を含むサブパスからも開ける構成です。
+- 公開する場合は GitHub の **Settings → Pages → Source** に **GitHub Actions** を指定します。公開するブランチを選び、**Actions → GitHub Pages に公開 → Run workflow** で手動実行します。テスト、生成、ビルドに成功した場合に `site/_site/` のみが Pages に配布されます。公開後は実際の Pages URL で表示を確認します。
+
+設定の詳細は [Quarto の GitHub Pages ガイド](https://quarto.org/docs/publishing/github-pages.html) と [GitHub Pages のカスタムワークフロー](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) を参照できます。

@@ -1,0 +1,44 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - labs/*.html
+
+lang: ja
+
+website:
+  title: 物理ノート
+  search:
+    location: sidebar
+    type: textbox
+  sidebar:
+    style: docked
+    contents:
+      - text: ホーム
+        href: index.qmd
+      - section: 力学
+        contents:
+          - mechanics/index.qmd
+          - text: "1. ニュートンの運動法則と基本量"
+            href: mechanics/newton.qmd
+          - section: "2. 運動方程式と初期条件"
+            href: mechanics/equation.qmd
+            contents:
+              - text: "例1　重力だけを受ける運動"
+                href: mechanics/free-fall.qmd
+              - text: "例2　空気抵抗を受ける落下運動"
+                href: mechanics/drag.qmd
+      - section: 物理数学
+        contents:
+          - math/vectors.qmd
+          - math/calculus.qmd
+          - math/separation.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: style.css
+    html-math-method: mathjax
+    toc: true
+    toc-title: このページの目次
+    code-copy: true

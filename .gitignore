@@ -1,0 +1,9 @@
+/private/
+/.cache/
+/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.quarto/
+/site/_site/
+.env
+.env.*

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #193442;
+      background: #f5f9fa;
+      font: 15px/1.45 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main { max-width: 900px; margin: auto; padding: 16px; }
+    #controls, .player, .timeline, .readout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #controls { flex-wrap: wrap; gap: 8px 20px; }
+    select, button {
+      font: inherit;
+      background: white;
+      color: inherit;
+      border: 1px solid #a3bbc3;
+      border-radius: 6px;
+      min-height: 36px;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    select { margin-left: 6px; }
+    button:hover { background: #e3eef1; }
+    #play { background: #00686b; border-color: #00686b; color: white; min-width: 6em; }
+    #play:hover { background: #004f52; }
+    #summary { margin-left: auto; color: #47606d; font-size: 14px; }
+    #values {
+      display: grid;
+      grid-template-columns: 24% minmax(0, 1fr);
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+      height: 368px;
+    }
+    section {
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border: 1px solid #d3e1e6;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .scene { grid-row: span 2; background: linear-gradient(#e3f1f7, #f9fcfd); }
+    .readout { justify-content: space-between; padding: 9px 12px 0; font-weight: 600; }
+    .scene .readout { flex-direction: column; gap: 0; }
+    body:not(.drag) #velocity { color: #00686b; }
+    body:not(.drag) #displacement { color: #a34213; }
+    #legend { display: none; }
+    .drag #legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 13px; }
+    .linear { color: #00686b; }
+    .quadratic { color: #a34213; }
+    .drag .readout { gap: 4px; flex-wrap: wrap; }
+    .drag .readout span { display: flex; gap: 10px; }
+    .drag #values { grid-template-columns: 29% minmax(0, 1fr); }
+    canvas { display: block; width: 100%; flex: 1; min-height: 0; }
+    .timeline { flex: 1; }
+    input { flex: 1; min-width: 0; height: 30px; accent-color: #00686b; cursor: pointer; }
+    #clock { min-width: 5ch; font-weight: 600; }
+    @media (max-width: 700px) {
+      main { padding: 10px; }
+      #summary { margin: 0; width: 100%; }
+      .player { flex-wrap: wrap; }
+      .timeline { flex-basis: 100%; order: -1; }
+    }
+    @media (max-width: 440px) {
+      body { font-size: 13px; }
+      main { padding: 8px; }
+      #controls { gap: 6px 10px; }
+      #summary { font-size: 12px; }
+      select { padding: 3px; margin-left: 3px; }
+      #values { gap: 6px; margin: 10px 0; }
+      .readout { padding: 8px 5px 0; gap: 2px; }
+      .scene .readout { font-size: 12px; padding-inline: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div id="controls"><span id="summary"></span></div>
+  <div id="legend">
+    <span class="linear">● 比例抵抗（実線）</span>
+    <span class="quadratic">◆ 二乗抵抗（破線）</span>
+    <span>下向きが正</span>
+  </div>
+  <div id="values">
+    <section class="scene">
+      <div class="readout">高さ<span id="height"></span></div>
+      <canvas id="motion" role="img" aria-label="球の高さ。点は0.2秒ごとの位置"></canvas>
+    </section>
+    <section>
+      <div class="readout" id="velocity">速度 v<span></span></div>
+      <canvas id="velocityPlot" role="img" aria-label="時刻と速度のグラフ。上向きが正"></canvas>
+    </section>
+    <section>
+      <div class="readout" id="displacement">変位 Δy<span></span></div>
+      <canvas id="displacementPlot" role="img" aria-label="時刻と出発点からの変位のグラフ。上向きが正"></canvas>
+    </section>
+  </div>
+  <div class="player">
+    <button id="play" type="button">再生</button>
+    <button id="reset" type="button">先頭に戻す</button>
+    <label class="timeline">時刻 <input type="range" min="0" step="1" value="0"><span id="clock"></span></label>
+  </div>
+</main>
+<script>
+  const lab = {{DATA}};
+  const drag = lab.hasDrag;
+  const colors = ["#00686b", "#a34213"];
+  if (drag) {
+    document.body.classList.add("drag");
+    document.querySelector(".scene .readout").textContent = "変位 (m)";
+    document.querySelector("#motion").setAttribute("aria-label", "左は比例抵抗、右は二乗抵抗。点は0.2秒ごとの位置");
+    document.querySelector("#velocityPlot").setAttribute("aria-label", "時刻と下向きの速度");
+    document.querySelector("#displacementPlot").setAttribute("aria-label", "時刻と下向きの変位");
+    for (const [id, label] of [["velocity", "速度 v (m/s)"], ["displacement", "変位 s (m)"]]) {
+      const header = document.getElementById(id);
+      header.firstChild.textContent = label;
+      header.querySelector("span").innerHTML = '<b class="linear"></b><b class="quadratic"></b>';
+    }
+  }
+  const slider = document.querySelector("input");
+  const play = document.querySelector("#play");
+  const summary = document.querySelector("#summary");
+  const selectors = Object.entries(lab.controls).map(([name, choices]) => {
+    const label = document.createElement("label");
+    const select = document.createElement("select");
+    for (const choice of choices) select.add(new Option(choice, choice));
+    label.append(name, select);
+    summary.before(label);
+    select.addEventListener("change", selectCase);
+    return select;
+  });
+
+  let samples;
+  let initialHeight;
+  let velocityTicks;
+  let displacementTicks;
+  let endTime;
+  let frame = null;
+  let startTime;
+
+  function selectCase() {
+    const key = selectors.map(select => select.value).join(",");
+    const selected = lab.cases[key];
+    samples = selected.samples;
+    if (drag) {
+      const [, d1, d2, v1, v2] = samples.at(-1);
+      velocityTicks = ticksFromZero(Math.max(v1, v2), 1);
+      displacementTicks = ticksFromZero(Math.max(d1, d2), 5);
+    } else {
+      initialHeight = Number(selectors[0].value);
+      const step = initialHeight / 4;
+      velocityTicks = [5, 0, -10, -20, -30];
+      displacementTicks = [step, 0, -step, -2 * step, -3 * step, -initialHeight];
+    }
+    endTime = samples.at(-1)[0];
+    summary.textContent = selected.summary;
+    slider.max = samples.length - 1;
+    reset();
+  }
+
+  function ticksFromZero(maximum, unit) {
+    const step = Math.ceil(maximum / (4 * unit)) * unit;
+    return [4 * step, 3 * step, 2 * step, step, 0];
+  }
+
+  function prepare(canvas) {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const scale = window.devicePixelRatio || 1;
+    const ctx = canvas.getContext("2d");
+    if (canvas.width !== Math.round(width * scale) || canvas.height !== Math.round(height * scale)) {
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+    }
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.font = (width < 260 ? "11px" : "13px") + " system-ui";
+    return {ctx, width, height};
+  }
+
+  function dot(ctx, x, y, radius, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawDragMotion(ctx, width, height, index) {
+    const y = distance => 38 + (height - 54) * distance / displacementTicks[0];
+    ctx.textAlign = "right";
+    for (const level of displacementTicks) {
+      ctx.fillStyle = "#526c79";
+      ctx.fillText(level, 19, y(level) + 4);
+      ctx.fillStyle = "#bed2dc";
+      ctx.fillRect(23, y(level), width - 27, 1);
+    }
+    ctx.textAlign = "center";
+    const lane = (width - 22) / 2;
+    const radius = Math.min(10, lane * 0.33);
+    colors.forEach((color, i) => {
+      const x = 22 + (i + 0.5) * lane;
+      ctx.fillStyle = color;
+      ctx.fillText(i === 0 ? "比例" : "二乗", x, 17);
+      for (let j = 0; j < index; j += lab.samplesPerSecond / 5) {
+        dot(ctx, x, y(samples[j][i + 1]), 2, color);
+      }
+      const center = y(samples[index][i + 1]);
+      dot(ctx, x, center, radius + 1.5, "white");
+      dot(ctx, x, center, radius, color);
+      dot(ctx, x - radius / 3, center - radius / 3, radius / 4, "#ffffffaa");
+    });
+  }
+
+  function drawMotion(index) {
+    const {ctx, width, height} = prepare(document.querySelector("#motion"));
+    if (drag) {
+      drawDragMotion(ctx, width, height, index);
+      return;
+    }
+    const ground = height - 24;
+    const radius = Math.min(11, width * 0.13);
+    const x = width * 0.64;
+    const y = level => ground - radius - (ground - radius - 18) * level / (initialHeight + 2);
+    ctx.textAlign = "right";
+    for (let level = 0; level <= initialHeight; level += initialHeight / 4) {
+      ctx.fillStyle = "#526c79";
+      ctx.fillText(level, 18, y(level) + 4);
+      ctx.fillStyle = "#bed2dc";
+      ctx.fillRect(22, y(level), width - 28, 1);
+    }
+    ctx.fillStyle = "#c5dcca";
+    ctx.fillRect(0, ground + 1, width, height - ground);
+    ctx.fillStyle = "#426652";
+    ctx.fillRect(0, ground, width, 2);
+    ctx.textAlign = "center";
+    ctx.fillText("地面", width / 2, ground + 17);
+    for (let i = 0; i < index; i += lab.samplesPerSecond / 5) {
+      dot(ctx, x, y(initialHeight + samples[i][1]), 2.3, "#7396ab");
+    }
+    const center = y(initialHeight + samples[index][1]);
+    const ball = ctx.createRadialGradient(x - radius / 3, center - radius / 3, 1, x, center, radius);
+    ball.addColorStop(0, "#86c3e6");
+    ball.addColorStop(0.5, "#296b9b");
+    ball.addColorStop(1, "#153a60");
+    dot(ctx, x, center, radius, ball);
+  }
+
+  function drawGraph(canvas, column, ticks, lineColors, current) {
+    const {ctx, width, height} = prepare(canvas);
+    const left = 32;
+    const right = width - 20;
+    const bottom = height - 24;
+    const top = 19;
+    const x = time => left + (right - left) * time / endTime;
+    const y = value => top + (bottom - top) * (ticks[0] - value) / (ticks[0] - ticks.at(-1));
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#48606d";
+    ctx.fillText("時刻 (s)", width - 6, 12);
+    for (const value of ticks) {
+      ctx.fillStyle = "#48606d";
+      ctx.fillText(value, left - 6, y(value) + 4);
+      ctx.fillStyle = value === 0 ? "#8099a6" : "#d7e3e9";
+      ctx.fillRect(left, y(value), right - left, 1);
+    }
+    ctx.textAlign = "center";
+    const divisions = width < 260 ? 2 : 4;
+    for (let i = 0; i <= divisions; i++) {
+      const time = endTime * i / divisions;
+      ctx.fillStyle = "#48606d";
+      ctx.fillText(time.toFixed(2), x(time), height - 6);
+      ctx.fillStyle = "#d7e3e9";
+      ctx.fillRect(x(time), top, 1, bottom - top);
+    }
+    lineColors.forEach((color, i) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash(i === 0 ? [] : [7, 4]);
+      ctx.beginPath();
+      for (const row of samples) ctx.lineTo(x(row[0]), y(row[column + i]));
+      ctx.stroke();
+    });
+    ctx.fillStyle = "#29455a";
+    ctx.fillRect(x(current[0]), top, 1.5, bottom - top);
+    const cursorX = x(current[0]);
+    dot(ctx, cursorX, y(current[column]), 6.5, "white");
+    dot(ctx, cursorX, y(current[column]), 4.5, lineColors[0]);
+    if (lineColors.length > 1) {
+      ctx.save();
+      ctx.translate(cursorX, y(current[column + 1]));
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = "white";
+      ctx.fillRect(-4, -4, 8, 8);
+      ctx.fillStyle = lineColors[1];
+      ctx.fillRect(-3, -3, 6, 6);
+      ctx.restore();
+    }
+  }
+
+  function format(value) {
+    return value.toFixed(2).replace(/^-0\.00$/, "0.00");
+  }
+
+  function draw() {
+    const index = slider.valueAsNumber;
+    const current = samples[index];
+    const time = current[0];
+    document.querySelector("#clock").textContent = format(time) + " s";
+    slider.setAttribute("aria-valuetext", format(time) + " 秒");
+    drawMotion(index);
+    if (drag) {
+      document.querySelector("#displacement .linear").textContent = "● " + format(current[1]);
+      document.querySelector("#displacement .quadratic").textContent = "◆ " + format(current[2]);
+      document.querySelector("#velocity .linear").textContent = "● " + format(current[3]);
+      document.querySelector("#velocity .quadratic").textContent = "◆ " + format(current[4]);
+    } else {
+      document.querySelector("#height").textContent = format(initialHeight + current[1]) + " m";
+      document.querySelector("#displacement span").textContent = format(current[1]) + " m";
+      document.querySelector("#velocity span").textContent = format(current[2]) + " m/s";
+    }
+    drawGraph(document.querySelector("#velocityPlot"), drag ? 3 : 2, velocityTicks, drag ? colors : [colors[0]], current);
+    drawGraph(document.querySelector("#displacementPlot"), 1, displacementTicks, drag ? colors : [colors[1]], current);
+  }
+
+  function pause() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    play.textContent = "再生";
+  }
+
+  function reset() {
+    pause();
+    slider.value = 0;
+    draw();
+  }
+
+  function animate(now) {
+    const time = Math.max(0, (now - startTime) / 1000);
+    if (time >= endTime) {
+      slider.value = slider.max;
+      pause();
+    } else {
+      slider.value = Math.min(samples.length - 2, Math.floor(time * lab.samplesPerSecond));
+      frame = requestAnimationFrame(animate);
+    }
+    draw();
+  }
+
+  play.addEventListener("click", () => {
+    if (frame !== null) {
+      pause();
+      return;
+    }
+    if (slider.value === slider.max) reset();
+    startTime = performance.now() - samples[slider.valueAsNumber][0] * 1000;
+    play.textContent = "一時停止";
+    frame = requestAnimationFrame(animate);
+  });
+  document.querySelector("#reset").addEventListener("click", reset);
+  slider.addEventListener("input", () => {
+    pause();
+    draw();
+  });
+  window.addEventListener("resize", draw);
+  selectCase();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+:root {
+  --bs-body-color: #192b33;
+  --bs-link-color: #036a73;
+  --bs-link-hover-color: #054e56;
+}
+
+main.content {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#title-block-header h1 {
+  line-height: 1.3;
+}
+
+main.content h2 {
+  border-bottom-color: #cbdce1;
+  margin-top: 2rem;
+}
+
+.principle { --section-color: #05675f; }
+.assumptions { --section-color: #95500d; }
+.math-step { --section-color: #434ea1; }
+
+main.content :is(.principle, .assumptions, .math-step) > h2,
+main.content h2:is(.principle, .assumptions, .math-step) {
+  color: var(--section-color);
+  border-left: 4px solid currentColor;
+  border-bottom: 0;
+  padding: .45em .65em;
+  background: color-mix(in srgb, currentColor 6%, white);
+  line-height: 1.45;
+}
+
+.fall-lab {
+  display: block;
+  width: 100%;
+  height: 515px;
+  border: 0;
+  border-radius: .65rem;
+  box-shadow: 0 0 0 1px #a7c0c8;
+  background: #f5f9fa;
+}
+
+.drag-lab { height: 550px; }
+
+.math.display {
+  display: block;
+  overflow-x: auto;
+}
+
+main.content table {
+  display: block;
+  overflow-x: auto;
+}
+
+@media (max-width: 576px) {
+  .math.display { font-size: .9em; }
+  main.content table { font-size: .9rem; }
+}
+
+@media (max-width: 1250px) {
+  .fall-lab { height: 575px; }
+  .drag-lab { height: 630px; }
+}
