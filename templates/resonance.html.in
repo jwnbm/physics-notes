@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>強制振動の共振曲線</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f9fa;
+      color: #193442;
+      font: 14px/1.4 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main { max-width: 900px; margin: auto; padding: 14px; }
+    header, label { display: flex; align-items: center; gap: 10px; }
+    header { justify-content: space-between; flex-wrap: wrap; gap: 2px; }
+    small { color: #466272; }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 325px;
+      margin: 8px 0;
+      background: white;
+      border-radius: 6px;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+    input { accent-color: #00686b; min-width: 0; flex: 1; margin: 0; height: 30px; }
+    output { font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; text-align: right; }
+    th, td { padding: 6px 8px; border-top: 1px solid #cfdee2; }
+    thead th { font-weight: 500; color: #415866; }
+    th:first-child { text-align: left; }
+    th small { display: block; }
+    tbody tr:nth-child(2) { background: #e7ecfa; }
+    tbody th::before {
+      content: ""; display: inline-block; vertical-align: middle;
+      width: 20px; border-top: 3px solid; margin-right: 6px;
+    }
+    tbody tr:first-child th::before { border-top-style: dashed; }
+    tbody tr:last-child th::before { border-top-style: dotted; }
+    @media (max-width: 540px) {
+      main { padding: 10px; }
+      canvas { height: 300px; }
+      th, td { padding: 6px 2px; }
+      tbody th::before { width: 12px; margin-right: 3px; }
+    }
+    @media (max-width: 400px) {
+      body { font-size: 12px; }
+      canvas { height: 284px; }
+      label { gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <strong>Aω₀/F₀ (s/kg)</strong>
+    <small>○ 最大値　<span id="damping"></span></small>
+  </header>
+  <canvas role="img" aria-label="横軸は ω/ω₀、縦軸は Aω₀/F₀。γ が ω₀/√2 より小さい場合に限り正の周波数にピークがあり、境界以上では左端で最大となる"></canvas>
+  <label>ω/ω₀
+    <input type="range" min="0" step="1" aria-label="角振動数比 ω/ω₀">
+    <output id="frequency"></output>
+  </label>
+  <table aria-label="減衰率の比と共振曲線の読み取り値">
+    <thead><tr>
+      <th>曲線の形</th><th>γ/ω₀</th>
+      <th>k/ω₀<small>kg/s</small></th><th>Aω₀/F₀<small>s/kg</small></th>
+    </tr></thead>
+    <tbody id="legend"></tbody>
+  </table>
+</main>
+<script>
+  const {step, curves, damping} = {{DATA}};
+  document.querySelector("#damping").textContent = "b = " + damping + " kg/s";
+  const colors = ["#007064", "#3848a0", "#a64013"];
+  const dashes = [[8, 4], [], [2, 4]];
+  const shapes = ["ピークあり", "境界", "単調減少"];
+  const canvas = document.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  const slider = document.querySelector("input");
+  const count = curves[0].response.length - 1;
+  slider.max = count;
+  slider.value = Math.round(0.5 / step);
+  const left = 35;
+  const right = 16;
+  const readings = curves.map(({kOverOmega0, gammaOverOmega0}, i) => {
+    const row = document.querySelector("#legend").insertRow();
+    row.style.color = colors[i];
+    const name = document.createElement("th");
+    name.scope = "row";
+    name.textContent = shapes[i];
+    row.append(name);
+    row.insertCell().textContent = i === 1 ? "1/√2" : gammaOverOmega0.toFixed(2);
+    row.insertCell().textContent = kOverOmega0.toFixed(3);
+    const reading = document.createElement("output");
+    row.insertCell().append(reading);
+    return reading;
+  });
+
+  function draw() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const scale = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.scale(scale, scale);
+    const top = 16;
+    const bottom = height - 46;
+    const x = i => left + (width - left - right) * i / count;
+    const y = value => bottom - (bottom - top) * value * damping / 2;
+    ctx.font = "12px system-ui";
+    ctx.fillStyle = "#435e6f";
+    ctx.textAlign = "right";
+    for (let tick = 0; tick <= 8; tick++) {
+      const value = tick / (4 * damping);
+      ctx.fillStyle = "#435e6f";
+      if (tick % 2 === 0) ctx.fillText(value.toFixed(1), left - 7, y(value) + 4);
+      ctx.fillStyle = tick ? "#dee8ec" : "#8299a5";
+      ctx.fillRect(left, y(value), x(count) - left, 1);
+    }
+    ctx.textAlign = "center";
+    const interval = width < 450 ? 0.5 : 0.25;
+    for (let ratio = 0; ratio <= count * step; ratio += interval) {
+      const xx = x(ratio / step);
+      ctx.fillStyle = ratio ? "#dee8ec" : "#8299a5";
+      ctx.fillRect(xx, top, 1, bottom - top);
+      ctx.fillStyle = "#435e6f";
+      ctx.fillText(ratio, xx, bottom + 18);
+    }
+    ctx.fillText("ω/ω₀", (x(count) + left) / 2, height - 7);
+    const index = slider.valueAsNumber;
+    const label = (index * step).toFixed(3);
+    document.querySelector("#frequency").value = label;
+    slider.setAttribute("aria-valuetext", label);
+    ctx.fillStyle = "#748c99";
+    ctx.fillRect(x(index), top, 1, bottom - top);
+    curves.forEach(({response}, i) => {
+      ctx.strokeStyle = colors[i];
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash(dashes[i]);
+      ctx.beginPath();
+      response.forEach((value, j) => ctx.lineTo(x(j), y(value)));
+      ctx.stroke();
+      const value = response[index];
+      ctx.fillStyle = colors[i];
+      ctx.beginPath();
+      ctx.arc(x(index), y(value), 4.5, 0, 2 * Math.PI);
+      ctx.fill();
+      readings[i].value = value.toFixed(3);
+    });
+    const annotations = ["共振ピーク", "境界  γ = ω₀/√2", "単調減少"];
+    curves.forEach(({peak, response}, i) => {
+      const peakIndex = peak === null ? 0 : Math.round(peak / step);
+      const px = x(peakIndex);
+      const py = y(response[peakIndex]);
+      const textX = x(count) - 1;
+      const textY = py - 7;
+      ctx.font = (width < 420 ? "bold 11px" : "bold 13px") + " system-ui";
+      ctx.textAlign = "right";
+      ctx.strokeStyle = colors[i];
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px + 10, textY - 4);
+      ctx.lineTo(textX - ctx.measureText(annotations[i]).width - 5, textY - 4);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = colors[i];
+      ctx.fillText(annotations[i], textX, textY);
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, 2 * Math.PI);
+      ctx.fillStyle = "white";
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    });
+  }
+
+  function point(event) {
+    const offset = event.clientX - canvas.getBoundingClientRect().left;
+    slider.value = Math.round(count * (offset - left) / (canvas.clientWidth - left - right));
+    draw();
+  }
+  canvas.addEventListener("pointerdown", event => {
+    canvas.setPointerCapture(event.pointerId);
+    point(event);
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (event.buttons === 1) point(event);
+  });
+  slider.addEventListener("input", draw);
+  window.addEventListener("resize", draw);
+  draw();
+</script>
+</body>
+</html>

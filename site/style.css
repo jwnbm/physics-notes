@@ -32,7 +32,7 @@ main.content h2:is(.principle, .assumptions, .math-step) {
   line-height: 1.45;
 }
 
-.fall-lab {
+.fall-lab, .motion-lab, .resonance-chart {
   display: block;
   width: 100%;
   height: 515px;
@@ -43,6 +43,9 @@ main.content h2:is(.principle, .assumptions, .math-step) {
 }
 
 .drag-lab { height: 550px; }
+.motion-lab { height: 625px; }
+.projectile-lab { height: 725px; }
+.resonance-chart { height: 590px; }
 
 .math.display {
   display: block;
@@ -55,6 +58,7 @@ main.content table {
 }
 
 @media (max-width: 576px) {
+  .resonance-chart { height: 555px; }
   .math.display { font-size: .9em; }
   main.content table { font-size: .9rem; }
 }
@@ -62,4 +66,6 @@ main.content table {
 @media (max-width: 1250px) {
   .fall-lab { height: 575px; }
   .drag-lab { height: 630px; }
+  .motion-lab { height: 680px; }
+  .projectile-lab { height: 795px; }
 }

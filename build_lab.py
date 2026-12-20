@@ -1,20 +1,28 @@
 import json
 from itertools import product
+from math import cos, hypot, pi, radians, sin, sqrt
 from pathlib import Path
 
 from models.fall import GRAVITY, drag_distances, drag_speeds, free_fall, landing_time, terminal_speeds
+from models.oscillation import (
+    DRIVE_AMPLITUDE, MASS, STIFFNESS, forced_response, free_response, steady_coefficients,
+)
 
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES_PER_SECOND = 100
 
 
-def free_fall_case(height: int, velocity: int) -> dict:
-    end = landing_time(height, velocity)
+def flight_times(end: float) -> list[float]:
     times = [step / SAMPLES_PER_SECOND for step in range(round(end * SAMPLES_PER_SECOND))]
     times.append(end)
+    return times
+
+
+def free_fall_case(height: int, velocity: int) -> dict:
+    end = landing_time(height, velocity)
     samples = []
-    for time in times:
+    for time in flight_times(end):
         position, vertical_velocity = free_fall(height, velocity, time)
         displacement = max(0, position) - height
         samples.append([time, round(displacement, 6), round(vertical_velocity, 6)])
@@ -38,11 +46,80 @@ def drag_case(mass: float) -> dict:
     }
 
 
+def projectile_case(speed: int, angle: int) -> dict:
+    vx = speed * cos(radians(angle))
+    vy = speed * sin(radians(angle))
+    end = landing_time(0, vy)
+    samples = []
+    for time in flight_times(end):
+        height, velocity = free_fall(0, vy, time)
+        state = (vx * time, max(0, height), vx, velocity)
+        samples.append([time, *(round(value, 6) for value in state)])
+    return {
+        "samples": samples,
+        "summary": f"飛行時間 {end:.2f} s　到達距離 {vx * end:.2f} m",
+    }
+
+
+def spring_case(stiffness: float, damping: float, frequency: float = 0) -> dict:
+    if frequency:
+        amplitude = hypot(*steady_coefficients(damping, frequency, stiffness))
+        summary = f"定常振幅 {amplitude:.3f} m"
+    elif damping:
+        critical = 2 * sqrt(MASS * stiffness)
+        if damping < critical:
+            summary = "不足減衰"
+        elif damping == critical:
+            summary = "臨界減衰"
+        else:
+            summary = "過減衰"
+    else:
+        summary = f"周期 {2 * pi * sqrt(MASS / stiffness):.2f} s"
+
+    samples = []
+    for step in range(12 * SAMPLES_PER_SECOND + 1):
+        time = step / SAMPLES_PER_SECOND
+        if frequency:
+            state = forced_response(time, damping, frequency, stiffness)
+        else:
+            state = free_response(time, stiffness, damping, 1, 0)
+        samples.append([time, *(round(value, 6) for value in state)])
+    return {"samples": samples, "summary": summary}
+
+
+def resonance_curves(damping: float) -> dict:
+    step = 0.005
+    curves = []
+    boundary = 1 / sqrt(2)
+    for ratio in (0.25, boundary, 0.9):
+        parameter = damping / (2 * ratio)
+        omega_0 = parameter / MASS
+        stiffness = parameter * omega_0
+        response = []
+        for i in range(round(2 / step) + 1):
+            omega = i * step * omega_0
+            amplitude = hypot(*steady_coefficients(damping, omega, stiffness))
+            response.append(round(amplitude * omega_0 / DRIVE_AMPLITUDE, 11))
+        curves.append({
+            "kOverOmega0": parameter,
+            "gammaOverOmega0": ratio,
+            "peak": sqrt(1 - 2 * ratio**2) if ratio < boundary else None,
+            "response": response,
+        })
+    return {"step": step, "curves": curves, "damping": damping}
+
+
 def build(root: Path = ROOT) -> None:
     template = (root / "templates/fall.html.in").read_text(encoding="utf-8")
     heights = [20, 40]
     velocities = [0, 5, -5]
     masses = [1, 0.5, 2]
+    speeds = [20, 10, 15]
+    angles = [45, 30, 60]
+    stiffnesses = [4, 1, 9]
+    damping_values = [0.5, 2, 4, 6]
+    frequencies = [2, 1, 1.87, 3]
+    drive_damping = 1
     labs = {
         "free-fall": {
             "title": "落下運動と速度・変位の時間変化",
@@ -57,15 +134,42 @@ def build(root: Path = ROOT) -> None:
             "controls": {"質量 (kg)": masses},
             "cases": {str(mass): drag_case(mass) for mass in masses},
         },
+        "projectile": {
+            "title": "放物運動",
+            "controls": {"初速 (m/s)": speeds, "角度 (°)": angles},
+            "cases": {
+                f"{speed},{angle}": projectile_case(speed, angle)
+                for speed, angle in product(speeds, angles)
+            },
+        },
+        "harmonic": {
+            "title": "単振動",
+            "controls": {"ばね定数 (N/m)": stiffnesses},
+            "cases": {str(k): spring_case(k, 0) for k in stiffnesses},
+        },
+        "damped": {
+            "title": "減衰振動",
+            "controls": {"抵抗係数 (kg/s)": damping_values},
+            "cases": {str(b): spring_case(STIFFNESS, b) for b in damping_values},
+        },
+        "forced": {
+            "title": "強制振動",
+            "controls": {"駆動角振動数 (rad/s)": frequencies},
+            "cases": {str(w): spring_case(STIFFNESS, drive_damping, w) for w in frequencies},
+        },
     }
     output = root / "site/labs"
     output.mkdir(parents=True, exist_ok=True)
     for name, lab in labs.items():
         lab["samplesPerSecond"] = SAMPLES_PER_SECOND
-        lab["hasDrag"] = name == "drag"
+        lab["kind"] = name
         data = json.dumps(lab, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         html = template.replace("{{TITLE}}", lab["title"]).replace("{{DATA}}", data)
         (output / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")
+
+    chart = (root / "templates/resonance.html.in").read_text(encoding="utf-8")
+    data = json.dumps(resonance_curves(drive_damping), separators=(",", ":"), allow_nan=False)
+    (output / "resonance.html").write_text(chart.replace("{{DATA}}", data), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

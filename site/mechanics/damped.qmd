@@ -1,0 +1,86 @@
+---
+title: 減衰振動
+subtitle: 第2章　運動方程式の応用例 5
+---
+
+## 物理的な原理　抵抗力によるエネルギーの減少 {.principle}
+
+[単振動](harmonic.qmd)の復元力に、速度と逆向きの抵抗力 $-b\dot x$ を加える。ニュートンの第二法則より、
+
+$$
+m\ddot x=-kx-b\dot x.
+$$
+
+両辺に速度 $\dot x$ を掛けて整理すると、
+
+$$
+\frac{d}{dt}\left(\frac12m\dot x^2+\frac12kx^2\right)
+=-b\dot x^2\leq 0.
+$$
+
+括弧内は質点の運動エネルギーとばねの弾性エネルギーの和である。質点が左右のどちらに動いても、抵抗力はこの力学的エネルギーを減少させる。
+
+## モデルの仮定　速度に比例する抵抗 {.assumptions}
+
+水平なばねの平衡位置を $x=0$、右向きを正とする。質量 $m$、ばね定数 $k$、抵抗係数 $b$ は正の定数である。抵抗は速度に比例し、外部からの駆動力はない。$b$ の単位は $\mathrm{kg/s}$ である。
+
+## 数学的な扱い　減衰の三つの領域 {.math-step}
+
+減衰率 $\gamma=b/(2m)$ と固有角振動数 $\omega_0=\sqrt{k/m}$ を用いると、
+
+$$
+\ddot x+2\gamma\dot x+\omega_0^2x=0.
+$$
+
+$x=e^{rt}$ を代入して得られる[特性方程式](../math/linear-ode.qmd)の根は
+
+$$
+r_\pm=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}
+$$
+
+である。根の種類によって、平衡位置への戻り方が変わる。
+
+### 不足減衰
+
+$\gamma<\omega_0$ のとき、減衰角振動数を $\omega_{\mathrm d}=\sqrt{\omega_0^2-\gamma^2}$ と置く。初期位置 $x_0$、初速度 $v_0$ に対する解は次のようになる。
+
+$$
+\begin{aligned}
+x(t)&=e^{-\gamma t}(x_0\cos\omega_{\mathrm d}t+D\sin\omega_{\mathrm d}t),\\
+D&=\frac{v_0+\gamma x_0}{\omega_{\mathrm d}}.
+\end{aligned}
+$$
+
+振幅の包絡線は $e^{-\gamma t}$ に比例して減少する。同じ向きの山から次の山までの時間は $T_{\mathrm d}=2\pi/\omega_{\mathrm d}$ で、抵抗のない場合の周期より長い。
+
+### 臨界減衰
+
+$\gamma=\omega_0$ のとき、二つの根が一致する。このときの解は
+
+$$
+x(t)=\{x_0+(v_0+\gamma x_0)t\}e^{-\gamma t}
+$$
+
+となる。ここが振動しながら戻る運動と、振動せずに戻る運動の境界である。
+
+### 過減衰
+
+$\gamma>\omega_0$ のとき、二つの根は異なる負の実数となり、
+
+$$
+x(t)=C_+e^{r_+t}+C_-e^{r_-t}
+$$
+
+と書ける。初期条件から $C_++C_-=x_0$、$r_+C_++r_-C_-=v_0$ が決まる。静かに放したとき、時間が十分に経過すると、減衰の遅い $e^{r_+t}$ の項が支配的になる。
+
+## 数値例　抵抗係数と平衡位置への復帰
+
+$m=1\,\mathrm{kg}$、$k=4\,\mathrm{N/m}$ とし、$x_0=1\,\mathrm m$ から静かに放す。臨界減衰に対応する抵抗係数は $2\sqrt{mk}=4\,\mathrm{kg/s}$ である。
+
+<iframe class="motion-lab" src="../labs/damped.html" title="不足減衰・臨界減衰・過減衰の変位と速度"></iframe>
+
+[減衰振動を別タブで開く](../labs/damped.html){target="_blank" rel="noopener"}
+
+$b=0.5\,\mathrm{kg/s}$ では、約 $3.17\,\mathrm s$ ごとに右側の変位が極大となり、その値は前回の約 $45.3\%$ になる。$b=4$ と $6\,\mathrm{kg/s}$ ではどちらも平衡位置を通り越さず、後者のほうがゆっくり戻る。
+
+外部から周期的に力を加え続ける場合が、次の[強制振動](forced.qmd)である。

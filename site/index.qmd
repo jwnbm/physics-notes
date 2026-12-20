@@ -11,13 +11,17 @@ title: 物理ノート
 1. [ニュートンの運動法則と基本量](mechanics/newton.qmd)
 2. [運動方程式と初期条件](mechanics/equation.qmd)
 
-第2章の応用例では、[重力だけを受ける運動](mechanics/free-fall.qmd)と[空気抵抗を受ける落下運動](mechanics/drag.qmd)を比較します。
+第2章の応用例では、力の向きと、力が位置・速度・時刻にどう依存するかに注目します。
+
+- 重力による運動　[自由落下](mechanics/free-fall.qmd)・[空気抵抗を受ける落下運動](mechanics/drag.qmd)・[放物運動](mechanics/projectile.qmd)
+- ばねの運動　[単振動](mechanics/harmonic.qmd)・[減衰振動](mechanics/damped.qmd)・[強制振動](mechanics/forced.qmd)
 
 ## 物理数学
 
 - [ベクトルと成分](math/vectors.qmd) で、向きをもつ量の表し方を学びます。
 - [微分・積分と初期条件](math/calculus.qmd) で、グラフの傾きと面積から運動を読み取ります。
 - [変数分離法](math/separation.qmd) で、速度によって加速度が変わる方程式を解きます。
+- [定数係数の2階線形微分方程式](math/linear-ode.qmd) で、振動の方程式の一般解を求めます。
 
 ## 今後調べたい問い
 

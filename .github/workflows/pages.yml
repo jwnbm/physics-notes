@@ -21,7 +21,7 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: "1.8.27"
-      - name: 落下モデルを検証
+      - name: 力学のモデルを検証
         run: python -m unittest discover -s tests -v
       - name: 実験を生成
         run: python build_lab.py

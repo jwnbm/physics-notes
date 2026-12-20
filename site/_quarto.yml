@@ -28,11 +28,20 @@ website:
                 href: mechanics/free-fall.qmd
               - text: "例2　空気抵抗を受ける落下運動"
                 href: mechanics/drag.qmd
+              - text: "例3　放物運動"
+                href: mechanics/projectile.qmd
+              - text: "例4　単振動"
+                href: mechanics/harmonic.qmd
+              - text: "例5　減衰振動"
+                href: mechanics/damped.qmd
+              - text: "例6　強制振動"
+                href: mechanics/forced.qmd
       - section: 物理数学
         contents:
           - math/vectors.qmd
           - math/calculus.qmd
           - math/separation.qmd
+          - math/linear-ode.qmd
 
 format:
   html:

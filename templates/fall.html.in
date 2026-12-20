@@ -63,6 +63,15 @@
     .drag .readout { gap: 4px; flex-wrap: wrap; }
     .drag .readout span { display: flex; gap: 10px; }
     .drag #values { grid-template-columns: 29% minmax(0, 1fr); }
+    .wide #values {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 140px 1fr 1fr;
+      height: 470px;
+    }
+    .wide .scene { grid-row: auto; }
+    .projectile #values { grid-template-rows: 170px 1fr 1fr; height: 540px; }
+    .projectile .scene .readout { display: none; }
+    .projectile #legend { gap: 8px; }
     canvas { display: block; width: 100%; flex: 1; min-height: 0; }
     .timeline { flex: 1; }
     input { flex: 1; min-width: 0; height: 30px; accent-color: #00686b; cursor: pointer; }
@@ -115,15 +124,36 @@
 </main>
 <script>
   const lab = {{DATA}};
-  const drag = lab.hasDrag;
+  const drag = lab.kind === "drag";
+  const projectile = lab.kind === "projectile";
+  const spring = ["harmonic", "damped", "forced"].includes(lab.kind);
+  const twoCurves = drag || projectile;
   const colors = ["#00686b", "#a34213"];
-  if (drag) {
+  if (spring || projectile) document.body.classList.add("wide");
+  if (spring) {
+    document.querySelector(".scene .readout").textContent = "平衡位置からの変位 (m)";
+    document.querySelector("#motion").setAttribute("aria-label", "水平ばねにつながれた質点の運動");
+    document.querySelector("#velocityPlot").setAttribute("aria-label", "時刻と速度。右向きが正");
+    document.querySelector("#displacementPlot").setAttribute("aria-label", "時刻と変位。右向きが正");
+    document.querySelector("#displacement").firstChild.textContent = "変位 x";
+  }
+  if (twoCurves) {
     document.body.classList.add("drag");
-    document.querySelector(".scene .readout").textContent = "変位 (m)";
-    document.querySelector("#motion").setAttribute("aria-label", "左は比例抵抗、右は二乗抵抗。点は0.2秒ごとの位置");
-    document.querySelector("#velocityPlot").setAttribute("aria-label", "時刻と下向きの速度");
-    document.querySelector("#displacementPlot").setAttribute("aria-label", "時刻と下向きの変位");
-    for (const [id, label] of [["velocity", "速度 v (m/s)"], ["displacement", "変位 s (m)"]]) {
+    if (projectile) {
+      document.body.classList.add("projectile");
+      document.querySelector("#legend .linear").textContent = "● 水平 x（実線）";
+      document.querySelector("#legend .quadratic").textContent = "◆ 鉛直 y（破線）";
+      document.querySelector("#legend span:last-child").textContent = "右・上向きが正";
+      document.querySelector("#motion").setAttribute("aria-label", "放物線の軌道。点は0.2秒ごとの位置");
+      document.querySelector("#velocityPlot").setAttribute("aria-label", "速度の水平成分と鉛直成分");
+      document.querySelector("#displacementPlot").setAttribute("aria-label", "変位の水平成分と鉛直成分");
+    } else {
+      document.querySelector(".scene .readout").textContent = "変位 (m)";
+      document.querySelector("#motion").setAttribute("aria-label", "左は比例抵抗、右は二乗抵抗。点は0.2秒ごとの位置");
+      document.querySelector("#velocityPlot").setAttribute("aria-label", "時刻と下向きの速度");
+      document.querySelector("#displacementPlot").setAttribute("aria-label", "時刻と下向きの変位");
+    }
+    for (const [id, label] of [["velocity", "速度 (m/s)"], ["displacement", "変位 (m)"]]) {
       const header = document.getElementById(id);
       header.firstChild.textContent = label;
       header.querySelector("span").innerHTML = '<b class="linear"></b><b class="quadratic"></b>';
@@ -154,7 +184,15 @@
     const key = selectors.map(select => select.value).join(",");
     const selected = lab.cases[key];
     samples = selected.samples;
-    if (drag) {
+    if (spring) {
+      const vmax = lab.kind === "harmonic" ? 3 : 2;
+      velocityTicks = [vmax, vmax / 2, 0, -vmax / 2, -vmax];
+      displacementTicks = [1, 0.5, 0, -0.5, -1];
+    } else if (projectile) {
+      const speed = Number(selectors[0].value);
+      velocityTicks = [speed, speed / 2, 0, -speed / 2, -speed];
+      displacementTicks = ticksFromZero(samples.at(-1)[1], 1);
+    } else if (drag) {
       const [, d1, d2, v1, v2] = samples.at(-1);
       velocityTicks = ticksFromZero(Math.max(v1, v2), 1);
       displacementTicks = ticksFromZero(Math.max(d1, d2), 5);
@@ -223,8 +261,86 @@
     });
   }
 
+  function drawProjectile(ctx, width, height, index) {
+    const range = samples.at(-1)[1];
+    const peak = samples[Math.floor(samples.length / 2)][2];
+    const scale = Math.min((width - 66) / range, (height - 49) / peak);
+    const x = distance => (width - range * scale) / 2 + distance * scale;
+    const y = level => height - 28 - level * scale;
+    ctx.fillStyle = "#c5dcca";
+    ctx.fillRect(0, y(0), width, 28);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#21473d";
+    for (let i = 0; i <= 4; i++) {
+      const distance = range * i / 4;
+      ctx.fillRect(x(distance), y(0), 1, 5);
+      ctx.fillText(distance.toFixed(1), x(distance), height - 7);
+    }
+    ctx.textAlign = "right";
+    ctx.fillText("x (m)", width - 8, 16);
+    ctx.strokeStyle = "#91adbe";
+    ctx.beginPath();
+    for (const row of samples) ctx.lineTo(x(row[1]), y(row[2]));
+    ctx.stroke();
+    for (let i = 0; i < index; i += lab.samplesPerSecond / 5) {
+      dot(ctx, x(samples[i][1]), y(samples[i][2]), 2.5, "#517d90");
+    }
+    const [, distance, level] = samples[index];
+    dot(ctx, x(distance), y(level), 7, "#1c537f");
+    dot(ctx, x(distance) - 2, y(level) - 2, 2, "#98d5fa");
+  }
+
+  function drawSpring(ctx, width, height, current) {
+    const center = width / 2;
+    const scale = (width - 96) / 2;
+    const x = center + scale * current[1];
+    const y = height - 44;
+    ctx.fillStyle = "#78909d";
+    ctx.fillRect(9, y - 24, 5, 42);
+    ctx.fillRect(9, y + 16, width - 18, 2);
+    ctx.textAlign = "center";
+    for (const level of displacementTicks) {
+      const tick = center + scale * level;
+      ctx.fillStyle = "#39576a";
+      ctx.fillRect(tick, y + 16, 1, 6);
+      ctx.fillText(level, tick, height - 5);
+    }
+    ctx.fillStyle = "#87a2b3";
+    ctx.fillRect(center, y - 25, 1, 41);
+    ctx.beginPath();
+    ctx.moveTo(14, y);
+    const end = x - 15;
+    for (let i = 1; i < 21; i++) {
+      ctx.lineTo(14 + (end - 14) * i / 21, y + (i % 2 ? 9 : -9));
+    }
+    ctx.lineTo(end, y);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#436478";
+    ctx.stroke();
+    ctx.fillStyle = "#1b6083";
+    ctx.fillRect(end, y - 15, 30, 30);
+    dot(ctx, x, y, 3, "white");
+    if (lab.kind === "forced") {
+      const force = current[3];
+      const tip = x + force * Math.min(65, width * 0.18);
+      const head = Math.sign(force) * Math.min(7, Math.abs(tip - x) / 2);
+      ctx.strokeStyle = "#a34213";
+      ctx.beginPath();
+      ctx.moveTo(x, y - 26);
+      ctx.lineTo(tip, y - 26);
+      ctx.lineTo(tip - head, y - 26 - head / 2);
+      ctx.moveTo(tip, y - 26);
+      ctx.lineTo(tip - head, y - 26 + head / 2);
+      ctx.stroke();
+      ctx.fillStyle = "#a34213";
+      ctx.fillText("外力 " + format(force) + " N", center, 15);
+    }
+  }
+
   function drawMotion(index) {
     const {ctx, width, height} = prepare(document.querySelector("#motion"));
+    if (projectile) return drawProjectile(ctx, width, height, index);
+    if (spring) return drawSpring(ctx, width, height, samples[index]);
     if (drag) {
       drawDragMotion(ctx, width, height, index);
       return;
@@ -319,18 +435,18 @@
     document.querySelector("#clock").textContent = format(time) + " s";
     slider.setAttribute("aria-valuetext", format(time) + " 秒");
     drawMotion(index);
-    if (drag) {
+    if (twoCurves) {
       document.querySelector("#displacement .linear").textContent = "● " + format(current[1]);
       document.querySelector("#displacement .quadratic").textContent = "◆ " + format(current[2]);
       document.querySelector("#velocity .linear").textContent = "● " + format(current[3]);
       document.querySelector("#velocity .quadratic").textContent = "◆ " + format(current[4]);
     } else {
-      document.querySelector("#height").textContent = format(initialHeight + current[1]) + " m";
+      if (!spring) document.querySelector("#height").textContent = format(initialHeight + current[1]) + " m";
       document.querySelector("#displacement span").textContent = format(current[1]) + " m";
       document.querySelector("#velocity span").textContent = format(current[2]) + " m/s";
     }
-    drawGraph(document.querySelector("#velocityPlot"), drag ? 3 : 2, velocityTicks, drag ? colors : [colors[0]], current);
-    drawGraph(document.querySelector("#displacementPlot"), 1, displacementTicks, drag ? colors : [colors[1]], current);
+    drawGraph(document.querySelector("#velocityPlot"), twoCurves ? 3 : 2, velocityTicks, twoCurves ? colors : [colors[0]], current);
+    drawGraph(document.querySelector("#displacementPlot"), 1, displacementTicks, twoCurves ? colors : [colors[1]], current);
   }
 
   function pause() {
