@@ -1,0 +1,78 @@
+---
+title: 内積・線積分と勾配
+---
+
+曲線に沿って力がする仕事を求めるには、各点で力の接線成分を取り出し、経路の始点から終点まで積み重ねる。前者に内積、後者に線積分を用いる。
+
+## 内積と方向成分 {#dot-product}
+
+直交座標系で二つの[ベクトル](vectors.qmd)の内積を、対応する成分の積の和として定義する。
+
+$$
+\mathbf a\cdot\mathbf b=a_xb_x+a_yb_y+a_zb_z.
+$$
+
+二つのベクトルがともにゼロでなければ、なす角 $\theta$ を用いて $\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$ と書ける。特に $\mathbf e$ が単位ベクトルなら、$\mathbf a\cdot\mathbf e$ は $\mathbf e$ 方向の符号付き成分である。
+
+速度のように時間に依存するベクトルに対しては、各成分に積の微分法則を適用できる。
+
+$$
+\frac{d}{dt}(\mathbf a\cdot\mathbf b)
+=\dot{\mathbf a}\cdot\mathbf b+\mathbf a\cdot\dot{\mathbf b}.
+$$
+
+$\mathbf a=\mathbf b=\mathbf v$ と置くと、運動エネルギーの導出に現れる関係
+
+$$
+\frac{d}{dt}|\mathbf v|^2=2\mathbf v\cdot\dot{\mathbf v}
+$$
+
+が得られる。
+
+## 経路に沿った積分
+
+点 A から点 B へ向かう滑らかな曲線 $C$ を、媒介変数 $u$ を使って $\mathbf r(u)$、$a\leq u\leq b$ と表す。曲線を細かく分け、各区間の変位 $\Delta\mathbf r_i$ と、その区間の始点でのベクトル場 $\mathbf F_i$ との内積を足す。
+
+区間の最大幅をゼロに近づけたとき、連続な場に対する和 $\sum_i\mathbf F_i\cdot\Delta\mathbf r_i$ の極限を**線積分**という。$d\mathbf r=\mathbf r'(u)\,du$ を使えば、一変数の[定積分](calculus.qmd)に帰着する。
+
+$$
+\int_C\mathbf F\cdot d\mathbf r
+=\int_a^b\mathbf F(\mathbf r(u))\cdot\mathbf r'(u)\,du.
+$$
+
+位置だけで決まる場では、曲線の向きを保ったまま媒介変数を取り替えても積分値は変わらない。抵抗力のように速度にも依存する力の仕事を求める場合は、実際にその曲線をたどる時間経過も必要になる。
+
+### 同じ二点を結ぶ二つの経路 {#two-paths}
+
+平面上の場 $\mathbf F(x,y)=(y,0)$ を考える。$(0,0)$ から $(1,1)$ までの線積分は $\int_C y\,dx$ である。
+
+- **直線 $y=x$ に沿う場合**　積分は $\int_0^1 x\,dx=1/2$ となる。
+- **$(1,0)$ を経由する折れ線の場合**　最初の区間では $y=0$、次の区間では $dx=0$ となるため、積分は全体でゼロである。
+
+同じ始点と終点でも積分値が異なる。この場を力とみなすと、仕事は経路に依存する。
+
+## 勾配と端点の値 {#gradient}
+
+位置に一つの数を対応させる関数 $U(x,y,z)$ を考える。$y,z$ を固定して $x$ だけを変えたときの変化率を偏微分係数 $\partial U/\partial x$ と書く。各軸に沿った偏微分係数を成分にもつベクトルが**勾配**である。
+
+$$
+\nabla U=\left(
+\frac{\partial U}{\partial x},
+\frac{\partial U}{\partial y},
+\frac{\partial U}{\partial z}
+\right).
+$$
+
+曲線 $\mathbf r(u)$ に沿った $U$ の変化率は、合成関数の微分法則から
+
+$$
+\frac{d}{du}U(\mathbf r(u))=\nabla U\cdot\mathbf r'(u)
+$$
+
+となる。両辺を積分すると、
+
+$$
+\int_C\nabla U\cdot d\mathbf r=U(B)-U(A).
+$$
+
+したがって $\mathbf F=-\nabla U$ と表せる場の線積分は $U(A)-U(B)$ であり、途中の経路に依存しない。力学では、これが[保存力と位置エネルギー](../mechanics/energy.qmd)の関係にあたる。

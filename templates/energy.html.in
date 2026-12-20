@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ばねの位置エネルギーと運動エネルギー</title>
+  <style>
+    body {
+      background: #f5f9fa; color: #193442; margin: 0;
+      font: 14px/1.5 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main { max-width: 860px; margin: auto; padding: 14px; }
+    header, .timeline, footer, .values { display: flex; align-items: center; gap: 10px; }
+    header, .values { justify-content: space-between; }
+    select, button {
+      font: inherit; padding: 6px 10px; border: 1px solid #a3bbc3;
+      background: white; color: inherit; border-radius: 6px; cursor: pointer;
+    }
+    #play { background: #05675f; color: white; min-width: 6em; }
+    canvas { display: block; width: 100%; height: 270px; margin: 10px 0; background: white; border-radius: 6px; }
+    .values { text-align: center; margin-bottom: 10px; }
+    .values div { flex: 1; }
+    .values strong { display: block; font-size: 17px; }
+    .timeline { flex: 1; }
+    input { min-width: 0; flex: 1; margin: 0; height: 30px; accent-color: #05675f; }
+    @media (max-width: 540px) {
+      body { font-size: 12px; }
+      main { padding: 8px; }
+      footer { flex-wrap: wrap; }
+      .timeline { flex-basis: 100%; order: -1; }
+      .values { gap: 2px; }
+      .values strong { font-size: 14px; }
+      select, button { padding: 5px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <label>抵抗係数 b <select id="damping"><option value="0">0 kg/s</option><option value="0.5">0.5 kg/s</option></select></label>
+    <span id="position"></span>
+  </header>
+  <canvas role="img" aria-label="位置エネルギーの放物線と力学的エネルギーの水平線。現在の位置での縦の差が運動エネルギー"></canvas>
+  <div class="values">
+    <div style="color:#a34213">位置エネルギー<strong id="potential"></strong></div>
+    <div style="color:#006b62">運動エネルギー<strong id="kinetic"></strong></div>
+    <div style="color:#414da1">力学的エネルギー<strong id="total"></strong></div>
+  </div>
+  <footer>
+    <button type="button" id="play">再生</button>
+    <button type="button" id="reset">先頭に戻す</button>
+    <label class="timeline">時刻 <input type="range" min="0" value="50" step="1"><span id="clock"></span></label>
+  </footer>
+</main>
+<script>
+  const {stiffness, samplesPerSecond, cases} = {{DATA}};
+  const canvas = document.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  const slider = document.querySelector("input");
+  const damping = document.querySelector("#damping");
+  const play = document.querySelector("#play");
+  slider.max = cases[0].length - 1;
+  let frame = null;
+  let start;
+
+  function line(x1, y1, x2, y2, color, thickness) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.lineWidth = thickness;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+
+  function draw() {
+    const [time, position, potential, kinetic] = cases[damping.value][slider.valueAsNumber];
+    const total = potential + kinetic;
+    document.querySelector("#position").textContent = "x = " + position.toFixed(2) + " m";
+    document.querySelector("#clock").textContent = time.toFixed(2) + " s";
+    slider.setAttribute("aria-valuetext", time.toFixed(2) + " 秒");
+    document.querySelector("#potential").textContent = potential.toFixed(3) + " J";
+    document.querySelector("#kinetic").textContent = kinetic.toFixed(3) + " J";
+    document.querySelector("#total").textContent = total.toFixed(3) + " J";
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const scale = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.scale(scale, scale);
+    const x = v => 32 + (v + 1.05) * (width - 54) / 2.1;
+    const y = v => height - 43 - v * (height - 80) / 2;
+    ctx.font = "12px system-ui";
+    ctx.fillStyle = "#365568";
+    ctx.fillText("エネルギー (J)", 8, 16);
+    ctx.textAlign = "right";
+    for (const value of [0, 0.5, 1, 1.5, 2]) {
+      line(x(-1.05), y(value), x(1.05), y(value), "#d6e4eb", 1);
+      ctx.fillText(value, 25, y(value) + 4);
+    }
+    ctx.textAlign = "center";
+    for (const value of [-1, -0.5, 0, 0.5, 1]) {
+      line(x(value), y(0), x(value), y(2), "#d6e4eb", 1);
+      ctx.fillText(value, x(value), y(0) + 16);
+    }
+    ctx.fillText("変位 x (m)", x(0), height - 6);
+    ctx.beginPath();
+    ctx.moveTo(x(-1), y(stiffness / 2));
+    ctx.quadraticCurveTo(x(0), y(-stiffness / 2), x(1), y(stiffness / 2));
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#a34213";
+    ctx.stroke();
+    ctx.setLineDash([6, 4]);
+    line(x(-1.05), y(total), x(1.05), y(total), "#414da1", 2);
+    ctx.setLineDash([]);
+    const cursor = x(position);
+    line(cursor, y(0), cursor, y(potential), "#a34213", 5);
+    line(cursor, y(potential), cursor, y(total), "#006b62", 5);
+    ctx.fillStyle = "#414da1";
+    ctx.fillText("E", width - 10, y(total) + 4);
+    ctx.beginPath();
+    ctx.arc(cursor, y(potential), 5, 0, 2 * Math.PI);
+    ctx.fillStyle = "#a34213";
+    ctx.fill();
+    const offset = position > 0 ? -12 : 12;
+    if (kinetic > 0.25) {
+      ctx.fillStyle = "#006b62";
+      ctx.fillText("K", cursor + offset, y(potential + kinetic / 2) + 4);
+    }
+    if (potential > 0.25) {
+      ctx.fillStyle = "#a34213";
+      ctx.fillText("U", cursor - offset, y(potential / 2) + 4);
+    }
+  }
+
+  function pause() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    play.textContent = "再生";
+  }
+
+  function reset() {
+    pause();
+    slider.value = 0;
+    draw();
+  }
+
+  function tick(now) {
+    slider.value = Math.floor((now - start) * samplesPerSecond / 1000);
+    draw();
+    if (slider.value === slider.max) pause();
+    else frame = requestAnimationFrame(tick);
+  }
+
+  play.addEventListener("click", () => {
+    if (frame !== null) return pause();
+    if (slider.value === slider.max) reset();
+    start = performance.now() - slider.valueAsNumber * 1000 / samplesPerSecond;
+    play.textContent = "一時停止";
+    frame = requestAnimationFrame(tick);
+  });
+  document.querySelector("#reset").addEventListener("click", reset);
+  damping.addEventListener("change", () => { pause(); draw(); });
+  slider.addEventListener("input", () => { pause(); draw(); });
+  window.addEventListener("resize", draw);
+  draw();
+</script>
+</body>
+</html>

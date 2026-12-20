@@ -1,12 +1,25 @@
 import unittest
 from math import cos, pi, radians, sin, sqrt
 
-from build_lab import projectile_case, resonance_curves
+from build_lab import projectile_case, resonance_curves, spring_energy
 from models.fall import GRAVITY
 from models.oscillation import forced_response, free_response
 
 
 class MotionTests(unittest.TestCase):
+    def test_spring_energy_is_conserved_without_resistance(self):
+        for _, position, potential, kinetic in spring_energy(0):
+            self.assertAlmostEqual(potential, 2 * position**2, places=6)
+            self.assertAlmostEqual(kinetic + potential, 2, places=6)
+
+    def test_spring_energy_loss_equals_work_against_drag(self):
+        samples = spring_energy(0.5)
+        loss = 0
+        for before, after in zip(samples, samples[1:]):
+            time, _, potential, kinetic = after
+            loss += (before[3] + kinetic) / 2 * (time - before[0])
+            self.assertAlmostEqual(2 - potential - kinetic, loss, delta=0.00005)
+
     def test_scaled_response_at_zero_and_natural_frequency(self):
         for damping in (0.5, 1):
             chart = resonance_curves(damping)

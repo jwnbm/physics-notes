@@ -87,6 +87,17 @@ def spring_case(stiffness: float, damping: float, frequency: float = 0) -> dict:
     return {"samples": samples, "summary": summary}
 
 
+def spring_energy(damping: float) -> list[list[float]]:
+    samples = []
+    for step in range(6 * SAMPLES_PER_SECOND + 1):
+        time = step / SAMPLES_PER_SECOND
+        position, velocity = free_response(time, STIFFNESS, damping, 1, 0)
+        potential = STIFFNESS * position**2 / 2
+        kinetic = MASS * velocity**2 / 2
+        samples.append([time, round(position, 7), round(potential, 7), round(kinetic, 7)])
+    return samples
+
+
 def resonance_curves(damping: float) -> dict:
     step = 0.005
     curves = []
@@ -167,9 +178,19 @@ def build(root: Path = ROOT) -> None:
         html = template.replace("{{TITLE}}", lab["title"]).replace("{{DATA}}", data)
         (output / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")
 
-    chart = (root / "templates/resonance.html.in").read_text(encoding="utf-8")
-    data = json.dumps(resonance_curves(drive_damping), separators=(",", ":"), allow_nan=False)
-    (output / "resonance.html").write_text(chart.replace("{{DATA}}", data), encoding="utf-8", newline="\n")
+    charts = {
+        "resonance": resonance_curves(drive_damping),
+        "energy": {
+            "stiffness": STIFFNESS,
+            "samplesPerSecond": SAMPLES_PER_SECOND,
+            "cases": {str(b): spring_energy(b) for b in (0, 0.5)},
+        },
+    }
+    for name, chart in charts.items():
+        template = (root / f"templates/{name}.html.in").read_text(encoding="utf-8")
+        data = json.dumps(chart, separators=(",", ":"), allow_nan=False)
+        html = template.replace("{{DATA}}", data)
+        (output / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

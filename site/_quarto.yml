@@ -36,9 +36,12 @@ website:
                 href: mechanics/damped.qmd
               - text: "例6　強制振動"
                 href: mechanics/forced.qmd
+          - text: "3. 仕事とエネルギー"
+            href: mechanics/energy.qmd
       - section: 物理数学
         contents:
           - math/vectors.qmd
+          - math/line-integral.qmd
           - math/calculus.qmd
           - math/separation.qmd
           - math/linear-ode.qmd
