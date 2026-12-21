@@ -58,6 +58,10 @@ $env:APPDATA = Join-Path $PWD '.cache\quarto-roaming'
 
 ## 次の記事を追加する
 
+新しい用語を導入する箇所には、テンプレートの定義枠を置きます。見出しに用語名を書き、本文に対象・条件・意味と、必要に応じて定義式をまとめます。物理法則やモデルの仮定、導出、具体例は枠の外で述べます。
+
+定義の識別子は `#def-term` を `#def-velocity` のように内容に合わせて変更します。Quarto が記事ごとに「定義 1」から番号を付けます。同じ記事からは `@def-velocity`、同じフォルダーの別記事からは `[速度の定義](newton.qmd#def-velocity)` で参照できます。
+
 1. `templates/topic.qmd` をコピーし、例えば `site/mechanics/energy.qmd` として保存します。法則と基本量の定義から始め、物理的な原理、モデルの仮定、数学的な扱いを区別して書き、導いた式を応用例に適用します。一般的な数学の解説は `site/math/` に置きます。
 2. `site/_quarto.yml` の `website.sidebar.contents` に記事のパスを追加します。トップからも案内する場合は `site/index.qmd` に記事へのリンクを追加します。
 3. `quarto preview site` を実行し、サイドバーから開けること、式ラベルと本文中の参照が一致すること、図表が狭い画面で読めることを確認します。

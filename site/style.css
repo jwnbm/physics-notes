@@ -22,6 +22,30 @@ main.content h2 {
 .assumptions { --section-color: #95500d; }
 .math-step { --section-color: #434ea1; }
 
+main.content .theorem.definition {
+  margin: 1.35rem 0;
+  padding: .9rem clamp(.8rem, 3vw, 1.25rem);
+  border: 1px solid #a9c3d6;
+  border-left: 4px solid #235681;
+  border-radius: .25rem;
+  background: #f5f9fd;
+  font-style: normal;
+  scroll-margin-top: 5rem;
+  break-inside: avoid;
+}
+
+main.content .definition .theorem-title {
+  display: block;
+  margin-bottom: .5rem;
+  color: #194d79;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+main.content .definition > :last-child {
+  margin-bottom: 0;
+}
+
 main.content :is(.principle, .assumptions, .math-step) > h2,
 main.content h2:is(.principle, .assumptions, .math-step) {
   color: var(--section-color);

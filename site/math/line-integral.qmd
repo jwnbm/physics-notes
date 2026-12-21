@@ -6,11 +6,15 @@ title: 内積・線積分と勾配
 
 ## 内積と方向成分 {#dot-product}
 
-直交座標系で二つの[ベクトル](vectors.qmd)の内積を、対応する成分の積の和として定義する。
+::: {#def-dot-product}
+## 内積
+
+直交座標系で二つの[ベクトル](vectors.qmd#def-vector)の**内積**を、対応する成分の積の和として定義する。
 
 $$
 \mathbf a\cdot\mathbf b=a_xb_x+a_yb_y+a_zb_z.
 $$
+:::
 
 二つのベクトルがともにゼロでなければ、なす角 $\theta$ を用いて $\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$ と書ける。特に $\mathbf e$ が単位ベクトルなら、$\mathbf a\cdot\mathbf e$ は $\mathbf e$ 方向の符号付き成分である。
 
@@ -33,9 +37,26 @@ $$
 
 ## 経路に沿った積分
 
-点 A から点 B へ向かう滑らかな曲線 $C$ を、媒介変数 $u$ を使って $\mathbf r(u)$、$a\leq u\leq b$ と表す。曲線を細かく分け、各区間の変位 $\Delta\mathbf r_i$ と、その区間の始点でのベクトル場 $\mathbf F_i$ との内積を足す。
+::: {#def-vector-field}
+## ベクトル場
 
-区間の最大幅をゼロに近づけたとき、連続な場に対する和 $\sum_i\mathbf F_i\cdot\Delta\mathbf r_i$ の極限を**線積分**という。$d\mathbf r=\mathbf r'(u)\,du$ を使えば、一変数の[定積分](calculus.qmd)に帰着する。
+空間の各点 $\mathbf r$ に一つのベクトル $\mathbf F(\mathbf r)$ を対応させる関数を**ベクトル場**という。
+:::
+
+点 A から点 B へ向かう曲線 $C$ を、媒介変数 $u$ を使って $\mathbf r(u)$、$a\leq u\leq b$ と表す。曲線を細かく分け、各区間の変位 $\Delta\mathbf r_i$ と、その区間の始点での場の値 $\mathbf F_i$ との内積を足す。
+
+::: {#def-line-integral}
+## ベクトル場の線積分
+
+区分的に滑らかな曲線 $C$ と連続なベクトル場 $\mathbf F$ を考える。媒介変数の分割の最大幅 $\delta$ をゼロに近づけたとき、次の和の極限を $C$ に沿う $\mathbf F$ の**線積分**という。
+
+$$
+\int_C\mathbf F\cdot d\mathbf r
+=\lim_{\delta\to0}\sum_i\mathbf F_i\cdot\Delta\mathbf r_i.
+$$
+:::
+
+$d\mathbf r=\mathbf r'(u)\,du$ を使えば、一変数の[定積分](calculus.qmd#def-integral)に帰着する。
 
 $$
 \int_C\mathbf F\cdot d\mathbf r
@@ -57,7 +78,10 @@ $$
 
 ## 勾配と端点の値 {#gradient}
 
-位置に一つの数を対応させる関数 $U(x,y,z)$ を考える。$y,z$ を固定して $x$ だけを変えたときの変化率を偏微分係数 $\partial U/\partial x$ と書く。各軸に沿った偏微分係数を成分にもつベクトルが**勾配**である。
+::: {#def-gradient}
+## 偏微分係数と勾配
+
+各点に一つの実数を対応させる微分可能な関数 $U(x,y,z)$ を考える。$y,z$ を固定して $x$ だけを変えたときの微分係数を、$x$ に関する**偏微分係数** $\partial U/\partial x$ という。各軸に沿った偏微分係数を成分にもつベクトルを $U$ の**勾配**という。
 
 $$
 \nabla U=\left(
@@ -66,6 +90,7 @@ $$
 \frac{\partial U}{\partial z}
 \right).
 $$
+:::
 
 ![平面上で $U=(x^2+y^2)/2$ とすると、値が等しい点は円を描く。点 P で勾配は等高線に垂直で、値が最も急に増える外向きになる。](../figures/gradient.svg){.lecture-figure fig-alt="同心円の等高線上の点 P で、勾配は外側を、負の勾配は原点の方向を向く。"}
 
