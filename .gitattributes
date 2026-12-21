@@ -1,1 +1,2 @@
 site/labs/*.html text eol=lf
+site/figures/*.svg text eol=lf

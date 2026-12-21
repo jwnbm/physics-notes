@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>圧縮・自然長・伸長と復元力の向き</title>
+<path d="M210 29 L210 240" stroke="#93adb8" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+<text x="210" y="22" fill="#516d7b" text-anchor="middle">平衡位置</text>
+<path d="M29 42 L29 85" stroke="#516d7b" stroke-width="4" fill="none"/>
+<path d="M29 84 L310 84" stroke="#93adb8" stroke-width="1.5" fill="none"/>
+<path d="M29 65 H38 L43.0,75 47.7,55 52.3,75 57.0,55 61.7,75 66.3,55 71.0,75 75.7,55 80.3,75 85.0,55 89.7,75 94.3,55 99.0,75 103.7,55 108.3,75 113.0,55 L120 65 H127" stroke="#175e91" stroke-width="2.3" fill="none"/>
+<path d="M127 47 h36 v36 h-36 Z" stroke="#175e91" stroke-width="2" fill="#daeaf6"/>
+<path d="M145 50 L199.5 50.0" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M210 50 L199.50 54.62 L199.50 45.38 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<text x="177.5" y="44" fill="#ae4619" text-anchor="middle">F</text>
+<text x="360" y="71" fill="#193442" text-anchor="middle">圧縮</text>
+<path d="M29 112 L29 155" stroke="#516d7b" stroke-width="4" fill="none"/>
+<path d="M29 154 L310 154" stroke="#93adb8" stroke-width="1.5" fill="none"/>
+<path d="M29 135 H38 L43.0,145 52.0,125 61.0,145 70.0,125 79.0,145 88.0,125 97.0,145 106.0,125 115.0,145 124.0,125 133.0,145 142.0,125 151.0,145 160.0,125 169.0,145 178.0,125 L185 135 H192" stroke="#175e91" stroke-width="2.3" fill="none"/>
+<path d="M192 117 h36 v36 h-36 Z" stroke="#175e91" stroke-width="2" fill="#daeaf6"/>
+<text x="270" y="141" fill="#ae4619" text-anchor="middle">F = 0</text>
+<text x="360" y="141" fill="#193442" text-anchor="middle">自然長</text>
+<path d="M29 182 L29 225" stroke="#516d7b" stroke-width="4" fill="none"/>
+<path d="M29 224 L310 224" stroke="#93adb8" stroke-width="1.5" fill="none"/>
+<path d="M29 205 H38 L43.0,215 56.3,195 69.7,215 83.0,195 96.3,215 109.7,195 123.0,215 136.3,195 149.7,215 163.0,195 176.3,215 189.7,195 203.0,215 216.3,195 229.7,215 243.0,195 L250 205 H257" stroke="#175e91" stroke-width="2.3" fill="none"/>
+<path d="M257 187 h36 v36 h-36 Z" stroke="#175e91" stroke-width="2" fill="#daeaf6"/>
+<path d="M275 190 L220.5 190.0" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M210 190 L220.50 185.38 L220.50 194.62 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<text x="242.5" y="184" fill="#ae4619" text-anchor="middle">F</text>
+<text x="360" y="211" fill="#193442" text-anchor="middle">伸長</text>
+</svg>

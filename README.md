@@ -13,6 +13,7 @@
 ~~~sh
 python -m unittest discover -s tests -v
 python build_lab.py
+python build_figures.py
 quarto render site
 quarto preview site
 ~~~
@@ -28,11 +29,14 @@ $env:LOCALAPPDATA = Join-Path $PWD '.cache\quarto-local'
 $env:APPDATA = Join-Path $PWD '.cache\quarto-roaming'
 & '.venv\Scripts\python.exe' -m unittest discover -s tests -v
 & '.venv\Scripts\python.exe' build_lab.py
+& '.venv\Scripts\python.exe' build_figures.py
 & '.cache\quarto\bin\quarto.exe' render site
 & '.cache\quarto\bin\quarto.exe' preview site --no-browser --host 127.0.0.1 --port 4310
 ~~~
 
 ## 実験の操作とオフライン利用
+
+本文の等速円運動、仕事と力の向き、割線と接線の図は、再生ボタンとスライダーで操作できます。スライダーを選んで矢印キーを押すと、角度や時間間隔を少しずつ変えられます。
 
 再生または時刻のスライダーで物体の位置と速度・変位のグラフを同時に確認します。
 
@@ -46,6 +50,7 @@ $env:APPDATA = Join-Path $PWD '.cache\quarto-roaming'
 
 ## 再生成と検算
 
+- 本文の静止図とグラフは `build_figures.py` で作図します。変更後は `python build_figures.py` で `site/figures/` の SVG を再生成します。本文中で操作できる3つの図は `site/diagrams.js` にあります。
 - 物理計算は `models/fall.py` と `models/oscillation.py`、運動の再生画面は `templates/fall.html.in`、共振曲線は `templates/resonance.html.in`、エネルギー図は `templates/energy.html.in` にあります。
 - モデルや画面を変更したら、`python build_lab.py` で実験 HTML を再生成します。解析解を 0.01 秒刻みで計算し、自由落下と放物運動では着地の瞬間も含めます。生成元と生成物を一緒に管理します。
 - `python -m unittest discover -s tests -v` で、着地条件、終端速度、運動方程式、振動の初期条件と記事の数値を検証します。

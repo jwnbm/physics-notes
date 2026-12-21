@@ -25,6 +25,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: 実験を生成
         run: python build_lab.py
+      - name: 講義の図を生成
+        run: python build_figures.py
       - name: サイトをビルド
         run: quarto render site
       - uses: actions/upload-pages-artifact@v4

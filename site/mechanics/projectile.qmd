@@ -57,6 +57,8 @@ $$
 
 $g=9.81\,\mathrm{m/s^2}$、$v_0=20\,\mathrm{m/s}$ とする。投射角が $30^\circ$ と $60^\circ$ の場合、$\sin 2\theta$ は等しく、水平到達距離はいずれも約 $35.31\,\mathrm m$ となる。一方、最高点の高さはそれぞれ約 $5.10\,\mathrm m$ と $15.29\,\mathrm m$ である。
 
+![初速をそろえて二つの軌道を重ねた。最高点はどちらも到達距離の中点の真上にあり、60° で投げたときの高さは 30° のときの3倍になる。](../figures/launch-angles.svg){.lecture-figure fig-alt="30度の低い放物線と60度の高い放物線が同じ投射点と着地点を結ぶ。"}
+
 <iframe class="motion-lab projectile-lab" src="../labs/projectile.html" title="放物運動の軌道と速度・変位の水平成分と鉛直成分"></iframe>
 
 [放物運動を別タブで開く](../labs/projectile.html){target="_blank" rel="noopener"}

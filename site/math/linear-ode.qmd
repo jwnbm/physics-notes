@@ -46,6 +46,8 @@ $$
 
 $\alpha=0$ なら[単振動](../mechanics/harmonic.qmd)、$\alpha<0$ なら[不足減衰](../mechanics/damped.qmd)に対応する。
 
+![$C_1=1$、$C_2=0$、$\alpha<0$ の例。破線 $\pm e^{\alpha t}$ が振動の幅を決め、角振動数 $|\beta|$ が山と山の間隔を決める。](../figures/envelope.svg){.lecture-figure fig-alt="余弦波が上下の指数関数の包絡線に挟まれ、時間がたつにつれて振れ幅だけが小さくなる。"}
+
 ## 非同次方程式と特解
 
 $L[x_{\mathrm p}]=f(t)$ を満たす解を一つ求める。任意の解 $x$ との差を取ると $L[x-x_{\mathrm p}]=0$ なので、一般解は特解 $x_{\mathrm p}$ と同次方程式の一般解の和になる。

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 218" width="420" height="218" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>両端の高さが等しい二つの斜面</title>
+<path d="M30 49 L368 49" stroke="#93adb8" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+<path d="M30 173 L385 173" stroke="#93adb8" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+<path d="M39 49 L39 173" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<path d="M33 49 L45 49" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<path d="M33 173 L45 173" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<text x="21" y="117" fill="#516d7b" text-anchor="middle">h</text>
+<path d="M83 49 L355 173" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M83 49 Q135 173 355 173" stroke="#006f67" stroke-width="3" fill="none"/>
+<circle cx="83" cy="49" r="5" stroke="#193442" stroke-width="2" fill="#193442"/>
+<circle cx="355" cy="173" r="5" stroke="#193442" stroke-width="2" fill="#193442"/>
+<text x="83" y="30" fill="#193442" text-anchor="middle">A</text>
+<text x="355" y="201" fill="#193442" text-anchor="middle">B</text>
+<text x="275" y="100" fill="#175e91" text-anchor="middle">直線の斜面</text>
+<text x="128" y="201" fill="#006f67" text-anchor="middle">曲がった斜面</text>
+</svg>

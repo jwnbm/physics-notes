@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 238" width="420" height="238" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>上昇と下降で打ち消し合う符号付き面積</title>
+<path d="M57 40 V115 H207 Z" stroke="none" stroke-width="2" fill="#d9efeb"/>
+<path d="M207 115 H357 V190 Z" stroke="none" stroke-width="2" fill="#fae1cd"/>
+<path d="M57 209 L57.0 25.4" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M57 17 L60.70 25.40 L53.30 25.40 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<path d="M57 115 L374.6 115.0" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M383 115 L374.60 118.70 L374.60 111.30 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<text x="47" y="26" fill="#516d7b" text-anchor="end">v</text>
+<text x="393" y="121" fill="#516d7b" text-anchor="start">t</text>
+<path d="M57 40 L357 190" stroke="#175e91" stroke-width="3" fill="none"/>
+<text x="39" y="50" fill="#175e91" text-anchor="middle">v₀</text>
+<text x="39" y="137" fill="#516d7b" text-anchor="middle">0</text>
+<text x="103" y="103" fill="#006f67" text-anchor="middle">＋</text>
+<text x="315" y="146" fill="#ae4619" text-anchor="middle">−</text>
+<text x="132" y="47" fill="#006f67" text-anchor="middle">上昇</text>
+<text x="289" y="202" fill="#ae4619" text-anchor="middle">下降</text>
+<text x="199" y="144" fill="#516d7b" text-anchor="middle">v₀/g</text>
+<text x="353" y="101" fill="#516d7b" text-anchor="middle">2v₀/g</text>
+</svg>

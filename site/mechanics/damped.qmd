@@ -77,6 +77,8 @@ $$
 
 $m=1\,\mathrm{kg}$、$k=4\,\mathrm{N/m}$ とし、$x_0=1\,\mathrm m$ から静かに放す。臨界減衰に対応する抵抗係数は $2\sqrt{mk}=4\,\mathrm{kg/s}$ である。
 
+![横軸は時刻（秒）、縦軸は変位（m）。抵抗係数を順に 0.5、4、6 kg/s とした。不足減衰だけが平衡位置を繰り返し通過する。](../figures/damping.svg){.lecture-figure fig-alt="同じ位置から静かに放した3本の変位曲線。臨界減衰は過減衰より早くゼロに近づく。"}
+
 <iframe class="motion-lab" src="../labs/damped.html" title="不足減衰・臨界減衰・過減衰の変位と速度"></iframe>
 
 [減衰振動を別タブで開く](../labs/damped.html){target="_blank" rel="noopener"}

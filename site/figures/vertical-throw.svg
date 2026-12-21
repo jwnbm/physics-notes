@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 212" width="420" height="212" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>鉛直投げ上げの三つの瞬間</title>
+<text x="70" y="28" fill="#193442" text-anchor="middle">上昇中</text>
+<circle cx="70" cy="125" r="9" stroke="#175e91" stroke-width="2" fill="#daeaf6"/>
+<path d="M84 125 L84.0 172.5" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M84 183 L79.38 172.50 L88.62 172.50 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<text x="99" y="170" fill="#ae4619" text-anchor="middle">g</text>
+<path d="M56 125 L56.0 79.5" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M56 69 L60.62 79.50 L51.38 79.50 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<text x="39" y="85" fill="#006f67" text-anchor="middle">v</text>
+<text x="210" y="28" fill="#193442" text-anchor="middle">最高点</text>
+<circle cx="210" cy="62" r="9" stroke="#175e91" stroke-width="2" fill="#daeaf6"/>
+<path d="M224 62 L224.0 109.5" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M224 120 L219.38 109.50 L228.62 109.50 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<text x="239" y="107" fill="#ae4619" text-anchor="middle">g</text>
+<text x="191" y="68" fill="#006f67" text-anchor="end">v = 0</text>
+<text x="350" y="28" fill="#193442" text-anchor="middle">下降中</text>
+<circle cx="350" cy="125" r="9" stroke="#175e91" stroke-width="2" fill="#daeaf6"/>
+<path d="M364 125 L364.0 172.5" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M364 183 L359.38 172.50 L368.62 172.50 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<text x="379" y="170" fill="#ae4619" text-anchor="middle">g</text>
+<path d="M336 125 L336.0 170.5" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M336 181 L331.38 170.50 L340.62 170.50 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<text x="319" y="165" fill="#006f67" text-anchor="middle">v</text>
+<path d="M133 46 L133 192" stroke="#cedde3" stroke-width="1.5" fill="none"/>
+<path d="M287 46 L287 192" stroke="#cedde3" stroke-width="1.5" fill="none"/>
+</svg>

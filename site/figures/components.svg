@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 235" width="420" height="235" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>平面ベクトルの正の成分と負の成分</title>
+<path d="M89 214 L89.0 25.4" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M89 17 L92.70 25.40 L85.30 25.40 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<path d="M89 56 L372.6 56.0" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M381 56 L372.60 59.70 L372.60 52.30 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<text x="79" y="26" fill="#516d7b" text-anchor="end">y</text>
+<text x="391" y="62" fill="#516d7b" text-anchor="start">x</text>
+<text x="71" y="49" fill="#516d7b" text-anchor="middle">O</text>
+<path d="M89 188 H309 V56" stroke="#93adb8" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+<path d="M89 56 L297.75 56.0" stroke="#006f67" stroke-width="3.5" fill="none"/>
+<path d="M309 56 L297.75 60.95 L297.75 51.05 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<path d="M89 56 L89.0 176.75" stroke="#ae4619" stroke-width="3.5" fill="none"/>
+<path d="M89 188 L84.05 176.75 L93.95 176.75 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<path d="M89 56 L299.35 182.21" stroke="#175e91" stroke-width="3.5" fill="none"/>
+<path d="M309 188 L296.81 186.46 L301.90 177.97 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+<text x="199" y="41" fill="#006f67" text-anchor="middle">Aₓ = 5</text>
+<text x="79" y="132" fill="#ae4619" text-anchor="end">Aᵧ = −3</text>
+<text x="213" y="111" fill="#175e91" text-anchor="middle">A</text>
+<text x="314" y="211" fill="#175e91" text-anchor="middle">(5, −3)</text>
+</svg>

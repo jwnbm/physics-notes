@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" width="420" height="200" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>単位ベクトルへの正射影</title>
+<path d="M57 145 L390 145" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<path d="M271 32 L271 145" stroke="#516d7b" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+<path d="M257 145 v-14 h14" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<path d="M57 145 L261.71 36.9" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M271 32 L263.87 40.99 L259.56 32.82 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+<path d="M57 145 L109.5 145.0" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M120 145 L109.50 149.62 L109.50 140.38 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<path d="M144 145 A87 87 0 0 0 134 104" stroke="#516d7b" stroke-width="2" fill="none"/>
+<text x="162" y="126" fill="#193442" text-anchor="middle">θ</text>
+<text x="187" y="61" fill="#175e91" text-anchor="middle">a</text>
+<text x="110" y="141" fill="#ae4619" text-anchor="middle">e</text>
+<path d="M57 156 v8 H271 v-8" stroke="#006f67" stroke-width="2" fill="none"/>
+<text x="164" y="188" fill="#006f67" text-anchor="middle">a · e = |a| cos θ</text>
+</svg>

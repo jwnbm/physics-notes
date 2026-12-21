@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 254" width="420" height="254" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>初速が同じで投射角が異なる二つの軌道</title>
+<path d="M40 202 L40.0 30.4" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M40 22 L43.70 30.40 L36.30 30.40 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<path d="M40 202 L373.6 202.0" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M382 202 L373.60 205.70 L373.60 198.30 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<text x="30" y="31" fill="#516d7b" text-anchor="end">y</text>
+<text x="392" y="208" fill="#516d7b" text-anchor="start">x</text>
+<text x="25" y="223" fill="#516d7b" text-anchor="middle">O</text>
+<text x="360" y="227" fill="#516d7b" text-anchor="middle">R</text>
+<path d="M200 63.44 L200 119" stroke="#93adb8" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+<path d="M200 156 L200 202" stroke="#93adb8" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+<path d="M40 202 Q200 -75.13 360 202" stroke="#175e91" stroke-width="3" fill="none"/>
+<circle cx="200" cy="63.44" r="4" stroke="#175e91" stroke-width="2" fill="#175e91"/>
+<text x="200" y="45" fill="#175e91" text-anchor="middle">60°</text>
+<path d="M40 202 Q200 109.62 360 202" stroke="#ae4619" stroke-width="3" fill="none"/>
+<circle cx="200" cy="155.81" r="4" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+<text x="200" y="140" fill="#ae4619" text-anchor="middle">30°</text>
+<circle cx="40" cy="202" r="4" stroke="#193442" stroke-width="2" fill="#193442"/>
+<circle cx="360" cy="202" r="4" stroke="#193442" stroke-width="2" fill="#193442"/>
+</svg>

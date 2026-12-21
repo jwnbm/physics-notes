@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 258" width="420" height="258" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>場 (y, 0) の中で直線と折れ線をたどる</title>
+<path d="M57 212 L57.0 28.4" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M57 20 L60.70 28.40 L53.30 28.40 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<path d="M57 212 L373.6 212.0" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M382 212 L373.60 215.70 L373.60 208.30 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<text x="47" y="29" fill="#516d7b" text-anchor="end">y</text>
+<text x="392" y="218" fill="#516d7b" text-anchor="start">x</text>
+<path d="M71 170 L73.6 170.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M82 170 L73.60 173.70 L73.60 166.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M131 170 L133.6 170.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M142 170 L133.60 173.70 L133.60 166.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M191 170 L193.6 170.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M202 170 L193.60 173.70 L193.60 166.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M251 170 L253.6 170.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M262 170 L253.60 173.70 L253.60 166.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M311 170 L313.6 170.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M322 170 L313.60 173.70 L313.60 166.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M71 128 L84.6 128.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M93 128 L84.60 131.70 L84.60 124.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M131 128 L144.6 128.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M153 128 L144.60 131.70 L144.60 124.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M191 128 L204.6 128.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M213 128 L204.60 131.70 L204.60 124.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M251 128 L264.6 128.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M273 128 L264.60 131.70 L264.60 124.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M311 128 L324.6 128.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M333 128 L324.60 131.70 L324.60 124.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M71 86 L95.6 86.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M104 86 L95.60 89.70 L95.60 82.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M131 86 L155.6 86.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M164 86 L155.60 89.70 L155.60 82.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M191 86 L215.6 86.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M224 86 L215.60 89.70 L215.60 82.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M251 86 L275.6 86.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M284 86 L275.60 89.70 L275.60 82.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M311 86 L335.6 86.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M344 86 L335.60 89.70 L335.60 82.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M71 44 L106.6 44.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M115 44 L106.60 47.70 L106.60 40.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M131 44 L166.6 44.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M175 44 L166.60 47.70 L166.60 40.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M191 44 L226.6 44.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M235 44 L226.60 47.70 L226.60 40.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M251 44 L286.6 44.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M295 44 L286.60 47.70 L286.60 40.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M311 44 L346.6 44.0" stroke="#93adb8" stroke-width="1.6" fill="none"/>
+<path d="M355 44 L346.60 47.70 L346.60 40.30 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M57 212 L217.05 51.95" stroke="#175e91" stroke-width="3.5" fill="none"/>
+<path d="M225 44 L220.55 55.46 L213.54 48.45 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+<path d="M57 212 L213.75 212.0" stroke="#ae4619" stroke-width="3.5" fill="none"/>
+<path d="M225 212 L213.75 216.95 L213.75 207.05 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<path d="M225 212 L225.0 55.25" stroke="#ae4619" stroke-width="3.5" fill="none"/>
+<path d="M225 44 L229.95 55.25 L220.05 55.25 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<circle cx="57" cy="212" r="4" stroke="#193442" stroke-width="2" fill="#193442"/>
+<circle cx="225" cy="44" r="4" stroke="#193442" stroke-width="2" fill="#193442"/>
+<text x="49" y="240" fill="#193442" text-anchor="middle">(0, 0)</text>
+<text x="225" y="240" fill="#193442" text-anchor="middle">(1, 0)</text>
+<text x="225" y="27" fill="#193442" text-anchor="middle">(1, 1)</text>
+<text x="312" y="117" fill="#516d7b" text-anchor="middle">F = (y, 0)</text>
+<text x="94" y="119" fill="#175e91" text-anchor="middle">直線</text>
+<text x="272" y="199" fill="#ae4619" text-anchor="middle">折れ線</text>
+</svg>

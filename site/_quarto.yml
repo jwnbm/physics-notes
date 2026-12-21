@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - labs/*.html
+    - diagrams.js
 
 lang: ja
 

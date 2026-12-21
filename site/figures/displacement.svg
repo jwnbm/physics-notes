@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 222" width="420" height="222" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>軌道と二つの位置ベクトルの差</title>
+<path d="M99 100 C155 -34 269 158 353 52" stroke="#516d7b" stroke-width="2.5" stroke-dasharray="5 5" fill="none"/>
+<text x="174" y="32" fill="#516d7b" text-anchor="middle">軌道</text>
+<path d="M44 190 L93.52 108.96" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M99 100 L97.47 111.37 L89.58 106.55 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+<path d="M44 190 L343.41 56.28" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M353 52 L345.30 60.50 L341.53 52.06 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+<path d="M99 100 L342.68 53.95" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M353 52 L343.54 58.49 L341.82 49.41 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<circle cx="44" cy="190" r="3" stroke="#193442" stroke-width="2" fill="#193442"/>
+<circle cx="99" cy="100" r="3" stroke="#193442" stroke-width="2" fill="#193442"/>
+<circle cx="353" cy="52" r="3" stroke="#193442" stroke-width="2" fill="#193442"/>
+<text x="28" y="203" fill="#193442" text-anchor="middle">O</text>
+<text x="77" y="93" fill="#193442" text-anchor="end">始点</text>
+<text x="365" y="43" fill="#193442" text-anchor="start">終点</text>
+<text x="43" y="140" fill="#175e91" text-anchor="middle">r(t₁)</text>
+<text x="226" y="144" fill="#175e91" text-anchor="middle">r(t₂)</text>
+<text x="272" y="52" fill="#ae4619" text-anchor="middle">変位 Δr</text>
+</svg>

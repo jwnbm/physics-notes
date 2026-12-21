@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="420" height="215" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>水平な面上で物体を引くときの力</title>
+<path d="M27 143 H393 V156 H27 Z" stroke="none" stroke-width="2" fill="#dfe9ed"/>
+<path d="M27 143 L393 143" stroke="#516d7b" stroke-width="2" fill="none"/>
+<path d="M150 77 H250 V143 H150 Z" stroke="#175e91" stroke-width="2" fill="#daeaf6"/>
+<path d="M200 110 L200.0 34.5" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M200 24 L204.62 34.50 L195.38 34.50 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<path d="M200 110 L200.0 185.5" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M200 196 L195.38 185.50 L204.62 185.50 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<path d="M200 110 L358.5 110.0" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M369 110 L358.50 114.62 L358.50 105.38 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<path d="M200 110 L101.5 110.0" stroke="#594b9b" stroke-width="3" fill="none"/>
+<path d="M91 110 L101.50 105.38 L101.50 114.62 Z" stroke="#594b9b" stroke-width="1" fill="#594b9b"/>
+<circle cx="200" cy="110" r="4" stroke="#193442" stroke-width="2" fill="#193442"/>
+<text x="215" y="38" fill="#006f67" text-anchor="start">垂直抗力</text>
+<text x="215" y="191" fill="#006f67" text-anchor="start">重力</text>
+<text x="82" y="94" fill="#594b9b" text-anchor="middle">動摩擦力</text>
+<text x="315" y="94" fill="#ae4619" text-anchor="middle">引く力</text>
+</svg>

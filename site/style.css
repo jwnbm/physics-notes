@@ -58,6 +58,68 @@ main.content table {
   overflow-x: auto;
 }
 
+main.content figure:has(.lecture-figure),
+main.content [data-diagram] {
+  width: min(100%, 31rem);
+  margin: 1.5rem auto;
+  break-inside: avoid;
+}
+
+.lecture-figure,
+[data-diagram] {
+  background: #f5f9fa;
+  border-radius: .65rem;
+}
+
+main.content img.lecture-figure,
+[data-diagram] svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+main.content figure:has(.lecture-figure) figcaption {
+  color: #39576a;
+  line-height: 1.6;
+  text-align: left;
+}
+
+[data-diagram] svg {
+  font: 18px system-ui, sans-serif;
+}
+
+[data-diagram] > div {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  padding: .65rem;
+  border-top: 1px solid #cedde3;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-diagram] input {
+  flex: 1;
+  min-width: 0;
+  height: 2.5rem;
+  accent-color: #00686b;
+  cursor: pointer;
+}
+
+[data-diagram] span {
+  min-width: 6.5em;
+  text-align: right;
+}
+
+[data-diagram] button {
+  padding: .35rem .8rem;
+  background: #00686b;
+  color: white;
+  border-radius: .4rem;
+  border: none;
+  min-height: 2.5rem;
+}
+
 @media (max-width: 576px) {
   .resonance-chart { height: 555px; }
   .math.display { font-size: .9em; }

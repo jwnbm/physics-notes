@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 252" width="420" height="252" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>同心円の等高線と勾配</title>
+<circle cx="150" cy="126" r="34" stroke="#93adb8" stroke-width="2" fill="none"/>
+<circle cx="150" cy="126" r="68" stroke="#93adb8" stroke-width="2" fill="none"/>
+<circle cx="150" cy="126" r="102" stroke="#93adb8" stroke-width="2" fill="none"/>
+<circle cx="150" cy="126" r="3" stroke="#193442" stroke-width="2" fill="#193442"/>
+<text x="137" y="150" fill="#193442" text-anchor="middle">O</text>
+<path d="M218 61 L218 191" stroke="#516d7b" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+<path d="M218 114 h12 v12" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<path d="M218 126 L348.75 126.0" stroke="#006f67" stroke-width="3.5" fill="none"/>
+<path d="M360 126 L348.75 130.95 L348.75 121.05 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<path d="M218 126 L87.25 126.0" stroke="#ae4619" stroke-width="3.5" fill="none"/>
+<path d="M76 126 L87.25 121.05 L87.25 130.95 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<circle cx="218" cy="126" r="4" stroke="#193442" stroke-width="2" fill="#193442"/>
+<text x="207" y="112" fill="#193442" text-anchor="end">P</text>
+<text x="327" y="110" fill="#006f67" text-anchor="middle">勾配 ∇U</text>
+<text x="47" y="105" fill="#ae4619" text-anchor="middle">−∇U</text>
+<path d="M50 110 L75 121" stroke="#ae4619" stroke-width="1.5" fill="none"/>
+<text x="316" y="197" fill="#516d7b" text-anchor="middle">等高線</text>
+<path d="M279 186 L232 187" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+</svg>

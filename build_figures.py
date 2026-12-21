@@ -1,0 +1,444 @@
+from html import escape
+from math import cos, exp, hypot, pi, sin, sqrt
+from pathlib import Path
+
+from models.oscillation import STIFFNESS, free_response
+
+
+OUTPUT = Path(__file__).parent / "site" / "figures"
+INK = "#193442"
+AXIS = "#516d7b"
+GUIDE = "#93adb8"
+BLUE = "#175e91"
+TEAL = "#006f67"
+RUST = "#ae4619"
+PURPLE = "#594b9b"
+PALE = "#d9efeb"
+
+
+class Figure:
+    def __init__(self, height, title):
+        self.parts = [
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 {height}" '
+            f'width="420" height="{height}" fill="none" stroke-linejoin="round" '
+            'stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">',
+            f"<title>{escape(title)}</title>",
+        ]
+
+    def save(self, name):
+        (OUTPUT / f"{name}.svg").write_text(
+            "\n".join([*self.parts, "</svg>", ""]), encoding="utf-8", newline="\n"
+        )
+
+    def text(self, x, y, label, color=INK, anchor="middle"):
+        self.parts.append(
+            f'<text x="{x}" y="{y}" fill="{color}" text-anchor="{anchor}">'
+            f'{escape(str(label))}</text>'
+        )
+
+    def path(self, d, color=INK, width=2, dash="", fill="none"):
+        pattern = f' stroke-dasharray="{dash}"' if dash else ""
+        self.parts.append(
+            f'<path d="{d}" stroke="{color}" stroke-width="{width}"{pattern} fill="{fill}"/>'
+        )
+
+    def line(self, x, y, u, v, color=GUIDE, width=1.5, dash=""):
+        self.path(f"M{x} {y} L{u} {v}", color, width, dash)
+
+    def arrow(self, x, y, u, v, color=TEAL, width=3):
+        length = hypot(u - x, v - y)
+        dx, dy = (u - x) / length, (v - y) / length
+        head = 6 + width * 1.5
+        a, b = u - head * dx, v - head * dy
+        self.line(x, y, round(a, 2), round(b, 2), color, width)
+        self.path(
+            f"M{u} {v} L{a-0.44*head*dy:.2f} {b+0.44*head*dx:.2f} "
+            f"L{a+0.44*head*dy:.2f} {b-0.44*head*dx:.2f} Z", color, 1, fill=color
+        )
+
+    def dot(self, x, y, color=BLUE, radius=5, fill=None):
+        self.parts.append(
+            f'<circle cx="{x}" cy="{y}" r="{radius}" stroke="{color}" '
+            f'stroke-width="2" fill="{fill or color}"/>'
+        )
+
+    def axes(self, x, y, top, bottom, right, horizontal, vertical):
+        self.arrow(x, bottom, x, top, AXIS, 1.6)
+        self.arrow(x, y, right, y, AXIS, 1.6)
+        self.text(x - 10, top + 9, vertical, AXIS, "end")
+        self.text(right + 10, y + 6, horizontal, AXIS, "start")
+
+    def plot(self, left, right, y, color, dash="", baseline=None):
+        points = " ".join(f"{x},{y(x):.2f}" for x in range(left, right + 1, 2))
+        if baseline is not None:
+            self.path(f"M{points} L{right} {baseline} H{left} Z", "none", fill=PALE)
+        self.path(f"M{points}", color, 3, dash)
+
+
+def newton():
+    f = Figure(178, "等時間ごとの位置と速度")
+    for y, label in [(50, "静止"), (132, "等速運動")]:
+        f.text(54, y + 6, label)
+        f.line(110, y, 396, y)
+    f.dot(136, 50, BLUE, 8)
+    f.text(167, 40, "v = 0", BLUE, "start")
+    for i in range(4):
+        x = 136 + i * 70
+        f.arrow(x, 132, x + 44, 132)
+        f.dot(x, 132, BLUE, 6)
+        f.text(x, 161, ["0", "Δt", "2Δt", "3Δt"][i], AXIS)
+    f.text(250, 108, "一定の速度 v", TEAL)
+    f.save("inertia")
+
+    f = Figure(142, "接触して押し合う二つの球")
+    for x, end, label, force, color, fill in [
+        (182, 45, "A", "B が A を押す力", BLUE, "#daeaf6"),
+        (238, 375, "B", "A が B を押す力", RUST, "#fae6d8"),
+    ]:
+        f.dot(x, 84, color, 28, fill)
+        f.text(x, 90, label, color)
+        f.arrow(x + (30 if x > 210 else -30), 84, end, 84, color, 4)
+        f.text(105 if x < 210 else 315, 34, force, color)
+    f.save("action-reaction")
+
+    f = Figure(222, "軌道と二つの位置ベクトルの差")
+    f.path("M99 100 C155 -34 269 158 353 52", AXIS, 2.5, "5 5")
+    f.text(174, 32, "軌道", AXIS)
+    f.arrow(44, 190, 99, 100, BLUE)
+    f.arrow(44, 190, 353, 52, BLUE)
+    f.arrow(99, 100, 353, 52, RUST)
+    for x, y in [(44, 190), (99, 100), (353, 52)]:
+        f.dot(x, y, INK, 3)
+    f.text(28, 203, "O")
+    f.text(77, 93, "始点", INK, "end")
+    f.text(365, 43, "終点", INK, "start")
+    f.text(43, 140, "r(t₁)", BLUE)
+    f.text(226, 144, "r(t₂)", BLUE)
+    f.text(272, 52, "変位 Δr", RUST)
+    f.save("displacement")
+
+
+def equation():
+    f = Figure(215, "水平な面上で物体を引くときの力")
+    f.path("M27 143 H393 V156 H27 Z", "none", fill="#dfe9ed")
+    f.line(27, 143, 393, 143, AXIS, 2)
+    f.path("M150 77 H250 V143 H150 Z", BLUE, 2, fill="#daeaf6")
+    f.arrow(200, 110, 200, 24, TEAL)
+    f.arrow(200, 110, 200, 196, TEAL)
+    f.arrow(200, 110, 369, 110, RUST)
+    f.arrow(200, 110, 91, 110, PURPLE)
+    f.dot(200, 110, INK, 4)
+    f.text(215, 38, "垂直抗力", TEAL, "start")
+    f.text(215, 191, "重力", TEAL, "start")
+    f.text(82, 94, "動摩擦力", PURPLE)
+    f.text(315, 94, "引く力", RUST)
+    f.save("forces")
+
+    f = Figure(246, "同じ高さから初速度を変えたときの運動")
+    f.axes(53, 207, 22, 207, 380, "t", "y")
+    f.text(33, 83, "h", AXIS)
+    f.text(36, 229, "0", AXIS)
+    f.line(53, 77, 378, 77, GUIDE, 1.5, "4 5")
+    for v, color, label, x, y in [
+        (1, TEAL, "v₀ > 0", 313, 62),
+        (0, BLUE, "v₀ = 0", 234, 121),
+        (-1, RUST, "v₀ < 0", 104, 172),
+    ]:
+        duration = (v + sqrt(v*v + 4)) / 2
+        end = round(190 * duration)
+        f.path(f"M53 77 q{end/2} {-65*v*duration:.2f} {end} 130", color, 3)
+        f.text(x, y, label, color)
+    f.dot(53, 77, INK, 4)
+    f.save("initial-velocity")
+
+
+def gravity():
+    f = Figure(212, "鉛直投げ上げの三つの瞬間")
+    for x, y, state, v in [(70, 125, "上昇中", -1), (210, 62, "最高点", 0), (350, 125, "下降中", 1)]:
+        f.text(x, 28, state)
+        f.dot(x, y, BLUE, 9, "#daeaf6")
+        f.arrow(x + 14, y, x + 14, y + 58, RUST)
+        f.text(x + 29, y + 45, "g", RUST)
+        if v:
+            f.arrow(x - 14, y, x - 14, y + v * 56, TEAL)
+            f.text(x - 31, y + v * 40, "v", TEAL)
+        else:
+            f.text(x - 19, y + 6, "v = 0", TEAL, "end")
+    f.line(133, 46, 133, 192, "#cedde3")
+    f.line(287, 46, 287, 192, "#cedde3")
+    f.save("vertical-throw")
+
+    f = Figure(254, "落下中の速さと重力・抵抗力のつり合い")
+    for x, size, speed, state in [(72, 31, "v < V", "下向きに加速"),
+                                  (210, 63, "v = V", "等速"),
+                                  (348, 90, "v > V", "上向きに加速")]:
+        f.text(x, 27, speed)
+        f.arrow(x, 135, x, 135 - size, TEAL)
+        f.arrow(x, 135, x, 198, RUST)
+        f.dot(x, 135, BLUE, 8, "#daeaf6")
+        f.text(x + 12, 127 - size / 2, "D", TEAL, "start")
+        f.text(x + 12, 183, "mg", RUST, "start")
+        f.text(x, 235, state)
+    f.save("terminal-speed")
+
+    f = Figure(262, "質量1 kgの場合の速さと抵抗の大きさ")
+    f.axes(55, 212, 24, 212, 383, "v", "D")
+    f.line(55, 116, 368, 116, AXIS, 1.8, "5 5")
+    f.text(43, 121, "mg", AXIS, "end")
+    f.text(40, 234, "0", AXIS)
+    f.line(275, 116, 275, 212, GUIDE, 1.5, "4 4")
+    for speed in [5, 10]:
+        x = 55 + 22*speed
+        f.line(x, 212, x, 218, AXIS)
+        f.text(x, 240, speed, AXIS)
+    f.text(358, 240, "(m/s)", AXIS)
+    f.plot(55, 359, lambda x: 212 - 96*(x-55)/220, BLUE)
+    f.plot(55, 359, lambda x: 212 - 96*((x-55)/220)**2, RUST, "7 4")
+    f.text(292, 40, "二乗抵抗", RUST)
+    f.text(155, 147, "比例抵抗", BLUE)
+    f.dot(275, 116, INK, 5)
+    f.save("drag-laws")
+
+    f = Figure(254, "初速が同じで投射角が異なる二つの軌道")
+    f.axes(40, 202, 22, 202, 382, "x", "y")
+    f.text(25, 223, "O", AXIS)
+    f.text(360, 227, "R", AXIS)
+    f.line(200, 63.44, 200, 119, GUIDE, 1.5, "5 4")
+    f.line(200, 156, 200, 202, GUIDE, 1.5, "5 4")
+    for angle, color, label_y in [(60, BLUE, 45), (30, RUST, 140)]:
+        slope = sqrt(3) if angle == 60 else 1 / sqrt(3)
+        f.path(f"M40 202 Q200 {202-160*slope:.2f} 360 202", color, 3)
+        f.dot(200, round(202 - 80 * slope, 2), color, 4)
+        f.text(200, label_y, f"{angle}°", color)
+    f.dot(40, 202, INK, 4)
+    f.dot(360, 202, INK, 4)
+    f.save("launch-angles")
+
+
+def oscillations():
+    f = Figure(250, "圧縮・自然長・伸長と復元力の向き")
+    f.line(210, 29, 210, 240, GUIDE, 1.5, "5 4")
+    f.text(210, 22, "平衡位置", AXIS)
+    for x, y, label in [(145, 65, "圧縮"), (210, 135, "自然長"), (275, 205, "伸長")]:
+        f.line(29, y - 23, 29, y + 20, AXIS, 4)
+        f.line(29, y + 19, 310, y + 19)
+        coils = " ".join(f"{43 + (x-75)*i/15:.1f},{y+10*(-1)**i}" for i in range(16))
+        f.path(f"M29 {y} H38 L{coils} L{x-25} {y} H{x-18}", BLUE, 2.3)
+        f.path(f"M{x-18} {y-18} h36 v36 h-36 Z", BLUE, fill="#daeaf6")
+        if x == 210:
+            f.text(270, y + 6, "F = 0", RUST)
+        else:
+            f.arrow(x, y - 15, 210, y - 15, RUST)
+            f.text((x+210)/2, y - 21, "F", RUST)
+        f.text(360, y + 6, label)
+    f.save("restoring-force")
+
+    f = Figure(275, "同じ初期条件での三種類の減衰")
+    f.axes(51, 152, 46, 239, 386, "t", "")
+    f.text(68, 51, "x", AXIS)
+    for i, label in enumerate(["1", "0", "−1"]):
+        f.text(35, 73 + 85*i, label, AXIS, "end")
+        if i != 1:
+            f.line(51, 67 + 85*i, 371, 67 + 85*i, "#c9dbe1", 1, "4 4")
+    for t in range(7):
+        x = 51 + 52*t
+        f.text(x, 263, t, AXIS)
+        f.line(x, 232, x, 242)
+    for i, (b, label, color, dash) in enumerate([
+        (0.5, "不足減衰", BLUE, ""), (4, "臨界減衰", RUST, "8 5"),
+        (6, "過減衰", TEAL, "2 5"),
+    ]):
+        x = 19 + 137*i
+        f.line(x, 24, x + 32, 24, color, 3, dash)
+        f.text(x + 40, 30, label, color, "start")
+        f.plot(51, 363, lambda x: 152 - 85*free_response(
+            (x-51)/52, STIFFNESS, b, 1, 0
+        )[0], color, dash)
+    f.save("damping")
+
+    f = Figure(236, "駆動角振動数が固有角振動数に等しいときの位相差")
+    f.line(35, 22, 72, 22, RUST, 3, "7 5")
+    f.text(82, 28, "外力 / F₀", RUST, "start")
+    f.line(232, 22, 269, 22, BLUE, 3)
+    f.text(279, 28, "定常変位 / A", BLUE, "start")
+    f.axes(46, 139, 55, 205, 385, "t", "")
+    for i, label in enumerate(["0", "T/4", "T/2", "3T/4", "T"]):
+        x = 46 + 80*i
+        f.text(x, 227, label, AXIS)
+        if i:
+            f.line(x, 76, x, 200, GUIDE, 1, "3 5")
+    f.plot(46, 366, lambda x: 139 - 61*cos((x-46)*pi/160), RUST, "7 5")
+    f.plot(46, 366, lambda x: 139 - 61*sin((x-46)*pi/160), BLUE)
+    f.dot(46, 78, RUST, 4)
+    f.dot(126, 78, BLUE, 4)
+    f.arrow(46, 57, 126, 57, PURPLE, 2)
+    f.text(139, 63, "遅れ T/4", PURPLE, "start")
+    f.save("phase-lag")
+
+
+def energy():
+    f = Figure(244, "位置エネルギーの傾きと力の向き")
+    f.arrow(210, 194, 210, 23, AXIS, 1.6)
+    f.arrow(25, 194, 393, 194, AXIS, 1.6)
+    f.text(193, 31, "U", AXIS)
+    f.text(397, 218, "x", AXIS)
+    f.text(210, 220, "0", AXIS)
+    f.plot(30, 390, lambda x: 194 - (x-210)**2 / 200, BLUE)
+    for sign, label in [(-1, "右下がり"), (1, "右上がり")]:
+        x = 210 + sign * 120
+        f.line(x - 40, 122 + sign*48, x + 40, 122 - sign*48, PURPLE, 2, "5 4")
+        f.dot(x, 122, BLUE, 4)
+        f.text(210 + sign*79, 67, label, PURPLE)
+        f.arrow(x, 194, x - sign*72, 194, RUST, 4)
+        f.text(x - sign*36, 222, "F", RUST)
+    f.save("potential-slope")
+
+    f = Figure(218, "両端の高さが等しい二つの斜面")
+    f.line(30, 49, 368, 49, GUIDE, 1.5, "5 4")
+    f.line(30, 173, 385, 173, GUIDE, 1.5, "5 4")
+    f.line(39, 49, 39, 173, AXIS)
+    f.line(33, 49, 45, 49, AXIS)
+    f.line(33, 173, 45, 173, AXIS)
+    f.text(21, 117, "h", AXIS)
+    f.line(83, 49, 355, 173, BLUE, 3)
+    f.path("M83 49 Q135 173 355 173", TEAL, 3)
+    f.dot(83, 49, INK, 5)
+    f.dot(355, 173, INK, 5)
+    f.text(83, 30, "A")
+    f.text(355, 201, "B")
+    f.text(275, 100, "直線の斜面", BLUE)
+    f.text(128, 201, "曲がった斜面", TEAL)
+    f.save("slopes")
+
+
+def vectors():
+    f = Figure(235, "平面ベクトルの正の成分と負の成分")
+    f.axes(89, 56, 17, 214, 381, "x", "y")
+    f.text(71, 49, "O", AXIS)
+    f.path("M89 188 H309 V56", GUIDE, 1.5, "5 5")
+    f.arrow(89, 56, 309, 56, TEAL, 3.5)
+    f.arrow(89, 56, 89, 188, RUST, 3.5)
+    f.arrow(89, 56, 309, 188, BLUE, 3.5)
+    f.text(199, 41, "Aₓ = 5", TEAL)
+    f.text(79, 132, "Aᵧ = −3", RUST, "end")
+    f.text(213, 111, "A", BLUE)
+    f.text(314, 211, "(5, −3)", BLUE)
+    f.save("components")
+
+    f = Figure(196, "ベクトルの和を表す平行四辺形")
+    f.path("M48 157 L143 47 H368", GUIDE, 2, "5 5")
+    f.arrow(48, 157, 273, 157, TEAL)
+    f.arrow(273, 157, 368, 47, RUST)
+    f.arrow(48, 157, 368, 47, BLUE)
+    f.dot(48, 157, INK, 3)
+    f.text(160, 181, "A", TEAL)
+    f.text(343, 114, "B", RUST)
+    f.text(174, 93, "A + B", BLUE)
+    f.save("vector-sum")
+
+
+def calculus():
+    f = Figure(238, "上昇と下降で打ち消し合う符号付き面積")
+    f.path("M57 40 V115 H207 Z", "none", fill=PALE)
+    f.path("M207 115 H357 V190 Z", "none", fill="#fae1cd")
+    f.axes(57, 115, 17, 209, 383, "t", "v")
+    f.line(57, 40, 357, 190, BLUE, 3)
+    f.text(39, 50, "v₀", BLUE)
+    f.text(39, 137, "0", AXIS)
+    f.text(103, 103, "＋", TEAL)
+    f.text(315, 146, "−", RUST)
+    f.text(132, 47, "上昇", TEAL)
+    f.text(289, 202, "下降", RUST)
+    f.text(199, 144, "v₀/g", AXIS)
+    f.text(353, 101, "2v₀/g", AXIS)
+    f.save("signed-area")
+
+    f = Figure(245, "速さが終端速度に近づくにつれて増える積分の面積")
+    f.axes(55, 198, 17, 198, 383, "x", "")
+    f.line(345, 25, 345, 198, RUST, 1.8, "5 5")
+    f.text(345, 224, "1", RUST)
+    f.text(42, 220, "0", AXIS)
+    f.text(66, 34, "1 / (1 − x)", BLUE, "start")
+    f.text(37, 180, "1", AXIS)
+    curve = lambda x: 198 - 22/(1 - (x-55)/290)
+    f.plot(55, 287, curve, BLUE, baseline=198)
+    f.plot(287, 307, curve, BLUE)
+    f.line(287, 88, 287, 198, TEAL, 2)
+    f.text(287, 224, "z", TEAL)
+    f.text(211, 179, "gt / V", TEAL)
+    f.save("separation-area")
+
+    f = Figure(234, "負の実部をもつ複素根と指数関数の包絡線")
+    f.axes(45, 124, 28, 217, 385, "t", "x")
+    f.text(40, 149, "0", AXIS, "end")
+    for sign in [-1, 1]:
+        f.plot(45, 369, lambda x: 124 + sign*88*exp(-(x-45)/184), RUST, "6 5")
+    f.plot(45, 369, lambda x: 124 - 88*exp(-(x-45)/184)*cos((x-45)*pi/54), BLUE)
+    f.text(288, 50, "包絡線", RUST)
+    f.arrow(294, 60, 319, 100, RUST, 1.5)
+    f.save("envelope")
+
+
+def line_integral():
+    f = Figure(200, "単位ベクトルへの正射影")
+    f.line(57, 145, 390, 145, AXIS)
+    f.line(271, 32, 271, 145, AXIS, 1.5, "4 4")
+    f.path("M257 145 v-14 h14", AXIS, 1.5)
+    f.arrow(57, 145, 271, 32, BLUE)
+    f.arrow(57, 145, 120, 145, RUST)
+    f.path("M144 145 A87 87 0 0 0 134 104", AXIS)
+    f.text(162, 126, "θ")
+    f.text(187, 61, "a", BLUE)
+    f.text(110, 141, "e", RUST)
+    f.path("M57 156 v8 H271 v-8", TEAL)
+    f.text(164, 188, "a · e = |a| cos θ", TEAL)
+    f.save("projection")
+
+    f = Figure(258, "場 (y, 0) の中で直線と折れ線をたどる")
+    f.axes(57, 212, 20, 212, 382, "x", "y")
+    for row in range(1, 5):
+        y = 212 - 42*row
+        for x in range(71, 363, 60):
+            f.arrow(x, y, x + 11*row, y, GUIDE, 1.6)
+    f.arrow(57, 212, 225, 44, BLUE, 3.5)
+    f.arrow(57, 212, 225, 212, RUST, 3.5)
+    f.arrow(225, 212, 225, 44, RUST, 3.5)
+    f.dot(57, 212, INK, 4)
+    f.dot(225, 44, INK, 4)
+    f.text(49, 240, "(0, 0)")
+    f.text(225, 240, "(1, 0)")
+    f.text(225, 27, "(1, 1)")
+    f.text(312, 117, "F = (y, 0)", AXIS)
+    f.text(94, 119, "直線", BLUE)
+    f.text(272, 199, "折れ線", RUST)
+    f.save("paths")
+
+    f = Figure(252, "同心円の等高線と勾配")
+    for r in [34, 68, 102]:
+        f.dot(150, 126, GUIDE, r, "none")
+    f.dot(150, 126, INK, 3)
+    f.text(137, 150, "O")
+    f.line(218, 61, 218, 191, AXIS, 1.5, "4 4")
+    f.path("M218 114 h12 v12", AXIS, 1.5)
+    f.arrow(218, 126, 360, 126, TEAL, 3.5)
+    f.arrow(218, 126, 76, 126, RUST, 3.5)
+    f.dot(218, 126, INK, 4)
+    f.text(207, 112, "P", INK, "end")
+    f.text(327, 110, "勾配 ∇U", TEAL)
+    f.text(47, 105, "−∇U", RUST)
+    f.line(50, 110, 75, 121, RUST)
+    f.text(316, 197, "等高線", AXIS)
+    f.line(279, 186, 232, 187, AXIS)
+    f.save("gradient")
+
+
+if __name__ == "__main__":
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    newton()
+    equation()
+    gravity()
+    oscillations()
+    energy()
+    vectors()
+    calculus()
+    line_integral()

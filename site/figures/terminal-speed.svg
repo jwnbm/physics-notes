@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 254" width="420" height="254" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>落下中の速さと重力・抵抗力のつり合い</title>
+<text x="72" y="27" fill="#193442" text-anchor="middle">v &lt; V</text>
+<path d="M72 135 L72.0 114.5" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M72 104 L76.62 114.50 L67.38 114.50 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<path d="M72 135 L72.0 187.5" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M72 198 L67.38 187.50 L76.62 187.50 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<circle cx="72" cy="135" r="8" stroke="#175e91" stroke-width="2" fill="#daeaf6"/>
+<text x="84" y="111.5" fill="#006f67" text-anchor="start">D</text>
+<text x="84" y="183" fill="#ae4619" text-anchor="start">mg</text>
+<text x="72" y="235" fill="#193442" text-anchor="middle">下向きに加速</text>
+<text x="210" y="27" fill="#193442" text-anchor="middle">v = V</text>
+<path d="M210 135 L210.0 82.5" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M210 72 L214.62 82.50 L205.38 82.50 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<path d="M210 135 L210.0 187.5" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M210 198 L205.38 187.50 L214.62 187.50 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<circle cx="210" cy="135" r="8" stroke="#175e91" stroke-width="2" fill="#daeaf6"/>
+<text x="222" y="95.5" fill="#006f67" text-anchor="start">D</text>
+<text x="222" y="183" fill="#ae4619" text-anchor="start">mg</text>
+<text x="210" y="235" fill="#193442" text-anchor="middle">等速</text>
+<text x="348" y="27" fill="#193442" text-anchor="middle">v &gt; V</text>
+<path d="M348 135 L348.0 55.5" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M348 45 L352.62 55.50 L343.38 55.50 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<path d="M348 135 L348.0 187.5" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M348 198 L343.38 187.50 L352.62 187.50 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<circle cx="348" cy="135" r="8" stroke="#175e91" stroke-width="2" fill="#daeaf6"/>
+<text x="360" y="82.0" fill="#006f67" text-anchor="start">D</text>
+<text x="360" y="183" fill="#ae4619" text-anchor="start">mg</text>
+<text x="348" y="235" fill="#193442" text-anchor="middle">上向きに加速</text>
+</svg>
