@@ -28,6 +28,8 @@ def free_fall_case(height: int, velocity: int) -> dict:
         samples.append([time, round(displacement, 6), round(vertical_velocity, 6)])
     return {
         "samples": samples,
+        "mass": 1,
+        "height": height,
         "summary": f"着地 {end:.2f} s　加速度 −{GRAVITY} m/s²",
     }
 
@@ -42,6 +44,7 @@ def drag_case(mass: float) -> dict:
         samples.append([time, *(round(value, 6) for value in (*distances, *velocities))])
     return {
         "samples": samples,
+        "mass": mass,
         "summary": f"終端速度　比例 {linear:.2f} ／ 二乗 {quadratic:.2f} m/s",
     }
 
@@ -57,6 +60,7 @@ def projectile_case(speed: int, angle: int) -> dict:
         samples.append([time, *(round(value, 6) for value in state)])
     return {
         "samples": samples,
+        "mass": 1,
         "summary": f"飛行時間 {end:.2f} s　到達距離 {vx * end:.2f} m",
     }
 
@@ -84,7 +88,7 @@ def spring_case(stiffness: float, damping: float, frequency: float = 0) -> dict:
         else:
             state = free_response(time, stiffness, damping, 1, 0)
         samples.append([time, *(round(value, 6) for value in state)])
-    return {"samples": samples, "summary": summary}
+    return {"samples": samples, "mass": MASS, "stiffness": stiffness, "summary": summary}
 
 
 def spring_energy(damping: float) -> list[list[float]]:
@@ -121,7 +125,8 @@ def resonance_curves(damping: float) -> dict:
 
 
 def build(root: Path = ROOT) -> None:
-    template = (root / "templates/fall.html.in").read_text(encoding="utf-8")
+    energy_bar = (root / "templates/energy-bar.html.in").read_text(encoding="utf-8")
+    template = (root / "templates/fall.html.in").read_text(encoding="utf-8").replace("{{ENERGY_BAR}}", energy_bar)
     heights = [20, 40]
     velocities = [0, 5, -5]
     masses = [1, 0.5, 2]
@@ -173,6 +178,7 @@ def build(root: Path = ROOT) -> None:
     output.mkdir(parents=True, exist_ok=True)
     for name, lab in labs.items():
         lab["samplesPerSecond"] = SAMPLES_PER_SECOND
+        lab["gravity"] = GRAVITY
         lab["kind"] = name
         data = json.dumps(lab, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         html = template.replace("{{TITLE}}", lab["title"]).replace("{{DATA}}", data)
@@ -189,7 +195,7 @@ def build(root: Path = ROOT) -> None:
     for name, chart in charts.items():
         template = (root / f"templates/{name}.html.in").read_text(encoding="utf-8")
         data = json.dumps(chart, separators=(",", ":"), allow_nan=False)
-        html = template.replace("{{DATA}}", data)
+        html = template.replace("{{ENERGY_BAR}}", energy_bar).replace("{{DATA}}", data)
         (output / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")
 
 

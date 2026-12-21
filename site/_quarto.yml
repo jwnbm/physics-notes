@@ -22,8 +22,11 @@ website:
           - mechanics/index.qmd
           - text: "1. ニュートンの運動法則と基本量"
             href: mechanics/newton.qmd
-          - section: "2. 運動方程式と初期条件"
+          - text: "2. 運動方程式と初期条件"
             href: mechanics/equation.qmd
+          - text: "3. 仕事とエネルギー"
+            href: mechanics/energy.qmd
+          - section: "運動の例"
             contents:
               - text: "例1　重力だけを受ける運動"
                 href: mechanics/free-fall.qmd
@@ -37,8 +40,6 @@ website:
                 href: mechanics/damped.qmd
               - text: "例6　強制振動"
                 href: mechanics/forced.qmd
-          - text: "3. 仕事とエネルギー"
-            href: mechanics/energy.qmd
       - section: 物理数学
         contents:
           - math/vectors.qmd

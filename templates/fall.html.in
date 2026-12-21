@@ -41,7 +41,7 @@
       grid-template-rows: 1fr 1fr;
       gap: 10px;
       margin: 14px 0;
-      height: 368px;
+      height: 325px;
     }
     section {
       display: flex;
@@ -54,6 +54,12 @@
     .scene { grid-row: span 2; background: linear-gradient(#e3f1f7, #f9fcfd); }
     .readout { justify-content: space-between; padding: 9px 12px 0; font-weight: 600; }
     .scene .readout { flex-direction: column; gap: 0; }
+    body:not(.show-values) #values > section:not(.scene) .readout::after {
+      content: "時刻 →";
+      font-size: 12px;
+      color: #48606d;
+      font-weight: 400;
+    }
     body:not(.drag) #velocity { color: #00686b; }
     body:not(.drag) #displacement { color: #a34213; }
     #legend { display: none; }
@@ -65,13 +71,28 @@
     .drag #values { grid-template-columns: 29% minmax(0, 1fr); }
     .wide #values {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: 140px 1fr 1fr;
-      height: 470px;
+      grid-template-rows: 122px 1fr 1fr;
+      height: 412px;
     }
     .wide .scene { grid-row: auto; }
-    .projectile #values { grid-template-rows: 170px 1fr 1fr; height: 540px; }
+    .projectile #values { grid-template-rows: 150px 1fr 1fr; height: 455px; }
     .projectile .scene .readout { display: none; }
     .projectile #legend { gap: 8px; }
+    #energy {
+      display: grid;
+      gap: 10px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    #energyPlot { height: 94px; }
+    #energyTitle { font-weight: 600; }
+    @media (max-width: 440px) {
+      #energy { padding: 6px; font-size: 12px; gap: 5px; }
+      body:not(.show-values) #values { height: 300px; }
+      body.wide:not(.show-values) #values { height: 365px; }
+      body.projectile:not(.show-values) #values { height: 400px; }
+    }
     canvas { display: block; width: 100%; flex: 1; min-height: 0; }
     .timeline { flex: 1; }
     input { flex: 1; min-width: 0; height: 30px; accent-color: #00686b; cursor: pointer; }
@@ -88,11 +109,15 @@
       #controls { gap: 6px 10px; }
       #summary { font-size: 12px; }
       select { padding: 3px; margin-left: 3px; }
+      .player { gap: 6px; }
+      #play { min-width: 5em; }
+      button { padding-inline: 5px; }
       #values { gap: 6px; margin: 10px 0; }
       .readout { padding: 8px 5px 0; gap: 2px; }
       .scene .readout { font-size: 12px; padding-inline: 0; }
     }
   </style>
+  {{ENERGY_BAR}}
 </head>
 <body>
 <main>
@@ -104,22 +129,27 @@
   </div>
   <div id="values">
     <section class="scene">
-      <div class="readout">高さ<span id="height"></span></div>
+      <div class="readout">高さ (m)<span id="height" class="detail"></span></div>
       <canvas id="motion" role="img" aria-label="球の高さ。点は0.2秒ごとの位置"></canvas>
     </section>
     <section>
-      <div class="readout" id="velocity">速度 v<span></span></div>
+      <div class="readout" id="velocity">速度 v (m/s)<span class="detail"></span></div>
       <canvas id="velocityPlot" role="img" aria-label="時刻と速度のグラフ。上向きが正"></canvas>
     </section>
     <section>
-      <div class="readout" id="displacement">変位 Δy<span></span></div>
+      <div class="readout" id="displacement">変位 Δy (m)<span class="detail"></span></div>
       <canvas id="displacementPlot" role="img" aria-label="時刻と出発点からの変位のグラフ。上向きが正"></canvas>
     </section>
   </div>
+  <section id="energy" aria-label="エネルギーの時間変化と内訳">
+    <div id="energyTitle">力学的エネルギー　E = K + U</div>
+    <canvas id="energyPlot" role="img" aria-label="時刻ごとの運動エネルギーと位置エネルギーを積み重ねたグラフ。上端の線が力学的エネルギー"></canvas>
+  </section>
   <div class="player">
     <button id="play" type="button">再生</button>
     <button id="reset" type="button">先頭に戻す</button>
     <label class="timeline">時刻 <input type="range" min="0" step="1" value="0"><span id="clock"></span></label>
+    <button id="details" type="button" aria-pressed="false">数値を表示</button>
   </div>
 </main>
 <script>
@@ -129,13 +159,22 @@
   const spring = ["harmonic", "damped", "forced"].includes(lab.kind);
   const twoCurves = drag || projectile;
   const colors = ["#00686b", "#a34213"];
+  const energyPlot = document.querySelector("#energyPlot");
+  const energyPanels = (drag ? ["比例抵抗", "二乗抵抗"] : [""]).map(name =>
+    createEnergyBar(document.querySelector("#energy"), name)
+  );
+  if (drag) {
+    document.querySelector("#energyTitle").textContent = "力学的エネルギーの変化　ΔE = −Q";
+    energyPlot.setAttribute("aria-label", "初めからの力学的エネルギーの変化。実線は比例抵抗、破線は二乗抵抗");
+  }
   if (spring || projectile) document.body.classList.add("wide");
   if (spring) {
-    document.querySelector(".scene .readout").textContent = "平衡位置からの変位 (m)";
+    document.querySelector(".scene .readout").textContent = lab.kind === "forced"
+      ? "平衡位置からの変位 (m)　矢印は駆動力" : "平衡位置からの変位 (m)";
     document.querySelector("#motion").setAttribute("aria-label", "水平ばねにつながれた質点の運動");
     document.querySelector("#velocityPlot").setAttribute("aria-label", "時刻と速度。右向きが正");
     document.querySelector("#displacementPlot").setAttribute("aria-label", "時刻と変位。右向きが正");
-    document.querySelector("#displacement").firstChild.textContent = "変位 x";
+    document.querySelector("#displacement").firstChild.textContent = "変位 x (m)";
   }
   if (twoCurves) {
     document.body.classList.add("drag");
@@ -162,6 +201,7 @@
   const slider = document.querySelector("input");
   const play = document.querySelector("#play");
   const summary = document.querySelector("#summary");
+  if (lab.kind !== "damped") summary.classList.add("detail");
   const selectors = Object.entries(lab.controls).map(([name, choices]) => {
     const label = document.createElement("label");
     const select = document.createElement("select");
@@ -173,6 +213,9 @@
   });
 
   let samples;
+  let energySeries;
+  let energyScale;
+  let selected;
   let initialHeight;
   let velocityTicks;
   let displacementTicks;
@@ -182,7 +225,7 @@
 
   function selectCase() {
     const key = selectors.map(select => select.value).join(",");
-    const selected = lab.cases[key];
+    selected = lab.cases[key];
     samples = selected.samples;
     if (spring) {
       const vmax = lab.kind === "harmonic" ? 3 : 2;
@@ -197,11 +240,13 @@
       velocityTicks = ticksFromZero(Math.max(v1, v2), 1);
       displacementTicks = ticksFromZero(Math.max(d1, d2), 5);
     } else {
-      initialHeight = Number(selectors[0].value);
+      initialHeight = selected.height;
       const step = initialHeight / 4;
       velocityTicks = [5, 0, -10, -20, -30];
       displacementTicks = [step, 0, -step, -2 * step, -3 * step, -initialHeight];
     }
+    energySeries = energyPanels.map((_, i) => samples.map(row => energyAt(row, i)));
+    energyScale = Math.max(...energySeries.map(series => Math.max(...series.map(values => values[2]))));
     endTime = samples.at(-1)[0];
     summary.textContent = selected.summary;
     slider.max = samples.length - 1;
@@ -240,7 +285,7 @@
     ctx.textAlign = "right";
     for (const level of displacementTicks) {
       ctx.fillStyle = "#526c79";
-      ctx.fillText(level, 19, y(level) + 4);
+      if (showValues() || level === 0) ctx.fillText(level, 19, y(level) + 4);
       ctx.fillStyle = "#bed2dc";
       ctx.fillRect(23, y(level), width - 27, 1);
     }
@@ -263,9 +308,11 @@
 
   function drawProjectile(ctx, width, height, index) {
     const range = samples.at(-1)[1];
-    const peak = samples[Math.floor(samples.length / 2)][2];
-    const scale = Math.min((width - 66) / range, (height - 49) / peak);
-    const x = distance => (width - range * scale) / 2 + distance * scale;
+    const speed = Number(selectors[0].value);
+    const maxRange = speed ** 2 / lab.gravity;
+    const maxHeight = 3 * maxRange / 8;
+    const scale = Math.min((width - 66) / maxRange, (height - 49) / maxHeight);
+    const x = distance => (width - maxRange * scale) / 2 + distance * scale;
     const y = level => height - 28 - level * scale;
     ctx.fillStyle = "#c5dcca";
     ctx.fillRect(0, y(0), width, 28);
@@ -274,7 +321,8 @@
     for (let i = 0; i <= 4; i++) {
       const distance = range * i / 4;
       ctx.fillRect(x(distance), y(0), 1, 5);
-      ctx.fillText(distance.toFixed(1), x(distance), height - 7);
+      if (showValues()) ctx.fillText(distance.toFixed(1), x(distance), height - 7);
+      else if (i === 0 || i === 4) ctx.fillText(i === 0 ? "投射" : "着地", x(distance), height - 7);
     }
     ctx.textAlign = "right";
     ctx.fillText("x (m)", width - 8, 16);
@@ -303,7 +351,7 @@
       const tick = center + scale * level;
       ctx.fillStyle = "#39576a";
       ctx.fillRect(tick, y + 16, 1, 6);
-      ctx.fillText(level, tick, height - 5);
+      if (showValues() || level === 0) ctx.fillText(level, tick, height - 5);
     }
     ctx.fillStyle = "#87a2b3";
     ctx.fillRect(center, y - 25, 1, 41);
@@ -333,7 +381,7 @@
       ctx.lineTo(tip - head, y - 26 + head / 2);
       ctx.stroke();
       ctx.fillStyle = "#a34213";
-      ctx.fillText("外力 " + format(force) + " N", center, 15);
+      if (showValues()) ctx.fillText("外力 " + format(force) + " N", center, 13);
     }
   }
 
@@ -352,7 +400,7 @@
     ctx.textAlign = "right";
     for (let level = 0; level <= initialHeight; level += initialHeight / 4) {
       ctx.fillStyle = "#526c79";
-      ctx.fillText(level, 18, y(level) + 4);
+      if (showValues() || level === 0 || level === initialHeight) ctx.fillText(level, 18, y(level) + 4);
       ctx.fillStyle = "#bed2dc";
       ctx.fillRect(22, y(level), width - 28, 1);
     }
@@ -377,16 +425,19 @@
     const {ctx, width, height} = prepare(canvas);
     const left = 32;
     const right = width - 20;
-    const bottom = height - 24;
-    const top = 19;
+    const details = showValues();
+    const bottom = height - (details ? 24 : 13);
+    const top = details ? 19 : 10;
     const x = time => left + (right - left) * time / endTime;
     const y = value => top + (bottom - top) * (ticks[0] - value) / (ticks[0] - ticks.at(-1));
     ctx.textAlign = "right";
     ctx.fillStyle = "#48606d";
-    ctx.fillText("時刻 (s)", width - 6, 12);
+    if (details) ctx.fillText("時刻 (s)", width - 6, 12);
     for (const value of ticks) {
       ctx.fillStyle = "#48606d";
-      ctx.fillText(value, left - 6, y(value) + 4);
+      if (details || value === 0 || value === ticks[0] || value === ticks.at(-1)) {
+        ctx.fillText(value, left - 6, y(value) + 4);
+      }
       ctx.fillStyle = value === 0 ? "#8099a6" : "#d7e3e9";
       ctx.fillRect(left, y(value), right - left, 1);
     }
@@ -395,9 +446,16 @@
     for (let i = 0; i <= divisions; i++) {
       const time = endTime * i / divisions;
       ctx.fillStyle = "#48606d";
-      ctx.fillText(time.toFixed(2), x(time), height - 6);
+      if (details) ctx.fillText(Number(time.toFixed(2)), x(time), height - 6);
       ctx.fillStyle = "#d7e3e9";
       ctx.fillRect(x(time), top, 1, bottom - top);
+    }
+    if (drag && column === 3) {
+      ctx.beginPath();
+      for (const row of samples) ctx.lineTo(x(row[0]), y(row[3]));
+      for (let i = samples.length - 1; i >= 0; i--) ctx.lineTo(x(samples[i][0]), y(samples[i][4]));
+      ctx.fillStyle = "#dce3fa";
+      ctx.fill();
     }
     lineColors.forEach((color, i) => {
       ctx.strokeStyle = color;
@@ -428,6 +486,80 @@
     return value.toFixed(2).replace(/^-0\.00$/, "0.00");
   }
 
+  function energyAt(row, i) {
+    const m = selected.mass;
+    if (drag) {
+      const work = m * lab.gravity * row[1 + i];
+      const kinetic = m * row[3 + i] ** 2 / 2;
+      return [kinetic, Math.max(0, work - kinetic), work];
+    }
+    const speedSquared = projectile ? row[3] ** 2 + row[4] ** 2 : row[2] ** 2;
+    const kinetic = m * speedSquared / 2;
+    const potential = spring
+      ? selected.stiffness * row[1] ** 2 / 2
+      : m * lab.gravity * (projectile ? row[2] : initialHeight + row[1]);
+    return [kinetic, potential, kinetic + potential];
+  }
+
+  function showValues() {
+    return document.body.classList.contains("show-values");
+  }
+
+  function drawEnergy(index) {
+    const {ctx, width, height} = prepare(energyPlot);
+    const graph = document.querySelector("#velocityPlot");
+    const offset = graph.getBoundingClientRect().left - energyPlot.getBoundingClientRect().left;
+    const left = offset + 32, right = offset + graph.clientWidth - 20;
+    const top = 9, bottom = height - 22;
+    const x = i => left + (right - left) * samples[i][0] / endTime;
+    const y = v => (drag ? top : bottom) + (drag ? 1 : -1) * v / energyScale * (bottom - top);
+    ctx.fillStyle = "#f3f7fa";
+    ctx.fillRect(left, top, right - left, bottom - top);
+    ctx.fillStyle = "#48606d";
+    ctx.fillText("0", left - 13, y(0) + 4);
+    if (drag || lab.kind === "free-fall") {
+      ctx.fillStyle = "#365568";
+      ctx.textAlign = "center";
+      ctx.fillText(drag ? "ΔE" : "E", (left - 12) / 2, (top + bottom) / 2);
+    }
+    ctx.textAlign = "right";
+    ctx.fillText("時刻 →", right, height - 5);
+    function curve(series, column, stroke, fill) {
+      ctx.beginPath();
+      series.forEach((values, i) => ctx.lineTo(x(i), y(values[column])));
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      if (fill) {
+        ctx.lineTo(right, y(0));
+        ctx.lineTo(left, y(0));
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+    }
+    if (drag) {
+      curve(energySeries[0], 1, colors[0]);
+      ctx.setLineDash([7, 4]);
+      curve(energySeries[1], 1, colors[1]);
+      ctx.setLineDash([]);
+    } else {
+      curve(energySeries[0], 2, null, "#f4c29e");
+      curve(energySeries[0], 0, "#00756f", "#76bdb1");
+      curve(energySeries[0], 2, "#414da1");
+    }
+    ctx.fillStyle = "#193442";
+    ctx.fillRect(x(index) - .75, top, 1.5, bottom - top);
+    energyPanels.forEach((updateBar, i) => {
+      const values = energySeries[i][index];
+      const mark = y(values[drag ? 1 : 2]);
+      dot(ctx, x(index), mark, 5.5, "white");
+      dot(ctx, x(index), mark, 4, drag ? colors[i] : "#414da1");
+      updateBar(values, energyScale);
+    });
+  }
+
   function draw() {
     const index = slider.valueAsNumber;
     const current = samples[index];
@@ -435,6 +567,7 @@
     document.querySelector("#clock").textContent = format(time) + " s";
     slider.setAttribute("aria-valuetext", format(time) + " 秒");
     drawMotion(index);
+    drawEnergy(index);
     if (twoCurves) {
       document.querySelector("#displacement .linear").textContent = "● " + format(current[1]);
       document.querySelector("#displacement .quadratic").textContent = "◆ " + format(current[2]);
@@ -489,6 +622,7 @@
     draw();
   });
   window.addEventListener("resize", draw);
+  setupDetails(draw);
   selectCase();
 </script>
 </body>

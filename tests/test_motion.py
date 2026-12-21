@@ -1,12 +1,60 @@
 import unittest
 from math import cos, pi, radians, sin, sqrt
 
-from build_lab import projectile_case, resonance_curves, spring_energy
-from models.fall import GRAVITY
+from build_lab import (
+    drag_case, free_fall_case, projectile_case, resonance_curves, spring_case, spring_energy,
+)
+from models.fall import GRAVITY, LINEAR_DRAG, QUADRATIC_DRAG
 from models.oscillation import forced_response, free_response
 
 
 class MotionTests(unittest.TestCase):
+    def test_vertical_throw_conserves_energy_for_both_launch_directions(self):
+        for v0 in (-5, 0, 5):
+            case = free_fall_case(20, v0)
+            initial = GRAVITY * 20 + v0**2 / 2
+            for _, displacement, v in case["samples"]:
+                height = case["height"] + displacement
+                self.assertAlmostEqual(v**2 / 2 + GRAVITY * height, initial, delta=2e-5)
+            self.assertEqual(round(abs(case["samples"][-1][2]), 2), 20.43 if v0 else 19.81)
+
+    def test_projectile_retains_horizontal_energy_at_the_top(self):
+        for angle, remaining in [(30, 150), (60, 50)]:
+            case = projectile_case(20, angle)
+            for _, _, height, vx, vy in case["samples"]:
+                kinetic = case["mass"] * (vx**2 + vy**2) / 2
+                potential = case["mass"] * GRAVITY * height
+                self.assertAlmostEqual(kinetic + potential, 200, delta=2e-5)
+            _, _, _, vx, vy = min(case["samples"], key=lambda row: abs(row[4]))
+            self.assertAlmostEqual((vx**2 + vy**2) / 2, remaining, delta=0.002)
+
+    def test_falling_energy_loss_matches_integrated_drag_power(self):
+        case = drag_case(1)
+        samples = case["samples"]
+        for i, (coefficient, expected) in enumerate([(LINEAR_DRAG, 439.16), (QUADRATIC_DRAG, 469.29)]):
+            work = 0
+            for before, after in zip(samples, samples[1:]):
+                v0, v1 = before[3 + i], after[3 + i]
+                mean_power = coefficient * (v0**(2 + i) + v1**(2 + i)) / 2
+                work += mean_power * (after[0] - before[0])
+            last = samples[-1]
+            loss = case["mass"] * (GRAVITY * last[1 + i] - last[3 + i]**2 / 2)
+            self.assertAlmostEqual(work, loss, delta=0.0001)
+            self.assertEqual(round(loss, 2), expected)
+
+    def test_forced_energy_change_equals_drive_power_minus_loss(self):
+        for frequency in (1, 1.87, 2, 3):
+            case = spring_case(4, 1, frequency)
+            work = 0
+            last_power = 0
+            previous = 0
+            for t, x, v, force in case["samples"]:
+                power = force * v - v**2
+                work += (last_power + power) * (t - previous) / 2
+                energy = (case["mass"] * v**2 + case["stiffness"] * x**2) / 2
+                self.assertAlmostEqual(energy, work, delta=0.0001)
+                previous, last_power = t, power
+
     def test_spring_energy_is_conserved_without_resistance(self):
         for _, position, potential, kinetic in spring_energy(0):
             self.assertAlmostEqual(potential, 2 * position**2, places=6)

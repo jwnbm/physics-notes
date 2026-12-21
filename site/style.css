@@ -22,7 +22,7 @@ main.content h2 {
 .assumptions { --section-color: #95500d; }
 .math-step { --section-color: #434ea1; }
 
-main.content .theorem.definition {
+main.content .theorem {
   margin: 1.35rem 0;
   padding: .9rem clamp(.8rem, 3vw, 1.25rem);
   border: 1px solid #a9c3d6;
@@ -34,7 +34,17 @@ main.content .theorem.definition {
   break-inside: avoid;
 }
 
-main.content .definition .theorem-title {
+main.content .theorem:not(.definition) {
+  border-color: #a9cec8;
+  border-left-color: #05675f;
+  background: #f3faf8;
+}
+
+main.content .theorem:not(.definition) .theorem-title {
+  color: #05675f;
+}
+
+main.content .theorem .theorem-title {
   display: block;
   margin-bottom: .5rem;
   color: #194d79;
@@ -42,7 +52,7 @@ main.content .definition .theorem-title {
   text-wrap: balance;
 }
 
-main.content .definition > :last-child {
+main.content .theorem > :last-child {
   margin-bottom: 0;
 }
 
@@ -59,16 +69,16 @@ main.content h2:is(.principle, .assumptions, .math-step) {
 .fall-lab, .motion-lab, .resonance-chart, .energy-lab {
   display: block;
   width: 100%;
-  height: 515px;
+  height: 680px;
   border: 0;
   border-radius: .65rem;
   box-shadow: 0 0 0 1px #a7c0c8;
   background: #f5f9fa;
 }
 
-.drag-lab { height: 550px; }
-.motion-lab { height: 625px; }
-.projectile-lab { height: 725px; }
+.drag-lab { height: 800px; }
+.motion-lab { height: 770px; }
+.projectile-lab { height: 840px; }
 .resonance-chart { height: 590px; }
 .energy-lab { height: 480px; }
 
@@ -151,8 +161,8 @@ main.content figure:has(.lecture-figure) figcaption {
 }
 
 @media (max-width: 1250px) {
-  .fall-lab { height: 575px; }
-  .drag-lab { height: 630px; }
-  .motion-lab { height: 680px; }
-  .projectile-lab { height: 795px; }
+  .fall-lab { height: 750px; }
+  .drag-lab { height: 890px; }
+  .motion-lab { height: 840px; }
+  .projectile-lab { height: 920px; }
 }

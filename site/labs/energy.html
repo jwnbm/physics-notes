@@ -11,17 +11,15 @@
       font-variant-numeric: tabular-nums;
     }
     main { max-width: 860px; margin: auto; padding: 14px; }
-    header, .timeline, footer, .values { display: flex; align-items: center; gap: 10px; }
-    header, .values { justify-content: space-between; }
+    header, .timeline, footer { display: flex; align-items: center; gap: 10px; }
+    header { justify-content: space-between; }
     select, button {
       font: inherit; padding: 6px 10px; border: 1px solid #a3bbc3;
       background: white; color: inherit; border-radius: 6px; cursor: pointer;
     }
     #play { background: #05675f; color: white; min-width: 6em; }
     canvas { display: block; width: 100%; height: 270px; margin: 10px 0; background: white; border-radius: 6px; }
-    .values { text-align: center; margin-bottom: 10px; }
-    .values div { flex: 1; }
-    .values strong { display: block; font-size: 17px; }
+    #energy { margin-bottom: 10px; }
     .timeline { flex: 1; }
     input { min-width: 0; flex: 1; margin: 0; height: 30px; accent-color: #05675f; }
     @media (max-width: 540px) {
@@ -29,28 +27,138 @@
       main { padding: 8px; }
       footer { flex-wrap: wrap; }
       .timeline { flex-basis: 100%; order: -1; }
-      .values { gap: 2px; }
-      .values strong { font-size: 14px; }
+      footer { gap: 6px; }
       select, button { padding: 5px; }
     }
   </style>
+  <style>
+  .energy-values {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .energy-values span:first-child { color: #00686b; }
+  .energy-values span:nth-child(2) { color: #a34213; }
+  .energy-values span:last-child { color: #414da1; }
+  .energy-values span::before {
+    content: "";
+    display: inline-block;
+    width: .7em;
+    height: .7em;
+    margin-right: .32em;
+    background: currentColor;
+  }
+  .energy-values span:last-child::before {
+    height: 3px;
+    vertical-align: middle;
+    width: 1.1em;
+  }
+  .energy-values b { white-space: nowrap; }
+  .energy-bar {
+    height: 17px;
+    background: #e5edf2;
+    border-radius: 3px;
+    margin-top: 5px;
+    overflow: hidden;
+  }
+  .energy-fill {
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+  }
+  .energy-fill span:first-child { background: #00756f; }
+  .energy-fill span:nth-child(2) { background: #bf5a21; flex: 1; }
+  .energy-fill::after {
+    content: "";
+    width: 3px;
+    background: #414da1;
+    margin-left: -3px;
+    flex-shrink: 0;
+  }
+  body:not(.show-values) .detail {
+    position: absolute;
+    width: 1px;
+    max-width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #details { margin-left: auto; font-size: 13px; color: #365568; }
+  #details[aria-pressed="true"] { background: #e3eef1; border-color: #527c8c; }
+  @media (max-width: 540px) {
+    .energy-values { font-size: 12px; }
+    .energy-values b { display: block; }
+    #details { font-size: 12px; padding-inline: 4px; }
+  }
+</style>
+<script>
+  function createEnergyBar(parent, name = "") {
+    const panel = document.createElement("div");
+    const labels = name ? ["運動 K", "損失 Q", "重力の仕事"] : ["運動 K", "位置 U", "全体 E"];
+    const values = document.createElement("div");
+    values.className = "energy-values";
+    if (name) panel.append(name);
+    const numbers = labels.map(label => {
+      const span = document.createElement("span");
+      const value = document.createElement("b");
+      value.className = "detail";
+      span.append(label + " ", value);
+      values.append(span);
+      return value;
+    });
+    const bar = document.createElement("div");
+    bar.className = "energy-bar";
+    const fill = document.createElement("div");
+    fill.className = "energy-fill";
+    fill.append(document.createElement("span"), document.createElement("span"));
+    bar.append(fill);
+    panel.append(values, bar);
+    parent.append(panel);
+    return ([first, second, total], scale) => {
+      const parts = [first, second, total];
+      numbers.forEach((node, i) => {
+        node.textContent = parts[i].toFixed(2) + " J";
+      });
+      fill.style.width = 100 * total / scale + "%";
+      fill.children[0].style.width = (total ? 100 * first / total : 0) + "%";
+    };
+  }
+
+  function setupDetails(draw) {
+    const frame = window.frameElement;
+    if (frame) {
+      const main = document.querySelector("main");
+      new ResizeObserver(() => {
+        frame.style.height = Math.ceil(main.getBoundingClientRect().height) + "px";
+      }).observe(main);
+    }
+    const button = document.querySelector("#details");
+    button.addEventListener("click", () => {
+      const visible = document.body.classList.toggle("show-values");
+      button.setAttribute("aria-pressed", visible);
+      button.textContent = visible ? "数値を隠す" : "数値を表示";
+      draw();
+    });
+  }
+</script>
+
 </head>
 <body>
 <main>
   <header>
     <label>抵抗係数 b <select id="damping"><option value="0">0 kg/s</option><option value="0.5">0.5 kg/s</option></select></label>
-    <span id="position"></span>
+    <span id="position" class="detail"></span>
   </header>
   <canvas role="img" aria-label="位置エネルギーの放物線と力学的エネルギーの水平線。現在の位置での縦の差が運動エネルギー"></canvas>
-  <div class="values">
-    <div style="color:#a34213">位置エネルギー<strong id="potential"></strong></div>
-    <div style="color:#006b62">運動エネルギー<strong id="kinetic"></strong></div>
-    <div style="color:#414da1">力学的エネルギー<strong id="total"></strong></div>
-  </div>
+  <div id="energy"></div>
   <footer>
     <button type="button" id="play">再生</button>
     <button type="button" id="reset">先頭に戻す</button>
     <label class="timeline">時刻 <input type="range" min="0" value="50" step="1"><span id="clock"></span></label>
+    <button id="details" type="button" aria-pressed="false">数値を表示</button>
   </footer>
 </main>
 <script>
@@ -60,6 +168,7 @@
   const slider = document.querySelector("input");
   const damping = document.querySelector("#damping");
   const play = document.querySelector("#play");
+  const updateBar = createEnergyBar(document.querySelector("#energy"));
   slider.max = cases[0].length - 1;
   let frame = null;
   let start;
@@ -79,9 +188,7 @@
     document.querySelector("#position").textContent = "x = " + position.toFixed(2) + " m";
     document.querySelector("#clock").textContent = time.toFixed(2) + " s";
     slider.setAttribute("aria-valuetext", time.toFixed(2) + " 秒");
-    document.querySelector("#potential").textContent = potential.toFixed(3) + " J";
-    document.querySelector("#kinetic").textContent = kinetic.toFixed(3) + " J";
-    document.querySelector("#total").textContent = total.toFixed(3) + " J";
+    updateBar([kinetic, potential, total], cases[0][0][2] + cases[0][0][3]);
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     const scale = window.devicePixelRatio || 1;
@@ -92,18 +199,20 @@
     const y = v => height - 43 - v * (height - 80) / 2;
     ctx.font = "12px system-ui";
     ctx.fillStyle = "#365568";
-    ctx.fillText("エネルギー (J)", 8, 16);
+    const details = document.body.classList.contains("show-values");
+    ctx.fillText(details ? "エネルギー (J)" : "エネルギー", 8, 16);
     ctx.textAlign = "right";
     for (const value of [0, 0.5, 1, 1.5, 2]) {
       line(x(-1.05), y(value), x(1.05), y(value), "#d6e4eb", 1);
-      ctx.fillText(value, 25, y(value) + 4);
+      if (details || value === 0) ctx.fillText(value, 25, y(value) + 4);
+      if (!details && value === 2) ctx.fillText("E₀", 25, y(value) + 4);
     }
     ctx.textAlign = "center";
     for (const value of [-1, -0.5, 0, 0.5, 1]) {
       line(x(value), y(0), x(value), y(2), "#d6e4eb", 1);
-      ctx.fillText(value, x(value), y(0) + 16);
+      if (details || value === 0) ctx.fillText(value, x(value), y(0) + 16);
     }
-    ctx.fillText("変位 x (m)", x(0), height - 6);
+    ctx.fillText(details ? "変位 x (m)" : "変位 x", x(0), height - 6);
     ctx.beginPath();
     ctx.moveTo(x(-1), y(stiffness / 2));
     ctx.quadraticCurveTo(x(0), y(-stiffness / 2), x(1), y(stiffness / 2));
@@ -114,8 +223,8 @@
     line(x(-1.05), y(total), x(1.05), y(total), "#414da1", 2);
     ctx.setLineDash([]);
     const cursor = x(position);
-    line(cursor, y(0), cursor, y(potential), "#a34213", 5);
-    line(cursor, y(potential), cursor, y(total), "#006b62", 5);
+    line(cursor, y(0), cursor, y(potential), "#bf5a21", 9);
+    line(cursor, y(potential), cursor, y(total), "#00756f", 9);
     ctx.fillStyle = "#414da1";
     ctx.fillText("E", width - 10, y(total) + 4);
     ctx.beginPath();
@@ -163,6 +272,7 @@
   damping.addEventListener("change", () => { pause(); draw(); });
   slider.addEventListener("input", () => { pause(); draw(); });
   window.addEventListener("resize", draw);
+  setupDetails(draw);
   draw();
 </script>
 </body>
