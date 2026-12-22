@@ -15,6 +15,35 @@
   };
 
   const diagrams = {
+    impulse: {
+      title: "接触時間と台車 B の力積、二台の運動量", height: 356,
+      min: 0, max: 20, step: 0.1, start: 10, end: 20,
+      value: t => `${t.toFixed(1)} ms`,
+      draw(t) {
+        const x = 62 + 16*t, y = 183 - 14*Math.min(t, 20-t);
+        const j = t <= 10 ? t*t/50 : 4 - (20-t)**2/50;
+        const bar = (name, top, p, color) => `
+          ${label(20, top+6, name, color, "start")}
+          ${line(140, top, 140+44*p, top, color, 15)}
+          ${label(400, top+6, p.toFixed(2), color, "end")}`;
+        return `
+          <polygon points="62,183 ${t > 10 ? "222,43" : ""} ${x},${y} ${x},183" fill="#b8e4dc"/>
+          ${line(62,43,222,43,axis,1,"4 4")}
+          ${line(62,113,382,113,rust,1.5,"5 5")}
+          ${line(62,183,222,43,teal,3)}${line(222,43,382,183,teal,3)}
+          ${line(62,183,394,183)}${line(62,28,62,183)}
+          ${label(12,22,"力 (N)",axis,"start")}
+          ${[0,200,400].map(f => label(51,189-.35*f,f,axis,"end")).join("")}
+          ${[0,10,20].map(n => label(62+16*n,205,n)).join("")}
+          ${label(307,205,"時間 (ms)")}
+          ${label(403,25,`力積 ${j.toFixed(2)} N·s`,teal,"end")}
+          ${line(x,y,x,183,blue,2)}${dot(x,y,blue)}
+          ${label(20,239,"運動量 (kg·m/s)",axis,"start")}
+          ${label(140,266,"0")}
+          ${line(140,271,140,347,axis)}
+          ${bar("A",282,3-j,blue)}${bar("B",310,j,teal)}${bar("合計",338,3,rust)}`;
+      },
+    },
     circle: {
       title: "等速円運動の速度と加速度", height: 265,
       min: 0, max: 360, step: 1, start: 45, end: 360,

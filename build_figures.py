@@ -432,6 +432,73 @@ def line_integral():
     f.save("gradient")
 
 
+def momentum():
+    f = Figure(250, "台車 B が受ける力と力積")
+    f.path("M70 190 L210 46 L350 190 Z", TEAL, 2, fill=PALE)
+    f.line(70, 46, 210, 46, AXIS, 1.5, "4 4")
+    f.line(70, 118, 350, 118, RUST, 2, "6 4")
+    f.text(313, 107, "平均の力", RUST)
+    f.text(210, 162, "4 N·s", TEAL)
+    f.arrow(70, 200, 70, 18, AXIS, 1.6)
+    f.arrow(57, 190, 398, 190, AXIS, 1.6)
+    f.text(85, 24, "力 (N)", AXIS, "start")
+    for force in (0, 200, 400):
+        f.text(55, 196 - 0.36 * force, force, AXIS, "end")
+    for time in (0, 10, 20):
+        x = 70 + 14 * time
+        f.line(x, 190, x, 197, AXIS)
+        f.text(x, 217, time, AXIS)
+    f.text(210, 242, "時間 (ms)", AXIS)
+    f.save("impulse")
+
+    f = Figure(290, "系を選び直すと同じ力が外力から内力に変わる")
+    for y, left, title in [(90, 215, "B だけが系"), (228, 47, "A と B が系")]:
+        f.text(20, y - 62, title, INK, "start")
+        f.path(f"M{left} {y-48} H373 v96 H{left} Z", TEAL, 2, "6 5", PALE)
+        for x, name, color in [(181, "A", BLUE), (239, "B", TEAL)]:
+            f.dot(x, y, color, 22, "white")
+            f.text(x, y + 6, name, color)
+        if left == 47:
+            f.arrow(158, y, 75, y, BLUE)
+            f.text(115, y - 12, "内力", BLUE)
+        f.arrow(262, y, 345, y, TEAL)
+        f.text(305, y - 12, "外力" if left == 215 else "内力", TEAL)
+    f.save("system-boundary")
+
+    f = Figure(164, "重心は二つの質点を結ぶ線分を質量の逆比に分ける")
+    f.line(48, 77, 372, 77, AXIS, 2)
+    for x, name, radius, color in [(48, "A  1 kg", 17, BLUE), (372, "B  2 kg", 24, TEAL)]:
+        f.dot(x, 77, color, radius)
+        f.text(x, 33, name, color)
+    f.text(264, 33, "重心", RUST)
+    f.path("M264 77 l-10 -18 h20 Z", RUST, fill=RUST)
+    for x in (48, 264, 372):
+        f.line(x, 105, x, 124, AXIS)
+    f.line(48, 115, 372, 115, AXIS)
+    f.text(156, 146, "2 m", BLUE)
+    f.text(318, 146, "1 m", TEAL)
+    f.save("center-of-mass")
+
+    f = Figure(273, "正面衝突後の運動エネルギーと反発係数")
+    f.path("M65 162 H365 V225 H65 Z", PALE, fill=PALE)
+    for k in (0, 1.5, 3, 4.5):
+        y = 225 - 42*k
+        f.line(65, y, 365, y, GUIDE, 1, "4 4")
+        f.text(51, y+6, k, AXIS, "end")
+    f.arrow(65, 225, 390, 225, AXIS, 1.6)
+    f.arrow(65, 225, 65, 16, AXIS, 1.6)
+    f.text(80, 24, "運動エネルギー (J)", AXIS, "start")
+    f.text(394, 251, "e", AXIS)
+    f.text(213, 201, "重心の運動", TEAL)
+    f.path("M65 162 Q215 162 365 36", BLUE, 3)
+    for e in (0, 0.5, 1):
+        x = 65 + 300*e
+        f.dot(x, 162 - 126*e**2, BLUE)
+        f.text(x, 252, e, AXIS)
+    f.text(205, 106, "2.25 J", BLUE)
+    f.save("collision-energy")
+
+
 if __name__ == "__main__":
     OUTPUT.mkdir(parents=True, exist_ok=True)
     newton()
@@ -439,6 +506,7 @@ if __name__ == "__main__":
     gravity()
     oscillations()
     energy()
+    momentum()
     vectors()
     calculus()
     line_integral()

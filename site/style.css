@@ -66,7 +66,7 @@ main.content h2:is(.principle, .assumptions, .math-step) {
   line-height: 1.45;
 }
 
-.fall-lab, .motion-lab, .resonance-chart, .energy-lab {
+.fall-lab, .motion-lab, .resonance-chart, .energy-lab, .collision-lab {
   display: block;
   width: 100%;
   height: 680px;
@@ -81,6 +81,11 @@ main.content h2:is(.principle, .assumptions, .math-step) {
 .projectile-lab { height: 840px; }
 .resonance-chart { height: 590px; }
 .energy-lab { height: 480px; }
+#sec-plane-collision { container-type: inline-size; }
+.collision-lab { height: min(635px, 342px + 35cqw); }
+@container (width < 560px) {
+  .collision-lab { height: min(815px, 385px + 140cqw); }
+}
 
 .math.display {
   display: block;

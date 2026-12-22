@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>台車 B が受ける力と力積</title>
+<path d="M70 190 L210 46 L350 190 Z" stroke="#006f67" stroke-width="2" fill="#d9efeb"/>
+<path d="M70 46 L210 46" stroke="#516d7b" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+<path d="M70 118 L350 118" stroke="#ae4619" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+<text x="313" y="107" fill="#ae4619" text-anchor="middle">平均の力</text>
+<text x="210" y="162" fill="#006f67" text-anchor="middle">4 N·s</text>
+<path d="M70 200 L70.0 26.4" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M70 18 L73.70 26.40 L66.30 26.40 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<path d="M57 190 L389.6 190.0" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M398 190 L389.60 193.70 L389.60 186.30 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<text x="85" y="24" fill="#516d7b" text-anchor="start">力 (N)</text>
+<text x="55" y="196.0" fill="#516d7b" text-anchor="end">0</text>
+<text x="55" y="124.0" fill="#516d7b" text-anchor="end">200</text>
+<text x="55" y="52.0" fill="#516d7b" text-anchor="end">400</text>
+<path d="M70 190 L70 197" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<text x="70" y="217" fill="#516d7b" text-anchor="middle">0</text>
+<path d="M210 190 L210 197" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<text x="210" y="217" fill="#516d7b" text-anchor="middle">10</text>
+<path d="M350 190 L350 197" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<text x="350" y="217" fill="#516d7b" text-anchor="middle">20</text>
+<text x="210" y="242" fill="#516d7b" text-anchor="middle">時間 (ms)</text>
+</svg>

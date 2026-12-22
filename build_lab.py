@@ -3,6 +3,7 @@ from itertools import product
 from math import cos, hypot, pi, radians, sin, sqrt
 from pathlib import Path
 
+from models.collision import disk_collision
 from models.fall import GRAVITY, drag_distances, drag_speeds, free_fall, landing_time, terminal_speeds
 from models.oscillation import (
     DRIVE_AMPLITUDE, MASS, STIFFNESS, forced_response, free_response, steady_coefficients,
@@ -185,6 +186,10 @@ def build(root: Path = ROOT) -> None:
         (output / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")
 
     charts = {
+        "collision": {
+            f"{angle},{step}": disk_collision(angle, step / 10)
+            for angle in range(-60, 61, 5) for step in range(11)
+        },
         "resonance": resonance_curves(drive_damping),
         "energy": {
             "stiffness": STIFFNESS,

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 164" width="420" height="164" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>重心は二つの質点を結ぶ線分を質量の逆比に分ける</title>
+<path d="M48 77 L372 77" stroke="#516d7b" stroke-width="2" fill="none"/>
+<circle cx="48" cy="77" r="17" stroke="#175e91" stroke-width="2" fill="#175e91"/>
+<text x="48" y="33" fill="#175e91" text-anchor="middle">A  1 kg</text>
+<circle cx="372" cy="77" r="24" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<text x="372" y="33" fill="#006f67" text-anchor="middle">B  2 kg</text>
+<text x="264" y="33" fill="#ae4619" text-anchor="middle">重心</text>
+<path d="M264 77 l-10 -18 h20 Z" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+<path d="M48 105 L48 124" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<path d="M264 105 L264 124" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<path d="M372 105 L372 124" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<path d="M48 115 L372 115" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<text x="156" y="146" fill="#175e91" text-anchor="middle">2 m</text>
+<text x="318" y="146" fill="#006f67" text-anchor="middle">1 m</text>
+</svg>

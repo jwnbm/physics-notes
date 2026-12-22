@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" width="420" height="290" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>系を選び直すと同じ力が外力から内力に変わる</title>
+<text x="20" y="28" fill="#193442" text-anchor="start">B だけが系</text>
+<path d="M215 42 H373 v96 H215 Z" stroke="#006f67" stroke-width="2" stroke-dasharray="6 5" fill="#d9efeb"/>
+<circle cx="181" cy="90" r="22" stroke="#175e91" stroke-width="2" fill="white"/>
+<text x="181" y="96" fill="#175e91" text-anchor="middle">A</text>
+<circle cx="239" cy="90" r="22" stroke="#006f67" stroke-width="2" fill="white"/>
+<text x="239" y="96" fill="#006f67" text-anchor="middle">B</text>
+<path d="M262 90 L334.5 90.0" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M345 90 L334.50 94.62 L334.50 85.38 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<text x="305" y="78" fill="#006f67" text-anchor="middle">外力</text>
+<text x="20" y="166" fill="#193442" text-anchor="start">A と B が系</text>
+<path d="M47 180 H373 v96 H47 Z" stroke="#006f67" stroke-width="2" stroke-dasharray="6 5" fill="#d9efeb"/>
+<circle cx="181" cy="228" r="22" stroke="#175e91" stroke-width="2" fill="white"/>
+<text x="181" y="234" fill="#175e91" text-anchor="middle">A</text>
+<circle cx="239" cy="228" r="22" stroke="#006f67" stroke-width="2" fill="white"/>
+<text x="239" y="234" fill="#006f67" text-anchor="middle">B</text>
+<path d="M158 228 L85.5 228.0" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M75 228 L85.50 223.38 L85.50 232.62 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+<text x="115" y="216" fill="#175e91" text-anchor="middle">内力</text>
+<path d="M262 228 L334.5 228.0" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M345 228 L334.50 232.62 L334.50 223.38 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<text x="305" y="216" fill="#006f67" text-anchor="middle">内力</text>
+</svg>

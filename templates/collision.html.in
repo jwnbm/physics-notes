@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平面上の衝突と運動量のベクトル和</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f9fa;color:#193442;font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;padding:12px}
+.controls,.plots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label,footer,header{display:flex;align-items:center;gap:8px}
+input{min-width:0;flex:1;accent-color:#006f67;margin:0;height:32px}
+output{min-width:3em;text-align:right;font-weight:bold}
+header{justify-content:space-between;margin-bottom:8px}
+button{background:white;border:1px solid #abc2cc;border-radius:6px;color:inherit;font:inherit;padding:6px 10px;cursor:pointer}
+#play{background:#006f67;color:white;min-width:6em}
+section{background:white;border-radius:8px;overflow:hidden}
+h2{font-size:1em;margin:8px 10px 0}
+svg{display:block;width:100%;max-height:280px;font:17px system-ui,sans-serif}
+footer{margin:10px 0}
+.a{color:#175e91}.b{color:#006f67}.total{color:#ae4619}
+table{border-collapse:collapse;width:100%;background:white;text-align:right}
+th,td{padding:5px 10px;border-bottom:1px solid #dce7ed}
+th:first-child{text-align:left}
+p{margin:6px 0}
+@media(max-width:559px){
+  main{padding:7px}body{font-size:12px}
+  .controls,.plots{grid-template-columns:1fr;gap:4px}
+  .controls label{display:grid;grid-template-columns:7em 1fr 3em}
+  input{width:100%}button,td,th{padding:5px}
+  svg{max-height:215px}footer{gap:5px}
+}
+</style>
+<main>
+<header><b><span class="a">● A　1 kg</span>　<span class="b">● B　2 kg</span></b>
+<button id="reset">初期条件に戻す</button></header>
+<div class="controls">
+<label>接触角 θ<input id="angle" type="range" min="-60" max="60" step="5" value="45"><output id="degrees"></output></label>
+<label>反発係数 e<input id="elasticity" type="range" min="0" max="10" value="10"><output id="ratio"></output></label>
+</div>
+<div class="plots">
+<section><h2>円板の運動　<span id="phase"></span></h2>
+<svg id="scene" viewBox="0 0 400 280" role="img" aria-label="上から見た円板の軌跡と運動量の矢印"></svg></section>
+<section><h2>運動量の和　<span class="total">破線は衝突前の合計</span></h2>
+<svg id="sum" viewBox="0 0 400 280" role="img" aria-label="A の矢印の先につないだ B の矢印は衝突前の合計と同じ点で終わる"></svg></section>
+</div>
+<footer><button id="play">再生</button><button id="before">直前</button><button id="after">直後</button>
+<input id="time" aria-label="衝突からの時間（秒）" type="range" min="-800" max="800" step="1" value="800">
+<output id="clock"></output></footer>
+<p>運動量（kg·m/s）　右向きが +x、上向きが +y</p>
+<table>
+<thead><tr><th>成分</th><th>衝突前の和</th><th class="a">現在の A</th><th class="b">現在の B</th><th class="total">現在の和</th></tr></thead>
+<tbody id="components"></tbody>
+</table>
+<p id="energy"></p>
+</main>
+<script>
+const cases = {{DATA}};
+const get = id => document.getElementById(id);
+const angle = get("angle"), elasticity = get("elasticity"), time = get("time"), play = get("play");
+const blue = "#175e91", teal = "#006f67", rust = "#ae4619", grey = "#587483";
+const format = n => (Math.abs(n) < 0.0001 ? 0 : n).toFixed(2).replace("-", "−");
+const line = ([x,y],[u,v],color,width=1.5,dash="none") =>
+  `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
+const text = ([x,y],s,color=grey) => `<text x="${x}" y="${y}" text-anchor="middle" fill="${color}">${s}</text>`;
+const shift = ([x,y],[px,py],scale) => [x+scale*px,y-scale*py];
+function arrow(start,p,scale,color) {
+  const length = Math.hypot(...p)*scale;
+  if (length < 0.01) return "";
+  const head = Math.min(length,12);
+  return `<g transform="translate(${start}) rotate(${-Math.atan2(p[1],p[0])*180/Math.PI})">
+    ${line([0,0],[length-head,0],color,4)}
+    <path d="M${length} 0 l-${head} -6 v12 Z" fill="${color}"/></g>`;
+}
+function disk([x,y],color) {
+  return `<circle cx="${x}" cy="${y}" r="16" fill="${color}"/>`;
+}
+function draw() {
+  const {normal,a,b} = cases[[angle.value,elasticity.value]];
+  const t = time.valueAsNumber/1000;
+  const pa = t < 0 ? [3,0] : a, pb = t < 0 ? [0,0] : b;
+  get("degrees").value = angle.value+"°";
+  get("ratio").value = (elasticity.value/10).toFixed(1);
+  elasticity.setAttribute("aria-valuetext",get("ratio").value);
+  get("clock").value = t.toFixed(3)+" s";
+  time.setAttribute("aria-valuetext",get("clock").value);
+  get("phase").textContent = t < 0 ? "衝突前" : "衝突後";
+  const contact = [184,140], target = shift(contact,normal,32);
+  const A = shift(contact,pa,40*t), B = shift(target,pb,20*t);
+  const center = [(A[0]+2*B[0])/3,(A[1]+2*B[1])/3];
+  get("scene").innerHTML =
+    line([18,center[1]],[382,center[1]],"#d7b49e",1.5,"4 5")+
+    line(shift(contact,normal,-80),shift(contact,normal,112),grey,1.4,"5 6")+
+    line([88,140],contact,blue,2,"3 4")+
+    line(contact,shift(contact,a,32),blue,2,"3 4")+
+    line(target,shift(target,b,16),teal,2,"3 4")+
+    disk(A,blue)+disk(B,teal)+
+    arrow(A,pa,19,blue)+arrow(B,pb,19,teal)+
+    `<path transform="translate(${center})" d="M0 -7 L7 0 0 7 -7 0Z" stroke="white" fill="${rust}"/>`+
+    text([A[0],A[1]+6],"A","white")+text([B[0],B[1]+6],"B","white")+
+    text([65,269],"◆ 重心",rust)+text([260,269],"矢印は運動量");
+  const origin = [105,140], tip = shift(origin,pa,53), end = shift(tip,pb,53);
+  let grid = "";
+  for(let x=52;x<=370;x+=53) grid+=line([x,21],[x,259],"#dce7ed",1);
+  for(let y=34;y<=246;y+=53) grid+=line([38,y],[377,y],"#dce7ed",1);
+  const reverse = pa[0] < 0 && pa[1] === 0;
+  get("sum").innerHTML = grid+
+    line([27,140],[378,140],grey)+line([105,14],[105,263],grey)+
+    text([388,146],"x")+text([89,19],"y")+
+    text([88,162],"0")+text([264,164],"3",rust)+
+    line([105,140],[264,140],rust,8,"6 6")+
+    line(tip,[tip[0],140],grey,1.5,"4 4")+
+    (reverse ? line(origin,tip,blue,9) : "")+
+    arrow(origin,pa,53,blue)+arrow(tip,pb,53,teal)+
+    (Math.abs(pa[1]) > 0.75 ?
+      text([(105+tip[0])/2-19,(140+tip[1])/2+5],"A",blue)+
+      text([(264+tip[0])/2+19,(140+tip[1])/2+5],"B",teal) : "")+
+    `<circle cx="${end[0]}" cy="${end[1]}" r="7" stroke="${rust}" stroke-width="2.5" fill="none"/>`+
+    text([322,127],"(3, 0)",rust);
+  get("components").innerHTML = ["x","y"].map((axis,i) =>
+    `<tr><th>${axis}</th><td>${i ? "0.00":"3.00"}</td><td class="a">${format(pa[i])}</td><td class="b">${format(pb[i])}</td><td class="total">${format(pa[i]+pb[i])}</td></tr>`).join("");
+  const k = Math.hypot(...pa)**2/2 + Math.hypot(...pb)**2/4;
+  get("energy").textContent = `運動エネルギー　衝突前 4.50 J　現在 ${format(k)} J`;
+}
+
+let frame = null;
+function stop() {
+  cancelAnimationFrame(frame);
+  frame = null;
+  play.textContent = "再生";
+}
+function seek(ms) {
+  time.value = ms;
+  stop();
+  draw();
+}
+play.onclick = () => {
+  if (frame !== null) return stop();
+  if (time.valueAsNumber === 800) time.value = -800;
+  const start = performance.now(), initial = time.valueAsNumber;
+  play.textContent = "一時停止";
+  function tick(now) {
+    const elapsed = Math.max(0,now-start)/4;
+    const hold = initial < 0 ? Math.min(250,Math.max(0,elapsed+initial)) : 0;
+    time.value = initial + elapsed - hold;
+    draw();
+    if (time.valueAsNumber < 800) frame = requestAnimationFrame(tick);
+    else stop();
+  }
+  frame = requestAnimationFrame(tick);
+};
+get("before").onclick = () => seek(-1);
+get("after").onclick = () => seek(0);
+get("reset").onclick = () => {
+  angle.value = 45;
+  elasticity.value = 10;
+  seek(-800);
+};
+for (const input of [time,angle,elasticity]) input.oninput = () => seek(time.value);
+seek(800);
+</script>
+</html>
