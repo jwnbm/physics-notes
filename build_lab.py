@@ -7,7 +7,7 @@ from models.collision import disk_collision
 from models.rotation import central_force_lab, rolling_lab
 from models.fall import GRAVITY, drag_distances, drag_speeds, free_fall, landing_time, terminal_speeds
 from models.oscillation import (
-    DRIVE_AMPLITUDE, MASS, STIFFNESS, forced_response, free_response, steady_coefficients,
+    DRIVE_AMPLITUDE, MASS, STIFFNESS, coupled_modes, forced_response, free_response, steady_coefficients,
 )
 
 
@@ -204,6 +204,7 @@ def build(root: Path = ROOT) -> None:
         (output / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")
 
     charts = {
+        "coupled": coupled_modes(),
         "rolling": rolling_lab(),
         "central-force": central_force_lab(),
         "two-body": two_body_spring(),

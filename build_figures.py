@@ -535,6 +535,29 @@ def rotation():
     f.save("disk-impact")
 
 
+def equilibrium():
+    f = Figure(252, "位置エネルギーの谷と山での力の向き")
+    f.arrow(19, 199, 399, 199, AXIS, 1.5)
+    f.text(404, 221, "x", AXIS)
+    f.text(23, 25, "U", AXIS)
+    f.line(210, 50, 210, 199, GUIDE, 1.5, "4 4")
+    points = []
+    for i in range(-150, 151):
+        u = i / 100
+        points.append(f"{210+116*u:.2f},{199-104*(u*u-1)**2:.2f}")
+    f.path("M" + " L".join(points), BLUE, 3)
+    for x, name in [(94, "−a"), (210, "0"), (326, "a")]:
+        f.dot(x, 95 if x == 210 else 199, BLUE)
+        f.text(x, 224, name)
+    for x, dx in [(47, 33), (145, -33), (193, -29), (227, 29), (275, 33), (373, -33)]:
+        f.arrow(x, 73 if abs(x-210) < 30 else 133, x+dx,
+                73 if abs(x-210) < 30 else 133, RUST)
+    f.text(210, 38, "不安定", RUST)
+    for x in (94, 326):
+        f.text(x, 111, "安定", TEAL)
+    f.save("equilibrium")
+
+
 if __name__ == "__main__":
     OUTPUT.mkdir(parents=True, exist_ok=True)
     newton()
@@ -544,6 +567,7 @@ if __name__ == "__main__":
     energy()
     momentum()
     rotation()
+    equilibrium()
     vectors()
     calculus()
     line_integral()

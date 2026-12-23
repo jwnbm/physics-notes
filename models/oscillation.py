@@ -1,9 +1,30 @@
-from math import cos, exp, sin, sqrt
+from math import cos, exp, pi, sin, sqrt
 
 
 MASS = 1.0
 STIFFNESS = 4.0
 DRIVE_AMPLITUDE = 1.0
+
+
+def coupled_modes():
+    stiffness = 16
+    steps = 480
+    duration = 2 * pi
+
+    def mode(k):
+        omega = sqrt(k / MASS)
+        return {
+            "omega": omega,
+            "wave": [cos(omega * duration * i / steps) for i in range(steps + 1)],
+        }
+
+    return {
+        "duration": duration,
+        "amplitude": 0.1,
+        "stiffness": stiffness,
+        "symmetric": mode(stiffness),
+        "antisymmetric": {str(c): mode(stiffness + 2*c) for c in (0, 4.5, 10)},
+    }
 
 
 def free_response(

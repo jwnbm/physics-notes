@@ -78,7 +78,7 @@ main.content h2:is(.principle, .assumptions, .math-step) {
 
 .drag-lab { height: 800px; }
 .motion-lab { height: 770px; }
-.two-body-lab, .rolling-lab, .central-force-lab {
+.two-body-lab, .rolling-lab, .central-force-lab, .coupled-lab {
   display: block;
   width: 100%;
   height: 875px;
@@ -88,6 +88,11 @@ main.content h2:is(.principle, .assumptions, .math-step) {
 }
 .rotation-experiment { container-type: inline-size; }
 .rolling-lab { height: 1090px; }
+.coupled-experiment { container-type: inline-size; }
+.coupled-lab { height: 835px; }
+@container (width <= 600px) {
+  .coupled-lab { height: min(815px, 320px + 108cqw); }
+}
 .central-force-lab { height: 975px; }
 @container (width <= 600px) {
   .rolling-lab { height: min(1060px, 565px + 98cqw); }
