@@ -106,6 +106,22 @@ $$
 \int_C\nabla U\cdot d\mathbf r=U(B)-U(A).
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　経路の端点だけが残る理由
+
+$\mathbf r(a)=A$、$\mathbf r(b)=B$ とする。$x,y,z$ がすべて $u$ の関数であることを使う。
+
+$$
+\begin{aligned}
+\nabla U\cdot\mathbf r'&=U_x x'+U_y y'+U_z z'\\
+&=\frac{d}{du}U(\mathbf r(u)),\\
+\int_a^b\frac{d}{du}U(\mathbf r(u))\,du&=[U(\mathbf r(u))]_a^b.
+\end{aligned}
+$$
+
+積分後に上端の値から下端の値を引く。力が $-\nabla U$ なら全体に負号が掛かる。
+:::
+
 したがって $\mathbf F=-\nabla U$ と表せる場の線積分は $U(A)-U(B)$ であり、途中の経路に依存しない。力学では、これが[保存力と位置エネルギー](../mechanics/energy.qmd)の関係にあたる。
 
 ::: {.reading-links}

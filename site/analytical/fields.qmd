@@ -46,7 +46,36 @@ $$
 +\partial_x\underbrace{(-Fu_tu_x)}_{j}=0.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　エネルギー流の負号を確かめる
+
+$\rho,F$ を定数として波動方程式に $u_t$ を掛けた後、右辺で積の微分を逆に使う。
+
+$$
+\begin{aligned}
+\rho u_t u_{tt}&=\partial_t(\rho u_t^2/2),\\
+Fu_tu_{xx}&=\partial_x(Fu_tu_x)-Fu_{tx}u_x\\
+&=\partial_x(Fu_tu_x)-\partial_t(Fu_x^2/2).
+\end{aligned}
+$$
+
+時間微分を左辺にまとめ、空間微分も左辺に移すと $\partial_t\mathcal E+\partial_x(-Fu_tu_x)=0$ となる。
+:::
+
 区間 $[a,b]$ で積分すれば、内部エネルギーの増加率は $j(a)-j(b)$ に等しい。時間並進対称性に対応する保存則が、各点での流入と流出を含む形で現れた。
+
+## 実験　定在波でもエネルギーは流れるか {#lab-fields}
+
+$\xi=x/d$、$\phi=n\pi ct/d$ と書き、$u=(A/n)\sin(n\pi\xi)\cos\phi$ を使う。$A$ は十分小さい一定の長さである。$u_t$ と $u_x$ を求めて $j=-Fu_tu_x$ に入れると
+$$
+\frac{j}{Fc(A\pi/d)^2}=\frac14\sin(2n\pi\xi)\sin(2\phi).
+$$
+弦の図は $u/A$、グラフは上式の流れを示す。橙の矢印の向きは正なら右、負なら左である。
+
+<div class="analytical-demo" data-analytical="fields" role="group" aria-label="定在波でもエネルギーは流れるか"></div>
+<script src="../analytical-labs.js" defer></script>
+
+スライダーを一周期の $1/8$（12.5%）と $3/8$（37.5%）に合わせると、同じ断面で流れの向きが反転する。青い点で示した節では常に流れがゼロで、他の場所でも一周期の平均はゼロになる。
 
 ## 理解を確かめる
 

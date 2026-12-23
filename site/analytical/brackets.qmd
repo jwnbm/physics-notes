@@ -38,7 +38,32 @@ $$
 \end{aligned}
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　単位ベクトルの括弧を計算する
+
+$\hat r_i=r_i/r$ は運動量に依存しない。$\partial_{r_j}r=r_j/r$ と $\partial_{p_j}H=p_j/m$ を使う。
+
+$$
+\begin{aligned}
+\partial_{r_j}\hat r_i&=\frac{\delta_{ij}}{r}-\frac{r_i r_j}{r^3},\\
+\{\hat r_i,H\}&=\sum_j\left(\frac{\delta_{ij}}r-\frac{r_i r_j}{r^3}\right)\frac{p_j}{m}\\
+&=\frac{p_i-\hat r_i p_r}{mr}.
+\end{aligned}
+$$
+
+最後に $m\alpha$ を掛ける。一方の外積では $\hat{\mathbf r}\times(\mathbf r\times\mathbf p)=\mathbf r p_r-r\mathbf p$ を使えば同じ式になる。
+:::
+
 差はゼロになる。したがって $\mathbf A$ の各成分が生成する変換も $H$ を保つ。通常の空間回転だけからは見えない対称性である。
+
+## 実験　動く矢印の差と保存量の関係 {#lab-brackets}
+
+[第8章の実験](central.qmd#lab-central)と同じ $m=\alpha=a=1$ を使う。軌道図では原点から $\mathbf A$ を描き、ベクトル図では青の $\hat{\mathbf r}$ の先端から緑の $\mathbf p\times\mathbf L$ の先端へ同じ橙の矢印を描く。
+
+<div class="analytical-demo" data-analytical="brackets" role="group" aria-label="動く矢印の差と保存量の関係"></div>
+<script src="../analytical-labs.js" defer></script>
+
+再生すると二つの先端が別々の円をたどる。差は常に $\mathbf A=(e,0)$ である。次に離心率を変えよう。エネルギーを固定した異なる軌道の間では $A^2+L^2=1$ を保ったまま二つの大きさが変わる。この操作は保存量の関係を比較するもので、単一の軌道上で離心率が変化するわけではない。
 
 ## 束縛軌道で現れる SO(4)
 
@@ -59,12 +84,51 @@ $$
 =-2mH\epsilon_{ijk}L_k.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　添字を入れ替えて残る項を追う
+
+$B=p^2-m\alpha/r$、$s=\mathbf r\cdot\mathbf p$、$C_{ij}=\sum_k(\partial_{r_k}A_i)(\partial_{p_k}A_j)$ と置く。求める括弧は $C_{ij}-C_{ji}$。$\partial_{r_k}A_i$ の三つの項ごとに、$i,j$ に対して対称な項を省いて積を集める。
+
+$$
+\begin{aligned}
+B\delta_{ik}&\ \longrightarrow\ B(2p_i r_j-r_i p_j),\\
+m\alpha r_i r_k/r^3&\ \longrightarrow\ -(m\alpha/r)r_i p_j,\\
+-p_i p_k&\ \longrightarrow\ -2p^2p_i r_j.
+\end{aligned}
+$$
+
+例えば第2行では $\sum_k r_k^2=r^2$ を使い、$r_i r_j$ を含む項を省いた。差を取ると $r_i p_j-r_j p_i$ の係数は
+
+$$
+\begin{aligned}
+-3B-m\alpha/r+2p^2&=-p^2+2m\alpha/r\\
+&=-2mH.
+\end{aligned}
+$$
+:::
+
 $H<0$ で $\mathbf D=\mathbf A/\sqrt{-2mH}$ とおく。$H$ は両ベクトルと括弧を取るとゼロになるので $\{D_i,D_j\}=\epsilon_{ijk}L_k$。さらに $\mathbf J_\pm=(\mathbf L\pm\mathbf D)/2$ とすると
 
 $$
 \{J_{\pm i},J_{\pm j}\}=\epsilon_{ijk}J_{\pm k},
 \qquad \{J_{+i},J_{-j}\}=0.
 $$
+
+::: {.callout-note collapse="true"}
+## 途中式　二組の回転の括弧を展開する
+
+$H<0$ では $\{D_i,D_j\}=\epsilon_{ijk}L_k$。また $\{D_i,L_j\}=-\{L_j,D_i\}=\epsilon_{ijk}D_k$ なので、混合項の符号に注意して展開する。
+
+$$
+\begin{aligned}
+4\{J_{+i},J_{+j}\}&=\epsilon_{ijk}(L_k+D_k+D_k+L_k)\\
+&=4\epsilon_{ijk}J_{+k},\\
+4\{J_{+i},J_{-j}\}&=\epsilon_{ijk}(L_k-D_k+D_k-L_k)=0.
+\end{aligned}
+$$
+
+両方とも負の組では、最初の式の二つの $D_k$ がともに負になる。
+:::
 
 互いに可換な二組の回転の代数は四次元回転群 $\mathrm{SO}(4)$ のリー代数 $\mathfrak{so}(4)$ に対応する。ここで示したのは位相空間での局所的な対称性である。実空間の軌道は依然として平面内にある。
 

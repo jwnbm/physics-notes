@@ -4,6 +4,7 @@ project:
   resources:
     - labs/*.html
     - diagrams.js
+    - analytical-labs.js
 
 lang: ja
 

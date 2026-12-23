@@ -96,6 +96,22 @@ $$
 \end{aligned}
 $$ {#eq-constant}
 
+::: {.callout-note collapse="true"}
+## 途中式　初期値を下端に残して二度積分する
+
+一定の加速度を $\mathbf a_0$ とし、積分の変数には $s$ を使う。まず速度の変化を求め、次に得られた速度を積分する。
+
+$$
+\begin{aligned}
+\mathbf v(t)-\mathbf v_0&=\int_0^t\mathbf a_0\,ds=\mathbf a_0t,\\
+\mathbf r(t)-\mathbf r_0&=\int_0^t(\mathbf v_0+\mathbf a_0s)\,ds\\
+&=\left[\mathbf v_0s+\tfrac12\mathbf a_0s^2\right]_0^t.
+\end{aligned}
+$$
+
+$t=0$ では両方の積分がゼロになる。左辺に残した初期値を移項すれば元の式に戻る。
+:::
+
 初期位置と初速度はそれぞれ積分定数として現れる。$\mathbf F_0=\mathbf 0$ と置けば、速度は一定となり、慣性の法則に従う運動が得られる。
 
 ![上向きを正とし、同じ高さから重力だけを受けて運動する場合。初速度が違うとグラフの出発点での傾きが変わり、地面に着く時刻も変わる。](../figures/initial-velocity.svg){.lecture-figure fig-alt="高さと時刻のグラフで、同じ点から出た3本の放物線が、初速度が負、ゼロ、正の順に時間軸と交わる。"}

@@ -25,6 +25,31 @@ $$
 
 で両方をたどれる。ただし角度が $2\pi$ 違う点は同じ位置を表す。
 
+::: {.callout-note collapse="true"}
+## 途中式　接線方向と中心方向に分ける
+
+外向きの単位ベクトルを $\mathbf e_r=(\sin\theta,-\cos\theta)$ と置く。成分を微分すると $\dot{\mathbf e}_r=\dot\theta\mathbf e_\theta$、$\dot{\mathbf e}_\theta=-\dot\theta\mathbf e_r$ になる。棒の長さは一定だから、
+
+$$
+\begin{aligned}
+\dot{\mathbf r}&=\ell\dot\theta\mathbf e_\theta,\\
+\ddot{\mathbf r}&=\ell\ddot\theta\mathbf e_\theta+\ell\dot\theta\dot{\mathbf e}_\theta\\
+&=\ell\ddot\theta\mathbf e_\theta-\ell\dot\theta^2\mathbf e_r.
+\end{aligned}
+$$
+
+最後の負号は、加速度の動径成分が外向きと逆であることを表す。
+:::
+
+## 実験　角度一つで二つの座標を動かす {#lab-intro}
+
+棒の長さを固定し、角度のスライダーを動かそう。緑が $x$、橙が $y$ で、角度は鉛直下向きから測る。ここでは位置を順に指定するので、再生の速さは実際の振り子の速さとは無関係である。
+
+<div class="analytical-demo" data-analytical="intro" role="group" aria-label="角度一つで二つの座標を動かす"></div>
+<script src="../analytical-labs.js" defer></script>
+
+角度を $30^\circ$ と $150^\circ$ に合わせると、$x$ は同じでも $y$ の符号が反転する。次に棒の長さを変え、$x^2+y^2$ がどの角度でも $\ell^2$ になることを確かめよう。
+
 ## 棒の力を消す {.math-step}
 
 位置を時間で微分すると、速度は円の接線方向 $\mathbf e_\theta=(\cos\theta,\sin\theta)$ を向く。もう一度微分すると、加速度には接線成分 $\ell\ddot\theta$ と中心向き成分 $\ell\dot\theta^2$ がある。

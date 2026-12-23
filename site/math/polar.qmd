@@ -24,6 +24,22 @@ $$
 \end{aligned}
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　加速度の横方向に二つの項が残る理由
+
+$\dot{\mathbf e}_r=\dot\theta\mathbf e_\theta$、$\dot{\mathbf e}_\theta=-\dot\theta\mathbf e_r$ を使い、速度の二項を別々に微分する。
+
+$$
+\begin{aligned}
+\frac{d}{dt}(\dot r\mathbf e_r)&=\ddot r\mathbf e_r+\dot r\dot\theta\mathbf e_\theta,\\
+\frac{d}{dt}(r\dot\theta\mathbf e_\theta)&=(\dot r\dot\theta+r\ddot\theta)\mathbf e_\theta\\
+&\quad-r\dot\theta^2\mathbf e_r.
+\end{aligned}
+$$
+
+一行目の基底の微分と二行目の半径の微分を足すと $2\dot r\dot\theta\mathbf e_\theta$ になる。
+:::
+
 $r$ と $\dot\theta$ が一定なら加速度は中心向きに $r\dot\theta^2$ である。中心力のもとでは角方向の成分がゼロなので $d(r^2\dot\theta)/dt=0$ となり、[面積速度の保存](../mechanics/central-force.qmd#eq-area-rate)を得る。
 
 ## ベクトルを回す場合と軸を回す場合

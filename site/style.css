@@ -261,3 +261,86 @@ main.content figure:has(.lecture-figure) figcaption {
 .reading-links p {
   margin-bottom: .45rem;
 }
+.analytical-demo {
+  container-type: inline-size;
+  background: #f3f8f9;
+  border: 1px solid #b7cfd4;
+  border-radius: .6rem;
+  padding: .85rem;
+  margin-block: 1rem;
+  color: #18394a;
+  font-size: .93rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytical-demo :is(label, .playback, .lab-values) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.analytical-demo input {
+  min-width: 4rem;
+  flex: 1;
+  accent-color: #00786d;
+  cursor: pointer;
+}
+
+.analytical-demo output {
+  color: #00564e;
+  min-width: 3.2em;
+  font-weight: 700;
+  text-align: right;
+}
+
+.lab-plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  margin-top: .7rem;
+}
+
+.lab-plots > div {
+  padding: .6rem .15rem 0;
+  text-align: center;
+  border-radius: .45rem;
+  background: white;
+}
+
+.lab-plots canvas {
+  display: block;
+  width: 100%;
+  max-width: 410px;
+  margin-inline: auto;
+}
+
+.analytical-demo .lab-values {
+  gap: .2rem 1rem;
+  padding-block: .65rem;
+  border-bottom: 1px solid #c8d8df;
+  margin-bottom: .65rem;
+}
+
+.analytical-demo .playback label { flex: 1 1 14rem; }
+.analytical-demo .playback span { min-width: 4em; text-align: right; }
+.analytical-demo button {
+  border: 0;
+  border-radius: .35rem;
+  padding: .45rem .75rem;
+  background: #006b61;
+  color: white;
+  min-width: 6em;
+}
+
+.analytical-demo button + button {
+  background: #dceaf4;
+  color: #194d79;
+}
+
+@container (width < 540px) {
+  .lab-plots { grid-template-columns: minmax(0, 1fr); }
+  .parameter span { width: 100%; }
+}

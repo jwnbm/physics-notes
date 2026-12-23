@@ -234,7 +234,7 @@ $$
 \frac12mv_A^2+U_A=\frac12mv_B^2+U_B.
 $$
 
-これを点 B での速さの二乗について解くと、次式を得る。
+位置エネルギーを左辺、運動エネルギーを右辺に集めると $U_A-U_B=\tfrac12m(v_B^2-v_A^2)$ となる。両辺に $2/m$ を掛け、$v_A^2$ を移項する。
 
 $$
 v_B^2=v_A^2+\frac{2}{m}(U_A-U_B).
@@ -263,6 +263,21 @@ $$
 $$
 T=\frac{1}{\sin\theta}\sqrt{\frac{2h}{g}}.
 $$
+
+::: {.callout-note collapse="true"}
+## 途中式　斜面の長さと加速度を別々に求める
+
+高さ $h$ を下る直線斜面の長さを $s$ とすると $s\sin\theta=h$。斜面に沿う加速度は $g\sin\theta$ なので、静止から出発すれば
+
+$$
+\begin{aligned}
+\frac{h}{\sin\theta}&=\frac12g\sin\theta\,T^2,\\
+T^2&=\frac{2h}{g\sin^2\theta}.
+\end{aligned}
+$$
+
+時間は正である。傾斜を緩くすると、道のりが長くなり、加速度も小さくなる。
+:::
 
 同じ高さからの[自由落下](free-fall.qmd)と比べると、傾き $30^\circ$ の斜面では到達までに2倍の時間を要する。
 

@@ -120,6 +120,22 @@ x_B &= X+\frac{m_A}{M}(\ell_0+q).
 \end{aligned}
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　重心位置と伸びから二つの位置に戻す
+
+間隔を $d=\ell_0+q$ とおくと $x_B=x_A+d$。重心の定義に入れて一つずつ解く。
+
+$$
+\begin{aligned}
+MX&=m_Ax_A+m_B(x_A+d)=Mx_A+m_Bd,\\
+x_A&=X-\frac{m_B}M d,\\
+x_B&=X+\left(1-\frac{m_B}M\right)d.
+\end{aligned}
+$$
+
+$M=m_A+m_B$ なので最後の括弧は $m_A/M$ となる。
+:::
+
 重心から見た振幅の比は $m_B:m_A$ になる。初期設定では $m_A=1\,\mathrm{kg}$、$m_B=2\,\mathrm{kg}$ なので、A の振幅は $0.40\,\mathrm m$、B の振幅は $0.20\,\mathrm m$ である。
 
 各式を時間で微分して質量を掛けると、

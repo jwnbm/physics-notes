@@ -22,6 +22,21 @@ m\ddot r=-U_{\rm eff}'(r),\qquad
 U_{\rm eff}(r)=U(r)+\frac{J^2}{2mr^2}.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　角速度を消すときの符号
+
+$J$ は一定なので $\dot\phi=J/(mr^2)$ を動径の式に入れると
+
+$$
+\begin{aligned}
+mr\dot\phi^2&=mr\frac{J^2}{m^2r^4}=\frac{J^2}{mr^3},\\
+-\frac{d}{dr}\frac{J^2}{2mr^2}&=-\frac{J^2}{2m}(-2r^{-3})=\frac{J^2}{mr^3}.
+\end{aligned}
+$$
+
+一方、$L-J\dot\phi$ の角速度を含む部分は $J^2/(2mr^2)-J^2/(mr^2)=-J^2/(2mr^2)$ になる。
+:::
+
 先に $L$ へ $\dot\phi=J/(mr^2)$ を直接代入して変分すると、この項の符号を誤る。固定する運動量に対応して $L-J\dot\phi$ に代入すれば正しい動径の式が得られる。
 
 ## 近点と遠点を読む {.math-step}
@@ -35,6 +50,15 @@ $$
 
 極小値では円運動、それより高い負のエネルギーでは二つの交点が近点と遠点になる。$E\ge0$ なら外側の折り返し点はない。
 
+## 実験　楕円の運動と動径の折り返し点 {#lab-central}
+
+$m=\alpha=a=1$ として長半径を固定する。$E=-1/2$ は青い水平線、$J=\sqrt{1-e^2}$ を使った $U_{\rm eff}$ は緑の曲線である。時刻に対応する位置は[ケプラー方程式](../mechanics/central-force.qmd#eq-orbit-time)を解いて求める。
+
+<div class="analytical-demo" data-analytical="central" role="group" aria-label="楕円の運動と動径の折り返し点"></div>
+<script src="../analytical-labs.js" defer></script>
+
+橙の縦線の長さは $E-U_{\rm eff}=\dot r^2/2$。近点 $r=1-e$ と遠点 $r=1+e$ でこの長さがゼロになる瞬間にも、軌道上の点は進んでいる。離心率をゼロにして、二つの交点が極小点で重なることも確かめよう。
+
 ## 楕円の向きを決めるもの
 
 $u=1/r$ と置くと $\dot r=-(J/m)\,du/d\phi$。動径の式から $d^2u/d\phi^2+u=m\alpha/J^2$ を得る。その解は
@@ -42,6 +66,21 @@ $u=1/r$ と置くと $\dot r=-(J/m)\,du/d\phi$。動径の式から $d^2u/d\phi^
 $$
 r=\frac{r_c}{1+e\cos(\phi-\phi_0)}.
 $$
+
+::: {.callout-note collapse="true"}
+## 途中式　時間微分を角度の微分に変える
+
+プライムを $\phi$ による微分とする。$r=1/u$ と $\dot\phi=Ju^2/m$ から
+
+$$
+\begin{aligned}
+\dot r&=-\frac{u'}{u^2}\dot\phi=-\frac Jm u',\\
+\ddot r&=-\frac Jm u''\dot\phi=-\frac{J^2}{m^2}u^2u''.
+\end{aligned}
+$$
+
+動径の式は $m\ddot r=J^2u^3/m-\alpha u^2$。両辺を $-J^2u^2/m$ で割ると $u''=-u+m\alpha/J^2$ となる。定数解 $1/r_c$ を引いた残りは単振動の式を満たす。
+:::
 
 $E,J$ から $e^2=1+2EJ^2/(m\alpha^2)$ が決まるが、近点の角度 $\phi_0$ は決まらない。[軌道の実験](../mechanics/gravitation.qmd#sec-orbit-lab)で近点を指す矢印が、[第10章](brackets.qmd)の隠れた対称性に対応する。
 

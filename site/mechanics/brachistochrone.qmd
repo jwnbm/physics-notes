@@ -16,6 +16,22 @@ t_{\rm curve}=u_f\sqrt{a/g},\qquad
 t_{\rm line}=\sqrt{\frac{2(x_f^2+y_f^2)}{gy_f}}.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　曲線と直線で時間を計算し分ける
+
+曲線では速さと線素に共通の $\sin(u/2)$ がある。直線では長さを $s_f=\sqrt{x_f^2+y_f^2}$ と置き、斜面に沿う加速度 $gy_f/s_f$ を使う。
+
+$$
+\begin{aligned}
+t_{\rm curve}&=\int_0^{u_f}\frac{2a\sin(u/2)}{2\sqrt{ga}\sin(u/2)}\,du\\
+&=\int_0^{u_f}\sqrt{a/g}\,du,\\
+s_f&=\frac12\frac{gy_f}{s_f}t_{\rm line}^2.
+\end{aligned}
+$$
+
+曲線の始点では約分後の極限を使う。直線では $t_{\rm line}^2=2s_f^2/(gy_f)$ の正の根を取る。
+:::
+
 直線の式は傾きによる一定加速度 $gy_f/\sqrt{x_f^2+y_f^2}$ から得られる。
 
 ## 遠回りで時間を縮める

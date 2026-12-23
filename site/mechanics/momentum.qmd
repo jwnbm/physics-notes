@@ -199,8 +199,11 @@ $$
 
 $$
 \begin{aligned}
+Mv_A&=MV-m_Bew,\\
 v_A&=V-\frac{m_B}{M}ew,\\
-v_B&=V+\frac{m_A}{M}ew.
+v_B&=v_A+ew\\
+&=V+\left(1-\frac{m_B}{M}\right)ew\\
+&=V+\frac{m_A}{M}ew.
 \end{aligned}
 $$ {#eq-collision-velocities}
 
@@ -217,6 +220,22 @@ K_{\rm after}
 &=\frac12 MV^2+\frac12\frac{m_Am_B}{M}e^2w^2.
 \end{aligned}
 $$
+
+::: {.callout-note collapse="true"}
+## 途中式　速度を二乗したときの係数を集める
+
+分数が重ならないように $s=ew/M$ とおく。$v_A=V-m_Bs$、$v_B=V+m_As$ なので、
+
+$$
+\begin{aligned}
+2K_{\rm after}&=m_A(V-m_Bs)^2+m_B(V+m_As)^2\\
+&=MV^2+2(-m_Am_B+m_Bm_A)Vs\\
+&\quad +(m_Am_B^2+m_Bm_A^2)s^2.
+\end{aligned}
+$$
+
+最後の係数は $m_Am_B(m_A+m_B)=m_Am_BM$。$s^2=e^2w^2/M^2$ を戻すと、分母の $M$ が一つだけ残る。
+:::
 
 第1項は重心の運動に伴うエネルギー、第2項は重心から見た二台の運動エネルギーの和である。衝突直前には $u_A=V+(m_B/M)w$、$u_B=V-(m_A/M)w$ なので、同じ計算で第2項の $e^2w^2$ が $w^2$ に置き換わる。したがって減少量は
 
@@ -324,6 +343,21 @@ $$
 $$
 J=\frac{m_A m_B}{m_A+m_B}(1+e)w_n.
 $$
+
+::: {.callout-note collapse="true"}
+## 途中式　平面衝突の力積を解く
+
+反発係数の式で $-w_n$ を左辺に移す。二つの逆質量を通分してから両辺を同じ係数で割る。
+
+$$
+\begin{aligned}
+(1+e)w_n&=J\left(\frac1{m_A}+\frac1{m_B}\right)\\
+&=J\frac{m_A+m_B}{m_Am_B}.
+\end{aligned}
+$$
+
+ここで使うのは相対速度の法線成分だけである。接線方向に力積がなければ、その方向の速度成分は変わらない。
+:::
 
 この実験では $w_n=3\cos\theta\,\mathrm{m/s}$ なので、$\theta=45^\circ$、$e=1$ なら $J=2\sqrt{2}\,\mathrm{N\,s}$ となる。これを二方向に分けると $J\mathbf n=(2,2)\,\mathrm{N\,s}$ となり、図の B の運動量が得られる。
 

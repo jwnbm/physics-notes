@@ -29,6 +29,22 @@ $$
 x=a(u-\sin u),\qquad y=a(1-\cos u).
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　サイクロイドの横座標を積分する
+
+$y(1+y'^2)=2a$ に $y=2a\sin^2(u/2)$ を入れる。下降中は $0<u<\pi$ で $y'>0$ を選ぶ。
+
+$$
+\begin{aligned}
+y'^2&=\frac1{\sin^2(u/2)}-1=\cot^2(u/2),\\
+\frac{dx}{du}&=\frac{dy/du}{dy/dx}=\frac{a\sin u}{\cot(u/2)}\\
+&=2a\sin^2(u/2)=a(1-\cos u).
+\end{aligned}
+$$
+
+$x(0)=0$ を使って積分すれば $x=a[v-\sin v]_0^u$ が得られる。
+:::
+
 これは半径 $a$ の円が滑らずに直線上を転がるとき、円周上の一点が描く**サイクロイド**である。始点の傾きは無限大だが $ds/v=\sqrt{a/g}\,du$ は有限で、終点 $u_f$ までの時間は $u_f\sqrt{a/g}$ になる。第一変分だけで一般に最小性までは保証されない。[例18](../mechanics/brachistochrone.qmd)では最初の弧で直線との時間差を確かめる。
 
 ### 同じ曲線上の振り子

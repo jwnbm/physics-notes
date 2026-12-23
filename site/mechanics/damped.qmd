@@ -85,6 +85,22 @@ D&=\frac{v_0+\gamma x_0}{\omega_{\mathrm d}}.
 \end{aligned}
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　初速度の条件から正弦の係数を決める
+
+括弧の中を $f(t)$ と書く。指数関数の微分も含めると、
+
+$$
+\begin{aligned}
+\dot x&=e^{-\gamma t}(\dot f-\gamma f),\\
+v_0&=\omega_{\rm d}D-\gamma x_0,\\
+D&=\frac{v_0+\gamma x_0}{\omega_{\rm d}}.
+\end{aligned}
+$$
+
+$t=0$ で $f(0)=x_0$ なので、静かに放す場合でも一般に $D$ はゼロにならない。
+:::
+
 振幅の包絡線は $e^{-\gamma t}$ に比例して減少する。同じ向きの山から次の山までの時間は $T_{\mathrm d}=2\pi/\omega_{\mathrm d}$ で、抵抗のない場合の周期より長い。
 
 ### 臨界減衰

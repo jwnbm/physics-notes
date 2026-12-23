@@ -40,7 +40,32 @@ $$
 \dot E_L=-\frac{\partial L}{\partial t}.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　時間微分で消える二組の項
+
+一自由度で計算する。$L(q,\dot q,t)$ の全時間微分には、$q$ と $\dot q$ を通した変化も含める。
+
+$$
+\begin{aligned}
+\frac{dL}{dt}&=L_q\dot q+L_{\dot q}\ddot q+L_t,\\
+\frac{d}{dt}(p\dot q)&=\dot p\dot q+p\ddot q,\\
+\dot E_L&=(\dot p-L_q)\dot q+(p-L_{\dot q})\ddot q-L_t.
+\end{aligned}
+$$
+
+最初の括弧は運動方程式、次の括弧は正準運動量の定義でゼロになる。多自由度では各座標で同じ相殺が起きる。
+:::
+
 陽な時間依存がなければ $E_L$ は一定である。$T$ が速度の二次同次式で $U$ が速度に依存しないとき、$\sum_a p_a\dot q_a=2T$ より $E_L=T+U$ となる。
+
+## 実験　回転対称性を崩すと何が変わるか {#lab-noether}
+
+質量1の平面振動子で、$U=(x^2+w^2y^2)/2$、$w=\omega_y/\omega_x$ とする。$x=\cos t,\ y=\sin(wt)$ は運動方程式を満たし、橙の矢印は力 $(-x,-w^2y)$ を縮小して示す。
+
+<div class="analytical-demo" data-analytical="noether" role="group" aria-label="回転対称性を崩すと何が変わるか"></div>
+<script src="../analytical-labs.js" defer></script>
+
+$w=1$ では力の作用線が原点を通る。$w=1.5$ に変えると、$\dot L_z=xF_y-yF_x=(1-w^2)xy$ が一般にゼロでなくなる。同じ設定で時間を進める間、エネルギーはどちらの場合も一定だ。比を変えると初速度も変わるので、保存は各設定の中で比較しよう。
 
 ## 理解を確かめる
 

@@ -15,7 +15,34 @@ $$
 L=\frac12m\ell^2\dot\theta^2-mg\ell(1-\cos\theta).
 $$
 
-$\theta$ と $\dot\theta$ を独立な引数として偏微分する。$\partial L/\partial\dot\theta=m\ell^2\dot\theta$、$\partial L/\partial\theta=-mg\ell\sin\theta$ だから
+::: {.callout-note collapse="true"}
+## 途中式　速さの二乗から角度が消える理由
+
+$\ell$ を固定し、合成関数の微分で $\dot\theta$ を掛ける。
+
+$$
+\begin{aligned}
+\dot x&=\ell\cos\theta\,\dot\theta,\quad \dot y=\ell\sin\theta\,\dot\theta,\\
+\dot x^2+\dot y^2&=\ell^2\dot\theta^2(\cos^2\theta+\sin^2\theta)\\
+&=\ell^2\dot\theta^2.
+\end{aligned}
+$$
+
+最下点の高さは $-\ell$ なので、高さの差は $y-(-\ell)=\ell(1-\cos\theta)$ となる。
+:::
+
+$\theta$ を固定して $\dot\theta$ で偏微分すると、位置エネルギーの項は消える。次に、実際の運動に沿って時間微分する。
+
+$$
+\begin{aligned}
+\frac{\partial L}{\partial\dot\theta}
+&=\frac12m\ell^2(2\dot\theta)=m\ell^2\dot\theta,\\
+\frac{d}{dt}\frac{\partial L}{\partial\dot\theta}
+&=m\ell^2\ddot\theta.
+\end{aligned}
+$$
+
+一方、$\dot\theta$ を固定して $\theta$ で偏微分すると、運動エネルギーの項が消える。$d(1-\cos\theta)/d\theta=\sin\theta$ より $\partial L/\partial\theta=-mg\ell\sin\theta$ である。二つの結果を[オイラー＝ラグランジュ方程式](action.qmd)の左右に入れると、
 
 $$
 m\ell^2\ddot\theta=-mg\ell\sin\theta.

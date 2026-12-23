@@ -69,6 +69,22 @@ a=\frac{g\sin\theta}{1+\beta},\qquad
 f=\frac{\beta}{1+\beta}mg\sin\theta.
 $$ {#eq-rolling-acceleration}
 
+::: {.callout-note collapse="true"}
+## 途中式　摩擦力を消して加速度を求める
+
+滑らない条件 $\alpha=a/R$ を回転の式に入れる。$I=\beta mR^2$ なので、
+
+$$
+\begin{aligned}
+f&=\frac{I\alpha}{R}=\frac{\beta mR^2 a}{R^2}=\beta ma,\\
+ma+\beta ma&=mg\sin\theta,\\
+(1+\beta)a&=g\sin\theta.
+\end{aligned}
+$$
+
+最後の式を $1+\beta$ で割り、得た $a$ を最初の式に戻せば $f$ も決まる。
+:::
+
 静止状態から距離 $s$ を進む時間は $t=\sqrt{2s/a}$ である。傾き $20^\circ$、長さ $3.0\,\mathrm m$、$g=9.81\,\mathrm{m/s^2}$ では次の順で到着する。
 
 | 物体 | $\beta$ | 加速度 | 到着時刻 |

@@ -84,7 +84,22 @@ $$
 -\mathbf c(\mathbf a\cdot\mathbf b).
 $$ {#eq-triple-product}
 
-例えば $x$ 成分は $a_y(b_xc_y-b_yc_x)-a_z(b_zc_x-b_xc_z)$ である。互いに打ち消し合う $b_xa_xc_x-c_xa_xb_x$ を加えると、右辺の $x$ 成分になる。他の成分も同様である。
+::: {.callout-note collapse="true"}
+## 途中式　三重積の第1成分を計算する
+
+内側の外積の $y,z$ 成分を先に書く。外側の外積の $x$ 成分は
+
+$$
+\begin{aligned}
+[\mathbf a\times(\mathbf b\times\mathbf c)]_x&=a_y(b_xc_y-b_yc_x)\\
+&\quad-a_z(b_zc_x-b_xc_z)\\
+&=b_x(a_yc_y+a_zc_z)\\
+&\quad-c_x(a_yb_y+a_zb_z).
+\end{aligned}
+$$
+
+$b_xa_xc_x-c_xa_xb_x=0$ を加えると $b_x(\mathbf a\cdot\mathbf c)-c_x(\mathbf a\cdot\mathbf b)$ になる。添字を巡回させれば残りの二成分も得られる。
+:::
 
 一方、内積と外積を組み合わせた**スカラー三重積**では、三つのベクトルを巡回させても値が変わらない。
 

@@ -29,7 +29,36 @@ $$
 R=m(v^2/\ell+g\cos\theta).
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　拘束を二度微分して乗数を消す
+
+長さ一定の条件を微分すると $\mathbf r\cdot\dot{\mathbf r}=0$。もう一度、積の微分を使う。
+
+$$
+\begin{aligned}
+0&=\dot{\mathbf r}\cdot\dot{\mathbf r}+\mathbf r\cdot\ddot{\mathbf r},\\
+m\mathbf r\cdot\ddot{\mathbf r}&=\mathbf r\cdot[(0,-mg)+\lambda\mathbf r]\\
+&=-mgy+\lambda\ell^2.
+\end{aligned}
+$$
+
+左辺は $-mv^2$ だから、$\lambda\ell^2=mgy-mv^2$。両辺を $-\ell$ で割り、$y=-\ell\cos\theta$ を入れると張力が得られる。
+:::
+
 頂点では $R=m(v^2/\ell-g)$。$v^2<g\ell$ なら円運動を保つのに押す力が必要になる。糸には出せない力なので、張った糸のモデルをそのまま使えない。
+
+## 実験　円を一周するのに必要な力 {#lab-constraints}
+
+$m=g=\ell=1$ として、頂点を速さ $v_0$ で通る**剛体棒**の運動を考える。頂点から測った角を $\psi$ とすると、下がった高さは $1-\cos\psi$ だから
+$$
+v^2=v_0^2+2(1-\cos\psi),\qquad R=v^2-\cos\psi.
+$$
+棒の力は緑が中心向き、橙が外向きである。小さい力も見えるように矢印の長さを $\sqrt{|R|}$ に比例させた。再生では等しい角度ごとに状態を比較する。
+
+<div class="analytical-demo" data-analytical="constraints" role="group" aria-label="円を一周するのに必要な力"></div>
+<script src="../analytical-labs.js" defer></script>
+
+頂点で $v_0$ を1の前後に動かそう。$R<0$ の区間では棒が押している。同じ軌道を糸で保つことはできない。グラフは糸がたるんだ後の自由落下を含まない。
 
 ## 速度の拘束が残る場合
 

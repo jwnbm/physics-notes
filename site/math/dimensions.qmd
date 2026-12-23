@@ -56,6 +56,22 @@ X''+2\zeta X'+X=0,\qquad
 \zeta=\frac{b}{2\sqrt{mk}}.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　時間の尺度が二乗で現れる理由
+
+$\tau=t/t_0$ だから、$t$ で微分するたびに $d\tau/dt=1/t_0$ が掛かる。
+
+$$
+\begin{aligned}
+\dot x&=\frac A{t_0}X',\qquad \ddot x=\frac A{t_0^2}X'',\\
+0&=\frac{mA}{t_0^2}X''+\frac{bA}{t_0}X'+kAX,\\
+0&=\frac{m}{kt_0^2}X''+\frac{b}{kt_0}X'+X.
+\end{aligned}
+$$
+
+最後は全項を $kA$ で割った。$t_0^2=m/k$ から $m/(kt_0^2)=1$、$kt_0=\sqrt{mk}$ が得られる。
+:::
+
 プライムは $\tau$ での微分である。初期の $X,X'$ と $\zeta$ が同じなら、異なる質量やばねでも同じ無次元グラフになる。[例5](../mechanics/damped.qmd)の臨界減衰は $\zeta=1$ に対応する。
 
 ::: {.reading-links}

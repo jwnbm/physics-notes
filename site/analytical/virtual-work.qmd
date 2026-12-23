@@ -27,7 +27,31 @@ $$
 Q_a=\sum_i\mathbf F_i\cdot\frac{\partial\mathbf r_i}{\partial q_a}.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　一般化力の係数を取り出す
+
+仮想変位を代入し、質点の番号 $i$ と座標の番号 $a$ の和を入れ替える。
+
+$$
+\begin{aligned}
+\delta W&=\sum_i\mathbf F_i\cdot\left(\sum_a\frac{\partial\mathbf r_i}{\partial q_a}\delta q_a\right)\\
+&=\sum_a\left(\sum_i\mathbf F_i\cdot\frac{\partial\mathbf r_i}{\partial q_a}\right)\delta q_a.
+\end{aligned}
+$$
+
+振り子では $(0,-mg)\cdot(\ell\cos\theta,\ell\sin\theta)=-mg\ell\sin\theta$ が $\delta\theta$ の係数になる。
+:::
+
 $Q_a$ を**一般化力**という。振り子では $\partial_\theta\mathbf r=\ell\mathbf e_\theta$ だから $Q_\theta=-mg\ell\sin\theta$。角度に対応する一般化力は[力のモーメント](../mechanics/rotation.qmd)になる。
+
+## 実験　仮想変位を反転させる {#lab-virtual-work}
+
+$m=g=\ell=1$ とし、緑の矢印で $\delta\mathbf r=\ell\mathbf e_\theta\delta\theta$ を3倍に拡大して示す。橙は中心向きの拘束力の方向を表す。角度を固定し、$\delta\theta$ の正負を切り替えよう。
+
+<div class="analytical-demo" data-analytical="virtual-work" role="group" aria-label="仮想変位を反転させる"></div>
+<script src="../analytical-labs.js" defer></script>
+
+緑の矢印を逆にすると、重力の仮想仕事 $Q_\theta\delta\theta$ の符号が変わる。橙の矢印とは常に直交するので、拘束力の仮想仕事はゼロのままだ。角度を順に変えると、同じ仮想変位でも重力の寄与が変わる様子を追える。
 
 ## ダランベールの原理 {.math-step}
 

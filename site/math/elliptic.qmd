@@ -21,6 +21,22 @@ $$
 
 上端で分母がゼロになる。$\sin(\theta/2)=k\sin u$ と変数を替えると、分子の $d\theta=2k\cos u\,du/\sqrt{1-k^2\sin^2u}$ にも同じ因子 $k\cos u$ が現れて消える。
 
+::: {.callout-note collapse="true"}
+## 途中式　積分の端で共通因子を消す
+
+$\sin(\theta/2)=k\sin u$ の両辺を微分する。$0\le u<\pi/2$ では $\cos u>0$ なので、
+
+$$
+\begin{aligned}
+\tfrac12\cos(\theta/2)\,d\theta&=k\cos u\,du,\\
+\sqrt{k^2-\sin^2(\theta/2)}&=k\sqrt{1-\sin^2u}=k\cos u,\\
+\frac{d\theta}{\sqrt{k^2-\sin^2(\theta/2)}}&=\frac{2\,du}{\sqrt{1-k^2\sin^2u}}.
+\end{aligned}
+$$
+
+約分後に上端への極限を取る。$k<1$ なので新しい分母は上端でも正である。
+:::
+
 ::: {#def-complete-elliptic}
 ## 第一種完全楕円積分
 

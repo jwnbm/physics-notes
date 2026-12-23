@@ -206,6 +206,21 @@ I=\frac{2M}{R^2}\int_0^R \rho^3\,d\rho
 =\frac12 MR^2.
 $$ {#eq-disk-inertia}
 
+::: {.callout-note collapse="true"}
+## 途中式　細い円環の寄与を半径で積分する
+
+半径 $\rho$ の円環では、どの点も軸からの距離が $\rho$ なので、寄与は $dI=\rho^2dm$ となる。
+
+$$
+\begin{aligned}
+dI&=\rho^2\frac{M}{\pi R^2}\,2\pi\rho\,d\rho=\frac{2M}{R^2}\rho^3\,d\rho,\\
+I&=\frac{2M}{R^2}\left[\frac{\rho^4}{4}\right]_0^R=\frac{MR^2}{2}.
+\end{aligned}
+$$
+
+三乗のうち二乗は軸からの距離、一乗は円周の長さに由来する。
+:::
+
 円板の質量の一部は軸の近くにある。同じモーメントで静止状態から回し始めると、円板の角加速度は輪の2倍になる。
 
 ## 回転のエネルギーと質量の配置

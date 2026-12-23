@@ -30,7 +30,16 @@ $$
 \end{aligned}
 $$
 
-添字は偏微分を表す。境界項は消える。実際の運動ではどの $\eta$ に対しても一次の変化がゼロになるというのが**停留作用の原理**である。任意の短い区間だけで $\eta$ を変えられるため、各時刻で
+添字は偏微分を表す。二行目では、積の微分を並べ替えた
+
+$$
+L_{\dot q}\dot\eta
+=\frac{d}{dt}(L_{\dot q}\eta)-\frac{dL_{\dot q}}{dt}\eta
+$$
+
+を使った。右辺の第1項を積分すると境界項になるが、両端で $\eta=0$ なので消える。第2項の負号が積分内に残る。
+
+実際の運動ではどの $\eta$ に対しても一次の変化がゼロになるというのが**停留作用の原理**である。任意の短い区間だけで $\eta$ を変えられるため、各時刻で
 
 $$
 \frac{d}{dt}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}
@@ -47,7 +56,31 @@ S[q_\varepsilon]-S[0]=\frac{m\varepsilon^2\tau}{4}
 \left(\frac{\pi^2}{\tau^2}-\omega^2\right).
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　作用の差を積分する
+
+$\nu=\pi/\tau$ と置く。$\dot q_\varepsilon=\varepsilon\nu\cos\nu t$ なので、運動エネルギーと位置エネルギーを別々に積分できる。
+
+$$
+\begin{aligned}
+\int_0^\tau\cos^2\nu t\,dt&=\left[\frac t2+\frac{\sin 2\nu t}{4\nu}\right]_0^\tau=\frac{\tau}{2},\\
+\int_0^\tau\sin^2\nu t\,dt&=\tau-\frac{\tau}{2}=\frac{\tau}{2}.
+\end{aligned}
+$$
+
+$S[0]=0$ であり、差は $\frac12m\varepsilon^2(\nu^2\tau/2-\omega^2\tau/2)$ となる。ここで $\nu$ を戻せばよい。
+:::
+
 一次の変化は常にゼロだが、半周期より長いとこの変形で作用は減る。一方、同じ時間に十分多く振動する変形では増える。静止解はこの場合、鞍点になる。
+
+## 実験　経路を変えて作用の曲率を比べる {#lab-action}
+
+$m=\omega=1$ とする。青の静止解を基準に、緑の試行経路の高さ $\varepsilon$ を変えてみよう。横軸 $t/\tau$ の両端で経路は必ず一致する。再生すると経路の形が変わり、橙の点が作用の差をたどる。
+
+<div class="analytical-demo" data-analytical="action" role="group" aria-label="経路を変えて作用の曲率を比べる"></div>
+<script src="../analytical-labs.js" defer></script>
+
+所要時間を半周期の $0.8$ 倍、ちょうど1倍、$1.2$ 倍に変えて比べよう。いずれも $\varepsilon=0$ で傾きがゼロになる。半周期を超えると、この変形では作用が減る。すべての変形に対して最大になるとは限らない。
 
 ## 理解を確かめる
 

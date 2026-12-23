@@ -34,6 +34,21 @@ m\omega^2&=2k(1-\cos qa),\\
 \end{aligned}
 $$ {#eq-chain-frequency}
 
+::: {.callout-note collapse="true"}
+## 途中式　隣り合う点の和から分散関係を出す
+
+$\sin(x+y)+\sin(x-y)=2\sin x\cos y$ に $x=qja$、$y=qa$ を入れると $u_{j+1}+u_{j-1}=2\cos(qa)u_j$。また $\ddot u_j=-\omega^2u_j$ なので、
+
+$$
+\begin{aligned}
+-m\omega^2u_j&=2k(\cos qa-1)u_j,\\
+m\omega^2&=2k(1-\cos qa)=4k\sin^2(qa/2).
+\end{aligned}
+$$
+
+二行目では恒等的にゼロでないモードの係数を比較した。$q=n\pi/(Na)$ では $\sin(qa/2)>0$ なので正の平方根を取る。
+:::
+
 低いモードでは変位が空間的にゆっくり変わり、高いモードでは隣同士が逆向きに動きやすい。$N=3$ なら動く点は二つだけで、$\omega_1=\sqrt{k/m},\ \omega_2=\sqrt{3k/m}$ となる。これは第6章で三つのばねの強さを等しくした結果である。
 
 ### 一点の変位から始めるには

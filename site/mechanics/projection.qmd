@@ -13,6 +13,21 @@ $$
 x=A\cos\omega t,\qquad y=A\sin\omega t.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　射影を二度微分する
+
+等速円運動では $A,\omega$ が一定である。合成関数の微分により、角度を時間で微分するたびに $\omega$ が掛かる。
+
+$$
+\begin{aligned}
+\dot x&=-A\omega\sin\omega t=-\omega y,\\
+\ddot x&=-A\omega^2\cos\omega t=-\omega^2 x.
+\end{aligned}
+$$
+
+横方向だけを見ると、加速度の大きさは原点からの距離に比例し、向きは原点を向く。
+:::
+
 どちらも二回微分すると $\ddot x=-\omega^2 x,\ \ddot y=-\omega^2 y$ になる。円の中心を向く加速度の横成分は、影の変位に比例し、逆向きに働く。[例4](harmonic.qmd)のばねなら $\omega^2=k/m$ に対応する。
 
 ## 円と二つの射影

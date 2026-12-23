@@ -88,6 +88,24 @@ m\mathbf a'={}&\mathbf F-m\mathbf A\\
 \end{aligned}
 $$ {#eq-rotating-motion}
 
+::: {.callout-note collapse="true"}
+## 途中式　コリオリ項の係数が2になる理由
+
+慣性系での時間微分を $D$ と略す。回転系のベクトルを微分するときは基底の回転も数える。
+
+$$
+\begin{aligned}
+D\mathbf v'&=\mathbf a'+\boldsymbol\Omega\times\mathbf v',\\
+D\mathbf r'&=\mathbf v'+\boldsymbol\Omega\times\mathbf r',\\
+D(\boldsymbol\Omega\times\mathbf r')&=\dot{\boldsymbol\Omega}\times\mathbf r'+\boldsymbol\Omega\times D\mathbf r'\\
+&=\dot{\boldsymbol\Omega}\times\mathbf r'+\boldsymbol\Omega\times\mathbf v'\\
+&\quad+\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r').
+\end{aligned}
+$$
+
+一行目と最後の展開から同じ $\boldsymbol\Omega\times\mathbf v'$ が一つずつ出る。$m\mathbf a=\mathbf F$ で $\mathbf a'$ 以外の項を右辺に移すため、符号は負になる。
+:::
+
 | 慣性力 | 消える条件の例 | 向き |
 |:---|:---|:---|
 | 並進による項 | 原点が等速直線運動 | 原点の加速度と逆向き |

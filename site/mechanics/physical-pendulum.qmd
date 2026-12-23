@@ -20,6 +20,21 @@ I_O\ddot\theta=-Mgd\sin\theta,\qquad
 T\simeq2\pi\sqrt{\frac{d+\ell^2/(12d)}{g}}.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　慣性モーメントを周期に代入する
+
+小角近似 $\sin\theta\simeq\theta$ を使い、方程式を $I_O$ で割ると $\omega^2=Mgd/I_O$ が読める。
+
+$$
+\begin{aligned}
+\frac{T^2}{4\pi^2}&\simeq\frac{I_O}{Mgd}\\
+&=\frac{M(\ell^2/12+d^2)}{Mgd}=\frac1g\left(\frac{\ell^2}{12d}+d\right).
+\end{aligned}
+$$
+
+質量は消えるが、支点までの距離 $d$ は分子と分母の両方に残る。
+:::
+
 周期は長さ $d+\ell^2/(12d)$ の単振り子と同じである。$d$ が小さくなると慣性モーメントは減るが、重力の腕も短くなる。
 
 ## 最短周期となる支点

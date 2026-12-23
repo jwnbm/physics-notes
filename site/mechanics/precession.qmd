@@ -15,6 +15,22 @@ $$
 \Omega=\frac{2Mgd}{L_3+\sqrt{L_3^2-4I_1Mgd\cos\theta}}.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　小さい方の根を有理化する
+
+$B=I_1\cos\theta$、$D=L_3^2-4BMgd$ とおく。$B>0$、$D\ge0$ の場合、二次方程式 $B\Omega^2-L_3\Omega+Mgd=0$ の小さい根は
+
+$$
+\begin{aligned}
+\Omega&=\frac{L_3-\sqrt D}{2B}\frac{L_3+\sqrt D}{L_3+\sqrt D}\\
+&=\frac{L_3^2-D}{2B(L_3+\sqrt D)}\\
+&=\frac{4BMgd}{2B(L_3+\sqrt D)}.
+\end{aligned}
+$$
+
+共通の $2B$ を約分する。この形なら高速回転でほぼ等しい二数を引かずに済む。
+:::
+
 根号の中が負なら、その傾きと $L_3$ では定常歳差はできない。
 
 ## 軸と角運動量の向き

@@ -105,6 +105,22 @@ $$
 \end{aligned}
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　余弦と正弦の係数を比較する
+
+$x=C\cos\Omega t+D\sin\Omega t$ の各項を微分する。
+
+$$
+\begin{aligned}
+x'&=-C\Omega\sin\Omega t+D\Omega\cos\Omega t,\\
+x''&=-\Omega^2x,\\
+x''+px'+qx&=(q-\Omega^2)x+px'.
+\end{aligned}
+$$
+
+余弦には $(q-\Omega^2)C$ と $p\Omega D$、正弦には $(q-\Omega^2)D$ と $-p\Omega C$ が寄与する。外力 $a\cos\Omega t$ の正弦係数はゼロである。
+:::
+
 $Q=(q-\Omega^2)^2+(p\Omega)^2$ がゼロでなければ、$C=a(q-\Omega^2)/Q$、$D=ap\Omega/Q$ となる。特解の振幅は $\sqrt{C^2+D^2}=|a|/\sqrt{Q}$ である。
 
 [強制振動](../mechanics/forced.qmd)では $p=b/m$、$q=k/m$、$a=F_0/m$ と置く。初期条件は特解と同次解の和に課す。

@@ -38,7 +38,32 @@ q=\sqrt{\frac{2J}{m\omega}}\sin\varphi,\qquad
 p=\sqrt{2m\omega J}\cos\varphi.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　作用・角変数の括弧を確かめる
+
+$(\varphi,J)$ で旧座標を微分すると、$q_\varphi=p/(m\omega)$、$p_\varphi=-m\omega q$、$q_J=q/(2J)$、$p_J=p/(2J)$。したがって
+
+$$
+\begin{aligned}
+\frac{\partial(q,p)}{\partial(\varphi,J)}&=q_\varphi p_J-q_J p_\varphi\\
+&=\frac{p^2/(m\omega)+m\omega q^2}{2J}\\
+&=\frac{H}{\omega J}=1.
+\end{aligned}
+$$
+
+逆変換の行列式はこの逆数であり、$\{\varphi,J\}_{q,p}=1$ を得る。
+:::
+
 $J>0$ で $\{\varphi,J\}=1$ となり、$H=\omega J$ だから $\dot J=0,\ \dot\varphi=\omega$。楕円上で速さの異なる動きを、一定の割合で進む角度で表せた。
+
+## 実験　楕円上の運動を等速の角度に変える {#lab-jacobi}
+
+$m=1,\ \omega=2$ とする。$q=\sqrt J\sin\varphi,\ p=2\sqrt J\cos\varphi$ を一周期にわたって描く。同じ時刻の点を、位相平面と $(\varphi,J)$ 平面の両方に橙で表示する。
+
+<div class="analytical-demo" data-analytical="jacobi" role="group" aria-label="楕円上の運動を等速の角度に変える"></div>
+<script src="../analytical-labs.js" defer></script>
+
+角度が $90^\circ$ ずつ進むたびに、位相平面では交互に $p=0$、$q=0$ を通る。$J$ を大きくすると楕円は広がるが、角度の進み方は変わらない。$360^\circ$ と $0^\circ$ は同じ角度を表す。
 
 ## 理解を確かめる
 

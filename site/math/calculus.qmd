@@ -32,6 +32,22 @@ $$
 =v_0-gt-\frac{g}{2}\Delta t.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　差分商で定数項を消す
+
+時間の幅を $\Delta t\ne0$ とする。高さの差では初期位置 $h$ が消え、二乗の差を展開するとすべての項に $\Delta t$ が残る。
+
+$$
+\begin{aligned}
+y(t+\Delta t)-y(t)&=v_0\Delta t-\frac g2[(t+\Delta t)^2-t^2]\\
+&=v_0\Delta t-\frac g2[2t\Delta t+(\Delta t)^2]\\
+&=\Delta t\left(v_0-gt-\frac g2\Delta t\right).
+\end{aligned}
+$$
+
+$\Delta t$ で割ってから $\Delta t\to0$ とする。割る前にゼロを代入すると $0/0$ になってしまう。
+:::
+
 最後の項がゼロに近づくので $v(t)=v_0-gt$ となる。さらにもう一度微分すると $a(t)=dv/dt=-g$ である。高さの単位が $\mathrm{m}$、時間の単位が $\mathrm{s}$ なら、微分するごとに $\mathrm{m/s}$、$\mathrm{m/s^2}$ と単位が変わる。
 
 <div data-diagram="tangent"></div>

@@ -18,6 +18,15 @@ $$
 を作る。この操作をルジャンドル変換という。全微分を取ると $\sum p_a\,d\dot q_a$ が打ち消し合い、運動方程式を使えば
 
 $$
+\begin{aligned}
+dH&=\sum_a(\dot q_a\,dp_a+p_a\,d\dot q_a)-dL,\\
+dL&=\sum_a(L_{q_a}\,dq_a+L_{\dot q_a}\,d\dot q_a)+L_t\,dt.
+\end{aligned}
+$$
+
+ここで $L_{\dot q_a}=p_a$ を使うと $d\dot q_a$ の係数は $p_a-p_a=0$ になる。残る $L_{q_a}$ を運動方程式で $\dot p_a$ に置き換える。
+
+$$
 dH=\sum_a(\dot q_a\,dp_a-\dot p_a\,dq_a)-L_t\,dt.
 $$
 
@@ -37,6 +46,21 @@ H=\frac{p_\theta^2}{2I}+mg\ell(1-\cos\theta),\quad
 \dot\theta=p_\theta/I,\quad \dot p_\theta=-mg\ell\sin\theta.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　振り子のハミルトニアンを作る
+
+$U=mg\ell(1-\cos\theta)$ と書く。$p_\theta=I\dot\theta$ を解き、積の項と $L$ の両方に $\dot\theta=p_\theta/I$ を入れる。
+
+$$
+\begin{aligned}
+H&=p_\theta\frac{p_\theta}{I}-\left[\frac I2\left(\frac{p_\theta}{I}\right)^2-U\right]\\
+&=\frac{p_\theta^2}{I}-\frac{p_\theta^2}{2I}+U.
+\end{aligned}
+$$
+
+$\theta$ を固定して $p_\theta$ で微分すれば $p_\theta/I$、$p_\theta$ を固定して $\theta$ で微分すれば $mg\ell\sin\theta$。後者には正準方程式の負号を付ける。
+:::
+
 [第4章の実験](lagrange.qmd#pendulum-lab)で初期角を大きくすると、軌道は楕円からずれる。エネルギーが頂点の $2mg\ell$ より低ければ往復し、高ければ回り続ける。境界の軌道を**セパラトリクス**という。頂点そのものに静止する場合を除き、境界上では頂点に近づくのに無限の時間がかかる。
 
 ## リウヴィルの定理
@@ -49,6 +73,15 @@ $$
 $$
 
 したがって点の集まりは伸び縮みして形を変えても、位相体積を保つ。これは時間に依存する $H$ にも成立する。
+
+## 実験　点群を動かして面積を測る {#lab-hamilton}
+
+自由粒子 $H=p^2/(2m)$ では $\dot q=p/m,\ \dot p=0$。したがって各点は $(q_0,p_0)\mapsto(q_0+tp_0/m,p_0)$ と動く。初期の正方形に並べた81個の点を追い、四隅の座標から面積を計算する。
+
+<div class="analytical-demo" data-analytical="hamilton" role="group" aria-label="点群を動かして面積を測る"></div>
+<script src="../analytical-labs.js" defer></script>
+
+橙の列は右へ、負の運動量の列は左へ進む。上下の辺の長さと高さは変わらないため、平行四辺形の面積は一定だ。質量を大きくすると、同じ時刻での傾きだけが小さくなる。
 
 ## 理解を確かめる
 

@@ -50,6 +50,21 @@ $$
 y=x\tan\theta-\frac{gx^2}{2v_0^2\cos^2\theta}.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　時刻を消して軌道を求める
+
+水平速度がゼロでないとき、$x=v_0t\cos\theta$ を $t$ について解いて高さの式へ入れる。
+
+$$
+\begin{aligned}
+t&=\frac{x}{v_0\cos\theta},\\
+y&=v_0\sin\theta\frac{x}{v_0\cos\theta}-\frac g2\left(\frac{x}{v_0\cos\theta}\right)^2.
+\end{aligned}
+$$
+
+第1項では $v_0$ が消え、$\sin\theta/\cos\theta=\tan\theta$ が残る。第2項では分母全体を二乗する。
+:::
+
 最高点では $v_y=0$ となるが、水平速度 $v_x$ は残る。最高点の時刻 $t_{\mathrm p}$ と高さ $H$ は
 
 $$

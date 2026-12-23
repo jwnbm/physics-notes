@@ -126,6 +126,23 @@ $$
 =-\frac{n^2a^3}{r^3}\mathbf r.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　補助角を二度微分して加速度に戻す
+
+$D=1-e\cos u$ と略す。$\dot u=n/D$ と $\dot D=e\sin u\,\dot u$ から $\ddot u=-n^2e\sin u/D^3$ となる。
+
+$$
+\begin{aligned}
+\ddot x&=-a(\cos u\,\dot u^2+\sin u\,\ddot u)\\
+&=-\frac{an^2}{D^3}(D\cos u-e\sin^2u)=-\frac{n^2x}{D^3},\\
+\ddot y&=b(-\sin u\,\dot u^2+\cos u\,\ddot u)\\
+&=-\frac{bn^2}{D^3}\sin u(D+e\cos u)=-\frac{n^2y}{D^3}.
+\end{aligned}
+$$
+
+$x$ 成分では $\cos^2u+\sin^2u=1$、$y$ 成分では $D+e\cos u=1$ を使った。両成分の係数が等しいので一つのベクトル式になる。
+:::
+
 したがって $n=\sqrt{\mu/a^3}$ と選べば、設定した逆二乗の引力の運動方程式を満たす。図では等しい時間間隔ごとに @eq-orbit-time を数値的に解き、位置と速度を求めた。一周で $u$ は $2\pi$ 増えるので、周期は $T=2\pi/n=4\pi\,\mathrm s$ である。
 
 ## グラフで二つの保存則を確かめる

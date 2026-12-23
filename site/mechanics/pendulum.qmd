@@ -14,6 +14,21 @@ $$
 \qquad \ddot\theta_{\rm lin}=-\frac g\ell\theta_{\rm lin}.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　角度を小さくすると周期がどう決まるか
+
+角度をラジアンで測り、$\sin\theta=\theta-\theta^3/6+\cdots$ の一次だけを残す。
+
+$$
+\begin{aligned}
+\ddot\theta_{\rm lin}+\frac g\ell\theta_{\rm lin}&=0,\\
+\omega_0^2&=\frac g\ell,\qquad T_0=\frac{2\pi}{\omega_0}=2\pi\sqrt{\frac{\ell}{g}}.
+\end{aligned}
+$$
+
+三次の項の大きさを一次の項と比べると $\theta^2/6$ である。これは復元力の近似の目安であり、周期の相対誤差とは異なる。
+:::
+
 初速度はともにゼロである。右の式ではラジアンで測った角度を使い、$\theta_{\rm lin}=\theta_0\cos(\sqrt{g/\ell}\,t)$ となる。
 
 ## 振れ角による位相のずれ

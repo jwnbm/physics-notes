@@ -14,6 +14,21 @@ $$
 =\binom{ut\cos\Omega t}{-ut\sin\Omega t}.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　地上の位置を回転する軸に射影する
+
+円盤の二本の軸を地上で見ると、$\phi=\Omega t$ として $\mathbf e_{x'}=(\cos\phi,\sin\phi)$、$\mathbf e_{y'}=(-\sin\phi,\cos\phi)$ になる。
+
+$$
+\begin{aligned}
+x'&=(ut,0)\cdot\mathbf e_{x'}=ut\cos\phi,\\
+y'&=(ut,0)\cdot\mathbf e_{y'}=-ut\sin\phi.
+\end{aligned}
+$$
+
+$y'$ の負号は、回転した第2軸の水平成分が $-\sin\phi$ であることから出る。
+:::
+
 回転軸の向きを変えて同じ位置を読み直すので、[回転行列](../math/polar.qmd)の角には負号が付く。
 
 ## カメラを円盤に固定する

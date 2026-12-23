@@ -219,6 +219,22 @@ $$
 と書く。$\mathbf A$ と $\mathbf e$ は正の定数倍だけ異なる。
 :::
 
+::: {.callout-note collapse="true"}
+## 途中式　二通りのルンゲ＝レンツベクトルを結びつける
+
+$\mathbf p=m_{\rm r}\mathbf v$、$\mathbf L=m_{\rm r}\mathbf h$ を使う。さらに換算質量と重力定数の組み合わせは
+
+$$
+\begin{aligned}
+m_{\rm r}\mu&=\frac{m_1m_2}{m_1+m_2}G(m_1+m_2)=\alpha,\\
+\mathbf p\times\mathbf L&=m_{\rm r}^2(\mathbf v\times\mathbf h)\\
+&=m_{\rm r}\alpha\,\frac{\mathbf v\times\mathbf h}{\mu}.
+\end{aligned}
+$$
+
+ここから $m_{\rm r}\alpha\hat{\mathbf r}$ を引いて共通因子をくくると、$\mathbf A=m_{\rm r}\alpha\left((\mathbf v\times\mathbf h)/\mu-\hat{\mathbf r}\right)$ となる。括弧の中が離心率ベクトルである。
+:::
+
 @eq-lenz-cancellation より $\dot{\mathbf e}=\mathbf 0$、したがって $\dot{\mathbf A}=\mathbf 0$ である。また、$\mathbf v\times\mathbf h$ と $\hat{\mathbf r}$ はどちらも $\mathbf h$ に垂直なので、
 
 $$
@@ -295,6 +311,22 @@ $$
 \frac{y^2}{a^2(1-e^2)}=1.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　楕円の中心を平方完成で見つける
+
+$0\le e<1$ で $p=a(1-e^2)$ を代入する。$x$ を含む二項をまとめ、足した分だけ右辺にも加える。
+
+$$
+\begin{aligned}
+(1-e^2)(x^2+2aex)+y^2&=p^2,\\
+(1-e^2)(x+ae)^2+y^2&=p^2+(1-e^2)a^2e^2\\
+&=a^2(1-e^2).
+\end{aligned}
+$$
+
+両辺を $a^2(1-e^2)$ で割る。中心は $x=-ae$ にあり、力の中心である原点とは一般に一致しない。
+:::
+
 中心は $(-ae,0)$、短半径は $b=a\sqrt{1-e^2}$ であり、原点は焦点の一つである。$e=1$ では $x^2$ の項が消えて放物線になる。$e>1$ では二つの二乗項の符号が異なり、双曲線になる。二乗する前の条件 $p-ex>0$ を満たす枝だけが実際の軌道である。
 
 $e=0$ なら $\mathbf e=\mathbf 0$ なので基準の向きは選べない。それでも内積の式から $r=h^2/\mu$ が一定とわかる。これは円軌道であり、すべての点が同じ距離にある。
@@ -331,6 +363,22 @@ v^2=\mu\left(\frac{2}{r}-\frac{1}{a}\right)
 $$ {#eq-vis-viva}
 
 を得る。後者は**活力の公式**と呼ばれる。長半径が同じ楕円は、細長さが違っても比力学的エネルギーが等しい。
+
+::: {.callout-note collapse="true"}
+## 途中式　離心率を消して速さを求める
+
+$e^2-1=2\varepsilon h^2/\mu^2$ の右辺に $h^2=\mu a(1-e^2)$ を代入する。
+
+$$
+\begin{aligned}
+-(1-e^2)&=\frac{2\varepsilon a}{\mu}(1-e^2),\\
+-1&=\frac{2\varepsilon a}{\mu},\\
+\frac{v^2}{2}&=\varepsilon+\frac{\mu}{r}=-\frac{\mu}{2a}+\frac{\mu}{r}.
+\end{aligned}
+$$
+
+二行目で $1-e^2$ を割れるのは楕円で $e<1$ だからである。最終行を2倍すると活力の公式になる。
+:::
 
 ### 保存量は何個独立か
 

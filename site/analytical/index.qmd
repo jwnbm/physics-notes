@@ -7,6 +7,24 @@ subtitle: 第Ⅱ編
 
 [ニュートン力学の復習](../mechanics/index.qmd)　／　[変分法の準備](../math/variation.qmd)　／　[第1章へ](intro.qmd)
 
+::: {.callout-note collapse="true"}
+## 全13章の実験を選ぶ
+
+1. [角度一つで二つの座標を動かす](intro.qmd#lab-intro)
+2. [仮想変位を反転させる](virtual-work.qmd#lab-virtual-work)
+3. [経路を変えて作用の曲率を比べる](action.qmd#lab-action)
+4. [単振り子の運動と位相軌道](lagrange.qmd#pendulum-lab)
+5. [回転対称性を崩すと何が変わるか](noether.qmd#lab-noether)
+6. [円を一周するのに必要な力](constraints.qmd#lab-constraints)
+7. [二つの基準振動を混ぜる](modes.qmd#lab-modes)
+8. [楕円の運動と動径の折り返し点](central.qmd#lab-central)
+9. [点群を動かして面積を測る](hamilton.qmd#lab-hamilton)
+10. [動く矢印の差と保存量の関係](brackets.qmd#lab-brackets)
+11. [二通りの拡大で面積を比べる](canonical.qmd#lab-canonical)
+12. [楕円上の運動を等速の角度に変える](jacobi.qmd#lab-jacobi)
+13. [定在波でもエネルギーは流れるか](fields.qmd#lab-fields)
+:::
+
 ## 座標を選び、運動方程式を立てる
 
 **[第1章　解析力学への導入](intro.qmd)**　振り子の位置を決めるのに、いくつの数が必要か。

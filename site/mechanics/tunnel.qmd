@@ -16,6 +16,22 @@ $$
 s(t)=\sqrt{R^2-b^2}\cos\left(\sqrt{\frac gR}\,t\right).
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　トンネルに沿って重力を分解する
+
+トンネル方向の単位ベクトルを $\mathbf e$、地球の中心から中点へのベクトルを $\mathbf b$ とする。両者は直交する。
+
+$$
+\begin{aligned}
+\mathbf r&=\mathbf b+s\mathbf e,\\
+\ddot s&=-\frac gR(\mathbf b+s\mathbf e)\cdot\mathbf e=-\frac gR s,\\
+R^2&=b^2+s(0)^2.
+\end{aligned}
+$$
+
+右端から静かに放すため、$s(0)=\sqrt{R^2-b^2}$、$\dot s(0)=0$。単振動の余弦項だけが残る。
+:::
+
 ## 同じ時間で違う距離を進む
 
 ::: {.advanced-experiment}

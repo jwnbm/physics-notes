@@ -108,6 +108,22 @@ $$
 \frac{(I_2-I_3)(I_1-I_2)}{I_1I_3}W^2\omega_1.
 $$
 
+::: {.callout-note collapse="true"}
+## 途中式　中間軸のまわりで一次の項だけ残す
+
+$\omega_2=W$ を一定とみなすと、第1式と第3式は次のように結びつく。
+
+$$
+\begin{aligned}
+\dot\omega_1&\simeq\frac{I_2-I_3}{I_1}W\omega_3,\\
+\dot\omega_3&\simeq\frac{I_1-I_2}{I_3}W\omega_1,\\
+\ddot\omega_1&\simeq\frac{I_2-I_3}{I_1}W\left(\frac{I_1-I_2}{I_3}W\omega_1\right).
+\end{aligned}
+$$
+
+$I_2-I_3$ と $I_1-I_2$ はどちらも負なので、積は正になる。
+:::
+
 右辺の係数は正で、微小なずれが指数関数的に育つ。第1軸または第3軸を主にすると対応する係数は負になり、小さなずれは振動する。完全に軸と一致すればどの軸でも解は持続する。違いは乱れへの応答に現れる。[例17](intermediate-axis.qmd)で比較しよう。
 
 ## コマの歳差運動と章動 {.assumptions}

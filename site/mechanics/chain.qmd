@@ -18,6 +18,22 @@ $$
 
 となる。時間は秒で測る。一つだけのモードを選ぶ場合はその $A_n=1\,\mathrm{cm}$ とし、他をゼロにする。
 
+::: {.callout-note collapse="true"}
+## 途中式　分母の32はどこから来るか
+
+点0から点16までは16区間なので $N=16$。固定端条件 $q_nNa=n\pi$ を使う。
+
+$$
+\begin{aligned}
+q_na&=\frac{n\pi}{16},\\
+\omega_n&=2\sqrt{k/m}\sin(q_na/2)\\
+&=2\sqrt{100/1}\sin(n\pi/32).
+\end{aligned}
+$$
+
+空間の形には $q_nja$ が入り、角振動数にはその基になる $q_na$ の半分が入る。
+:::
+
 ## 定在波と局所的な変位
 
 ::: {.advanced-experiment}
