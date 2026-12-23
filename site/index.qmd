@@ -1,50 +1,53 @@
 ---
 title: 物理ノート
+toc: false
 ---
 
-物理の基本法則から出発し、どのような仮定のもとで、どのような運動や現象が導かれるかをたどる講義ノートです。
+ボールを投げたとき、最高点で何がゼロになるでしょうか。速さ、鉛直方向の速度、それとも加速度でしょうか。[放物運動の実験](mechanics/projectile.qmd)で予想を確かめてみましょう。
 
-## [力学](mechanics/index.qmd)
+:::: {.study-paths}
+::: {.study-path}
+**[力学を読む](mechanics/index.qmd)**
 
-ニュートンの三法則から運動方程式を立て、仕事とエネルギー、力積と運動量の関係を導きます。保存則を使って衝突や天体の軌道を調べ、動く座標系と剛体の回転、多数の振動が生み出す波へと進みます。
+全10章。力の図から運動方程式を立て、保存則を使って天体の軌道や波の伝わり方を調べます。
 
-1. [ニュートンの運動法則と基本量](mechanics/newton.qmd)
-2. [運動方程式と初期条件](mechanics/equation.qmd)
-3. [仕事とエネルギー](mechanics/energy.qmd)
-4. [運動量と衝突](mechanics/momentum.qmd)
-5. [回転と角運動量](mechanics/rotation.qmd)
-6. [振動](mechanics/oscillations.qmd)
-7. [万有引力と軌道](mechanics/gravitation.qmd)
-8. [座標変換と非慣性系](mechanics/frames.qmd)
-9. [剛体の三次元運動](mechanics/rigid-body.qmd)
-10. [連続体と波動への導入](mechanics/waves.qmd)
+[第1章から始める](mechanics/newton.qmd)
+:::
 
-### 運動の例
+::: {.study-path}
+**[運動の例を試す](mechanics/examples.qmd)**
 
-第2章の運動方程式と第3章のエネルギーの関係を、同じ運動に適用します。重力やばねの力だけで運動する場合と、抵抗力や駆動力が加わる場合を比べます。
+全19例。条件を一つずつ変え、アニメーションとグラフを見比べます。
 
-- 重力による運動　[自由落下](mechanics/free-fall.qmd)・[空気抵抗を受ける落下運動](mechanics/drag.qmd)・[放物運動](mechanics/projectile.qmd)
-- ばねの運動　[単振動](mechanics/harmonic.qmd)・[減衰振動](mechanics/damped.qmd)・[強制振動](mechanics/forced.qmd)
-- 2体問題　[ばねでつながれた2物体](mechanics/two-body.qmd)で、運動量の受け渡しと重心の運動を調べます。
-- 回転と角運動量　[斜面を転がる剛体](mechanics/rolling.qmd)・[中心力を受ける質点の運動](mechanics/central-force.qmd)
-- 振動と重力　[等速円運動と単振動](mechanics/projection.qmd)・[大振幅の単振り子](mechanics/pendulum.qmd)・[地球を貫くトンネル](mechanics/tunnel.qmd)
-- 非慣性系　[回転円盤上のボール](mechanics/turntable.qmd)・[エレベーターと体重計](mechanics/elevator.qmd)
-- 剛体の運動　[物理振り子](mechanics/physical-pendulum.qmd)・[コマの歳差運動](mechanics/precession.qmd)・[中間軸のまわりの回転](mechanics/intermediate-axis.qmd)
-- 曲線と波　[最速降下曲線](mechanics/brachistochrone.qmd)・[多数のばねと質点](mechanics/chain.qmd)
+[自由落下を試す](mechanics/free-fall.qmd)
+:::
 
-## 物理数学
+::: {.study-path}
+**[物理数学を引く](math/index.qmd)**
 
-- [ベクトルと成分](math/vectors.qmd) で、向きをもつ量の表し方を学びます。
-- [内積・線積分と勾配](math/line-integral.qmd) で、経路に沿った力の積分と位置エネルギーの関係を扱います。
-- [微分・積分と初期条件](math/calculus.qmd) で、グラフの傾きと面積から運動を読み取ります。
-- [変数分離法](math/separation.qmd) で、速度によって加速度が変わる方程式を解きます。
-- [定数係数の2階線形微分方程式](math/linear-ode.qmd) で、振動の方程式の一般解を求めます。
-- [次元解析と無次元化](math/dimensions.qmd) で、式の単位と物理量の尺度を確かめます。
-- [極座標と回転行列](math/polar.qmd) で、動く座標軸での微分を扱います。
-- [楕円積分と振り子の周期](math/elliptic.qmd) で、小角近似の誤差を調べます。
-- [変分法と最速降下曲線](math/variation.qmd) で、経路を変えて所要時間を最小にする方法を学びます。
+全9項目。式の途中で迷ったら、必要な計算方法を調べて元の問題に戻れます。
 
+[ベクトルの基本を読む](math/vectors.qmd)
+:::
+::::
+
+## 一つの問いを追う
+
+### 衝突で、どの矢印が変わらない？
+
+[平面上の衝突](mechanics/momentum.qmd#sec-plane-collision)で、一方の運動量の矢印の先に、もう一方の矢印の始点を合わせてみましょう。次に[ばねでつながれた2物体](mechanics/two-body.qmd)で、力を及ぼし合っている間も重心の速度が変わらないことを確かめます。
+
+### 惑星の軌道の向きは何で決まる？
+
+[中心力と面積速度](mechanics/central-force.qmd)から出発し、逆二乗の引力で保存する[ルンゲ＝レンツベクトル](mechanics/gravitation.qmd#sec-runge-lenz)を導きます。[軌道の実験](mechanics/gravitation.qmd#sec-orbit-lab)で矢印と近点の向きを比べましょう。
+
+### 二つの振動から、どうやって波が生まれる？
+
+[連成振動の実験](mechanics/oscillations.qmd#sec-coupled-lab)で二つの質点が同じ向きに動く場合と逆向きに動く場合を比べます。[質点の数を増やす](mechanics/chain.qmd)と、隣へ伝わる変位を[波動方程式](mechanics/waves.qmd)で表す道筋が見えてきます。
+
+::: {.callout-note collapse="true"}
 ## 今後調べたい問い
+
 
 | 分野 | 問い |
 |---|---|
@@ -53,3 +56,5 @@ title: 物理ノート
 | 量子力学 | 箱の幅を変えると、粒子のエネルギー準位の間隔はどう変わる？ |
 | 特殊相対論 | 相対運動する観測者は、離れた二つの出来事の時刻をどう比べる？ |
 | 一般相対論 | 地表と高い場所に置いた二つの時計は、どれだけ違う速さで進む？ |
+
+:::

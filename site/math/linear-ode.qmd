@@ -108,3 +108,9 @@ $$
 $Q=(q-\Omega^2)^2+(p\Omega)^2$ がゼロでなければ、$C=a(q-\Omega^2)/Q$、$D=ap\Omega/Q$ となる。特解の振幅は $\sqrt{C^2+D^2}=|a|/\sqrt{Q}$ である。
 
 [強制振動](../mechanics/forced.qmd)では $p=b/m$、$q=k/m$、$a=F_0/m$ と置く。初期条件は特解と同次解の和に課す。
+
+::: {.reading-links}
+[物理数学の目次](index.qmd)　／　[第6章　振動](../mechanics/oscillations.qmd)
+
+[例6　強制振動](../mechanics/forced.qmd)
+:::

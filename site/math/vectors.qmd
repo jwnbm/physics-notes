@@ -108,3 +108,9 @@ $$
 したがって $m\ddot{\mathbf r}=\mathbf F$ という一つのベクトル方程式は、各軸に沿った三つのスカラー方程式と同じ内容を表す。
 
 [力学で位置・速度・加速度の定義に戻る](../mechanics/newton.qmd)
+
+::: {.reading-links}
+[物理数学の目次](index.qmd)　／　[第4章　運動量と衝突](../mechanics/momentum.qmd)
+
+[例3　放物運動](../mechanics/projectile.qmd)
+:::

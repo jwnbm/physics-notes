@@ -14,6 +14,7 @@ website:
     type: textbox
   sidebar:
     style: docked
+    collapse-level: 1
     contents:
       - text: ホーム
         href: index.qmd
@@ -40,54 +41,57 @@ website:
             href: mechanics/rigid-body.qmd
           - text: "10. 連続体と波動への導入"
             href: mechanics/waves.qmd
-          - section: "運動の例"
-            contents:
-              - text: "例1　重力だけを受ける運動"
-                href: mechanics/free-fall.qmd
-              - text: "例2　空気抵抗を受ける落下運動"
-                href: mechanics/drag.qmd
-              - text: "例3　放物運動"
-                href: mechanics/projectile.qmd
-              - text: "例4　単振動"
-                href: mechanics/harmonic.qmd
-              - text: "例5　減衰振動"
-                href: mechanics/damped.qmd
-              - text: "例6　強制振動"
-                href: mechanics/forced.qmd
-              - text: "例7　ばねでつながれた2物体"
-                href: mechanics/two-body.qmd
-              - text: "例8　斜面を転がる剛体"
-                href: mechanics/rolling.qmd
-              - text: "例9　中心力を受ける質点の運動"
-                href: mechanics/central-force.qmd
-              - text: "例10　等速円運動と単振動"
-                href: mechanics/projection.qmd
-              - text: "例11　大振幅の単振り子"
-                href: mechanics/pendulum.qmd
-              - text: "例12　地球を貫くトンネル"
-                href: mechanics/tunnel.qmd
-              - text: "例13　回転円盤上のボール"
-                href: mechanics/turntable.qmd
-              - text: "例14　エレベーターと体重計"
-                href: mechanics/elevator.qmd
-              - text: "例15　物理振り子"
-                href: mechanics/physical-pendulum.qmd
-              - text: "例16　コマの歳差運動"
-                href: mechanics/precession.qmd
-              - text: "例17　中間軸のまわりの回転"
-                href: mechanics/intermediate-axis.qmd
-              - text: "例18　最速降下曲線"
-                href: mechanics/brachistochrone.qmd
-              - text: "例19　多数のばねと質点"
-                href: mechanics/chain.qmd
+      - section: 運動の例
+        contents:
+          - text: テーマ別一覧
+            href: mechanics/examples.qmd
+          - text: "例1　重力だけを受ける運動"
+            href: mechanics/free-fall.qmd
+          - text: "例2　空気抵抗を受ける落下運動"
+            href: mechanics/drag.qmd
+          - text: "例3　放物運動"
+            href: mechanics/projectile.qmd
+          - text: "例4　単振動"
+            href: mechanics/harmonic.qmd
+          - text: "例5　減衰振動"
+            href: mechanics/damped.qmd
+          - text: "例6　強制振動"
+            href: mechanics/forced.qmd
+          - text: "例7　ばねでつながれた2物体"
+            href: mechanics/two-body.qmd
+          - text: "例8　斜面を転がる剛体"
+            href: mechanics/rolling.qmd
+          - text: "例9　中心力を受ける質点の運動"
+            href: mechanics/central-force.qmd
+          - text: "例10　等速円運動と単振動"
+            href: mechanics/projection.qmd
+          - text: "例11　大振幅の単振り子"
+            href: mechanics/pendulum.qmd
+          - text: "例12　地球を貫くトンネル"
+            href: mechanics/tunnel.qmd
+          - text: "例13　回転円盤上のボール"
+            href: mechanics/turntable.qmd
+          - text: "例14　エレベーターと体重計"
+            href: mechanics/elevator.qmd
+          - text: "例15　物理振り子"
+            href: mechanics/physical-pendulum.qmd
+          - text: "例16　コマの歳差運動"
+            href: mechanics/precession.qmd
+          - text: "例17　中間軸のまわりの回転"
+            href: mechanics/intermediate-axis.qmd
+          - text: "例18　最速降下曲線"
+            href: mechanics/brachistochrone.qmd
+          - text: "例19　多数のばねと質点"
+            href: mechanics/chain.qmd
       - section: 物理数学
         contents:
+          - math/index.qmd
           - math/vectors.qmd
-          - math/line-integral.qmd
           - math/calculus.qmd
+          - math/dimensions.qmd
+          - math/line-integral.qmd
           - math/separation.qmd
           - math/linear-ode.qmd
-          - math/dimensions.qmd
           - math/polar.qmd
           - math/elliptic.qmd
           - math/variation.qmd

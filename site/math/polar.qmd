@@ -64,3 +64,9 @@ d\mathbf r=(-y,x,0)d\phi
 $$
 
 他の軸も足し合わせて一次まで残すと $d\mathbf r=d\boldsymbol\phi\times\mathbf r$ である。角度の積は二次なので、この精度では回転の順序に依存しない。$d\boldsymbol\phi/dt=\boldsymbol\omega$ とすれば、[剛体](../mechanics/rigid-body.qmd)に固定された点の回転による速度は $\boldsymbol\omega\times\mathbf r$ になる。
+
+::: {.reading-links}
+[物理数学の目次](index.qmd)　／　[第8章　座標変換と非慣性系](../mechanics/frames.qmd)
+
+[例13　回転円盤上のボール](../mechanics/turntable.qmd)
+:::

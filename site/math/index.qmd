@@ -1,0 +1,47 @@
+---
+title: 物理数学の目次
+---
+
+力学の問題から必要な計算を選べる。初めて学ぶときは、ベクトルで向きを表し、微分と積分で時間変化を追うところから始めよう。
+
+## 基本量とグラフ
+
+**[ベクトルと成分](vectors.qmd)**　斜めの速度を水平・鉛直に分けるには？
+
+[例3　放物運動](../mechanics/projectile.qmd)
+
+**[微分・積分と初期条件](calculus.qmd)**　加速度から位置を求めるとき、積分定数は何で決まる？
+
+[例1　重力だけを受ける運動](../mechanics/free-fall.qmd)
+
+**[次元解析と無次元化](dimensions.qmd)**　質量やばね定数が異なる実験の結果を同じグラフで比べるには？
+
+[例5　減衰振動](../mechanics/damped.qmd)
+
+## 仕事の積分と運動方程式
+
+**[内積・線積分と勾配](line-integral.qmd)**　曲がった道で力のする仕事をどう足す？
+
+[例18　最速降下曲線](../mechanics/brachistochrone.qmd)
+
+**[変数分離法](separation.qmd)**　加速度が速度で変わるとき、時間をどう求める？
+
+[例2　空気抵抗を受ける落下運動](../mechanics/drag.qmd)
+
+**[定数係数の2階線形微分方程式](linear-ode.qmd)**　周期的な外力に対する応答をどう求める？
+
+[例6　強制振動](../mechanics/forced.qmd)
+
+## 回転・周期・経路
+
+**[極座標と回転行列](polar.qmd)**　向きが変わる単位ベクトルをどう微分する？
+
+[例13　回転円盤上のボール](../mechanics/turntable.qmd)
+
+**[楕円積分と振り子の周期](elliptic.qmd)**　振り子の振幅が大きいと周期はどれだけ延びる？
+
+[例11　大振幅の単振り子](../mechanics/pendulum.qmd)
+
+**[変分法と最速降下曲線](variation.qmd)**　到着までの時間を最短にする経路をどう探す？
+
+[例18　最速降下曲線](../mechanics/brachistochrone.qmd)

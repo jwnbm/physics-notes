@@ -207,3 +207,45 @@ main.content figure:has(.lecture-figure) figcaption {
   .motion-lab { height: 840px; }
   .projectile-lab { height: 920px; }
 }
+.study-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.75rem;
+}
+
+.study-path {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: #f2f8f8;
+  border-top: 3px solid #036a73;
+}
+
+.study-path:nth-child(2) {
+  background: #fff7ed;
+  border-color: #95500d;
+}
+
+.study-path:nth-child(3) {
+  background: #f4f5fd;
+  border-color: #434ea1;
+}
+
+.study-path strong {
+  font-size: 1.15rem;
+}
+
+.study-path p:last-child {
+  margin: auto 0 0;
+}
+
+.reading-links {
+  border-top: 1px solid #a7c0c8;
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+
+.reading-links p {
+  margin-bottom: .45rem;
+}

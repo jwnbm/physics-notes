@@ -57,3 +57,9 @@ X''+2\zeta X'+X=0,\qquad
 $$
 
 プライムは $\tau$ での微分である。初期の $X,X'$ と $\zeta$ が同じなら、異なる質量やばねでも同じ無次元グラフになる。[例5](../mechanics/damped.qmd)の臨界減衰は $\zeta=1$ に対応する。
+
+::: {.reading-links}
+[物理数学の目次](index.qmd)　／　[第2章　運動方程式と初期条件](../mechanics/equation.qmd)
+
+[例5　減衰振動](../mechanics/damped.qmd)
+:::

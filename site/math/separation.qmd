@@ -91,3 +91,9 @@ $$
 どちらの解でも $t=0$ では $v=0$ となり、$t\to\infty$ で $v\to V$ となる。指数関数や双曲線正接に入る $gt/V$ は、速度を速度で割った無次元量である。したがって $V/g$ は変化の時間尺度を表す。
 
 [力学で二つの解をグラフで比べる](../mechanics/drag.qmd)
+
+::: {.reading-links}
+[物理数学の目次](index.qmd)　／　[第2章　運動方程式と初期条件](../mechanics/equation.qmd)
+
+[例2　空気抵抗を受ける落下運動](../mechanics/drag.qmd)
+:::
