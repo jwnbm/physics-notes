@@ -29,6 +29,7 @@ $$
 
 <div class="analytical-demo" data-analytical="detuning" role="group" aria-label="実験　位相のずれが蓄積を止めるまで"></div>
 <script src="../advanced-labs.js" defer></script>
+<script src="../study-labs.js" defer></script>
 <script src="../analytical-labs.js" defer></script>
 
 $\nu=0.2$ で最初の極大は $t=\pi/(2\nu)\simeq7.85$、高さは5。離調を半分にすると、極大までの時間も高さも2倍になる。$\nu=0$ の直線は一次近似がいずれ破綻する目印である。
@@ -68,6 +69,37 @@ K\simeq K_*+\tfrac12 a(I-I_*)^2+\epsilon V_{\rm res}(\psi),\qquad a=(3,-2)H_0''(
 $$
 
 共鳴の一次微分がゼロなので二次項が先頭になる。$V_{\rm res}=-b\cos\psi$ とすれば前節の島の幅が得られる。
+
+## 研究の最前線　セパラトリクス通過と共鳴捕獲 {#crossing}
+
+**回転していた振り子が往復を始め、逆向きに抜け出すことはあるか。**
+
+共鳴正規形を簡単にして、角度 $q$ とその共役運動量 $p$ を使う。無次元のハミルトニアンと、ゆっくり増減する係数を
+
+$$
+H=\frac{p^2}{2}-\lambda(t)\cos q,\qquad\lambda(t)=0.1+1.9\sin^2(\pi t/120)
+$$
+
+と置く。時刻を固定すると鞍点 $(\pi,0)$ のエネルギーは $\lambda$。したがって $-\pi\le q\le\pi$ でのセパラトリクスと内側の面積は
+
+$$
+p_\pm=\pm2\sqrt{\lambda}\cos(q/2),\qquad \int_{-\pi}^{\pi}(p_+-p_-)\,dq=16\sqrt{\lambda}.
+$$
+
+面積が増えれば新たな軌道を取り込める。境界に近づくと一周の時間が発散し、[断熱不変量](../integrable/adiabatic.qmd)の議論で必要な、一周期中に係数がほぼ変わらないという条件が崩れる。
+
+<div class="analytical-demo" data-analytical="crossing" role="group" aria-label="セパラトリクス通過と共鳴捕獲"></div>
+
+初期運動量は $1.45$。左図の青線は各瞬間の境界、橙点が現在の状態、緑点は直近の履歴である。右図は $\Delta=H-\lambda$。負ならその瞬間に係数を固定した系の振動域、正なら回転域にある。左右端は同じ角度を表す。
+
+初期角を $0^\circ$ と $90^\circ$ にして、時刻120の $p$ の符号を比べよう。前者は負、後者は正になる。途中で $\dot\Delta=-\dot\lambda(1+\cos q)$ だから、同じ変化率でも通過時の角度が効く。計算は時刻の両端で力を評価する[速度ベルレ法](../computational/symplectic.qmd)で、刻みは0.025である。
+
+**研究との接点**　Neishtadt らは駆動振動数を緩やかに下げる非線形振り子で、共鳴への捕獲と脱出を解析した。上の実験は共鳴島の面積変化を取り出したモデルで、論文の捕獲確率は計算していない。Batygin と Morbidelli が扱う[惑星の共鳴捕獲](../advanced/tides.qmd#migration)では軌道移動の速さも重要になる。
+
+### この節の参考文献
+
+- [文献 10](../research.qmd#refpaper-capture)　A. I. Neishtadt, A. A. Vasiliev, A. V. Artemyev（2013）　[掲載論文](https://doi.org/10.1134/S1560354713060087)　[arXiv:1309.6501v1](https://arxiv.org/abs/1309.6501v1)
+- [文献 11](../research.qmd#refpaper-apj)　Konstantin Batygin, Alessandro Morbidelli（2026）　[掲載論文](https://doi.org/10.3847/1538-4357/ae57a9)　[arXiv:2603.27093v1](https://arxiv.org/abs/2603.27093v1)
 
 ::: {.callout-note collapse="true"}
 ## 自習　共鳴島の全幅

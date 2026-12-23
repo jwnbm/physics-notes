@@ -30,6 +30,41 @@ $$
 
 この場合の正準運動量は $p=e^{\lambda t}m\dot x$ であり、力学的運動量と区別する。係数の意味は[ヤコビの最終乗式](last-multiplier.qmd)の重み付き面積からも読める。
 
+## 研究の最前線　接触ハミルトン力学と散逸系の対称性 {#contact}
+
+**摩擦があっても、対称性から一定の量を作れるか。**
+
+[正準方程式](hamilton.qmd)を学んでから戻ってもよい。ここでは $p=m\dot q$ を使い、作用の次元をもつ変数 $S$ を加える。$\lambda=b/m$ とし、接触ハミルトニアンを
+
+$$
+\mathcal H=\frac{p^2}{2m}+\frac{kq^2}{2}+\lambda S
+$$
+
+と置く。[接触形式の規約](../math/symplectic.qmd#contact-form)を $\eta=dS-p\,dq$ とすると、運動方程式は
+
+$$
+\begin{aligned}\dot q&=\mathcal H_p=p/m,\\ \dot p&=-\mathcal H_q-p\mathcal H_S=-kq-\lambda p,\\ \dot S&=p\mathcal H_p-\mathcal H.\end{aligned}
+$$
+
+最初の二式から $m\ddot q+b\dot q+kq=0$ を得る。最後の式に代入すれば $\dot S=m\dot q^2/2-kq^2/2-\lambda S$。このように作用自身がその増加率に入るのがヘルグロッツの変分原理の特徴である。
+
+### 何が減衰し、何が一定か
+
+力学的エネルギーは $\dot E=-b\dot q^2$ に従う。一方、連鎖律で
+
+$$
+\dot{\mathcal H}=\mathcal H_q\mathcal H_p+\mathcal H_p(-\mathcal H_q-p\lambda)+\lambda(p\mathcal H_p-\mathcal H)=-\lambda\mathcal H.
+$$
+
+したがって $e^{\lambda t}\mathcal H$ は一定になる。さらに $k=0$ なら位置の並進対称性があり、$\dot p=-\lambda p$ なので $e^{\lambda t}p$ も一定。同じ率で減る二量の比 $p/\mathcal H$ は分母がゼロでない区間で時間に依存しない保存量になる。
+
+**研究との接点**　Gaset らの §4.2 はこのような散逸量と対称性を扱う。Leok、Sardón、Zhao は作用変数を複数もつ $q$-contact 系でネーター型定理と変分原理を構成した。ここでの $q$-contact の文字は接触形式の個数を表す。上の振動子は一つだけを使う基礎例である。
+
+### この節の参考文献
+
+- [文献 2](../research.qmd#refpaper-gaset)　Jordi Gaset, Xavier Gràcia, Miguel C. Muñoz-Lecanda, Xavier Rivas, Narciso Román-Roy（2020）　[掲載論文](https://doi.org/10.1142/S0219887820500905)　[arXiv:1907.02947v3](https://arxiv.org/abs/1907.02947v3)
+- [文献 3](../research.qmd#refpaper-herg)　Melvin Leok, Cristina Sardón, Xuefeng Zhao（2026）　[掲載論文](https://doi.org/10.1088/1751-8121/aea463)　[arXiv:2604.06488v1](https://arxiv.org/abs/2604.06488v1)
+
 ## この章の要点
 
 速度に比例する抵抗による単位時間の損失は、二次のレイリー散逸関数の2倍になる。

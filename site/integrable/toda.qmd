@@ -43,6 +43,7 @@ $$
 
 <div class="analytical-demo" data-analytical="toda" role="group" aria-label="実験　左端を押すと何が伝わるか"></div>
 <script src="../advanced-labs.js" defer></script>
+<script src="../study-labs.js" defer></script>
 <script src="../analytical-labs.js" defer></script>
 
 左右の間隔が開くと指数関数の項が小さくなり、運動量の曲線は水平に近づく。このとき $L$ はほぼ対角行列なので、遠くまで離れた三粒子の運動量は初期の $L$ の固有値に近づく。表示の $H-H_0$ は[数値積分](../computational/symplectic.qmd)の誤差を示す。
@@ -56,6 +57,42 @@ $$
 $$
 
 例えば $(0,1,3)$ なら6なので有限だが十分大きい間隔でもゼロでない。逆に極限で値が重なると、この小行列だけを使う検査は決め手を失う。
+
+## 研究の最前線　FPUT再帰と熱平衡化 {#fput}
+
+**最初に励起したモードへ、どれだけエネルギーが戻るか。**
+
+戸田格子のような非線形の鎖を少し変えて、フェルミ、パスタ、ウラム、チンゴウの問題を調べる。ここでは両端を固定し、質量と線形ばね定数を1とした FPUT の $\beta$ モデルを使う。$x_0=x_{N+1}=0,\ d_j=x_{j+1}-x_j$ として
+
+$$
+H=\sum_{j=1}^{N}\frac{p_j^2}{2}+\sum_{j=0}^{N}\left(\frac{d_j^2}{2}+\frac{\beta d_j^4}{4}\right).
+$$
+
+隣り合う二つのばねから $\dot p_j=(d_j+\beta d_j^3)-(d_{j-1}+\beta d_{j-1}^3)$ を得る。$\beta=0$ なら[連成振動](../mechanics/chain.qmd)と同じく各モードは独立である。
+
+### 線形のモードで非線形の運動を測る
+
+$Q_k=\sqrt{2/(N+1)}\sum_{j=1}^N x_j\sin(jk\pi/(N+1))$ とし、$p_j$ も同じ変換で $P_k$ に移す。
+
+$$
+E_k=\tfrac12(P_k^2+\omega_k^2Q_k^2),\qquad \omega_k=2\sin\frac{k\pi}{2(N+1)}.
+$$
+
+$\sum E_k$ に四次のばねエネルギーは入らない。右図には三つのモードだけを選び、初期の**全**エネルギー $H_0$ で割って描いた。
+
+<div class="analytical-demo" data-analytical="fput" role="group" aria-label="FPUT再帰と熱平衡化"></div>
+
+$N=16$、初期変位 $x_j=2\sin(j\pi/17)$、初速度はゼロ。まず $\beta=0$ で青線を観察し、次に $\beta=1$ にする。第1モードの比は時刻480で約0.42まで減り、時刻1000には約0.96まで戻る。このような初期のモード分布への接近が **FPUT再帰** の特徴である。全粒子が同じ位置と速度に戻ったとは限らない。
+
+[速度ベルレ法](../computational/symplectic.qmd)の刻みは0.05。表示は時間4ごとの標本で、下に $|H(t)/H_0-1|$ を示した。刻みを半分にしたときも上の二つの比は小数第2位まで一致する。
+
+**研究との接点**　Patra と Flach は FPUT 鎖や境界条件を変えた戸田鎖で[リアプノフスペクトル](../nonlinear/lyapunov.qmd#near-integrable)を比較した。Fu らの総説は熱力学極限での熱平衡化時間と共鳴のつながりを論じる。Gallone らがランダムな長波長の初期条件で調べた量は、連続近似で波形の傾きが発散するまでの時間である。再帰の時刻、波形が急峻になる時刻、熱平衡化の時刻はそれぞれ別に測る必要がある。
+
+### この節の参考文献
+
+- [文献 7](../research.qmd#refpaper-patra)　Aniket Patra, Sergej Flach（2026）　[arXiv:2603.22806v1](https://arxiv.org/abs/2603.22806v1)
+- [文献 9](../research.qmd#refpaper-review)　Weicheng Fu, Zhen Wang, Wei Lin, Dahai He, Jiao Wang, Yong Zhang, Hong Zhao（2026）　[掲載論文](https://doi.org/10.1007/s10955-026-03732-w)　[arXiv:2603.23347v2](https://arxiv.org/abs/2603.23347v2)
+- [文献 8](../research.qmd#refpaper-shock)　Matteo Gallone, Ricardo Grande, Antonio Ponno, Stefano Ruffo, Erwan Druais（2026）　[掲載論文](https://doi.org/10.1103/qxzs-1t1l)　[arXiv:2511.07664v2](https://arxiv.org/abs/2511.07664v2)
 
 ::: {.callout-note collapse="true"}
 ## 自習　三つ目の保存量を見積もる

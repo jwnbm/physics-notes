@@ -32,6 +32,38 @@ function plot(name,k,t) {
   return {left,right,values};
 }
 
+test('速度円の逆投影は離心率に応じた大円の平面上にある',()=>{
+  for(const e of [0,.6,.8]){
+    const {left,right}=plot('hodograph',e,.25);
+    left.lines[0].forEach(([x,y],i)=>{
+      const d=1+x*x+y*y,c=e/Math.sqrt(1-e*e);
+      const [X,Y]=right.lines[2][i];
+      assert.ok(Math.abs(X-2*x/d)<1e-12);
+      assert.ok(Math.abs(Y-(Math.sqrt(3)-c)*y/d)<1e-12);
+    });
+  }
+});
+
+test('調和鎖では第1モードが保たれ、非線形鎖では一度減って再帰する',()=>{
+  const harmonic=plot('fput',0,1).right.lines;
+  assert.ok(harmonic[0].every(([,v])=>Math.abs(v-1)<3e-5));
+  assert.ok(harmonic[1].every(([,v])=>v<1e-20));
+  const {right,values}=plot('fput',1,1);
+  const first=new Map(right.lines[0]);
+  assert.equal(first.get(480).toFixed(2),'0.42');
+  assert.equal(first.get(1000).toFixed(2),'0.96');
+  assert.ok(Number(values.at(-1).split(' ').at(-1))<.001);
+});
+
+test('初期角を変えると振動域を出た後の回転方向が変わる',()=>{
+  for(const angle of [0,90]){
+    const {left,right}=plot('crossing',angle,1);
+    const gap=right.lines[0];
+    assert.ok(gap[0][1]>0 && gap[300][1]<0 && gap.at(-1)[1]>0);
+    assert.equal(Math.sign(left.dots.at(-1)[1]),angle===0?-1:1);
+  }
+});
+
 test('ニュートン法は離心率の両端を含む楕円でケプラー方程式を満たす',()=>{
   for(const e of [0,.1,.55,.85,.95]){
     const {left}=plot('newton',e,1);

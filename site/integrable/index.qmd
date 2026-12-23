@@ -60,6 +60,18 @@ toc-depth: 2
 
 :::
 
+## 研究の最前線
+
+::: {.chapter-list}
+[閉路を巡ったあとに残る幾何学的位相](adiabatic.qmd#holonomy) 装置を元の向きに戻しても、軌道の向きが元に戻らないのはなぜか。
+
+[ケプラー問題の速度円と球面の大円](kepler.qmd#hodograph) 離心率の違う楕円を同じ球面上の大円として表せるか。
+
+[FPUT再帰と熱平衡化](toda.qmd#fput) 最初に励起したモードへ、どれだけエネルギーが戻るか。
+:::
+
+[全9題と参考文献](../research.qmd)
+
 ## 実験から読む {#experiments}
 
 - [周期格子を貼り合わせてトーラスを作る](../analytical/integrability.qmd#glue)

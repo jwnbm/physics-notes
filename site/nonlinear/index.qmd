@@ -45,6 +45,16 @@ toc-depth: 2
 
 :::
 
+## 研究の最前線
+
+::: {.chapter-list}
+[セパラトリクス通過と共鳴捕獲](resonance.qmd#crossing) 回転していた振り子が往復を始め、逆向きに抜け出すことはあるか。
+
+[可積分性の破れとリアプノフスペクトル](lyapunov.qmd#near-integrable) 最大指数が小さいとき、他の方向の不安定性も一様に弱いのか。
+:::
+
+[全9題と参考文献](../research.qmd)
+
 ## 実験から読む {#experiments}
 
 - [エルゴード性と混合性を点群で比べる](flow.qmd#mixing)

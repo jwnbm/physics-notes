@@ -27,6 +27,27 @@ $$
 
 最初の等号は $\omega(v,X_{F_i})=0$ が独立な $k$ 条件だからである。等号 $k=n$ のとき $W$ をラグランジュ部分空間という。各接空間がこの性質を持つ面が[リウヴィルの定理に現れる等位面](../analytical/integrability.qmd#period-lattice)である。
 
+## 接触形式と散逸系 {#contact-form}
+
+位相平面に一つの実変数 $S$ を加え、三次元空間で $\eta=dS-p\,dq$ と置く。すると $d\eta=dq\wedge dp$ であり、$\eta\wedge d\eta=dS\wedge dq\wedge dp$ はどこでもゼロにならない。三次元でこの性質をもつ一形式を**接触形式**という。
+
+ベクトル場 $X=\dot q\,\partial_q+\dot p\,\partial_p+\dot S\,\partial_S$ を、関数 $\mathcal H(q,p,S)$ から次の規約で定める。
+
+$$
+\eta(X)=-\mathcal H,\qquad
+\iota_X d\eta=d\mathcal H-\mathcal H_S\eta.
+$$
+
+第二式の左辺は $\dot q\,dp-\dot p\,dq$、右辺は $\mathcal H_p\,dp+(\mathcal H_q+p\mathcal H_S)\,dq$。係数を比較し、第一式に戻すと
+
+$$
+\dot q=\mathcal H_p,\qquad
+\dot p=-\mathcal H_q-p\mathcal H_S,\qquad
+\dot S=p\mathcal H_p-\mathcal H.
+$$
+
+$\mathcal H_S=0$ なら最初の二式は通常の正準方程式になる。[減衰振動の例](../analytical/dissipation.qmd#contact)では $\mathcal H_S$ が摩擦の強さを決める。[Gaset らの文献情報](../research.qmd#refpaper-gaset)も参照。
+
 ## 理解を確かめる
 
 二自由度で $q_1,q_2$ が生成する二方向の組と $q_1,p_1$ の組はどう違うか。

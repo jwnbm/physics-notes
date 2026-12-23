@@ -60,7 +60,108 @@ function studyScenes({panel, cached, samples, sea, navy, rust, fmt}) {
     return rows;
   }
 
+  function chain(beta,h=.05){
+    const n=16, modes=[1,3,5].map(k=>({
+      shape:samples(u=>sqrt(2/(n+1))*sin(k*PI*u),n+1),
+      w:2*sin(k*PI/(2*(n+1)))
+    }));
+    const x=samples(u=>2*sin(PI*u),n+1),v=x.map(()=>0),a=v.slice(),rows=[];
+    x[n+1]=0;
+    function forces(){
+      let last=0,potential=0;
+      for(let j=0;j<=n;j++){
+        const d=x[j+1]-x[j],force=d+beta*d**3;
+        a[j]=force-last;
+        last=force;
+        potential+=d*d/2+beta*d**4/4;
+      }
+      return potential;
+    }
+    const initial=forces();
+    const project=(z,shape)=>z.reduce((sum,y,j)=>sum+y*shape[j],0);
+    for(let i=0;i<=600;i++){
+      if(i)for(let r=0;r<Math.round(4/h);r++){
+        for(let j=1;j<=n;j++){
+          v[j]+=h*a[j]/2;
+          x[j]+=h*v[j];
+        }
+        forces();
+        for(let j=1;j<=n;j++)v[j]+=h*a[j]/2;
+      }
+      const total=forces()+project(v,v)/2;
+      const energies=modes.map(({shape,w})=>(project(v,shape)**2+(w*project(x,shape))**2)/(2*initial));
+      rows.push({x:x.slice(),energies,error:abs(total/initial-1)});
+    }
+    return rows;
+  }
+  function crossing(angle,h=.025){
+    const rows=[],strength=t=>.1+1.9*sin(PI*t/120)**2;
+    let q=angle*PI/180,p=1.45;
+    for(let i=0;i<=600;i++){
+      const t=i/5,k=strength(t);
+      rows.push({q:Math.atan2(sin(q),cos(q)),p,k,gap:p*p/2-k*(1+cos(q))});
+      for(let j=0;j<Math.round(.2/h);j++){
+        p-=h*strength(t+j*h)*sin(q)/2;
+        q+=h*p;
+        p-=h*strength(t+(j+1)*h)*sin(q)/2;
+      }
+    }
+    return rows;
+  }
   return {
+    fput:{
+      titles:['質点の変位','基準振動のエネルギー比'],
+      control:['非線形係数 β',0,2,.1,1],sweep:'時間',position:t=>String(4*Math.round(600*t)),start:.2,
+      render(left,right,beta,t){
+        const data=cached(beta,()=>chain(beta)),i=Math.round(t*600);
+        const a=panel(left,0,17,-2.5,2.5,'j','変位'),b=panel(right,0,2400,0,1.05,'時間','Eₖ / H₀');
+        const points=data[i].x.map((y,j)=>[j,y]);
+        a.line(points,navy);
+        points.forEach(([x,y])=>a.dot(x,y,x===0||x===17?navy:sea,3));
+        b.cursor(4*i);
+        [navy,rust,sea].forEach((color,k)=>trace(b,data.map((r,j)=>[4*j,r.energies[k]]),color,i));
+        return ['青 第1','橙 第3','緑 第5'].map((s,k)=>s+' '+fmt(data[i].energies[k]))
+          .concat('全エネルギーの相対誤差 '+data[i].error.toExponential(2));
+      }
+    },
+    crossing:{
+      titles:['動く境界と現在の状態','境界からのエネルギー差'],
+      control:['初期角（度）',-180,180,5,0],sweep:'時間',position:t=>(Math.round(600*t)/5).toFixed(1),start:.5,
+      render(left,right,angle,t){
+        const data=cached(angle,()=>crossing(angle)),i=Math.round(600*t);
+        const {q,p,k,gap}=data[i];
+        const a=panel(left,-3.2,3.2,-3,3,'q','p'),b=panel(right,0,120,-1.5,1.8,'時間','Δ');
+        for(const sign of [-1,1])a.graph(x=>sign*2*sqrt(k)*cos(x/2),navy,-PI,PI);
+        for(let j=Math.max(0,i-26);j<=i;j++)a.dot(data[j].q,data[j].p,sea,1.6);
+        a.dot(q,p,rust);
+        b.cursor(i/5);
+        trace(b,data.map((r,j)=>[j/5,r.gap]),rust,i);
+        return ['λ = '+fmt(k),'p = '+fmt(p),'Δ = '+fmt(gap),gap<0?'振動域':gap>0?'回転域':'境界'];
+      }
+    },
+    hodograph:{
+      titles:['規格化した速度空間','球面上の大円を斜めから見る'],
+      control:['離心率 e',0,.8,.05,.6],sweep:'真近点角',position:t=>Math.round(360*t)+'°',start:.15,
+      render(left,right,e,t){
+        const a=panel(left,-2.25,2.25,-1.25,3.25,'uₓ','uᵧ',true),b=panel(right,-1.1,1.1,-1.1,1.1,'X','投影',true);
+        const r=1/sqrt(1-e*e),c=e*r;
+        const orbit=u=>[-r*sin(2*PI*u),c+r*cos(2*PI*u)];
+        const lift=([x,y])=>{
+          const d=1+x*x+y*y;
+          return [2*x/d,2*y/d,1-2/d];
+        };
+        const view=([x,y,z])=>[x,(sqrt(3)*y-z)/2];
+        a.line(samples(orbit),sea,2);
+        a.dot(0,c,navy,3);
+        a.dot(...orbit(t),rust);
+        b.line(samples(u=>[cos(2*PI*u),sin(2*PI*u)]),navy,1.3);
+        b.line(samples(u=>view([cos(2*PI*u),sin(2*PI*u),0])),navy,1,[3,4]);
+        b.line(samples(u=>view(lift(orbit(u)))),sea,2);
+        const point=lift(orbit(t));
+        b.dot(...view(point),rust);
+        return ['c = '+fmt(c),'Y = '+fmt(point[1]),'Z = '+fmt(point[2]),'Z − cY = '+fmt(point[2]-c*point[1])];
+      }
+    },
     quadrature:{
       titles:['速度と台形の面積','累積距離の絶対誤差（常用対数）'],
       control:['分割数 N',4,64,2,8],sweep:'積分の進み具合',start:.75,

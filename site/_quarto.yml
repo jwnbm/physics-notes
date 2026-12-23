@@ -218,6 +218,8 @@ website:
                 href: advanced/scattering.qmd
               - text: "7. 摂動と近点移動"
                 href: advanced/perturb.qmd
+      - text: 研究案内と参考文献
+        href: research.qmd
       - section: 運動の例
         contents:
           - text: テーマ別一覧

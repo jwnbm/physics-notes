@@ -45,6 +45,35 @@ $$
 
 今度は衛星自体が壊れるかを調べる。半径 $b$ の衛星表面で自己重力 $Gm/b^2$ と潮汐差 $2GMb/a^3$ を比べると、主天体の半径 $R$ と平均密度の比で $a\simeq R(2\rho_M/\rho_m)^{1/3}$。これは変形を無視した概算である。同期回転し材料強度を無視できる均質な流体衛星の[古典的なロッシュ限界](https://physics.uwyo.edu/~mpierce/A2310/Lecture_06.pdf#page=5)は約 $2.44R(\rho_M/\rho_m)^{1/3}$。形状の変化を含めると係数が違う。
 
+## 研究の最前線　惑星の軌道移動と平均運動共鳴 {#migration}
+
+**現在の公転周期比から、惑星がどこで共鳴に入ったかを決められるか。**
+
+内側と外側の惑星を添字 1, 2 で表す。中心星の質量が支配的ならケプラーの第三法則から
+
+$$
+\frac{P_2}{P_1}\simeq\frac76\quad\Longrightarrow\quad \frac{a_2}{a_1}\simeq(7/6)^{2/3}\simeq1.108.
+$$
+
+これは半長軸の**比**を決める。同じ比を保ったまま、二つの軌道がともに縮むこともできる。
+
+### 周期の比から角度の運動へ
+
+平均黄経を $\lambda_i$、近点黄経を $\varpi_i$ とすると、共鳴角の一例は $\phi=7\lambda_2-6\lambda_1-\varpi_1$。一周あたりの平均角速度を $n_i=2\pi/P_i$ として
+
+$$
+\dot\phi\simeq7n_2-6n_1-\dot\varpi_1.
+$$
+
+周期比が近いと最初の二項がほぼ打ち消し合う。共鳴角が一定範囲で往復するか、ゆっくり一周し続けるかは、角度を追跡して判定する。[振り子の捕獲実験](../nonlinear/resonance.qmd#crossing)ではこの二つが振動と回転に対応する。
+
+**研究との接点**　Batygin と Morbidelli は、収束的に軌道移動する二惑星が手前の共鳴を通過し、より近接した共鳴に捕まる条件を調べた。Kepler-36 に降着円盤とタイプⅠ移動のモデルを適用し、捕獲時の中心星からの距離を約1〜4天文単位と推定した。これは円盤の粘性や小さな塵の割合に依存するモデルからの推定で、現在の周期比だけから得た観測値ではない。
+
+### この節の参考文献
+
+- [文献 11](../research.qmd#refpaper-apj)　Konstantin Batygin, Alessandro Morbidelli（2026）　[掲載論文](https://doi.org/10.3847/1538-4357/ae57a9)　[arXiv:2603.27093v1](https://arxiv.org/abs/2603.27093v1)
+- [文献 10](../research.qmd#refpaper-capture)　A. I. Neishtadt, A. A. Vasiliev, A. V. Artemyev（2013）　[掲載論文](https://doi.org/10.1134/S1560354713060087)　[arXiv:1309.6501v1](https://arxiv.org/abs/1309.6501v1)
+
 ::: {.callout-note collapse="true"}
 ## 自習　距離が2倍になると
 

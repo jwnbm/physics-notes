@@ -1,0 +1,127 @@
+---
+title: 力学の研究案内と参考文献
+subtitle: 2025〜2026年の研究から　全9題
+toc-depth: 2
+---
+
+気になる問いを選ぶと、対応する章の「研究の最前線」に移る。実験では、論文の着想を少数の変数で試せる。研究の条件や証明の範囲は、各節から原論文に戻って確認しよう。
+
+## 第Ⅱ編　解析力学
+
+::: {.chapter-list}
+[速度拘束とスケートの進路](analytical/constraints.qmd#skate) 同じ横滑り禁止条件から、なぜ二通りの運動が出るのか。
+
+[接触ハミルトン力学と散逸系の対称性](analytical/dissipation.qmd#contact) 摩擦があっても、対称性から一定の量を作れるか。
+:::
+
+## 第Ⅲ編　対称性・保存量と可積分系
+
+::: {.chapter-list}
+[閉路を巡ったあとに残る幾何学的位相](integrable/adiabatic.qmd#holonomy) 装置を元の向きに戻しても、軌道の向きが元に戻らないのはなぜか。
+
+[ケプラー問題の速度円と球面の大円](integrable/kepler.qmd#hodograph) 離心率の違う楕円を同じ球面上の大円として表せるか。
+
+[FPUT再帰と熱平衡化](integrable/toda.qmd#fput) 最初に励起したモードへ、どれだけエネルギーが戻るか。
+:::
+
+## 第Ⅳ編　非線形力学とカオス
+
+::: {.chapter-list}
+[セパラトリクス通過と共鳴捕獲](nonlinear/resonance.qmd#crossing) 回転していた振り子が往復を始め、逆向きに抜け出すことはあるか。
+
+[可積分性の破れとリアプノフスペクトル](nonlinear/lyapunov.qmd#near-integrable) 最大指数が小さいとき、他の方向の不安定性も一様に弱いのか。
+:::
+
+## 第Ⅴ編　多体問題と天体力学
+
+::: {.chapter-list}
+[完全三体問題におけるアーノルド拡散](advanced/three-body.qmd#diffusion) 全エネルギーが一定の三体で、どの量が長時間にわたり変化するのか。
+
+[惑星の軌道移動と平均運動共鳴](advanced/tides.qmd#migration) 現在の公転周期比から、惑星がどこで共鳴に入ったかを決められるか。
+:::
+
+## 参考文献 {#references}
+
+2026年12月23日確認。掲載情報を確認できたものには巻、論文番号または号、DOI を記した。arXiv のリンクは参照版を固定している。arXiv 版のみを掲げた文献については、査読の有無を判断していない。
+
+::: {#refpaper-skate}
+**文献 1**　Alexander G. Abanov, Boris Khesin (2026). Infinite-dimensional nonholonomic and vakonomic systems. Journal of Nonlinear Science **36**, 67. [DOI 10.1007/s00332-026-10286-4](https://doi.org/10.1007/s00332-026-10286-4). [arXiv:2511.00629v2](https://arxiv.org/abs/2511.00629v2).
+
+本文での参照　[速度拘束とスケートの進路](analytical/constraints.qmd#skate)
+:::
+
+::: {#refpaper-gaset}
+**文献 2**　Jordi Gaset, Xavier Gràcia, Miguel C. Muñoz-Lecanda, Xavier Rivas, Narciso Román-Roy (2020). New contributions to the Hamiltonian and Lagrangian contact formalisms for dissipative mechanical systems and their symmetries. International Journal of Geometric Methods in Modern Physics **17** (6), 2050090. [DOI 10.1142/S0219887820500905](https://doi.org/10.1142/S0219887820500905). [arXiv:1907.02947v3](https://arxiv.org/abs/1907.02947v3).
+
+本文での参照　[接触ハミルトン力学と散逸系の対称性](analytical/dissipation.qmd#contact)
+:::
+
+::: {#refpaper-herg}
+**文献 3**　Melvin Leok, Cristina Sardón, Xuefeng Zhao (2026). Noether-Type Theorems and the Generalized Herglotz Principle in $q$-Contact Geometry. Journal of Physics A: Mathematical and Theoretical **59**, 375203. [DOI 10.1088/1751-8121/aea463](https://doi.org/10.1088/1751-8121/aea463). [arXiv:2604.06488v1](https://arxiv.org/abs/2604.06488v1).
+
+本文での参照　[接触ハミルトン力学と散逸系の対称性](analytical/dissipation.qmd#contact)
+:::
+
+::: {#refpaper-geo}
+**文献 4**　Nikolai A. Sinitsyn, Fumika Suzuki (2025). Geometric phase in anisotropic Kepler problem: Perspective for realization in Rydberg atoms. Physical Review Letters **135**, 213201. [DOI 10.1103/1jxx-smg7](https://doi.org/10.1103/1jxx-smg7). [arXiv:2507.23144v2](https://arxiv.org/abs/2507.23144v2).
+
+本文での参照　[閉路を巡ったあとに残る幾何学的位相](integrable/adiabatic.qmd#holonomy)
+:::
+
+::: {#refpaper-marle}
+**文献 5**　Charles-Michel Marle (2012). A Property of Conformally Hamiltonian Vector Fields; Application to the Kepler Problem. Journal of Geometric Mechanics **4** (2), 181–206. [DOI 10.3934/jgm.2012.4.181](https://doi.org/10.3934/jgm.2012.4.181). [arXiv:1011.5731v2](https://arxiv.org/abs/1011.5731v2).
+
+本文での参照　[ケプラー問題の速度円と球面の大円](integrable/kepler.qmd#hodograph)
+:::
+
+::: {#refpaper-kepler}
+**文献 6**　Alejandro Moreno Díaz, Juan B. Sancho de Salas (2026). Hidden Symmetries of the Kepler Problem and Jacobi's Theorem. [arXiv:2611.04791v1](https://arxiv.org/abs/2611.04791v1).
+
+本文での参照　[ケプラー問題の速度円と球面の大円](integrable/kepler.qmd#hodograph)
+:::
+
+::: {#refpaper-patra}
+**文献 7**　Aniket Patra, Sergej Flach (2026). Thermalization of Weakly Nonintegrable FPUT and Toda Dynamics: A Lyapunov Spectrum Perspective. [arXiv:2603.22806v1](https://arxiv.org/abs/2603.22806v1).
+
+本文での参照　[FPUT再帰と熱平衡化](integrable/toda.qmd#fput)、[可積分性の破れとリアプノフスペクトル](nonlinear/lyapunov.qmd#near-integrable)
+:::
+
+::: {#refpaper-shock}
+**文献 8**　Matteo Gallone, Ricardo Grande, Antonio Ponno, Stefano Ruffo, Erwan Druais (2026). Random initial data and average shock time in the Fermi-Pasta-Ulam-Tsingou chain. Physical Review Letters **136**, 217201. [DOI 10.1103/qxzs-1t1l](https://doi.org/10.1103/qxzs-1t1l). [arXiv:2511.07664v2](https://arxiv.org/abs/2511.07664v2).
+
+本文での参照　[FPUT再帰と熱平衡化](integrable/toda.qmd#fput)
+:::
+
+::: {#refpaper-review}
+**文献 9**　Weicheng Fu, Zhen Wang, Wei Lin, Dahai He, Jiao Wang, Yong Zhang, Hong Zhao (2026). The Fermi-Pasta-Ulam-Tsingou problem after 70 years: toward universal laws of thermalization in lattice systems in the thermodynamic limit. Journal of Statistical Physics **193**, 173. [DOI 10.1007/s10955-026-03732-w](https://doi.org/10.1007/s10955-026-03732-w). [arXiv:2603.23347v2](https://arxiv.org/abs/2603.23347v2).
+
+本文での参照　[FPUT再帰と熱平衡化](integrable/toda.qmd#fput)、[可積分性の破れとリアプノフスペクトル](nonlinear/lyapunov.qmd#near-integrable)
+:::
+
+::: {#refpaper-capture}
+**文献 10**　A. I. Neishtadt, A. A. Vasiliev, A. V. Artemyev (2013). Capture into resonance and escape from it in a forced nonlinear pendulum. Regular and Chaotic Dynamics **18** (6), 686–696. [DOI 10.1134/S1560354713060087](https://doi.org/10.1134/S1560354713060087). [arXiv:1309.6501v1](https://arxiv.org/abs/1309.6501v1).
+
+本文での参照　[セパラトリクス通過と共鳴捕獲](nonlinear/resonance.qmd#crossing)、[惑星の軌道移動と平均運動共鳴](advanced/tides.qmd#migration)
+:::
+
+::: {#refpaper-apj}
+**文献 11**　Konstantin Batygin, Alessandro Morbidelli (2026). Origins of Compact Mean-Motion Resonances: Evidence for Long-Range Migration and the Case of Kepler-36. The Astrophysical Journal **1002**, 4. [DOI 10.3847/1538-4357/ae57a9](https://doi.org/10.3847/1538-4357/ae57a9). [arXiv:2603.27093v1](https://arxiv.org/abs/2603.27093v1).
+
+本文での参照　[セパラトリクス通過と共鳴捕獲](nonlinear/resonance.qmd#crossing)、[惑星の軌道移動と平均運動共鳴](advanced/tides.qmd#migration)
+:::
+
+::: {#refpaper-diffusion}
+**文献 12**　Maciej J. Capiński, Marian Gidea (2025). Arnold Diffusion in the Full Three-Body Problem. [arXiv:2504.09273v3](https://arxiv.org/abs/2504.09273v3).
+
+本文での参照　[完全三体問題におけるアーノルド拡散](advanced/three-body.qmd#diffusion)
+:::
+
+::: {#refpaper-stability}
+**文献 13**　Abed Bounemoura (2016). Nekhoroshev's estimates for quasi-periodic time-dependent perturbations. Commentarii Mathematici Helvetici **91** (4), 653–703. [DOI 10.4171/CMH/399](https://doi.org/10.4171/CMH/399). [arXiv:1506.06470v1](https://arxiv.org/abs/1506.06470v1).
+
+本文での参照　[完全三体問題におけるアーノルド拡散](advanced/three-body.qmd#diffusion)
+:::
+
+::: {.reading-links}
+[ホーム](index.qmd)　／　[物理数学](math/index.qmd)　／　[計算物理学](computational/index.qmd)
+:::

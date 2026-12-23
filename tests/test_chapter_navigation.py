@@ -20,6 +20,25 @@ def chapters(folder):
 
 
 class ChapterNavigationTests(unittest.TestCase):
+    def test_research_topics_and_references_link_both_ways(self):
+        guide = (SITE / "research.qmd").read_text(encoding="utf-8")
+        topics, references = guide.split("## 参考文献")
+        papers = dict(re.findall(r"::: \{#refpaper-([\w-]+)\}\n(.*?)\n:::", references, re.S))
+        cited = set()
+        for target, anchor in re.findall(r"\]\(([\w/-]+\.qmd)#([\w-]+)\)", topics):
+            chapter = (SITE / target).read_text(encoding="utf-8")
+            section = chapter.split("{#" + anchor + "}", 1)[1].split("\n## ", 1)[0]
+            ids = re.findall(r"research\.qmd#refpaper-([\w-]+)", section)
+            self.assertTrue(ids, target)
+            for paper in ids:
+                cited.add(paper)
+                entry = papers[paper]
+                self.assertIn(f"({target}#{anchor})", entry)
+                self.assertRegex(entry, r"https://arxiv.org/abs/\d{4}\.\d{4,5}v\d+")
+                for url in re.findall(r"\]\((https://[^)]+)\)", entry):
+                    self.assertIn(url, section)
+        self.assertEqual(cited, set(papers))
+
     def test_sidebar_and_contents_follow_the_same_chapters(self):
         config = (SITE / "_quarto.yml").read_text(encoding="utf-8")
         sidebar = config.split("第Ⅰ編", 1)[1].split("section: 運動の例", 1)[0]

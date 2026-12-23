@@ -34,6 +34,16 @@ toc-depth: 2
 
 :::
 
+## 研究の最前線
+
+::: {.chapter-list}
+[完全三体問題におけるアーノルド拡散](three-body.qmd#diffusion) 全エネルギーが一定の三体で、どの量が長時間にわたり変化するのか。
+
+[惑星の軌道移動と平均運動共鳴](tides.qmd#migration) 現在の公転周期比から、惑星がどこで共鳴に入ったかを決められるか。
+:::
+
+[全9題と参考文献](../research.qmd)
+
 ## 実験から読む {#experiments}
 
 - [三体の直線解、正三角形解、8の字解を比べる](three-body.qmd#choreography)

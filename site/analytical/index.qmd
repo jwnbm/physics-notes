@@ -75,6 +75,16 @@ toc-depth: 2
 
 :::
 
+## 研究の最前線
+
+::: {.chapter-list}
+[速度拘束とスケートの進路](constraints.qmd#skate) 同じ横滑り禁止条件から、なぜ二通りの運動が出るのか。
+
+[接触ハミルトン力学と散逸系の対称性](dissipation.qmd#contact) 摩擦があっても、対称性から一定の量を作れるか。
+:::
+
+[全9題と参考文献](../research.qmd)
+
 ## 実験から読む {#experiments}
 
 - [角度一つで二つの座標を動かす](intro.qmd#lab-intro)

@@ -77,6 +77,24 @@ $E\to2$ で値はそれぞれ $8/\pi,4/\pi$ に近づく。往復の輪は上下
 
 等方振動子では二つの楕円の面積から $H=\omega(J_x+J_y)$。角度差は一定で、$F_{xy}=p_xp_y/m+m\omega^2xy=2\omega\sqrt{J_xJ_y}\cos(\varphi_x-\varphi_y)$ が第三の保存量になる。[ケプラー問題の動径積分](kepler.qmd#radial-action)でも二つの作用の和だけが現れる。異なる力で軌道が閉じるという共通点を、振動数の縮退として読める。
 
+## 研究の最前線　閉路を巡ったあとに残る幾何学的位相 {#holonomy}
+
+**装置を元の向きに戻しても、軌道の向きが元に戻らないのはなぜか。**
+
+単位球上で、北極からの角度 $\theta$ が一定の緯線に沿い、接ベクトルを平行移動する。局所基底 $(\mathbf e_\theta,\mathbf e_\phi)$ に対するベクトルの方向角を $\psi$ とする。方位角が $d\phi$ だけ変わると、$\partial_\phi\mathbf e_\theta=\cos\theta\,\mathbf e_\phi$ だから、基底の回転を相殺するには
+
+$$
+d\psi=-\cos\theta\,d\phi,\qquad \Delta\psi=-2\pi\cos\theta\pmod{2\pi}.
+$$
+
+閉路を一周した結果として残る変換を**ホロノミー**という。例えば $\theta=60^\circ$ では矢印が半回転する。進む速さを変えても同じ経路なら結果は変わらない。振動の実験で比較する際は、経過時間に比例して蓄積する動力学的位相を先に差し引く。
+
+**研究との接点**　Sinitsyn と Suzuki は、ケプラー問題に特定の軸を優先する異方性を加え、その軸をゆっくり回すと現れる幾何学的な角度のずれを解析した。論文の式 (10) 前後では動径方向と角度方向の振動の位相差を追う。リュードベリ原子を使う測定は論文での提案である。[フーコーの振り子](../mechanics/frames.qmd)と、何を基準に角度を測るか比べよう。
+
+### この節の参考文献
+
+- [文献 4](../research.qmd#refpaper-geo)　Nikolai A. Sinitsyn, Fumika Suzuki（2025）　[掲載論文](https://doi.org/10.1103/1jxx-smg7)　[arXiv:2507.23144v2](https://arxiv.org/abs/2507.23144v2)
+
 ::: {.callout-note collapse="true"}
 ## 自習　ゆっくり硬くする仕事
 

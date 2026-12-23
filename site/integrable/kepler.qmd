@@ -87,6 +87,39 @@ $$
 
 負エネルギーでは[二組の回転](../analytical/brackets.qmd#lenz-bracket)に分かれる。ゼロでは三つの可換な生成子が並進と同じ代数をなす。正では符号が反転しローレンツ代数と同型になる。ここで分類したのは保存量が軌道の族に及ぼす変換であり、粒子が相対論的に運動するという主張ではない。
 
+## 研究の最前線　ケプラー問題の速度円と球面の大円 {#hodograph}
+
+**離心率の違う楕円を同じ球面上の大円として表せるか。**
+
+[速度空間の円](../mechanics/gravitation.qmd#sec-orbit-lab)をもう一度使う。$E<0$、$L>0$ とし、近点方向を $x$ 軸、運動方向を反時計回りに取る。真近点角を $f$、規格化した速度を $\mathbf u=\mathbf v/\sqrt{-2E/m}$ と書く。$\mathbf A=\mathbf p\times\mathbf L-m\alpha\hat{\mathbf r}$ と $e^2=1+2EL^2/(m\alpha^2)$ より
+
+$$
+\mathbf u=\frac{(-\sin f,\ e+\cos f)}{\sqrt{1-e^2}},\qquad c=\frac{e}{\sqrt{1-e^2}}.
+$$
+
+従って $u_x^2+(u_y-c)^2=1+c^2$。円の中心は動くが、展開すると $|\mathbf u|^2-1=2cu_y$ となる。
+
+### 逆ステレオ投影で平面を見つける
+
+単位球の北極から赤道面の点 $(u_x,u_y,0)$ へ直線を引き、球面とのもう一つの交点を取る。
+
+$$
+(X,Y,Z)=\frac{(2u_x,\,2u_y,\,|\mathbf u|^2-1)}{1+|\mathbf u|^2}.
+$$
+
+分子の関係から **$Z=cY$**。原点を通る平面と単位球との交線なので、どの離心率でも大円になる。
+
+<div class="analytical-demo" data-analytical="hodograph" role="group" aria-label="ケプラー問題の速度円と球面の大円"></div>
+
+左の青点は速度円の中心。右の青い破線が赤道で、緑の大円は斜めから見るため楕円状に見える。$e=0$ から $0.6$ へ動かし、傾きが変わっても $Z-cY=0$ が保たれることを確かめよう。再生は真近点角を等間隔に進めている。物理時間に沿う等速運動を示すものではない。
+
+**研究との接点**　Marle が解説するモーザーの正則化では、空間運動の負エネルギーのホドグラフが三次元球面上の大円に対応する。ここでは軌道面を固定して二次元球面を描いた。Moreno Díaz と Sancho de Salas は、位置と速度の双対性と一般化したヤコビの定理を使い、定曲率の計量のキリングベクトル場から角運動量とルンゲ＝レンツベクトルをネーター量として導く。円を写す計算は、その幾何学を目で確かめる一段階である。
+
+### この節の参考文献
+
+- [文献 5](../research.qmd#refpaper-marle)　Charles-Michel Marle（2012）　[掲載論文](https://doi.org/10.3934/jgm.2012.4.181)　[arXiv:1011.5731v2](https://arxiv.org/abs/1011.5731v2)
+- [文献 6](../research.qmd#refpaper-kepler)　Alejandro Moreno Díaz, Juan B. Sancho de Salas（2026）　[arXiv:2611.04791v1](https://arxiv.org/abs/2611.04791v1)
+
 ::: {.callout-note collapse="true"}
 ## 自習　固定エネルギーで作用を分ける
 
@@ -114,3 +147,6 @@ $m=\alpha=1,\ E=-1/2,\ L=0.8$ とする。$J_r$ と離心率は？
 
 [第9章　ハミルトン＝ヤコビ方程式と変数分離](separation.qmd)　／　[第11章　等方調和振動子とフラドキンテンソル](fradkin.qmd)
 :::
+
+<script src="../study-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
