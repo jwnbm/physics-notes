@@ -1,0 +1,38 @@
+---
+title: 変分の基本補題と自然境界条件
+subtitle: 物理数学　解析学
+---
+
+**積分した結果がゼロなら、いつ被積分関数までゼロになるか。**
+
+## 変分法の基本補題
+
+連続な $g$ に対して、区間内部でだけ非零となる任意の滑らかな試験関数 $\eta$ で $\int g\eta\,dt=0$ とする。ある点で $g>0$ なら連続性から周囲の小区間でも正である。そこだけで正の山になる $\eta$ を選ぶと積分が正になって矛盾する。負の場合も同様だから $g=0$ である。定数の試験関数一つだけでは正負が相殺してしまう。
+
+## 端点を動かす
+
+$S=\int_a^b L(q,\dot q,t)\,dt$ とし $q_\epsilon=q+\epsilon\eta$ の固定時刻での変化を $\eta$ とする。経路族の混合微分が連続なら $\partial_\epsilon\dot q_\epsilon=d(\partial_\epsilon q_\epsilon)/dt$。区間がコンパクトで被積分関数とそのパラメータ微分が連続なら積分内で微分できる。$p=L_{\dot q}$ として部分積分すると
+
+$$
+\delta S=\int_a^b(L_q-\dot p)\eta\,dt+[p\eta]_a^b.
+$$
+
+基本補題からまず内部の方程式が決まる。終時刻を固定し終位置だけ自由にすれば $p(b)=0$ が自然境界条件。終時刻も動くときは積分区間の変化 $L\delta b$ を足し、全変位 $\delta q_b=\eta(b)+\dot q(b)\delta b$ を用いる。端点項は $p\,\delta q_b-H\,\delta b$ になる。
+
+## 共役点を探す
+
+停留経路を少しずつ変えた解の族で、線形化した変位が始点と再びある点でゼロになれば後者は共役点である。単振動の変位は $\ddot\eta+\omega^2\eta=0$ を満たすので、始点を0にすると非自明な $\eta=A\sin\omega t$ の最初の再会は $\pi/\omega$。[第二変分](../analytical/action.qmd#second-variation)の符号が変わる境界に一致する。
+
+## 理解を確かめる
+
+終点が曲線 $q_b=g(b)$ 上を動くときの端点条件は？
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\delta q_b=g'(b)\delta b$ を代入し、任意の $\delta b$ に対し $p g'-H=0$ を得る。
+:::
+
+::: {.reading-links}
+[変分法と最速降下曲線](variation.qmd)　／　[物理数学の目次](index.qmd)
+:::

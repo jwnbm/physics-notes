@@ -1,0 +1,44 @@
+---
+title: 発散・回転と積分定理
+subtitle: 物理数学　微分積分学
+---
+
+**小さな領域での流出や循環から、全体の境界で何が分かるか。**
+
+## 発散とガウスの定理
+
+箱の左右から出る正味の流束は $[F_x(x+\Delta x)-F_x(x)]\Delta y\Delta z$。体積で割って三方向を足すと $\nabla\cdot F=\partial_x F_x+\partial_y F_y+\partial_z F_z$。隣の箱と共有する面は逆向きで消えるので
+
+$$
+\int_V\nabla\cdot F\,dV=\int_{\partial V}F\cdot n\,dS.
+$$
+
+$n$ は外向き単位法線。$F=(x,y,z)$ なら半径 $R$ の球で左辺は $3(4\pi R^3/3)$、右辺も $R(4\pi R^2)$。
+
+## 回転とストークスの定理
+
+小長方形の辺に沿って右回りと左回りの寄与を引くと、正の $z$ 方向から見て反時計回りの循環を面積で割った極限は $\partial_xF_y-\partial_yF_x$。これが $\nabla\times F$ の $z$ 成分で、他の成分は添字を巡回させる。
+
+$$
+\oint_{\partial S}F\cdot dr=\int_S(\nabla\times F)\cdot n\,dS.
+$$
+
+境界の向きは法線と右手系で対応させる。どちらの定理でも領域と境界にわたる場の滑らかさと、区分的に滑らかな境界を仮定する。
+
+## 穴のある領域での反例
+
+$F=(-y,x,0)/(x^2+y^2)$ は $z$ 軸以外で回転ゼロだが、単位円 $r=(\cos t,\sin t,0)$ では $F\cdot dr=dt$ で一周の積分は $2\pi$。円板の中心で場を定義できない。単連結な開領域では滑らかな渦なしの場に大域的ポテンシャルがある。[仕事の経路独立性](line-integral.qmd)と[閉曲線の変形](topology.qmd)を参照。
+
+## 理解を確かめる
+
+$F=(-y,x,0)$ の半径2の円に沿う正の循環は？
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+回転の $z$ 成分は2。面積 $4\pi$ を掛けて $8\pi$。
+:::
+
+::: {.reading-links}
+[内積・線積分と勾配](line-integral.qmd)　／　[物理数学の目次](index.qmd)
+:::

@@ -31,6 +31,25 @@ $$
 
 前者は $|x|\le(4E_+)^{1/4}$ かつ $|v|\le\sqrt{2E_+}$ なので、小さな初期値は原点の近くにとどまる。後者では $x(0)=a>0,\ v(0)=0$ から $\ddot x\ge a^3$ が続くため、いくら小さい $a$ でも近傍を出る。
 
+## 跡と行列式で連続時間の固定点を分類する
+
+[変分方程式](../math/ode.qmd)を $\dot z=Az$ とし、$\tau=\operatorname{tr}A,\ D=\det A$ と置く。$\lambda^2-\tau\lambda+D=0$ だから
+
+$$
+\lambda_\pm=\frac{\tau\pm\sqrt{\tau^2-4D}}2.
+$$
+
+$D<0$ なら異符号の実根なので鞍点。$D>0$ では積が正で、$\tau^2>4D$ なら結節点、$\tau^2<4D$ なら渦状点である。どちらも $\tau<0$ で吸引し、$\tau>0$ で反発する。$\tau=0,D>0$ は線形系の中心。$D=0$ や重根の境界ではゼロ固有値や固有ベクトルの本数に注意する。
+
+<div class="analytical-demo" data-analytical="stability" role="group" aria-label="数式とグラフの比較実験"></div>
+
+<script src="../study-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+左は $\tau,D$ 平面。放物線 $D=\tau^2/4$ を境に実根と複素根が入れ替わる。右は $\ddot x=\tau\dot x-Dx$ の位相面で、線は異なる初期値の軌跡である。再生は同じ系の時刻を進める。係数の選択を変え、時間の向きに沿って原点から離れるか近づくかを見よう。
+
+連続時間で安定性を決めるのは固有値の実部、離散写像では絶対値である。時間 $T$ だけ進めると倍率が $e^{\lambda T}$ になることから両者はつながる。
+
 ::: {.callout-note collapse="true"}
 ## 自習　跡だけで分かる範囲
 

@@ -61,6 +61,8 @@ $$
 
 ## 成分計算から三つのリー代数へ
 
+以下の $\{L_i,F\}$ は生成子を左に置いた作用である。[第Ⅱ編の規約](../analytical/brackets.qmd)で状態を正に回すときの変化は $\{F,L_i\}=-\{L_i,F\}$。同じ回転の計算でも、括弧の順序で符号が変わる。
+
 $L_i=\epsilon_{iab}r_ap_b$ と基本括弧から $\{L_i,r_j\}=-\epsilon_{iaj}r_a=\epsilon_{ijk}r_k$、$\{L_i,p_j\}=\epsilon_{ijb}p_b$。例えば $L_z$ の作用は $(x,y)\mapsto(y,-x)$ で、運動量の成分も同じように変わる。積の規則から
 
 $$

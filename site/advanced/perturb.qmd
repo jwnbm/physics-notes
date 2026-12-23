@@ -96,5 +96,5 @@ $m\beta/L^2=0.001$ とする。一次近似で一周のずれは何度か。
 ::: {.reading-links}
 [発展的な古典力学の目次](../advanced/index.qmd)
 
-[第6章　中心力による散乱](../advanced/scattering.qmd)　／　[第8章　力学の数値計算法](../advanced/numerical.qmd)
+[第6章　中心力による散乱](../advanced/scattering.qmd)　／　[計算物理学へ](../computational/index.qmd)
 :::

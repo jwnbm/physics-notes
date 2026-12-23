@@ -1,0 +1,49 @@
+---
+title: オイラー法と数値安定性
+subtitle: 計算物理学　第3章
+---
+
+**一歩先の傾きも使うと、軌道の形はどう変わるか。**
+
+[初期値問題](../math/ode.qmd)の積分形 $z_{n+1}=z_n+\int_{t_n}^{t_n+h} f(t,z(t))\,dt$ で左端の傾きだけを使うのが陽的オイラー法、右端を使うのが陰的オイラー法である。
+
+$$
+z_{n+1}=z_n+hf(t_n,z_n),\qquad z_{n+1}=z_n+hf(t_{n+1},z_{n+1}).
+$$
+
+陰的な式は未知の次の状態を含む。非線形なら $G(y)=y-z_n-h f(t_{n+1},y)$ の根を[ニュートン法](newton.qmd)などで解く。
+
+## 減衰を増幅してしまう刻み
+
+$\dot z=-\lambda z,\ \lambda>0$ の正確な一歩の倍率は $e^{-\lambda h}$。陽的には $1-\lambda h$、陰的には $1/(1+\lambda h)$。陽的な解が減衰する条件は $0<\lambda h<2$ で、1を越えると符号が交互に変わる。陰的な解はどの正の刻みでも減衰するが、安定であるだけでは減衰率の精度は分からない。
+
+## 単位振動子の位相平面
+
+$\dot q=p,\ \dot p=-q$ では陽的に $q'=q+hp,\ p'=p-hq$。二乗して足すと交差項が消える。陰的には逆に $q=q'-hp',\ p=p'+hq'$ を二乗して足す。
+
+$$
+\frac{E_{n+1}}{E_n}=\begin{cases}1+h^2&\text{explicit},\\1/(1+h^2)&\text{implicit}.\end{cases}
+$$
+
+<div class="analytical-demo" data-analytical="eulerPair" role="group" aria-label="数式とグラフの比較実験"></div>
+
+<script src="../study-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+初期値 $(1,0)$ で時刻10まで進める。橙は陽的、青は陰的、緑は厳密解。右の縦軸はエネルギー比の自然対数である。外力も粘性もないのに、評価点の選択だけで増幅と減衰が入れ替わる。[シンプレクティック法](symplectic.qmd)の更新順序と比較しよう。
+
+## 理解を確かめる
+
+$h=0.1$ で時刻10まで進めると陽的なエネルギーは何倍か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+100歩なので $1.01^{100}\simeq2.705$ 倍。陰的なら約0.370倍である。
+:::
+
+::: {.reading-links}
+[計算物理学の目次](index.qmd)
+
+[第2章　関数の数値積分](quadrature.qmd)　／　[第4章　ルンゲ・クッタ法と適応刻み幅](runge-kutta.qmd)
+:::

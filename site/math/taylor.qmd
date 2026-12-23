@@ -1,0 +1,47 @@
+---
+title: テイラー展開と近似誤差
+subtitle: 物理数学　微分積分学
+---
+
+**どこまで小さければ振り子をばねと同じ式で扱えるか。**
+
+## 微分を合わせる
+
+$x=a$ で値と $n$ 階までの導関数を合わせる。$(x-a)^k$ の $k$ 階微分は $k!$ なので
+
+$$
+f(a+h)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}h^k+R_n,\qquad |R_n|\le\frac{\max |f^{(n+1)}|}{(n+1)!}|h|^{n+1}.
+$$
+
+区間内で必要な導関数が連続とし、最大値もこの区間で取る。$O(h^p)$ は十分小さい $h$ で絶対値を定数倍の $|h|^p$ 以下に抑えられることを表す。
+
+## 例　復元力の相対誤差
+
+角度はラジアンとする。$\sin\theta$ の二次項はゼロ、三階微分の絶対値は1以下だから
+
+$$
+|\sin\theta-\theta|\le|\theta|^3/6,\qquad \frac{|\sin\theta-\theta|}{|\theta|}\le\theta^2/6.
+$$
+
+線形近似を基準に1%以内を保証するには $|\theta|\le\sqrt{0.06}\simeq0.245$、約14度までで十分。周期の誤差は力の誤差とは別で、[楕円積分](elliptic.qmd)から求められる。
+
+<div class="analytical-demo" data-analytical="series" role="group" aria-label="数式とグラフの比較実験"></div>
+
+<script src="../study-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+橙が一次、青が三次、緑が元の正弦。原点に近づいて誤差の対数を見る。横軸の角度を半分にしたとき、一次近似の絶対誤差は約8分の1になる。
+
+## 理解を確かめる
+
+$\sqrt{1+x}$ を二次まで求め、$x=0.1$ に使おう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+導関数の原点での値は $1/2,-1/4$。$1+x/2-x^2/8=1.04875$ を得る。
+:::
+
+::: {.reading-links}
+[微分・積分と初期条件](calculus.qmd)　／　[物理数学の目次](index.qmd)　／　[偏微分・全微分と連鎖律](partial.qmd)
+:::

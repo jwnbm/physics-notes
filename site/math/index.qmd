@@ -4,44 +4,71 @@ title: 物理数学の目次
 
 力学の問題から必要な計算を選べる。初めて学ぶときは、ベクトルで向きを表し、微分と積分で時間変化を追うところから始めよう。
 
-## 基本量とグラフ
+[振動を解く](../analytical/modes.qmd)なら線形代数、[不変トーラスの証明](../analytical/integrability.qmd#period-lattice)を読むなら幾何学と微分幾何学を選ぼう。数値を求めたり誤差を調べたりする手順は[計算物理学](../computational/index.qmd)にまとめた。
 
-**[ベクトルと成分](vectors.qmd)**　斜めの速度を水平・鉛直に分けるには？
+## 線形代数
 
-[例3　放物運動](../mechanics/projectile.qmd)
+力を成分に分け、連成した振動の方向を選ぶ。
 
-**[微分・積分と初期条件](calculus.qmd)**　加速度から位置を求めるとき、積分定数は何で決まる？
+- [ベクトルと成分](vectors.qmd)
+- [行列・行列式と階数](matrix.qmd)
+- [固有値と固有ベクトル](eigen.qmd)
+- [二次形式と正定値性](quadratic.qmd)
 
-[例1　重力だけを受ける運動](../mechanics/free-fall.qmd)
+## 微分積分学
 
-**[次元解析と無次元化](dimensions.qmd)**　質量やばね定数が異なる実験の結果を同じグラフで比べるには？
+微小な変化を追い、経路や領域にわたって足し合わせる。
 
-[例5　減衰振動](../mechanics/damped.qmd)
+- [微分・積分と初期条件](calculus.qmd)
+- [テイラー展開と近似誤差](taylor.qmd)
+- [偏微分・全微分と連鎖律](partial.qmd)
+- [ヤコビ行列と変数変換](jacobian.qmd)
+- [内積・線積分と勾配](line-integral.qmd)
+- [発散・回転と積分定理](vector-fields.qmd)
 
-## 仕事の積分と運動方程式
+## 解析学
 
-**[内積・線積分と勾配](line-integral.qmd)**　曲がった道で力のする仕事をどう足す？
+波を振動数に分け、積分で決まる周期や最短経路を読む。
 
-[例18　最速降下曲線](../mechanics/brachistochrone.qmd)
+- [複素数と振動](complex.qmd)
+- [フーリエ級数とフーリエ変換](fourier.qmd)
+- [楕円積分と振り子の周期](elliptic.qmd)
+- [変分法と最速降下曲線](variation.qmd)
+- [変分の基本補題と自然境界条件](endpoints.qmd)
 
-**[変数分離法](separation.qmd)**　加速度が速度で変わるとき、時間をどう求める？
+## 微分方程式
 
-[例2　空気抵抗を受ける落下運動](../mechanics/drag.qmd)
+初期条件から運動を定め、近くの軌道との差を追う。
 
-**[定数係数の2階線形微分方程式](linear-ode.qmd)**　周期的な外力に対する応答をどう求める？
+- [変数分離法](separation.qmd)
+- [定数係数の2階線形微分方程式](linear-ode.qmd)
+- [初期値問題と線形化](ode.qmd)
+- [周期係数とフロケ理論](floquet.qmd)
 
-[例6　強制振動](../mechanics/forced.qmd)
+## 幾何学
 
-## 回転・周期・経路
+座標の選び方と、角度を一周して戻る意味を調べる。
 
-**[極座標と回転行列](polar.qmd)**　向きが変わる単位ベクトルをどう微分する？
+- [極座標と回転行列](polar.qmd)
+- [位相・周期格子と閉曲線](topology.qmd)
 
-[例13　回転円盤上のボール](../mechanics/turntable.qmd)
+## 微分幾何学
 
-**[楕円積分と振り子の周期](elliptic.qmd)**　振り子の振幅が大きいと周期はどれだけ延びる？
+曲面に沿う変位から位相空間の面積と保存量を考える。
 
-[例11　大振幅の単振り子](../mechanics/pendulum.qmd)
+- [多様体・接空間と正則値](manifold.qmd)
+- [微分形式と外微分](forms.qmd)
+- [シンプレクティック幾何学](symplectic.qmd)
 
-**[変分法と最速降下曲線](variation.qmd)**　到着までの時間を最短にする経路をどう探す？
+## 群論
 
-[例18　最速降下曲線](../mechanics/brachistochrone.qmd)
+有限の回転と微小変換の関係を調べる。
+
+- [群と対称変換](groups.qmd)
+- [リー群とリー代数](lie.qmd)
+
+## 物理量の扱い
+
+異なる装置で得た測定値を同じ尺度で比べる。
+
+- [次元解析と無次元化](dimensions.qmd)

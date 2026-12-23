@@ -39,6 +39,22 @@ $$
 
 二つの相対運動の換算質量は $m/2$ と $2m/3$。後者は質量 $2m$ の組と質量 $m$ の粒子の組合せである。
 
+## 任意の粒子数で交差項を消す
+
+$M_k=\sum_{i=1}^k m_i,\ \mathbf R_k=\sum_{i=1}^k m_i\mathbf r_i/M_k$ とし、粒子を一つずつ追加する。新しい相対座標を $\mathbf x_k=\mathbf r_{k+1}-\mathbf R_k$ とすると
+
+$$
+\mathbf R_k=\mathbf R_{k+1}-\frac{m_{k+1}}{M_{k+1}}\mathbf x_k,\qquad \mathbf r_{k+1}=\mathbf R_{k+1}+\frac{M_k}{M_{k+1}}\mathbf x_k.
+$$
+
+二つの速度の二乗に質量を掛けて足すと混合項が相殺される。同じ操作を繰り返せば
+
+$$
+T=\frac12 M_N|\dot{\mathbf R}_N|^2+\frac12\sum_{k=1}^{N-1}\frac{M_km_{k+1}}{M_{k+1}}|\dot{\mathbf x}_k|^2.
+$$
+
+例えば連星のそばを軽い第三体が回るとき、最初の二体を連星に選ぶと、内部の速い運動と第三体の遅い運動を分けて記述しやすい。
+
 ::: {.callout-note collapse="true"}
 ## 自習　反動と重心速度
 

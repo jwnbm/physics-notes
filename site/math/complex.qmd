@@ -1,0 +1,38 @@
+---
+title: 複素数と振動
+subtitle: 物理数学　解析学
+---
+
+**実際の変位が実数なのに、なぜ複素数で振動を解けるか。**
+
+$i^2=-1$ と置く。指数関数の級数を偶数次と奇数次に分けると
+
+$$
+e^{i\theta}=\sum_{k=0}^\infty\frac{(-1)^k\theta^{2k}}{(2k)!}+i\sum_{k=0}^\infty\frac{(-1)^k\theta^{2k+1}}{(2k+1)!}=\cos\theta+i\sin\theta.
+$$
+
+従って複素数 $z=x+iy$ は $r e^{i\theta}$ と書ける。$r=\sqrt{x^2+y^2}$、$\theta=\operatorname{atan2}(y,x)$。積では大きさを掛け、偏角を足す。ゼロでは偏角を定められない。
+
+## 強制振動の振幅と位相
+
+実係数の線形方程式なら実部と虚部は別々に同じ線形演算を受ける。$m\ddot x+b\dot x+kx=F_0\cos\Omega t$ の定常解を $x=\Re(Ze^{i\Omega t})$ とする。
+
+$$
+(k-m\Omega^2+ib\Omega)Z=F_0,\qquad Z=\frac{F_0(k-m\Omega^2-ib\Omega)}{(k-m\Omega^2)^2+b^2\Omega^2}.
+$$
+
+$F_0>0$ で振幅は $|Z|$、位相遅れは $\operatorname{atan2}(b\Omega,k-m\Omega^2)$。$b>0$ の共振付近では遅れが約 $\pi/2$ になる。[強制振動](../mechanics/forced.qmd)のグラフで確かめよう。非線形項では一般に $\Re(z^2)\ne(\Re z)^2$ なので同じ置き換えはできない。
+
+## 理解を確かめる
+
+$m=k=1,\ b=0.2,\ \Omega=1,\ F_0=1$ なら $Z$ は？
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$Z=1/(0.2i)=-5i$。実際の定常解は $5\sin t$ である。
+:::
+
+::: {.reading-links}
+[物理数学の目次](index.qmd)　／　[フーリエ級数とフーリエ変換](fourier.qmd)
+:::

@@ -152,6 +152,16 @@ $$
 
 一方、$v\ne0$ で $M_2=v^{-2}$ とすると $\partial_q(M_2v)+\partial_v(M_2v^2/q)=0$。比 $M_1/M_2=(v/q)^2$ は一定になる。直接 $d(v/q)/dt=0$ も確かめられるので、初期の符号を使えば $q(t)=q_0\exp(v_0t/q_0)$。静止解は $M_2$ の定義域から外れるが、元の式では正しい解である。
 
+## リー対称性の行列式から乗式を作る
+
+時間を含む座標 $(t,q,v)$ で流れを $X=(1,v,F)$ とする。二つの対称ベクトル場 $Y_i$ が $[X,Y_i]=b_i X$ を満たすとき、$\Delta=\det(X,Y_1,Y_2)$ の各列を $X$ に沿って微分する。$DY_i\,X=DX\,Y_i+b_iX$ の第二項は同じ列が重なり消える。三列すべてに $DX$ が作用した寄与の和は $\operatorname{tr}(DX)\Delta$ なので
+
+$$
+X\Delta=(\operatorname{div}X)\Delta,\qquad M=1/\Delta\quad(\Delta\ne0).
+$$
+
+これが[リー対称性からの構成](https://arxiv.org/abs/0706.1008)である。例えば自由粒子 $F=0$ で $Y_1=\partial_q,\ Y_2=t\partial_q+\partial_v$ を使うと $\Delta=1$。第二の場を $q\partial_q+v\partial_v$ に替えれば $\Delta=v$ となり、乗式の比から速度の保存が得られる。$v=0$ では最初の組を使う。
+
 ::: {.callout-note collapse="true"}
 ## 自習　面積が半分になる時間
 

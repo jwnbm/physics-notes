@@ -65,6 +65,16 @@ $i=\arccos(h_z/h),\ \Omega=\operatorname{atan2}(n_y,n_x)$。面内で向き付�
 
 **例題**　$\mu=1,\ \mathbf r=(1,0,0),\ \mathbf v=(0,1,1/\sqrt2)$ なら $v^2=3/2$ から $a=2$、$\mathbf e=(1/2,0,0)$。昇交点と近点が現在位置に重なるので $\Omega=\omega=f=0$、$i=\arctan(1/\sqrt2)$。$e=0$ なら $\omega$ と $f$ の和を使う。$i=0$ では昇交点も消えるため基準軸からの経度を使う。
 
+## 真近点角、離心近点角、平均近点角 {#anomalies}
+
+焦点から見た角が $f$、楕円を短軸方向に引き伸ばした補助円で中心から測る角が $u$。近点通過時刻 $t_p$ から等速で進む量が $M=n(t-t_p)$ で、$n=\sqrt{\mu/a^3}$ である。
+
+$$
+x=a(\cos u-e),\qquad y=a\sqrt{1-e^2}\sin u,\qquad r=a(1-e\cos u).
+$$
+
+$x/r,y/r$ がそれぞれ $\cos f,\sin f$ になる。[面積速度の積分](../mechanics/central-force.qmd#eq-orbit-time)から $M=u-e\sin u$。$e=0.6,\ u=\pi/2$ なら $M=\pi/2-0.6$、$f=\operatorname{atan2}(0.8,-0.6)\simeq126.87^\circ$。時刻から位置を知るには、まず[ニュートン法](../computational/newton.qmd)で $M$ から $u$ を求める。円では同じ基準方向を選べば三つの角が一致する。
+
 ::: {.callout-note collapse="true"}
 ## 自習　半径を2倍にする二つの増速
 

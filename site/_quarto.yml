@@ -7,6 +7,7 @@ project:
     - analytical-labs.js
     - advanced-labs.js
     - geometry-labs.js
+    - study-labs.js
 
 lang: ja
 
@@ -146,10 +147,6 @@ website:
             href: advanced/scattering.qmd
           - text: "7. 摂動と近点移動"
             href: advanced/perturb.qmd
-          - text: "8. 力学の数値計算法"
-            href: advanced/numerical.qmd
-          - text: "9. シンプレクティック積分法"
-            href: advanced/symplectic.qmd
       - section: 運動の例
         contents:
           - text: テーマ別一覧
@@ -195,15 +192,64 @@ website:
       - section: 物理数学
         contents:
           - math/index.qmd
-          - math/vectors.qmd
-          - math/calculus.qmd
-          - math/dimensions.qmd
-          - math/line-integral.qmd
-          - math/separation.qmd
-          - math/linear-ode.qmd
-          - math/polar.qmd
-          - math/elliptic.qmd
-          - math/variation.qmd
+          - section: 線形代数
+            contents:
+              - math/vectors.qmd
+              - math/matrix.qmd
+              - math/eigen.qmd
+              - math/quadratic.qmd
+          - section: 微分積分学
+            contents:
+              - math/calculus.qmd
+              - math/taylor.qmd
+              - math/partial.qmd
+              - math/jacobian.qmd
+              - math/line-integral.qmd
+              - math/vector-fields.qmd
+          - section: 解析学
+            contents:
+              - math/complex.qmd
+              - math/fourier.qmd
+              - math/elliptic.qmd
+              - math/variation.qmd
+              - math/endpoints.qmd
+          - section: 微分方程式
+            contents:
+              - math/separation.qmd
+              - math/linear-ode.qmd
+              - math/ode.qmd
+              - math/floquet.qmd
+          - section: 幾何学
+            contents:
+              - math/polar.qmd
+              - math/topology.qmd
+          - section: 微分幾何学
+            contents:
+              - math/manifold.qmd
+              - math/forms.qmd
+              - math/symplectic.qmd
+          - section: 群論
+            contents:
+              - math/groups.qmd
+              - math/lie.qmd
+          - section: 物理量の扱い
+            contents:
+              - math/dimensions.qmd
+      - section: 計算物理学
+        contents:
+          - computational/index.qmd
+          - text: "1. ニュートン法と二分法"
+            href: computational/newton.qmd
+          - text: "2. 関数の数値積分"
+            href: computational/quadrature.qmd
+          - text: "3. オイラー法と数値安定性"
+            href: computational/euler.qmd
+          - text: "4. ルンゲ・クッタ法と適応刻み幅"
+            href: computational/runge-kutta.qmd
+          - text: "5. シンプレクティック積分法"
+            href: computational/symplectic.qmd
+          - text: "6. 数値解の誤差と検証"
+            href: computational/errors.qmd
 
 format:
   html:

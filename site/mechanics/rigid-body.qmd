@@ -158,6 +158,24 @@ $$
 
 右辺後半の二項を有効位置エネルギーとして読むと、[第3章の折り返し点](energy.qmd#def-turning-point)と同じ考えで傾きの上下限が求まる。安定な定常歳差はその極小点での運動に対応する。摩擦を受けて停止するまでの過程には別途、散逸を含むモデルが必要である。
 
+## 三つの角速度を物体の主軸で読む
+
+先の $R=R_z(\phi)R_y(\theta)R_z(\psi)$ の規約では、空間の鉛直軸を物体座標に戻すと $R^T\mathbf e_z=(-\sin\theta\cos\psi,\sin\theta\sin\psi,\cos\theta)$。途中の軸 $\mathbf e_{y'}$ は物体から見ると $(\sin\psi,\cos\psi,0)$。各軸に対応する角速度を掛けて加えると
+
+$$
+\begin{aligned}\omega_1&=-\dot\phi\sin\theta\cos\psi+\dot\theta\sin\psi,\\ \omega_2&=\dot\phi\sin\theta\sin\psi+\dot\theta\cos\psi,\\ \omega_3&=\dot\phi\cos\theta+\dot\psi.\end{aligned}
+$$
+
+## 姿勢制御　内部の車輪を回す
+
+一軸だけで、衛星本体の慣性モーメントを $I$、内部の車輪を $J$ とする。車輪の本体に対する角速度を $\nu$ とすると、慣性系では $\omega+\nu$。初めに全体が静止し外力のモーメントがなければ
+
+$$
+I\omega+J(\omega+\nu)=0,\qquad \Delta\phi_{\rm body}=-\frac{J}{I+J}\int\nu\,dt.
+$$
+
+車輪が相対的に一回転して止まると本体も静止するが、姿勢は変わっている。$I=9J$ なら逆向きに36度回る。外力のモーメントが続くと車輪に角運動量が蓄積するので、有限の回転速度で制御できる時間には限りがある。
+
 ::: {.callout-note collapse="true"}
 ## 自習　角運動量を固定した比較
 

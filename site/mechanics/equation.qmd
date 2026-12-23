@@ -162,6 +162,35 @@ $$ {#eq-speed-position}
 
 実験と合わなければ、まず摩擦やばねの非線形性、初速度の見積もりを調べる。合力が途中で変化すると、一定加速度の公式に瞬間の加速度を代入しても軌道は求まらない。[次元解析](../math/dimensions.qmd)では、計算の途中で式の誤りを見つける方法を扱う。
 
+## 自由物体図から運動方程式を立てる {#friction}
+
+物体一つを切り出し、他の物体から受ける力だけを矢印で描く。作用・反作用の相手側の力は別の物体の図に置く。例えば角度 $\theta$ の斜面で下向きを正とすると、重力の成分は斜面に沿って $mg\sin\theta$、面に向かって $mg\cos\theta$。面から離れず、面に垂直な方向に他の力がなければ $N-mg\cos\theta=0$ である。
+
+まず静止を仮定する。必要な摩擦力 $f=-mg\sin\theta$ を計算し、$|f|\le\mu_s N$ を満たすか確認する。静止摩擦力はこの範囲で必要な値を取る。下向きに滑り始めた後は $f=-\mu_k N$ となるモデルを使う。
+
+$$
+\tan\theta\le\mu_s\ \text{なら静止可能},\qquad a=g(\sin\theta-\mu_k\cos\theta)\ \text{は下降中}.
+$$
+
+上向きに滑っている間は摩擦の向きが逆になる。$\mu_k<\tan\theta<\mu_s$ なら静止していた物体は静止でき、すでに下向きに滑っていた物体は加速する。
+
+<div class="analytical-demo" data-analytical="incline" role="group" aria-label="数式とグラフの比較実験"></div>
+
+<script src="../study-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+左は斜面上の力を同じ縮尺で表示する。質量1 kg、$g=9.8$、$\mu_s=0.5,\ \mu_k=0.3$ として静止から放す。右の青は必要な静止摩擦力の大きさ、橙は静止摩擦力の上限。斜面角を26度と27度にして、同じ時間で位置を比べよう。
+
+### 糸の長さが決める加速度
+
+質量 $m_1<m_2$ を伸びない軽い糸でつなぎ、摩擦も慣性も無視できる固定滑車に掛ける。下向きの位置を両側で $y_i$ とすれば、$y_1+y_2=\text{一定}$ より $\ddot y_1=-\ddot y_2=-a$。張力は両側とも $T$ である。
+
+$$
+m_2g-T=m_2a,\quad T-m_1g=m_1a\quad\Rightarrow\quad a=\frac{m_2-m_1}{m_1+m_2}g,\quad T=\frac{2m_1m_2}{m_1+m_2}g.
+$$
+
+$1,2$ kgなら $a=g/3,\ T\simeq13.1$ N。糸は引くことしかできず、面は押すことしかできない。仮定した運動で $T<0$ や $N<0$ が出れば拘束を外して解き直す。[円軌道からの離脱](../analytical/constraints.qmd#lab-constraints)と[初期値問題の一意性](../math/ode.qmd)も参照。
+
 ::: {.callout-note collapse="true"}
 ## 自習　同じ高さで速度も同じか
 

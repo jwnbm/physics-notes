@@ -1,0 +1,46 @@
+---
+title: 固有値と固有ベクトル
+subtitle: 物理数学　線形代数
+---
+
+**連成した二つの振動を一つずつ取り出すには、どの方向に動かすとよいか。**
+
+## 方向を保つベクトル
+
+$A v=\lambda v$ を満たすゼロでない列 $v$ を固有ベクトル、倍率 $\lambda$ を固有値という。$(A-\lambda I)v=0$ に非零解があるので行列式はゼロである。
+
+$$
+A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix},\quad\det(A-\lambda I)=(2-\lambda)^2-1=(1-\lambda)(3-\lambda).
+$$
+
+$\lambda=1$ で $v_1=v_2$、3で $v_1=-v_2$。長さを1にそろえて列に並べると
+
+$$
+Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad Q^TQ=I,\qquad Q^TAQ=\operatorname{diag}(1,3).
+$$
+
+$\ddot x=-Ax$ に $x=Qy$ を代入して左から $Q^T$ を掛ければ、二つの角振動数は $1,\sqrt3$ になる。固有値はこの例では角振動数の二乗である。
+
+## 質量が異なるとき
+
+[基準振動](../analytical/modes.qmd)では $K v_i=\omega_i^2 M v_i$。実対称な $K,M$ なら
+
+$$
+v_j^TKv_i=\omega_i^2v_j^TMv_i=(Kv_j)^Tv_i=\omega_j^2 v_j^TMv_i.
+$$
+
+従って異なる固有値なら $v_j^TMv_i=0$。$M$ が正定値ならこれを内積に使える。重複する固有値ではその空間内で直交する基底を選び直す。
+
+## 理解を確かめる
+
+$A$ の対角成分の和と行列式は固有値とどう対応するか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+特性多項式は $\lambda^2-4\lambda+3$。跡は和 $1+3$、行列式は積 $1\cdot3$ になる。
+:::
+
+::: {.reading-links}
+[行列・行列式と階数](matrix.qmd)　／　[物理数学の目次](index.qmd)　／　[二次形式と正定値性](quadratic.qmd)
+:::

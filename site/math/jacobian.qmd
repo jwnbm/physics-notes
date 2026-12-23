@@ -1,0 +1,34 @@
+---
+title: ヤコビ行列と変数変換
+subtitle: 物理数学　微分積分学
+---
+
+**座標軸を曲げると面積の要素が変わるのはなぜか。**
+
+滑らかな写像 $x=F(u)$ の微小変位は $dx=J\,du$、$J_{ij}=\partial F_i/\partial u_j$。各列は対応する座標方向の変位で、同じ次元の変換では $|\det J|$ が局所的な体積倍率である。
+
+## 極座標の面積要素
+
+$$
+\frac{\partial(x,y)}{\partial(r,\theta)}=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix},\qquad dx\,dy=r\,dr\,d\theta.
+$$
+
+半径 $R$ の円板の面積は $\int_0^{2\pi}d\theta\int_0^R r\,dr=\pi R^2$。$r=0$ では角度を変えても変位はゼロ。行列式がゼロでない点の近傍では逆関数定理により滑らかな逆写像が取れる。領域全体の一対一性は別に確かめる。
+
+## 力学での二つの使い方
+
+変換の合成では $D(G\circ F)=DG(F(u))DF(u)$。行列式は掛け算になるので各段階の倍率が1なら全体も1。[正準変換](../analytical/canonical.qmd)で確認できる。一方、複数の保存量を並べた写像では、長方形のヤコビ行列の[階数](matrix.qmd)が独立な条件の数を与える。
+
+## 理解を確かめる
+
+$x=u,\ y=v+u^2$ で単位正方形の面積はどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+ヤコビ行列の下段は $(2u,1)$、上段は $(1,0)$ で行列式は1。上下の辺は曲がるが面積は1。
+:::
+
+::: {.reading-links}
+[偏微分・全微分と連鎖律](partial.qmd)　／　[物理数学の目次](index.qmd)　／　[内積・線積分と勾配](line-integral.qmd)
+:::

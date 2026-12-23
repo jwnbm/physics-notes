@@ -1,0 +1,40 @@
+---
+title: 周期係数とフロケ理論
+subtitle: 物理数学　微分方程式
+---
+
+**周期的に変わる係数を、一周期ごとの一定の行列で読む。**
+
+## 基本行列と乗数
+
+$\dot z=A(t)z,\ A(t+T)=A(t)$ とする。各単位ベクトルから出発した解を列に並べると $\dot X=A X,\ X(0)=I$。$X(t+T)$ と $X(t)X(T)$ は同じ方程式と初期値を満たすので等しい。
+
+$$
+z(nT)=M^n z(0),\qquad M=X(T).
+$$
+
+$M$ をモノドロミー行列、固有値をフロケ乗数と呼ぶ。複素行列の対数を選んで $e^{TB}=M$ とすれば $P(t)=X(t)e^{-tB}$ は周期的であり、$X(t)=P(t)e^{tB}$ と分解できる。乗数の絶対値が1より大きい方向は成長する。単位円上の重根ではジョルダンブロックによる増大も調べる。
+
+## 例　振動数を交互に切り替える
+
+$\ddot x+\omega^2x=0$ を長さ $s$ だけ進める行列は
+
+$$
+R(\omega,s)=\begin{pmatrix}\cos\omega s&\sin(\omega s)/\omega\\-\omega\sin(\omega s)&\cos\omega s\end{pmatrix}.
+$$
+
+$\omega_1,\omega_2$ それぞれで四分の一周期ずつ進めると $R_2R_1=\operatorname{diag}(-\omega_1/\omega_2,-\omega_2/\omega_1)$。各区間で振動していても、一周期では一方向が増幅される。[マシュー方程式](../nonlinear/nonlinear.qmd#mathieu)で滑らかな変調と比べよう。
+
+## 理解を確かめる
+
+$\omega_1=1,\omega_2=2$ のとき初速度だけ与えた状態は二周期でどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+一周期ごとに速度が $-2$ 倍なので二周期後には4倍。位置は周期の切れ目ごとにゼロに戻る。
+:::
+
+::: {.reading-links}
+[初期値問題と線形化](ode.qmd)　／　[物理数学の目次](index.qmd)
+:::
