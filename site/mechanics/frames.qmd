@@ -1,6 +1,6 @@
 ---
-title: 座標変換と非慣性系
-subtitle: 第8章
+title: 非慣性系と回転座標系
+subtitle: 第Ⅰ編　ニュートン力学　第15章
 ---
 
 回転する円盤の中心から、水平にボールを滑らせる。地上のカメラには直線、円盤に固定したカメラには曲線が映る。どちらの映像にも同じ運動方程式を使えるだろうか。[例13](turntable.qmd)で二つの映像を比べてみよう。
@@ -33,7 +33,7 @@ K'&=\sum_i\frac{m_i}{2}|\mathbf v_i-\mathbf V|^2\\
 \end{aligned}
 $$
 
-二つの時刻の差をとると $\Delta K'=\Delta K-\mathbf V\cdot\Delta\mathbf P$ である。[第4章の衝突](momentum.qmd)のように $\Delta\mathbf P=\mathbf0$ なら、衝突で失う運動エネルギーの値は両者で一致する。外力から力積を受ける系ではこの結論は一般には使えない。
+二つの時刻の差をとると $\Delta K'=\Delta K-\mathbf V\cdot\Delta\mathbf P$ である。[第8章の衝突](collisions.qmd)のように $\Delta\mathbf P=\mathbf0$ なら、衝突で失う運動エネルギーの値は両者で一致する。外力から力積を受ける系ではこの結論は一般には使えない。
 
 特に $\mathbf V=\mathbf P/M$ が一定なら S′ は重心系で、$K'=K-P^2/(2M)$ となる。[例7](two-body.qmd)の地上と重心系でのエネルギー差をこの式からも確かめよう。
 
@@ -151,6 +151,10 @@ $$
 
 高さ $H$ から静かに放す場合は $\Delta x=\Omega g\cos\lambda\,(2H/g)^{3/2}/3$。北半球でも南半球でも東向きで、極ではゼロである。緯度45度、高さ100 m、$\Omega\simeq7.29\times10^{-5}\,\mathrm{s^{-1}}$ では約1.55 cm。空気抵抗を無視した値である。水平に投げた場合は第一項も効き、着地位置を求めるには鉛直のずれによる着地時刻の変化も加える。
 
+## この章の要点
+
+観測する座標軸も回転する場合、ベクトルの成分に加えて基底の時間変化を数える。
+
 ::: {.callout-note collapse="true"}
 ## 自習　回転座標で静止する条件
 
@@ -176,5 +180,7 @@ $$
 ::: {.reading-links}
 [例14　エレベーターと体重計](elevator.qmd)　／　[極座標と回転行列](../math/polar.qmd)
 
-[力学の目次](index.qmd)　／　次へ　[第9章　剛体の三次元運動](rigid-body.qmd)
+[第Ⅰ編の目次](index.qmd)
+
+[第14章　万有引力とケプラー問題](gravitation.qmd)　／　[第16章　剛体の平面運動](planar.qmd)
 :::

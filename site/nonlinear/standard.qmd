@@ -57,10 +57,12 @@ $(q,p)=(\pi,0)$ が楕円型である $K$ の範囲は何か。
 跡は $2-K$。$|2-K|<2$ なので $0<K<4$。境界では線形判定だけでは不十分である。
 :::
 
-::: {.reading-links}
-[非線形力学とカオスの目次](../nonlinear/index.qmd)
 
-[第9章　エノン＝ハイレス系](../nonlinear/henon.qmd)　／　[第Ⅴ編へ](../advanced/index.qmd)
-:::
 
 <script src="../analytical-labs.js" defer></script>
+
+::: {.reading-links}
+[第Ⅳ編の目次](index.qmd)
+
+[第9章　エノン＝ハイレス系](henon.qmd)　／　[第Ⅴ編　多体問題と天体力学へ](../advanced/index.qmd)
+:::

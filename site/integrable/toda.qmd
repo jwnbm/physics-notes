@@ -1,6 +1,6 @@
 ---
 title: ラックス対と戸田格子
-subtitle: 第Ⅲ編　可積分系と保存量　第15章
+subtitle: 第Ⅲ編　対称性・保存量と可積分系　第15章
 ---
 
 **非線形な粒子列にどうやって保存量を見つけるか。**
@@ -80,7 +80,7 @@ $$
 :::
 
 ::: {.reading-links}
-[可積分系と保存量の目次](../integrable/index.qmd)
+[第Ⅲ編の目次](index.qmd)
 
-[第14章　剛体の自由回転と可積分性](../integrable/euler.qmd)　／　[第Ⅳ編へ](../nonlinear/index.qmd)
+[第14章　剛体の自由回転と可積分性](euler.qmd)　／　[第Ⅳ編　非線形力学とカオスへ](../nonlinear/index.qmd)
 :::

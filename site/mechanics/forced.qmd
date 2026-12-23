@@ -197,7 +197,7 @@ $$
 変位の山が最も高くなる共振角振動数は約 $1.87\,\mathrm{rad/s}$ である。定常状態で棒の長さが一定になる条件とは異なる。
 
 ::: {.reading-links}
-[第6章　振動](oscillations.qmd)
+[第11章　減衰振動と強制振動](driven.qmd)
 
 [運動の例一覧](examples.qmd)　／　[例10　等速円運動と単振動](projection.qmd)
 :::

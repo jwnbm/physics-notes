@@ -4,7 +4,7 @@ title: 運動の例
 
 まず結果を予想し、条件を一つだけ変えてみよう。動きとグラフを見比べたら、関連する章でその理由をたどる。
 
-[第4章の平面衝突](momentum.qmd#sec-plane-collision)・[第6章の連成振動](oscillations.qmd#sec-coupled-lab)・[第7章の軌道](gravitation.qmd#sec-orbit-lab)は本文中でも実験できる。
+[第8章の平面衝突](collisions.qmd#sec-plane-collision)・[第12章の連成振動](coupled.qmd#sec-coupled-lab)・[第14章の軌道](gravitation.qmd#sec-orbit-lab)は本文中でも実験できる。
 
 ## 落下と経路
 

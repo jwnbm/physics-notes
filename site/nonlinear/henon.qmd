@@ -53,10 +53,12 @@ $$
 位置エネルギーも変わり、異なるエネルギー面の断面が混在してしまう。
 :::
 
-::: {.reading-links}
-[非線形力学とカオスの目次](../nonlinear/index.qmd)
 
-[第8章　リアプノフ指数](../nonlinear/lyapunov.qmd)　／　[第10章　標準写像](../nonlinear/standard.qmd)
-:::
 
 <script src="../analytical-labs.js" defer></script>
+
+::: {.reading-links}
+[第Ⅳ編の目次](index.qmd)
+
+[第8章　リアプノフ指数](lyapunov.qmd)　／　[第10章　標準写像](standard.qmd)
+:::

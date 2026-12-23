@@ -1,6 +1,6 @@
 ---
 title: 保存量の探索法
-subtitle: 第Ⅲ編　可積分系と保存量　第5章
+subtitle: 第Ⅲ編　対称性・保存量と可積分系　第5章
 ---
 
 **保存量の候補をどう絞ればよいか。**
@@ -92,7 +92,7 @@ $W_x=2y$ と $W_y=0$ の混合偏微分が一致しないため、この形で�
 :::
 
 ::: {.reading-links}
-[可積分系と保存量の目次](../integrable/index.qmd)
+[第Ⅲ編の目次](index.qmd)
 
 [第4章　ヤコビの最終乗式](../analytical/last-multiplier.qmd)　／　[第6章　リウヴィル可積分性](../analytical/integrability.qmd)
 :::

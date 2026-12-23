@@ -1,6 +1,6 @@
 ---
 title: ベルトランの定理と超可積分系
-subtitle: 第Ⅲ編　可積分系と保存量　第12章
+subtitle: 第Ⅲ編　対称性・保存量と可積分系　第12章
 ---
 
 **円に近い軌道が閉じれば、大きく振れても閉じるか。**
@@ -77,10 +77,12 @@ $U\propto r^n$ の円軌道近傍で、$n=-1,2$ の一公転あたりの動径�
 非円形の楕円には短軸の両端に近点がある。$\kappa/\Omega=2$ と一致する。
 :::
 
-::: {.reading-links}
-[可積分系と保存量の目次](../integrable/index.qmd)
 
-[第11章　等方調和振動子とフラドキンテンソル](../integrable/fradkin.qmd)　／　[第13章　球面振り子とモノドロミー](../integrable/spherical.qmd)
-:::
 
 <script src="../analytical-labs.js" defer></script>
+
+::: {.reading-links}
+[第Ⅲ編の目次](index.qmd)
+
+[第11章　等方調和振動子とフラドキンテンソル](fradkin.qmd)　／　[第13章　球面振り子とモノドロミー](spherical.qmd)
+:::

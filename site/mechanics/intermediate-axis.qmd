@@ -42,7 +42,7 @@ $$
 計算では三成分のオイラー方程式と、姿勢を表す単位四元数 $q$ の式 $\dot q=q(0,\boldsymbol\omega)/2$ を一緒に積分した。$q$ は物体系から空間系への回転を表し、右辺は四元数積である。$2K=\sum I_i\omega_i^2$ と $L^2=\sum I_i^2\omega_i^2$ が一定に保たれることからも、角速度が無限に増大しないとわかる。
 
 ::: {.reading-links}
-[第9章　剛体の三次元運動](rigid-body.qmd)
+[第17章　剛体の三次元運動](rigid-body.qmd)
 
 [別のテーマを選ぶ](examples.qmd)
 :::

@@ -169,7 +169,7 @@ $$ {#eq-drag-work}
 次の[放物運動](projectile.qmd)では、重力だけが働く質点に水平方向の初速度を加え、平面内の軌道を求める。
 
 ::: {.reading-links}
-[第2章　運動方程式と初期条件](equation.qmd)
+[第4章　運動方程式と初期条件](equation.qmd)
 
 [運動の例一覧](examples.qmd)　／　[例3　放物運動](projectile.qmd)
 :::

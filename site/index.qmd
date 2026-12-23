@@ -11,15 +11,15 @@ toc: false
 ::: {.study-path}
 **[ニュートン力学](mechanics/index.qmd)**
 
-全10章。力の図から運動方程式を立て、保存則を使って天体の軌道や波の伝わり方を調べます。
+全18章。力の図から運動方程式を立て、保存則を使って天体の軌道や波の伝わり方を調べます。
 
-[第1章から始める](mechanics/newton.qmd)
+[第1章から始める](mechanics/basics.qmd)
 :::
 
 ::: {.study-path}
 **[解析力学](analytical/index.qmd)**
 
-全13章。単振り子から作用原理を学び、対称性と保存則を結びつけます。
+全20章。単振り子から作用原理を学び、対称性と保存則を結びつけます。
 
 [振り子の自由度から始める](analytical/intro.qmd)
 :::
@@ -43,9 +43,9 @@ toc: false
 
 ## 保存量から複雑な運動へ
 
-- **[第Ⅲ編　可積分系と保存量](integrable/index.qmd)**　全15章。[二つの振り子](integrable/pendula.qmd#torus)で、不変トーラスがどう現れるかを見ます。
+- **[第Ⅲ編　対称性・保存量と可積分系](integrable/index.qmd)**　全15章。[二つの振り子](integrable/pendula.qmd#torus)で、不変トーラスがどう現れるかを見ます。
 - **[第Ⅳ編　非線形力学とカオス](nonlinear/index.qmd)**　全10章。[標準写像](nonlinear/standard.qmd)で、規則的な軌道と複雑な点群を比較します。
-- **[第Ⅴ編　発展的な古典力学](advanced/index.qmd)**　全7章。天体の運動や散乱を調べます。
+- **[第Ⅴ編　多体問題と天体力学](advanced/index.qmd)**　全7章。天体の運動や散乱を調べます。
 
 ## [計算物理学](computational/index.qmd)
 
@@ -53,9 +53,13 @@ toc: false
 
 ## 一つの問いを追う
 
+### 同じ振り子をどう記述する？
+
+[振幅と周期](mechanics/oscillations.qmd)を調べたら、[仮想仕事](analytical/virtual-work.qmd)と[作用原理](analytical/action.qmd)の二通りで棒の力を消す方法を比べます。[単振り子の位相軌道](analytical/lagrange.qmd#pendulum-lab)から[二つの振り子の不変トーラス](integrable/pendula.qmd#torus)へ進みましょう。
+
 ### 衝突で、どの矢印が変わらない？
 
-[平面上の衝突](mechanics/momentum.qmd#sec-plane-collision)で、一方の運動量の矢印の先に、もう一方の矢印の始点を合わせてみましょう。次に[ばねでつながれた2物体](mechanics/two-body.qmd)で、力を及ぼし合っている間も重心の速度が変わらないことを確かめます。
+[平面上の衝突](mechanics/collisions.qmd#sec-plane-collision)で、一方の運動量の矢印の先に、もう一方の矢印の始点を合わせてみましょう。次に[ばねでつながれた2物体](mechanics/two-body.qmd)で、力を及ぼし合っている間も重心の速度が変わらないことを確かめます。
 
 ### 惑星の軌道の向きは何で決まる？
 
@@ -63,7 +67,7 @@ toc: false
 
 ### 二つの振動から、どうやって波が生まれる？
 
-[連成振動の実験](mechanics/oscillations.qmd#sec-coupled-lab)で二つの質点が同じ向きに動く場合と逆向きに動く場合を比べます。[質点の数を増やす](mechanics/chain.qmd)と、隣へ伝わる変位を[波動方程式](mechanics/waves.qmd)で表す道筋が見えてきます。
+[連成振動の実験](mechanics/coupled.qmd#sec-coupled-lab)で二つの質点が同じ向きに動く場合と逆向きに動く場合を比べます。[質点の数を増やす](mechanics/chain.qmd)と、隣へ伝わる変位を[波動方程式](mechanics/waves.qmd)で表す道筋が見えてきます。
 
 ::: {.callout-note collapse="true"}
 ## 今後調べたい問い

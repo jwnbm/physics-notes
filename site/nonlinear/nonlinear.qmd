@@ -84,7 +84,7 @@ $0<r<2$ で増加し、$r>2$ で減少する。弱い非線形性では振幅約
 :::
 
 ::: {.reading-links}
-[非線形力学とカオスの目次](../nonlinear/index.qmd)
+[第Ⅳ編の目次](index.qmd)
 
-[第2章　固定点と線形安定性](../nonlinear/stability.qmd)　／　[第4章　ポアンカレ断面](../nonlinear/section.qmd)
+[第2章　固定点と線形安定性](stability.qmd)　／　[第4章　ポアンカレ断面](section.qmd)
 :::

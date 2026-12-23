@@ -1,0 +1,102 @@
+---
+title: 運動学
+subtitle: 第Ⅰ編　ニュートン力学　第2章
+---
+
+**同じ速さで進む二つの物体は、同じ加速度をもつだろうか。** 直線と円周を比べよう。
+
+## 運動を記述する量
+
+::: {#def-displacement}
+## 位置ベクトル・軌道・変位
+
+原点から時刻 $t$ の質点へ向かうベクトルを**位置ベクトル** $\mathbf r(t)$ といい、その先端が描く曲線を**軌道**という。時刻 $t_1$ から $t_2$ までの**変位**を、終点と始点の位置ベクトルの差で定義する。
+
+$$
+\Delta\mathbf r=\mathbf r(t_2)-\mathbf r(t_1).
+$$
+:::
+
+変位は始点と終点だけで決まる。質点が一周して出発点に戻れば、移動した距離がどれほど長くても変位はゼロになる。
+
+![原点 O から引いた二つの位置ベクトルの先端を結ぶと、変位が得られる。移動距離は破線の軌道に沿って測る。](../figures/displacement.svg){.lecture-figure fig-alt="曲線をたどる質点の始点から終点へ、変位の矢印がまっすぐ伸びている。"}
+
+::: {#def-velocity}
+## 平均速度・速度・速さ
+
+時間間隔 $\Delta t=t_2-t_1>0$ に対する変位の比 $\Delta\mathbf r/\Delta t$ をその区間の**平均速度**という。時刻 $t$ の**速度**を位置ベクトルの時間微分で定義し、その大きさを**速さ**という。
+
+$$
+\mathbf v(t)=\frac{d\mathbf r}{dt},\qquad
+v(t)=|\mathbf v(t)|.
+$$
+:::
+
+平均速度の時間間隔をゼロに近づけると、その瞬間の速度が得られる。速度がゼロでないとき、その向きは軌道の接線方向と一致する。
+
+::: {#def-acceleration}
+## 加速度
+
+速度の時間変化率を**加速度**という。
+
+$$
+\mathbf a(t)=\frac{d\mathbf v}{dt}
+=\frac{d^2\mathbf r}{dt^2}.
+$$
+:::
+
+::: {#def-circular-motion}
+## 等速円運動
+
+円周上を一定の速さで進む運動を**等速円運動**という。
+:::
+
+速さが一定でも、進む向きが変われば速度が変化する。等速円運動に加速度があるのはこのためである。また、ある瞬間の速度がゼロであっても、その瞬間の加速度はゼロとは限らない。
+
+<div data-diagram="circle"></div>
+<script src="../diagrams.js" defer></script>
+
+再生すると、速度の矢印は長さを保ったまま向きを変える。加速度の矢印は常に円の中心を向き、速度と直角をなす。
+
+## 極座標で向きの変化を追う
+
+平面で $\mathbf r=r\mathbf e_r$ と書く。角度とともに回る[単位ベクトル](../math/polar.qmd)は $\dot{\mathbf e}_r=\dot\theta\mathbf e_\theta,\ \dot{\mathbf e}_\theta=-\dot\theta\mathbf e_r$ を満たす。積の微分を二度使うと
+
+$$
+\begin{aligned}
+\mathbf v&=\dot r\mathbf e_r+r\dot\theta\mathbf e_\theta,\\
+\mathbf a&=\ddot r\mathbf e_r+\dot r\dot\theta\mathbf e_\theta
++(\dot r\dot\theta+r\ddot\theta)\mathbf e_\theta-r\dot\theta^2\mathbf e_r\\
+&=(\ddot r-r\dot\theta^2)\mathbf e_r+(2\dot r\dot\theta+r\ddot\theta)\mathbf e_\theta.
+\end{aligned}
+$$
+
+半径と角速度が一定なら、中心向きの項だけが残る。
+
+## この章の要点
+
+速度の向きの変化も加速度を生む。等速円運動の加速度は中心向きで、大きさは $v^2/r$ である。
+
+::: {.callout-note collapse="true"}
+## 自習　円の半径と加速度
+
+半径 2 m の円を毎秒 3 m で進む。加速度の大きさは？
+
+**解き方**　$v^2/r=9/2=4.5\,\mathrm{m/s^2}$。
+:::
+
+## 理解を確かめる
+
+一周後の平均速度と平均の速さは同じか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+変位はゼロなので平均速度はゼロ。進んだ距離は円周の長さだから平均の速さは正になる。
+:::
+
+::: {.reading-links}
+[第Ⅰ編の目次](index.qmd)
+
+[第1章　力学の基本概念](basics.qmd)　／　[第3章　ニュートンの運動法則](newton.qmd)
+:::

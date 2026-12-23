@@ -1,6 +1,6 @@
 ---
 title: 作用・角変数と断熱不変量
-subtitle: 第Ⅲ編　可積分系と保存量　第8章
+subtitle: 第Ⅲ編　対称性・保存量と可積分系　第8章
 ---
 
 **ばねの硬さをゆっくり変えると何が保たれるか。**
@@ -100,7 +100,7 @@ $J$ がほぼ一定なら $E$ は約4倍、振幅は約半分になる。
 :::
 
 ::: {.reading-links}
-[可積分系と保存量の目次](../integrable/index.qmd)
+[第Ⅲ編の目次](index.qmd)
 
-[第7章　振り子と不変トーラス](../integrable/pendula.qmd)　／　[第9章　ハミルトン＝ヤコビ方程式と変数分離](../integrable/separation.qmd)
+[第7章　振り子と不変トーラス](pendula.qmd)　／　[第9章　ハミルトン＝ヤコビ方程式と変数分離](separation.qmd)
 :::

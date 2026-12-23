@@ -9,7 +9,7 @@ subtitle: 運動の例 16
 
 支点を固定し、対称軸の傾きを $\theta=45^\circ$ とする。支点まわりの主慣性モーメントを $I_1=I_2=1,\ I_3=0.6$（kg·m²）、$Mgd=1\,\mathrm{N\,m}$ とする。摩擦を無視し、傾きが変わらない初期条件を選ぶ。
 
-[第9章](rigid-body.qmd#eq-steady-top)の二次方程式で、正の $L_3$ に対して小さい方の根をとる。分子を有理化すれば
+[第17章](rigid-body.qmd#eq-steady-top)の二次方程式で、正の $L_3$ に対して小さい方の根をとる。分子を有理化すれば
 
 $$
 \Omega=\frac{2Mgd}{L_3+\sqrt{L_3^2-4I_1Mgd\cos\theta}}.
@@ -50,7 +50,7 @@ $L_3=3\,\mathrm{kg\,m^2/s}$ では $\Omega\simeq0.365\,\mathrm{rad/s}$ となる
 傾きも揺れる章動や、摩擦で自転が弱まる過程はこの定常解には含まれない。
 
 ::: {.reading-links}
-[第9章　剛体の三次元運動](rigid-body.qmd)
+[第17章　剛体の三次元運動](rigid-body.qmd)
 
 [運動の例一覧](examples.qmd)　／　[例17　中間軸のまわりの回転](intermediate-axis.qmd)
 :::

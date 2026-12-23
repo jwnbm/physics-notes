@@ -92,7 +92,7 @@ $k=(3,-2)$ なら $3\omega_1-2\omega_2=0$。
 :::
 
 ::: {.reading-links}
-[非線形力学とカオスの目次](../nonlinear/index.qmd)
+[第Ⅳ編の目次](index.qmd)
 
-[第4章　ポアンカレ断面](../nonlinear/section.qmd)　／　[第6章　KAM定理と不変トーラス](../nonlinear/kam.qmd)
+[第4章　ポアンカレ断面](section.qmd)　／　[第6章　KAM定理と不変トーラス](kam.qmd)
 :::

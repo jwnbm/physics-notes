@@ -1,11 +1,11 @@
 ---
 title: 対称性と保存則の具体例
-subtitle: 第Ⅲ編　可積分系と保存量　第2章
+subtitle: 第Ⅲ編　対称性・保存量と可積分系　第2章
 ---
 
 **時間と座標を同時に動かすと何が保存するか。**
 
-[第Ⅱ編第5章](../analytical/noether.qmd#general-noether)の規約 $Q=p\cdot\xi-H\tau-B$ で、どの変換でどの項が効くかを比べよう。
+[第Ⅱ編第8章](../analytical/noether.qmd#general-noether)の規約 $Q=p\cdot\xi-H\tau-B$ で、どの変換でどの項が効くかを比べよう。
 
 | 変換 | $(\tau,\xi)$ | 境界項 $B$ | $Q$ |
 |---|---|---|---|
@@ -88,7 +88,7 @@ $$
 :::
 
 ::: {.reading-links}
-[可積分系と保存量の目次](../integrable/index.qmd)
+[第Ⅲ編の目次](index.qmd)
 
-[第1章　第一積分と保存量の独立性](../integrable/independence.qmd)　／　[第3章　逆ネーターの定理](../analytical/inverse-noether.qmd)
+[第1章　第一積分と保存量の独立性](independence.qmd)　／　[第3章　逆ネーターの定理](../analytical/inverse-noether.qmd)
 :::

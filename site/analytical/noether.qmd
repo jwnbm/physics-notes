@@ -1,6 +1,6 @@
 ---
-title: 対称性と保存則
-subtitle: 第Ⅱ編　解析力学　第5章
+title: 対称性とネーターの定理
+subtitle: 第Ⅱ編　解析力学　第8章
 ---
 
 **なぜ並進には運動量、回転には角運動量が対応するのか。**
@@ -125,7 +125,7 @@ Q&=(t\mathbf P-M\mathbf R)\cdot\mathbf u.
 \end{aligned}
 $$
 
-$\mathbf u$ は任意だから $M\mathbf R-t\mathbf P$ が一定である。$t=0$ の値と等しく置くと $\mathbf R(t)=\mathbf R(0)+t\mathbf P/M$。これは[重心の等速運動](../mechanics/momentum.qmd)そのものだ。ここでは物体に速度を加えている。[観測者を動かす変換](../mechanics/frames.qmd)では符号が逆になる。
+$\mathbf u$ は任意だから $M\mathbf R-t\mathbf P$ が一定である。$t=0$ の値と等しく置くと $\mathbf R(t)=\mathbf R(0)+t\mathbf P/M$。これは[重心の等速運動](../mechanics/particles.qmd)そのものだ。ここでは物体に速度を加えている。[観測者を動かす変換](../mechanics/frames.qmd)では符号が逆になる。
 
 ### 時間並進と回転を組み合わせる
 
@@ -188,6 +188,10 @@ $$
 
 最後の行では $\delta\mathbf v=\mathbf a$ なので $\delta L=m\mathbf v\cdot\mathbf a=d(m\mathbf r\cdot\mathbf a)/dt$。$B$ を落とすと $t\mathbf p$ が保存するという誤った結論になる。初期位置を読み取れる量が、速度の原点を動かす対称性から得られた。
 
+## この章の要点
+
+作用の対称性から保存量が得られる。変換によって生じる全微分の境界項も保存量に含める。
+
 ::: {.callout-note collapse="true"}
 ## 自習　対称性の破れを測る
 
@@ -211,7 +215,7 @@ $$
 :::
 
 ::: {.reading-links}
-[解析力学の目次](index.qmd)
+[第Ⅱ編の目次](index.qmd)
 
-[第4章　ラグランジュ力学](lagrange.qmd)　／　次へ　[第6章　拘束系の力学](constraints.qmd)
+[第7章　拘束系と未定乗数法](constraints.qmd)　／　[第9章　散逸系の解析力学](dissipation.qmd)
 :::

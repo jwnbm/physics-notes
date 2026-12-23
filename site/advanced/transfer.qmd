@@ -1,6 +1,6 @@
 ---
 title: 軌道遷移と重力アシスト
-subtitle: 第Ⅴ編　発展的な古典力学　第5章
+subtitle: 第Ⅴ編　多体問題と天体力学　第5章
 ---
 
 **速度をどこで変えると別の円軌道へ移れるか。**
@@ -98,7 +98,7 @@ $\mathbf V=0$ なので向きは変わっても遠方の速さは変わらない
 :::
 
 ::: {.reading-links}
-[発展的な古典力学の目次](../advanced/index.qmd)
+[第Ⅴ編の目次](index.qmd)
 
-[第4章　潮汐力と軌道共鳴](../advanced/tides.qmd)　／　[第6章　中心力による散乱](../advanced/scattering.qmd)
+[第4章　潮汐力と軌道共鳴](tides.qmd)　／　[第6章　中心力による散乱](scattering.qmd)
 :::

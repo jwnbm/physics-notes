@@ -59,7 +59,7 @@ $$
 したがって周期 $4\pi\sqrt{a/g}$ は振幅に依存しない。このサイクロイド振り子の等時性は、円弧上の振り子で必要だった小角近似を使わずに得られる。
 
 ::: {.reading-links}
-[物理数学の目次](index.qmd)　／　[第3章　仕事とエネルギー](../mechanics/energy.qmd)
+[物理数学の目次](index.qmd)　／　[第5章　仕事とエネルギー](../mechanics/energy.qmd)
 
 [例18　最速降下曲線](../mechanics/brachistochrone.qmd)
 :::

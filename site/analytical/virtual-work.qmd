@@ -1,5 +1,5 @@
 ---
-title: 一般化座標と仮想仕事
+title: 拘束と仮想仕事
 subtitle: 第Ⅱ編　解析力学　第2章
 ---
 
@@ -53,15 +53,13 @@ $m=g=\ell=1$ とし、緑の矢印で $\delta\mathbf r=\ell\mathbf e_\theta\delt
 
 緑の矢印を逆にすると、重力の仮想仕事 $Q_\theta\delta\theta$ の符号が変わる。橙の矢印とは常に直交するので、拘束力の仮想仕事はゼロのままだ。角度を順に変えると、同じ仮想変位でも重力の寄与が変わる様子を追える。
 
-## ダランベールの原理 {.math-step}
+## 配置で指定できる拘束
 
-拘束力 $\mathbf R_i$ の仮想仕事の総和がゼロとなる拘束を理想拘束という。静力学のつり合いでは、すべての許される仮想変位に対して $\delta W=0$ となる。運動中は $\mathbf F_i+\mathbf R_i=m_i\mathbf a_i$ を使うと
+長さ $\ell$ の棒なら $x^2+y^2=\ell^2$。このように座標と時刻だけの等式で表せる拘束をホロノミック拘束と呼ぶ。時刻を固定して変化させると $x\delta x+y\delta y=0$。棒に沿う力の仮想仕事はゼロであり、この性質を満たす拘束を理想拘束という。
 
-$$
-\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0.
-$$
+## この章の要点
 
-これがダランベールの原理である。振り子なら $(-mg\ell\sin\theta-m\ell^2\ddot\theta)\delta\theta=0$。任意の $\delta\theta$ で成り立つので、括弧内がゼロになる。
+時刻を固定して許される変位を考えると、理想拘束の力は仮想仕事から消える。
 
 ::: {.callout-note collapse="true"}
 ## 自習　仮想仕事の符号
@@ -86,7 +84,7 @@ $mg\ell=2$、下向きから $\theta=\pi/6$ として $\delta\theta=0.1$ のと�
 :::
 
 ::: {.reading-links}
-[解析力学の目次](index.qmd)
+[第Ⅱ編の目次](index.qmd)
 
-[第1章　解析力学への導入](intro.qmd)　／　次へ　[第3章　変分法と作用原理](action.qmd)
+[第1章　解析力学への導入](intro.qmd)　／　[第3章　ダランベールの原理](dalembert.qmd)
 :::

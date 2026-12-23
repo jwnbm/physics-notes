@@ -86,7 +86,7 @@ $\alpha=1.501$ とし、全正整数 $q$ で $\min_p\vert q\alpha-p\vert\ge0.01/
 :::
 
 ::: {.reading-links}
-[非線形力学とカオスの目次](../nonlinear/index.qmd)
+[第Ⅳ編の目次](index.qmd)
 
-[第5章　摂動論と共鳴](../nonlinear/resonance.qmd)　／　[第7章　分岐とカオス](../nonlinear/chaos.qmd)
+[第5章　摂動論と共鳴](resonance.qmd)　／　[第7章　分岐とカオス](chaos.qmd)
 :::

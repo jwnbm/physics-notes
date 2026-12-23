@@ -1,6 +1,6 @@
 ---
 title: ケプラー問題の隠れた対称性
-subtitle: 第Ⅲ編　可積分系と保存量　第10章
+subtitle: 第Ⅲ編　対称性・保存量と可積分系　第10章
 ---
 
 **近点を指すベクトルをどう発見できるか。**
@@ -19,7 +19,7 @@ $$
 
 ## エネルギーを固定した変換
 
-[第Ⅱ編第10章](../analytical/brackets.qmd#lenz-bracket)の括弧によると、負エネルギーで $\mathbf D=\mathbf A/\sqrt{-2mH}$ は $\{D_i,D_j\}=\epsilon_{ijk}L_k$ を満たす。$\mathbf A$ が $x$ 方向、$\mathbf L$ が $z$ 方向の状態で、生成子を $D_y$ とすると
+[第Ⅱ編第15章](../analytical/brackets.qmd#lenz-bracket)の括弧によると、負エネルギーで $\mathbf D=\mathbf A/\sqrt{-2mH}$ は $\{D_i,D_j\}=\epsilon_{ijk}L_k$ を満たす。$\mathbf A$ が $x$ 方向、$\mathbf L$ が $z$ 方向の状態で、生成子を $D_y$ とすると
 
 $$
 \frac{dL_z}{ds}=-D_x,\qquad \frac{dD_x}{ds}=L_z.
@@ -110,7 +110,7 @@ $m=\alpha=1,\ E=-1/2,\ L=0.8$ とする。$J_r$ と離心率は？
 :::
 
 ::: {.reading-links}
-[可積分系と保存量の目次](../integrable/index.qmd)
+[第Ⅲ編の目次](index.qmd)
 
-[第9章　ハミルトン＝ヤコビ方程式と変数分離](../integrable/separation.qmd)　／　[第11章　等方調和振動子とフラドキンテンソル](../integrable/fradkin.qmd)
+[第9章　ハミルトン＝ヤコビ方程式と変数分離](separation.qmd)　／　[第11章　等方調和振動子とフラドキンテンソル](fradkin.qmd)
 :::

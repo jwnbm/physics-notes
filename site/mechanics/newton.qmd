@@ -1,13 +1,13 @@
 ---
-title: ニュートンの運動法則と基本量
-subtitle: 第1章
+title: ニュートンの運動法則
+subtitle: 第Ⅰ編　ニュートン力学　第3章
 ---
 
 机の上で滑らせた物体はやがて止まる。動き続けるにはいつでも力が必要なのだろうか。机を滑らかにして摩擦を減らしたときの変化から考えよう。
 
 ## 物理的な原理　ニュートンの三法則 {.principle}
 
-ニュートン力学では、物体の運動と物体どうしの相互作用を、次の三つの法則によって結びつける。ここでは質量が一定の[質点](#def-particle)を扱う。
+ニュートン力学では、物体の運動と物体どうしの相互作用を、次の三つの法則によって結びつける。ここでは質量が一定の[質点](basics.qmd#def-particle)を扱う。
 
 ### 第一法則　慣性の法則
 
@@ -33,7 +33,7 @@ subtitle: 第1章
 
 ### 第二法則　運動の法則
 
-**慣性系において、物体の質量と加速度の積は、その物体に働く合力に等しい。** [質量](#def-inertial-mass)を $m$、[加速度](#def-acceleration)を $\mathbf a$、合力を $\mathbf F$ と書くと、
+**慣性系において、物体の質量と加速度の積は、その物体に働く合力に等しい。** [質量](#def-inertial-mass)を $m$、[加速度](kinematics.qmd#def-acceleration)を $\mathbf a$、合力を $\mathbf F$ と書くと、
 
 $$
 m\mathbf a=\mathbf F.
@@ -53,70 +53,7 @@ $$
 
 ![接触した二つの球が押し合うとき、左向きの力を受けるのは A、右向きの力を受けるのは B である。](../figures/action-reaction.svg){.lecture-figure fig-alt="接している球 A と B から、同じ長さの矢印がそれぞれ左と右に向く。"}
 
-## モデルの仮定　質点と基準系 {.assumptions}
-
-::: {#def-particle}
-## 質点
-
-質量をもち、空間内の一点の位置だけで配置を指定できる物体のモデルを**質点**という。
-:::
-
-物体の大きさや形、回転が求めたい運動に及ぼす影響を無視できるときに、このモデルを用いる。以下では各質点の質量を正の定数とする。
-
 ここでは慣性系を一つ選び、そこに固定した原点と直交する三つの座標軸を用いる。時刻 $t$ はすべての慣性系に共通とする。
-
-## 運動を記述する量
-
-::: {#def-displacement}
-## 位置ベクトル・軌道・変位
-
-原点から時刻 $t$ の質点へ向かうベクトルを**位置ベクトル** $\mathbf r(t)$ といい、その先端が描く曲線を**軌道**という。時刻 $t_1$ から $t_2$ までの**変位**を、終点と始点の位置ベクトルの差で定義する。
-
-$$
-\Delta\mathbf r=\mathbf r(t_2)-\mathbf r(t_1).
-$$
-:::
-
-変位は始点と終点だけで決まる。質点が一周して出発点に戻れば、移動した距離がどれほど長くても変位はゼロになる。
-
-![原点 O から引いた二つの位置ベクトルの先端を結ぶと、変位が得られる。移動距離は破線の軌道に沿って測る。](../figures/displacement.svg){.lecture-figure fig-alt="曲線をたどる質点の始点から終点へ、変位の矢印がまっすぐ伸びている。"}
-
-::: {#def-velocity}
-## 平均速度・速度・速さ
-
-時間間隔 $\Delta t=t_2-t_1>0$ に対する変位の比 $\Delta\mathbf r/\Delta t$ をその区間の**平均速度**という。時刻 $t$ の**速度**を位置ベクトルの時間微分で定義し、その大きさを**速さ**という。
-
-$$
-\mathbf v(t)=\frac{d\mathbf r}{dt},\qquad
-v(t)=|\mathbf v(t)|.
-$$
-:::
-
-平均速度の時間間隔をゼロに近づけると、その瞬間の速度が得られる。速度がゼロでないとき、その向きは軌道の接線方向と一致する。
-
-::: {#def-acceleration}
-## 加速度
-
-速度の時間変化率を**加速度**という。
-
-$$
-\mathbf a(t)=\frac{d\mathbf v}{dt}
-=\frac{d^2\mathbf r}{dt^2}.
-$$
-:::
-
-::: {#def-circular-motion}
-## 等速円運動
-
-円周上を一定の速さで進む運動を**等速円運動**という。
-:::
-
-速さが一定でも、進む向きが変われば速度が変化する。等速円運動に加速度があるのはこのためである。また、ある瞬間の速度がゼロであっても、その瞬間の加速度はゼロとは限らない。
-
-<div data-diagram="circle"></div>
-<script src="../diagrams.js" defer></script>
-
-再生すると、速度の矢印は長さを保ったまま向きを変える。加速度の矢印は常に円の中心を向き、速度と直角をなす。
 
 ## 力と質量
 
@@ -202,7 +139,11 @@ $$
 
 ## 適用範囲と限界
 
-一定速度で走る列車の中では、地上と速度の値は違っても加速度は一致する。発車時やカーブでは座標系そのものが加速する。[第8章](frames.qmd)で変換を導き、[例14](elevator.qmd)で体重計が測る支持力と重さの違いを確かめる。
+一定速度で走る列車の中では、地上と速度の値は違っても加速度は一致する。発車時やカーブでは座標系そのものが加速する。[第15章](frames.qmd)で変換を導き、[例14](elevator.qmd)で体重計が測る支持力と重さの違いを確かめる。
+
+## この章の要点
+
+合力と加速度を結ぶのは同じ物体に働く力である。作用と反作用は別々の物体に働く。
 
 ::: {.callout-note collapse="true"}
 ## 自習　静止と力のつり合い
@@ -229,5 +170,21 @@ $$
 ::: {.reading-links}
 [例14　エレベーターと体重計](elevator.qmd)　／　[ベクトルと成分](../math/vectors.qmd)
 
-[力学の目次](index.qmd)　／　次へ　[第2章　運動方程式と初期条件](equation.qmd)
+[第Ⅰ編の目次](index.qmd)
+
+[第2章　運動学](kinematics.qmd)　／　[第4章　運動方程式と初期条件](equation.qmd)
 :::
+
+<script>
+{
+  const sections = {
+    "def-acceleration": "kinematics.html",
+    "def-circular-motion": "kinematics.html",
+    "def-displacement": "kinematics.html",
+    "def-particle": "basics.html",
+    "def-velocity": "kinematics.html"
+};
+  const id = location.hash.slice(1);
+  if (Object.hasOwn(sections, id)) location.replace(sections[id] + location.search + location.hash);
+}
+</script>

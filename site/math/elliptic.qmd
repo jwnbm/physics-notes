@@ -2,7 +2,7 @@
 title: 楕円積分と振り子の周期
 ---
 
-[第6章](../mechanics/oscillations.qmd)では、振れ角が大きいと周期が長くなることを確認した。ここでは角度を近似せずに、周期を計算できる積分の形にする。
+[第10章](../mechanics/oscillations.qmd)では、振れ角が大きいと周期が長くなることを確認した。ここでは角度を近似せずに、周期を計算できる積分の形にする。
 
 ## エネルギーから時間を取り出す
 
@@ -61,7 +61,7 @@ $$
 角度はラジアンで代入する。$30^\circ$ では最初の補正だけで約 $1.7\%$ となる。[例11](../mechanics/pendulum.qmd)では微分方程式を直接積分し、最初に下端に達する時刻から同じ周期を独立に求めている。
 
 ::: {.reading-links}
-[物理数学の目次](index.qmd)　／　[第6章　振動](../mechanics/oscillations.qmd)
+[物理数学の目次](index.qmd)　／　[第10章　単振動と微小振動](../mechanics/oscillations.qmd)
 
 [例11　大振幅の単振り子](../mechanics/pendulum.qmd)
 :::

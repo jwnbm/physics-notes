@@ -1,6 +1,6 @@
 ---
-title: ポアソン括弧
-subtitle: 第Ⅱ編　解析力学　第10章
+title: ポアソン括弧と無限小変換
+subtitle: 第Ⅱ編　解析力学　第15章
 ---
 
 **軌道の向きが保存することを、位相空間の式からどう読めるか。**
@@ -60,7 +60,7 @@ $$
 
 ## 実験　動く矢印の差と保存量の関係 {#lab-brackets}
 
-[第8章の実験](central.qmd#lab-central)と同じ $m=\alpha=a=1$ を使う。軌道図では原点から $\mathbf A$ を描き、ベクトル図では青の $\hat{\mathbf r}$ の先端から緑の $\mathbf p\times\mathbf L$ の先端へ同じ橙の矢印を描く。
+[第11章の実験](central.qmd#lab-central)と同じ $m=\alpha=a=1$ を使う。軌道図では原点から $\mathbf A$ を描き、ベクトル図では青の $\hat{\mathbf r}$ の先端から緑の $\mathbf p\times\mathbf L$ の先端へ同じ橙の矢印を描く。
 
 <div class="analytical-demo" data-analytical="brackets" role="group" aria-label="動く矢印の差と保存量の関係"></div>
 <script src="../analytical-labs.js" defer></script>
@@ -154,23 +154,9 @@ $F_{ac}$ が対称で括弧内が反対称だからである。$G,H$ でも同�
 
 **応用**　$D_F A=\{F,A\}$ とすると $[D_F,D_G]A=D_{\{F,G\}}A$。保存量二つの括弧も保存量であり、対合する量の生成する流れは可換になる。これは[不変トーラスの構成](integrability.qmd#period-lattice)の鍵になる。
 
-## ディラックの拘束理論　運動量が独立でない例 {#dirac}
+## この章の要点
 
-[第6章の拘束](constraints.qmd)をここでは位相空間で扱う。$L=y\dot x-V(x,y)$ は速度から運動量への写像が特異である。一次拘束は $\phi_1=p_x-y,\ \phi_2=p_y$。拘束面での等号を $\approx$ とし、$H_T=V+u_1\phi_1+u_2\phi_2$ を使う。
-
-$$
-\dot\phi_1\approx -V_x-u_2=0,\qquad\dot\phi_2\approx -V_y+u_1=0.
-$$
-
-$\{\phi_1,\phi_2\}=-1$ なので括弧の行列 $C_{ij}=\{\phi_i,\phi_j\}$ は可逆で、乗数が両方決まる。これが第二類拘束の例である。ディラック括弧
-
-$$
-\{F,G\}_D=\{F,G\}-\sum_{ij}\{F,\phi_i\}(C^{-1})_{ij}\{\phi_j,G\}
-$$
-
-を使えば $\{x,y\}_D=1$ となり、拘束を代入した後も $\dot x=V_y,\ \dot y=-V_x$ が得られる。
-
-対照的に $L=(\dot x-y)^2/2$ では $p_y\approx0$ の維持から二次拘束 $p_x\approx0$ が出る。両者の括弧はゼロでともに第一類。$x\to x+f(t),\ y\to y+\dot f(t)$ という記述の自由が残る。[拘束の分類と整合条件の講義](https://arxiv.org/pdf/hep-th/9211028#page=6)も参照。
+時間に陽に依存しない量が保存する条件は、ハミルトニアンとのポアソン括弧が消えることである。
 
 ::: {.callout-note collapse="true"}
 ## 自習　生成子の順序
@@ -195,7 +181,17 @@ $\mathbf L\cdot\mathbf A=0$ と $A^2=m^2\alpha^2+2mHL^2$ があるため独立�
 :::
 
 ::: {.reading-links}
-[解析力学の目次](index.qmd)
+[第Ⅱ編の目次](index.qmd)
 
-[第9章　ハミルトン力学](hamilton.qmd)　／　次へ　[第11章　正準変換](canonical.qmd)
+[第14章　位相空間とリウヴィルの定理](phase.qmd)　／　[第16章　正準変換](canonical.qmd)
 :::
+
+<script>
+{
+  const sections = {
+    "dirac": "dirac.html"
+};
+  const id = location.hash.slice(1);
+  if (Object.hasOwn(sections, id)) location.replace(sections[id] + location.search + location.hash);
+}
+</script>

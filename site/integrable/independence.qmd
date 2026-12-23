@@ -1,6 +1,6 @@
 ---
 title: 第一積分と保存量の独立性
-subtitle: 第Ⅲ編　可積分系と保存量　第1章
+subtitle: 第Ⅲ編　対称性・保存量と可積分系　第1章
 ---
 
 **同じ運動から何個の独立な情報を取り出せるか。**
@@ -74,7 +74,7 @@ $dH=p\,dp+q\,dq$ なので原点だけである。ここでは正則な閉曲線
 :::
 
 ::: {.reading-links}
-[可積分系と保存量の目次](../integrable/index.qmd)
+[第Ⅲ編の目次](index.qmd)
 
-[第Ⅱ編へ](../analytical/index.qmd)　／　[第2章　対称性と保存則の具体例](../integrable/symmetries.qmd)
+[第Ⅱ編へ](../analytical/index.qmd)　／　[第2章　対称性と保存則の具体例](symmetries.qmd)
 :::

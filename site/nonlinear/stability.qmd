@@ -73,7 +73,7 @@ $D<0$ なら異符号の実根なので鞍点。$D>0$ では積が正で、$\tau
 :::
 
 ::: {.reading-links}
-[非線形力学とカオスの目次](../nonlinear/index.qmd)
+[第Ⅳ編の目次](index.qmd)
 
-[第1章　力学系と位相空間](../nonlinear/flow.qmd)　／　[第3章　非線形振動](../nonlinear/nonlinear.qmd)
+[第1章　力学系と位相空間](flow.qmd)　／　[第3章　非線形振動](nonlinear.qmd)
 :::

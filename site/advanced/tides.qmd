@@ -1,6 +1,6 @@
 ---
 title: 潮汐力と軌道共鳴
-subtitle: 第Ⅴ編　発展的な古典力学　第4章
+subtitle: 第Ⅴ編　多体問題と天体力学　第4章
 ---
 
 **同じ天体に引かれているのに、なぜ相対位置が動くか。**
@@ -68,7 +68,7 @@ $$
 :::
 
 ::: {.reading-links}
-[発展的な古典力学の目次](../advanced/index.qmd)
+[第Ⅴ編の目次](index.qmd)
 
-[第3章　三体問題とラグランジュ点](../advanced/three-body.qmd)　／　[第5章　軌道遷移と重力アシスト](../advanced/transfer.qmd)
+[第3章　三体問題とラグランジュ点](three-body.qmd)　／　[第5章　軌道遷移と重力アシスト](transfer.qmd)
 :::

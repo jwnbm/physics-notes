@@ -1,11 +1,11 @@
 ---
 title: 逆ネーターの定理
-subtitle: 第Ⅲ編　可積分系と保存量　第3章
+subtitle: 第Ⅲ編　対称性・保存量と可積分系　第3章
 ---
 
 **保存量を先に見つけたとき、それを生む対称性をどう作ればよいか。**
 
-[第5章](noether.qmd)では、並進や回転を仮定して保存量を導いた。ここでは順序を逆にする。力学の第一積分から、作用を境界項まで保つ無限小変換を構成しよう。速度に依存する変換も許すことが重要になる。
+[第8章](noether.qmd)では、並進や回転を仮定して保存量を導いた。ここでは順序を逆にする。力学の第一積分から、作用を境界項まで保つ無限小変換を構成しよう。速度に依存する変換も許すことが重要になる。
 
 ## 第一積分を生成子として使う {#inverse .principle}
 
@@ -37,7 +37,7 @@ $$
 \end{aligned}
 $$
 
-最後の二項は保存条件で消える。したがって $\delta L_H=dB/dt$ で、境界項は $B=pG_p-G$ である。第5章の式に戻してみると
+最後の二項は保存条件で消える。したがって $\delta L_H=dB/dt$ で、境界項は $B=pG_p-G$ である。第8章の式に戻してみると
 
 $$
 p\,\delta q-B=pG_p-(pG_p-G)=G.
@@ -106,7 +106,7 @@ $$
 
 ## ルンゲ＝レンツベクトルは何を動かすか {#hidden}
 
-[第10章](brackets.qmd#lenz-bracket)の $\mathbf A$ を使い、一定ベクトル $\mathbf n$ に対して $G=\mathbf n\cdot\mathbf A$ とおく。$G$ に含まれる $1/r$ は運動量の微分では定数だから
+[第15章](brackets.qmd#lenz-bracket)の $\mathbf A$ を使い、一定ベクトル $\mathbf n$ に対して $G=\mathbf n\cdot\mathbf A$ とおく。$G$ に含まれる $1/r$ は運動量の微分では定数だから
 
 $$
 \begin{aligned}
@@ -155,7 +155,7 @@ $\partial_tG=p$、$\{G,H\}=-p$ だから保存する。$\delta q=t,\ \delta p=m$
 任意の経路と解軌道での条件の違いは、Gorni と Zampieri の [On-flow and strong solutions to Killing-type equations](https://arxiv.org/abs/1403.0506) を参照。
 
 ::: {.reading-links}
-[可積分系と保存量の目次](../integrable/index.qmd)
+[第Ⅲ編の目次](../integrable/index.qmd)
 
-[第2章　対称性と保存則の具体例](../integrable/symmetries.qmd)　／　[第4章　ヤコビの最終乗式](../analytical/last-multiplier.qmd)
+[第2章　対称性と保存則の具体例](../integrable/symmetries.qmd)　／　[第4章　ヤコビの最終乗式](last-multiplier.qmd)
 :::

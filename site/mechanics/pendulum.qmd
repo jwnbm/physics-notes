@@ -7,7 +7,7 @@ subtitle: 運動の例 11
 
 ## モデルの仮定 {.assumptions}
 
-長さ $\ell=1\,\mathrm m$ の軽い棒の先の質点を、角度 $\theta_0$ で静かに放す。支点の摩擦と空気抵抗を無視する。[第6章](oscillations.qmd#eq-pendulum-period)から、二つの式は
+長さ $\ell=1\,\mathrm m$ の軽い棒の先の質点を、角度 $\theta_0$ で静かに放す。支点の摩擦と空気抵抗を無視する。[第10章](oscillations.qmd#eq-pendulum-period)から、二つの式は
 
 $$
 \ddot\theta=-\frac g\ell\sin\theta,
@@ -52,7 +52,7 @@ $$
 周期のずれを[楕円積分](../math/elliptic.qmd)でも求められる。一方、[サイクロイド振り子](../math/variation.qmd)では軌道の形を変えることで等時性を実現できる。
 
 ::: {.reading-links}
-[第6章　振動](oscillations.qmd)
+[第10章　単振動と微小振動](oscillations.qmd)
 
 [運動の例一覧](examples.qmd)　／　[例19　多数のばねと質点](chain.qmd)
 :::

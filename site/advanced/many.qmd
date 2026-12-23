@@ -1,6 +1,6 @@
 ---
 title: 多体系と重心運動
-subtitle: 第Ⅴ編　発展的な古典力学　第1章
+subtitle: 第Ⅴ編　多体問題と天体力学　第1章
 ---
 
 **内部で力を及ぼし合う粒子の運動をどう分けるか。**
@@ -78,7 +78,7 @@ $$
 :::
 
 ::: {.reading-links}
-[発展的な古典力学の目次](../advanced/index.qmd)
+[第Ⅴ編の目次](index.qmd)
 
-[第Ⅳ編へ](../nonlinear/index.qmd)　／　[第2章　ビリアル定理](../advanced/virial.qmd)
+[第Ⅳ編へ](../nonlinear/index.qmd)　／　[第2章　ビリアル定理](virial.qmd)
 :::

@@ -125,7 +125,7 @@ $$
 したがって $\mathbf F=-\nabla U$ と表せる場の線積分は $U(A)-U(B)$ であり、途中の経路に依存しない。力学では、これが[保存力と位置エネルギー](../mechanics/energy.qmd)の関係にあたる。
 
 ::: {.reading-links}
-[物理数学の目次](index.qmd)　／　[第3章　仕事とエネルギー](../mechanics/energy.qmd)
+[物理数学の目次](index.qmd)　／　[第5章　仕事とエネルギー](../mechanics/energy.qmd)
 
 [例18　最速降下曲線](../mechanics/brachistochrone.qmd)
 :::

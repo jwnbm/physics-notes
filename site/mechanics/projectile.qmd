@@ -125,7 +125,7 @@ $$
 次の[単振動](harmonic.qmd)では、力が位置に依存する場合を扱う。
 
 ::: {.reading-links}
-[第2章　運動方程式と初期条件](equation.qmd)
+[第4章　運動方程式と初期条件](equation.qmd)
 
 [運動の例一覧](examples.qmd)　／　[例18　最速降下曲線](brachistochrone.qmd)
 :::

@@ -1,0 +1,59 @@
+---
+title: 散逸系の解析力学
+subtitle: 第Ⅱ編　解析力学　第9章
+---
+
+[減衰振動](../mechanics/driven.qmd)を一般化座標で書こう。抵抗を外力として扱う方法と、時間を含む作用を使う方法を比べる。
+
+## レイリーの散逸関数
+
+速度に比例する抵抗 $Q_i=-\sum_j b_{ij}\dot q_j$ で $b$ を対称な半正定値行列とする。$\mathcal D=\dot q^Tb\dot q/2$ と置けば $Q_i=-\partial\mathcal D/\partial\dot q_i$。これをオイラー＝ラグランジュ方程式の右辺に加える。時間依存のない系で $\dot E=\sum_i Q_i\dot q_i=-2\mathcal D$。単振動に適用すると $m\ddot x+b\dot x+kx=0$ になる。
+
+## 支点の摩擦を角度で表す
+
+振り子の支点に抵抗トルク $-c\dot\theta$ がかかるとき $\mathcal D=c\dot\theta^2/2$。$L=m\ell^2\dot\theta^2/2+mg\ell\cos\theta$ から
+
+$$
+m\ell^2\ddot\theta+mg\ell\sin\theta=-c\dot\theta.
+$$
+
+両辺に $\dot\theta$ を掛けると $\dot E=-c\dot\theta^2$。角速度が負でもエネルギーは増えない。
+
+## 時間を含むラグランジアン
+
+ばねの例で $\lambda=b/m$ とし、$L=e^{\lambda t}(m\dot x^2-kx^2)/2$ を試す。
+
+$$
+\frac{d}{dt}(e^{\lambda t}m\dot x)+e^{\lambda t}kx
+=e^{\lambda t}(m\ddot x+b\dot x+kx)=0.
+$$
+
+この場合の正準運動量は $p=e^{\lambda t}m\dot x$ であり、力学的運動量と区別する。係数の意味は[ヤコビの最終乗式](last-multiplier.qmd)の重み付き面積からも読める。
+
+## この章の要点
+
+速度に比例する抵抗による単位時間の損失は、二次のレイリー散逸関数の2倍になる。
+
+::: {.callout-note collapse="true"}
+## 自習　散逸率
+
+$b=3\,\mathrm{kg/s}$、速さが毎秒 2 m のときの損失率は？
+
+**解き方**　$2\mathcal D=b\dot x^2=12\,\mathrm W$。
+:::
+
+## 理解を確かめる
+
+時間を含む作用を使うとき、さらに同じ抵抗を右辺に入れるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+すでに微分から抵抗項が出ているため、追加すれば二重に数えてしまう。
+:::
+
+::: {.reading-links}
+[第Ⅱ編の目次](index.qmd)
+
+[第8章　対称性とネーターの定理](noether.qmd)　／　[第10章　微小振動と基準振動](modes.qmd)
+:::

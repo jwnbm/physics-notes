@@ -1,6 +1,6 @@
 ---
 title: 等方調和振動子とフラドキンテンソル
-subtitle: 第Ⅲ編　可積分系と保存量　第11章
+subtitle: 第Ⅲ編　対称性・保存量と可積分系　第11章
 ---
 
 **楕円の傾きはどの保存量に記録されるか。**
@@ -77,10 +77,12 @@ $$
 軌道面内の二つの固有値が等しく、どの方向への射影も同じ振幅になる。
 :::
 
-::: {.reading-links}
-[可積分系と保存量の目次](../integrable/index.qmd)
 
-[第10章　ケプラー問題の隠れた対称性](../integrable/kepler.qmd)　／　[第12章　ベルトランの定理と超可積分系](../integrable/bertrand.qmd)
-:::
 
 <script src="../analytical-labs.js" defer></script>
+
+::: {.reading-links}
+[第Ⅲ編の目次](index.qmd)
+
+[第10章　ケプラー問題の隠れた対称性](kepler.qmd)　／　[第12章　ベルトランの定理と超可積分系](bertrand.qmd)
+:::

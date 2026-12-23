@@ -18,6 +18,79 @@ main.content h2 {
   margin-top: 2rem;
 }
 
+.book-start p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.book-start a {
+  border-radius: .35rem;
+  background: #e7f3f3;
+  color: #045960;
+  padding: .45rem .85rem;
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.book-start a:first-child {
+  color: white;
+  background: #036a73;
+}
+
+.book-start a:hover,
+.book-start a:focus-visible {
+  text-decoration: underline;
+}
+
+.chapter-list p {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  gap: 1.2rem;
+  margin: 0;
+  padding: .85rem .6rem;
+  border-bottom: 1px solid #dae5e8;
+  color: #415962;
+  font-size: .95rem;
+  line-height: 1.65;
+}
+
+.chapter-list p:is(:hover, :focus-within) {
+  background: #f2f8f8;
+}
+
+.chapter-list a {
+  color: #036a73;
+  font-weight: 600;
+  text-underline-offset: .22em;
+  text-decoration-color: #91c0c1;
+}
+
+@media (max-width: 767px) {
+  main.content:has(.book-start) h2 {
+    font-size: 1.15rem;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .book-start p {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+  }
+
+  .book-start a:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .chapter-list p {
+    grid-template-columns: 1fr;
+    gap: .2rem;
+    padding-inline: 0;
+  }
+}
+
 .principle { --section-color: #05675f; }
 .assumptions { --section-color: #95500d; }
 .math-step { --section-color: #434ea1; }

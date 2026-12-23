@@ -1,6 +1,6 @@
 ---
 title: 三体問題とラグランジュ点
-subtitle: 第Ⅴ編　発展的な古典力学　第3章
+subtitle: 第Ⅴ編　多体問題と天体力学　第3章
 ---
 
 **二つの天体と同じ角速度で回る場所はどこか。**
@@ -113,7 +113,7 @@ $\mu=0.01$ と0.05で三角点の線形安定性を判定しよう。
 :::
 
 ::: {.reading-links}
-[発展的な古典力学の目次](../advanced/index.qmd)
+[第Ⅴ編の目次](index.qmd)
 
-[第2章　ビリアル定理](../advanced/virial.qmd)　／　[第4章　潮汐力と軌道共鳴](../advanced/tides.qmd)
+[第2章　ビリアル定理](virial.qmd)　／　[第4章　潮汐力と軌道共鳴](tides.qmd)
 :::

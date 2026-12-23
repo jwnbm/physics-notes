@@ -9,7 +9,7 @@ subtitle: 運動の例 19
 
 両端を点0と点16とし、内部の15個の質点は上下に動く。間隔 $a=1\,\mathrm m$、質量 $m=1\,\mathrm{kg}$、横方向の結合定数 $k=100\,\mathrm{N/m}$ とする。初めの速度はすべてゼロである。
 
-[第10章](waves.qmd#eq-chain-frequency)から各モードの角振動数と変位は
+[第18章](waves.qmd#eq-chain-frequency)から各モードの角振動数と変位は
 
 $$
 \omega_n=20\sin\frac{n\pi}{32},\qquad
@@ -51,7 +51,7 @@ $$
 長波長の速さは $a\sqrt{k/m}=10\,\mathrm{m/s}$ である。点4と点10の間を進む目安は $0.6\,\mathrm s$ だが、一点だけの変位には短波長成分も含まれる。分散のため、点4の波形をそのまま遅らせても点10の波形にはならない。
 
 ::: {.reading-links}
-[第10章　連続体と波動への導入](waves.qmd)
+[第18章　連続体と波動](waves.qmd)
 
 [別のテーマを選ぶ](examples.qmd)
 :::

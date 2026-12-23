@@ -1,6 +1,6 @@
 ---
 title: ハミルトン＝ヤコビ方程式と変数分離
-subtitle: 第Ⅲ編　可積分系と保存量　第9章
+subtitle: 第Ⅲ編　対称性・保存量と可積分系　第9章
 ---
 
 **同じ引力で違う保存量が現れるのはなぜか。**
@@ -90,7 +90,7 @@ $z$ 軸まわりの回転で $A_z$ は変わらず、$\{A_z,L_z\}=0$ だから�
 :::
 
 ::: {.reading-links}
-[可積分系と保存量の目次](../integrable/index.qmd)
+[第Ⅲ編の目次](index.qmd)
 
-[第8章　作用・角変数と断熱不変量](../integrable/adiabatic.qmd)　／　[第10章　ケプラー問題の隠れた対称性](../integrable/kepler.qmd)
+[第8章　作用・角変数と断熱不変量](adiabatic.qmd)　／　[第10章　ケプラー問題の隠れた対称性](kepler.qmd)
 :::

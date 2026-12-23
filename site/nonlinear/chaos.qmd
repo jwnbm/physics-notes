@@ -21,7 +21,7 @@ $$
 
 結合項のために独立な二円の直積という説明は一般には使えない。エネルギーが一定でも、初期角の差が急速に増える場合がある。
 
-[第Ⅱ編で導いた連立方程式](../analytical/lagrange.qmd#double)を使う。時間の単位を $\sqrt{\ell/g}$ とし、最初は両方の棒を同じ角度で静かに放す。橙の系だけ下の棒の初期角に $10^{-4}$ ラジアンを加えた。両者の下端間の距離を棒の長さで割り、常用対数で示す。$10^{-9}$ 未満は下端にそろえる。
+[第Ⅱ編で導いた連立方程式](../analytical/applications.qmd#double)を使う。時間の単位を $\sqrt{\ell/g}$ とし、最初は両方の棒を同じ角度で静かに放す。橙の系だけ下の棒の初期角に $10^{-4}$ ラジアンを加えた。両者の下端間の距離を棒の長さで割り、常用対数で示す。$10^{-9}$ 未満は下端にそろえる。
 
 <div class="analytical-demo" data-analytical="double" role="group" aria-label="二重振り子の二つの初期条件と下端の距離"></div>
 
@@ -118,7 +118,7 @@ $\delta=0.3,\ \Omega=1$ で $F=0.2$ と0.3を比べよう。
 :::
 
 ::: {.reading-links}
-[非線形力学とカオスの目次](../nonlinear/index.qmd)
+[第Ⅳ編の目次](index.qmd)
 
-[第6章　KAM定理と不変トーラス](../nonlinear/kam.qmd)　／　[第8章　リアプノフ指数](../nonlinear/lyapunov.qmd)
+[第6章　KAM定理と不変トーラス](kam.qmd)　／　[第8章　リアプノフ指数](lyapunov.qmd)
 :::

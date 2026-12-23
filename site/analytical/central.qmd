@@ -1,6 +1,6 @@
 ---
-title: 中心力問題
-subtitle: 第Ⅱ編　解析力学　第8章
+title: 中心力問題と自由度の削減
+subtitle: 第Ⅱ編　解析力学　第11章
 ---
 
 **軌道が中心に近づける限界は何で決まるか。**
@@ -38,6 +38,17 @@ $$
 :::
 
 先に $L$ へ $\dot\phi=J/(mr^2)$ を直接代入して変分すると、この項の符号を誤る。固定する運動量に対応して $L-J\dot\phi$ に代入すれば正しい動径の式が得られる。
+
+## ラウス関数で角度を消す
+
+$L$ に角速度を直接代入すると、遠心項の符号が逆になる。$J$ を固定して $R=L-J\dot\phi$ に代入すれば
+
+$$
+R=\tfrac12 m\dot r^2+\frac{J^2}{2mr^2}-U-\frac{J^2}{mr^2}
+=\tfrac12 m\dot r^2-U_{\rm eff}.
+$$
+
+これがこの符号規約でのラウス関数である。$r$ で微分したときに $\dot\phi$ を介して生じる項は $(\partial_{\dot\phi}L-J)\partial_r\dot\phi=0$ となる。[ニュートン力学の導出](../mechanics/central-motion.qmd)とも一致する。
 
 ## 近点と遠点を読む {.math-step}
 
@@ -82,7 +93,11 @@ $$
 動径の式は $m\ddot r=J^2u^3/m-\alpha u^2$。両辺を $-J^2u^2/m$ で割ると $u''=-u+m\alpha/J^2$ となる。定数解 $1/r_c$ を引いた残りは単振動の式を満たす。
 :::
 
-$E,J$ から $e^2=1+2EJ^2/(m\alpha^2)$ が決まるが、近点の角度 $\phi_0$ は決まらない。[軌道の実験](../mechanics/gravitation.qmd#sec-orbit-lab)で近点を指す矢印が、[第10章](brackets.qmd)の隠れた対称性に対応する。
+$E,J$ から $e^2=1+2EJ^2/(m\alpha^2)$ が決まるが、近点の角度 $\phi_0$ は決まらない。[軌道の実験](../mechanics/gravitation.qmd#sec-orbit-lab)で近点を指す矢印が、[第15章](brackets.qmd)の隠れた対称性に対応する。
+
+## この章の要点
+
+循環座標を消すときは共役運動量を固定する。ラウス関数を使えば残りの座標に正しい力が現れる。
 
 ::: {.callout-note collapse="true"}
 ## 自習　遠点でも加速度はゼロか
@@ -107,7 +122,7 @@ $J\ne0$ なら接線方向の速さ $|J|/(mr)$ が残る。有効ポテンシャ
 :::
 
 ::: {.reading-links}
-[解析力学の目次](index.qmd)
+[第Ⅱ編の目次](index.qmd)
 
-[第7章　微小振動と基準振動](modes.qmd)　／　次へ　[第9章　ハミルトン力学](hamilton.qmd)
+[第10章　微小振動と基準振動](modes.qmd)　／　[第12章　剛体の解析力学](top.qmd)
 :::

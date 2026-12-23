@@ -1,11 +1,11 @@
 ---
 title: ヤコビの最終乗式
-subtitle: 第Ⅲ編　可積分系と保存量　第4章
+subtitle: 第Ⅲ編　対称性・保存量と可積分系　第4章
 ---
 
 **減衰振動の位相図では点群の面積が縮む。それでも、重みを付ければ保存する面積を作れるだろうか。**
 
-[第9章](hamilton.qmd#lab-hamilton)では正準変数 $(q,p)$ の面積が保存した。ここでは運動方程式から出発し、まず $(q,v)$ で面積の変化を調べる。運動量が $mv$ と限らないことが鍵になる。
+[第14章](phase.qmd#lab-hamilton)では正準変数 $(q,p)$ の面積が保存した。ここでは運動方程式から出発し、まず $(q,v)$ で面積の変化を調べる。運動量が $mv$ と限らないことが鍵になる。
 
 ## 流れと一緒に運ばれる密度 {#multiplier .principle}
 
@@ -187,7 +187,7 @@ $\gamma>0$ のとき、平衡点 $(q,v)=(0,0)$ でも滑らかでゼロでない
 ラグランジアンの構成と散逸系への応用は、Nucci と Tamizhmani の [Lagrangians for dissipative nonlinear oscillators](https://arxiv.org/abs/0809.0022) を参照。
 
 ::: {.reading-links}
-[可積分系と保存量の目次](../integrable/index.qmd)
+[第Ⅲ編の目次](../integrable/index.qmd)
 
-[第3章　逆ネーターの定理](../analytical/inverse-noether.qmd)　／　[第5章　保存量の探索法](../integrable/search.qmd)
+[第3章　逆ネーターの定理](inverse-noether.qmd)　／　[第5章　保存量の探索法](../integrable/search.qmd)
 :::

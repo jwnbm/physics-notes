@@ -1,6 +1,6 @@
 ---
 title: 中心力による散乱
-subtitle: 第Ⅴ編　発展的な古典力学　第6章
+subtitle: 第Ⅴ編　多体問題と天体力学　第6章
 ---
 
 **入射位置の小さな差が散乱角をどう変えるか。**
@@ -125,7 +125,7 @@ $b\to0$ で $\chi\to\pi$。反対向きにはね返る。
 :::
 
 ::: {.reading-links}
-[発展的な古典力学の目次](../advanced/index.qmd)
+[第Ⅴ編の目次](index.qmd)
 
-[第5章　軌道遷移と重力アシスト](../advanced/transfer.qmd)　／　[第7章　摂動と近点移動](../advanced/perturb.qmd)
+[第5章　軌道遷移と重力アシスト](transfer.qmd)　／　[第7章　摂動と近点移動](perturb.qmd)
 :::

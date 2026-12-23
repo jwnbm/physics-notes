@@ -1,6 +1,6 @@
 ---
 title: 摂動と近点移動
-subtitle: 第Ⅴ編　発展的な古典力学　第7章
+subtitle: 第Ⅴ編　多体問題と天体力学　第7章
 ---
 
 **逆二乗則をわずかに変えると何が失われるか。**
@@ -94,7 +94,7 @@ $m\beta/L^2=0.001$ とする。一次近似で一周のずれは何度か。
 :::
 
 ::: {.reading-links}
-[発展的な古典力学の目次](../advanced/index.qmd)
+[第Ⅴ編の目次](index.qmd)
 
-[第6章　中心力による散乱](../advanced/scattering.qmd)　／　[計算物理学へ](../computational/index.qmd)
+[第6章　中心力による散乱](scattering.qmd)　／　[計算物理学へ](../computational/index.qmd)
 :::

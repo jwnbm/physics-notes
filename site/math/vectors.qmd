@@ -72,7 +72,7 @@ $$
 
 右手の指を $\mathbf A$ から $\mathbf B$ へ小さい方の角を通って曲げると、親指が外積の向きを指す。例えば $\mathbf e_x\times\mathbf e_y=\mathbf e_z$ である。順序を入れ替えると $\mathbf B\times\mathbf A=-\mathbf A\times\mathbf B$ になる。
 
-[回転と角運動量](../mechanics/rotation.qmd)では、位置と力の外積を使って、力が物体を回す向きを表す。
+[角運動量と力のモーメント](../mechanics/rotation.qmd)では、位置と力の外積を使って、力が物体を回す向きを表す。
 
 ### 三つのベクトルの積
 
@@ -122,10 +122,10 @@ $$
 
 したがって $m\ddot{\mathbf r}=\mathbf F$ という一つのベクトル方程式は、各軸に沿った三つのスカラー方程式と同じ内容を表す。
 
-[力学で位置・速度・加速度の定義に戻る](../mechanics/newton.qmd)
+[力学で位置・速度・加速度の定義に戻る](../mechanics/kinematics.qmd)
 
 ::: {.reading-links}
-[物理数学の目次](index.qmd)　／　[第4章　運動量と衝突](../mechanics/momentum.qmd)
+[物理数学の目次](index.qmd)　／　[第6章　運動量と力積](../mechanics/momentum.qmd)
 
 [例3　放物運動](../mechanics/projectile.qmd)
 :::

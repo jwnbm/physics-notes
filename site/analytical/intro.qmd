@@ -66,6 +66,10 @@ $$
 
 [振り子の実験](lagrange.qmd#pendulum-lab)で、おもりが最下点を通るたびに一時停止してみよう。同じ位置でも進む向きが違う。運動を予測するには初期角度と初期角速度の二つが要る。[初期値問題](../mechanics/equation.qmd)で扱った位置と速度に対応している。
 
+## この章の要点
+
+自由度は配置を指定するために必要な独立な座標の数である。
+
 ::: {.callout-note collapse="true"}
 ## 自習　棒の長さと加速度
 
@@ -89,7 +93,7 @@ $$
 :::
 
 ::: {.reading-links}
-[解析力学の目次](index.qmd)
+[第Ⅱ編の目次](index.qmd)
 
-[ニュートン力学](../mechanics/index.qmd)　／　次へ　[第2章　一般化座標と仮想仕事](virtual-work.qmd)
+[第Ⅰ編へ](../mechanics/index.qmd)　／　[第2章　拘束と仮想仕事](virtual-work.qmd)
 :::

@@ -1,11 +1,11 @@
 ---
 title: 微小振動と基準振動
-subtitle: 第Ⅱ編　解析力学　第7章
+subtitle: 第Ⅱ編　解析力学　第10章
 ---
 
 **二つの物体が一つの振動数で揺れる条件は何か。**
 
-[連成振動](../mechanics/oscillations.qmd#sec-coupled-lab)で見た同位相と逆位相の動きを、任意の自由度に拡張できる方法で求める。
+[連成振動](../mechanics/coupled.qmd#sec-coupled-lab)で見た同位相と逆位相の動きを、任意の自由度に拡張できる方法で求める。
 
 ## 平衡点のまわりで二次まで残す {.assumptions}
 
@@ -75,6 +75,10 @@ $$
 
 $\omega_i^2=0$ のとき二次近似は $\ddot Q_i=0$。一様並進のような対称性の方向か、高次の復元力があるのかを元のポテンシャルで確認する。
 
+## この章の要点
+
+平衡点近くの振動は、質量行列と剛性行列の一般化固有値問題で分離できる。
+
 ::: {.callout-note collapse="true"}
 ## 自習　片側だけ動かすには
 
@@ -98,7 +102,7 @@ $\omega_i^2=0$ のとき二次近似は $\ddot Q_i=0$。一様並進のような
 :::
 
 ::: {.reading-links}
-[解析力学の目次](index.qmd)
+[第Ⅱ編の目次](index.qmd)
 
-[第6章　拘束系の力学](constraints.qmd)　／　次へ　[第8章　中心力問題](central.qmd)
+[第9章　散逸系の解析力学](dissipation.qmd)　／　[第11章　中心力問題と自由度の削減](central.qmd)
 :::
