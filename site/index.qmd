@@ -17,7 +17,7 @@ toc: false
 ::: {.study-path}
 **[解析力学](analytical/index.qmd)**
 
-全13章。単振り子を通して力と作用の関係を学び、対称性と保存則を位相空間で捉えます。
+全13章。単振り子から作用原理を学び、対称性と保存則を結びつけます。
 
 [振り子の自由度から始める](analytical/intro.qmd)
 :::
@@ -38,6 +38,12 @@ toc: false
 [ベクトルの基本を読む](math/vectors.qmd)
 :::
 ::::
+
+## 保存量から複雑な運動へ
+
+- **[第Ⅲ編　可積分系と保存量](integrable/index.qmd)**　全15章。[二つの振り子](integrable/pendula.qmd#torus)で、不変トーラスがどう現れるかを見ます。
+- **[第Ⅳ編　非線形力学とカオス](nonlinear/index.qmd)**　全10章。[標準写像](nonlinear/standard.qmd)で、規則的な軌道と複雑な点群を比較します。
+- **[第Ⅴ編　発展的な古典力学](advanced/index.qmd)**　全9章。天体と散乱の問題を解き、[数値解の誤差](advanced/symplectic.qmd)を測ります。
 
 ## 一つの問いを追う
 

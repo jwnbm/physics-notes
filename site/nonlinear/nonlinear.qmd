@@ -1,0 +1,46 @@
+---
+title: 非線形振動
+subtitle: 第Ⅳ編　非線形力学とカオス　第3章
+---
+
+**振幅を大きくすると振動数はどう変わるか。**
+
+復元力に三次の補正を持つダフィング振動子 $\ddot x+x+\beta x^3=0$ を考える。$|\beta|A^2\ll1$ とし $x\simeq A\cos\Omega t$ を代入する。
+
+## 基本波を合わせる
+
+$$
+\cos^3 u=\tfrac34\cos u+\tfrac14\cos3u.
+$$
+
+基本波の係数をゼロにすれば $(1-\Omega^2)A+3\beta A^3/4=0$。従って $\Omega\simeq1+3\beta A^2/8$。三倍波もわずかに残るため、波形は厳密な正弦波ではない。単振り子の $\sin x\simeq x-x^3/6$ では $\Omega\simeq1-A^2/16$ となり、[楕円積分からの周期](../math/elliptic.qmd)と一致する。
+
+## パラメトリック共振
+
+ばね定数を変える $\ddot x+[1+h\cos(2t)]x=0$ では、$x\simeq A\cos t$ に掛かる $\cos(2t)\cos t=(\cos3t+\cos t)/2$ が基本波を生む。$E=(\dot x^2+k(t)x^2)/2$ なら $\dot E=\dot k x^2/2$。伸びの大きいときに硬くし、小さいときに戻すと仕事が蓄積する。
+
+## 三倍波の大きさを見積もる
+
+$x=A\cos u+B(\cos3u-\cos u),\ u=\Omega t$ とすれば $x(0)=A$ を保てる。$B$ は一次の微小量とし、$\beta B$ の項を捨てて三倍波だけを拾うと
+
+$$
+(1-9\Omega^2)B+\frac{\beta A^3}4\simeq0\quad\Longrightarrow\quad B\simeq\frac{\beta A^3}{32}.
+$$
+
+最後の式ではすでに小さい $B$ の係数に $\Omega=1$ を使った。振幅を2倍にすると振動数の補正は4倍、三倍波の絶対振幅は8倍になる。
+
+## 理解を確かめる
+
+完全な静止状態から硬さだけを変えて動き始めるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+初期変位と初速度が厳密にゼロならゼロ解のままである。共振は小さなずれを増幅する。
+:::
+
+::: {.reading-links}
+[非線形力学とカオスの目次](../nonlinear/index.qmd)
+
+[第2章　固定点と線形安定性](../nonlinear/stability.qmd)　／　[第4章　ポアンカレ断面](../nonlinear/section.qmd)
+:::

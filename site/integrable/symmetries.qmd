@@ -1,0 +1,82 @@
+---
+title: 対称性と保存則の具体例
+subtitle: 第Ⅲ編　可積分系と保存量　第2章
+---
+
+**時間と座標を同時に動かすと何が保存するか。**
+
+[第Ⅱ編第5章](../analytical/noether.qmd#general-noether)の規約 $Q=p\cdot\xi-H\tau-B$ で、どの変換でどの項が効くかを比べよう。
+
+| 変換 | $(\tau,\xi)$ | 境界項 $B$ | $Q$ |
+|---|---|---|---|
+| 時間並進 | $(1,0)$ | $0$ | $-H$ |
+| 空間並進 | $(0,\mathbf a)$ | $0$ | $\mathbf a\cdot\mathbf P$ |
+| 同時回転 | $(0,\mathbf n\times\mathbf r_i)$ | $0$ | $\mathbf n\cdot\mathbf L$ |
+| ブースト | $(0,t\mathbf u)$ | $M\mathbf R\cdot\mathbf u$ | $\mathbf u\cdot(t\mathbf P-M\mathbf R)$ |
+| 一定角速度の場 | $(1,(0,\Omega))$（極座標） | $0$ | $\Omega p_\theta-H$ |
+
+各行は対応する作用にその対称性がある場合に限る。例えば座標 $q_a$ が循環座標なら、$\xi_a=1$、他をゼロとすると $\delta L=L_{q_a}=0$ から $Q=p_a$ である。
+
+## 回転系で見るヤコビ積分
+
+$\chi=\theta-\Omega t$、$\dot\theta=\dot\chi+\Omega$ と置く。$L_z=mr^2\dot\theta$ だから、
+
+$$
+\begin{aligned}H-\Omega L_z&=\tfrac m2\dot r^2+\tfrac{mr^2}2(\dot\theta^2-2\Omega\dot\theta)+U\\ &=\tfrac m2(\dot r^2+r^2\dot\chi^2)+U-\tfrac12m\Omega^2r^2.\end{aligned}
+$$
+
+最後の項は遠心力のポテンシャルである。[三体問題](../advanced/three-body.qmd)で使うヤコビ定数は単位質量でこの式を $-2$ 倍した規約に対応する。
+
+## スケール変換の条件
+
+$\mathbf r\to e^\varepsilon\mathbf r,\ t\to e^{2\varepsilon}t$ とし、$U$ は次数 $k$ の同次関数とする。速度は $e^{-\varepsilon}$ 倍になるので $T\,dt$ は不変だが、$U\,dt$ は $e^{(k+2)\varepsilon}$ 倍になる。$k=-2$ なら $B=0$ で
+
+$$
+D=\mathbf r\cdot\mathbf p-2tH,\qquad \dot D=2T-kU-2H=-(k+2)U=0.
+$$
+
+ここでは $\mathbf r\cdot\nabla U=kU$ を使った。運動方程式が拡大縮小の後も同じ形を取るだけでは、この作用の不変性は保証されない。
+
+## モーメント写像と対称性による簡約
+
+平面中心力問題で無限小回転の速さを $s$ とすれば生成子は $s p_\theta$。位相空間の各点から、あらゆる $s$ に対する生成子の値をまとめて取り出す対応が**モーメント写像**である。この例では $\mu(r,\theta,p_r,p_\theta)=p_\theta$ と書ける。
+
+角運動量を $\ell$ に固定すると四次元から三次元になる。さらに全体を回すだけの状態を同一視すれば、$r>0$ では $(r,p_r)$ の二次元になる。$dr\wedge dp_r+d\theta\wedge dp_\theta$ は固定面で $dp_\theta=0$ だから、残るのは $dr\wedge dp_r$。これがシンプレクティック簡約の例である。
+
+同じ操作をラグランジアンで行うのが**ルースの消去法**である。$\dot\theta=\ell/(mr^2)$ を代入する前に $\ell\dot\theta$ を引く。
+
+$$
+\begin{aligned}
+R&=L-\ell\dot\theta\\
+&=\tfrac12m\dot r^2+\frac{\ell^2}{2mr^2}-U(r)-\frac{\ell^2}{mr^2}\\
+&=\tfrac12m\dot r^2-\left[U(r)+\frac{\ell^2}{2mr^2}\right].
+\end{aligned}
+$$
+
+[有効ポテンシャル](../analytical/central.qmd#lab-central)の符号がここで決まる。元の角度は $\theta(t)=\theta(0)+\int_0^t\ell/(mr(s)^2)\,ds$ で復元できる。
+
+## 例題　一様重力場で時刻に依存する保存量を作る
+
+鉛直上向きを $z$ として $L=m\dot z^2/2-mgz$ を考える。高さを $\epsilon$ だけ平行移動すると
+
+$$
+\delta L=-mg\epsilon=\frac{d}{dt}(-mgt\epsilon).
+$$
+
+境界項の係数は $B=-mgt$。よって $Q=p_z-B=m\dot z+mgt$ が保存する。実際、$dQ/dt=m(\ddot z+g)=0$。位置エネルギーの原点をずらす自由が、受け取った力積を差し引いた運動量の保存として現れる。
+
+## 理解を確かめる
+
+ケプラーの引力は距離の逆二乗だから $D$ は保存するか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+ポテンシャルの次数は $-1$ なので $\dot D=-U$。ここで使う次数は力の次数とは一つ違う。
+:::
+
+::: {.reading-links}
+[可積分系と保存量の目次](../integrable/index.qmd)
+
+[第1章　第一積分と保存量の独立性](../integrable/independence.qmd)　／　[第3章　逆ネーターの定理](../analytical/inverse-noether.qmd)
+:::

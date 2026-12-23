@@ -1,0 +1,60 @@
+---
+title: 作用・角変数と断熱不変量
+subtitle: 第Ⅲ編　可積分系と保存量　第8章
+---
+
+**ばねの硬さをゆっくり変えると何が保たれるか。**
+
+質量1の振動子で $H=(p^2+\omega(t)^2q^2)/2$ とする。外から硬さを変えるので $\dot E=\partial_tH=\omega\dot\omega q^2$。瞬間ごとに一定の振動数と見なして作った作用は $J=E/\omega$ である。
+
+## 一周期で平均する
+
+$$
+\dot J=\dot\omega\left(q^2-\frac E{\omega^2}\right).
+$$
+
+凍結した系では $q=\sqrt{2E}\sin\varphi/\omega$ なので $\dot J=-(\dot\omega E/\omega^2)\cos 2\varphi$。$|\dot\omega|/\omega^2\ll1$ で一周期中の係数をほぼ一定とみなせば、余弦の平均はゼロになる。$J$ は近似的に保存し、振幅は $\omega^{-1/2}$ に比例する。周期が発散するセパラトリクス近傍では、この議論の前提が失われる。
+
+## 周期が面積から求まる理由
+
+固定した一自由度の閉軌道で $H(q,p)=E$ を $q$ 一定で微分すると $\partial_E p=1/\dot q$。折り返し点の両側をつないで
+
+$$
+\frac{dJ}{dE}=\frac1{2\pi}\oint\frac{dq}{\dot q}=\frac T{2\pi}.
+$$
+
+従って $dE/dJ$ は角振動数である。[振り子](pendula.qmd#cylinder)の臨界値では傾き $dJ/dE$ が発散する。
+
+## ハンネイ角
+
+外部パラメータをゆっくり閉路に沿って戻す。残った角度から $\int\omega(J,t)\,dt$ を引いた断熱極限のずれがハンネイ角である。単に元の振動数に戻すだけで、必ずずれが生じるわけではない。例としてフーコーの振り子の振動面は、緯度 $\lambda$ で地球の一自転ごとに地面に対して $-2\pi\sin\lambda$ だけ回る（北半球で時計回り）。[幾何学的位相の解説](https://arxiv.org/pdf/physics/0312071#page=30)も参照。
+
+## 実験　同じ硬さまで何秒かけて変えるか {#lab-adiabatic}
+
+ここでは $T$ を硬さの変更にかける時間とする。$q(0)=1,\ p(0)=0$ から出発し、$\omega=1.5-0.5\cos(\pi t/T)$ として $\ddot q=-\omega^2q$ を数値積分する。終点の角振動数はいつも2である。
+
+$$
+\frac{E(t)}{E(0)}=p^2+\omega^2q^2,\qquad \frac{J(t)}{J(0)}=\frac{p^2+\omega^2q^2}{\omega}.
+$$
+
+<div class="analytical-demo" data-analytical="adiabatic" role="group" aria-label="実験　同じ硬さまで何秒かけて変えるか"></div>
+<script src="../advanced-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+まず $T=1$、次に $T=40$ で再生しよう。左の薄い曲線は $J$ 一定と仮定した振幅 $\pm1/\sqrt{\omega}$。ゆっくり変えると右の橙はほぼ1のまま、青は2へ近づく。端点では $\dot\omega=0$ なので、途中の振れと終了時のずれを別々に比べよう。
+
+## 理解を確かめる
+
+振動数をゆっくり4倍にしたとき振幅とエネルギーはどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$J$ がほぼ一定なら $E$ は約4倍、振幅は約半分になる。
+:::
+
+::: {.reading-links}
+[可積分系と保存量の目次](../integrable/index.qmd)
+
+[第7章　振り子と不変トーラス](../integrable/pendula.qmd)　／　[第9章　ハミルトン＝ヤコビ方程式と変数分離](../integrable/separation.qmd)
+:::

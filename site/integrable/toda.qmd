@@ -1,0 +1,64 @@
+---
+title: ラックス対と戸田格子
+subtitle: 第Ⅲ編　可積分系と保存量　第15章
+---
+
+**非線形な粒子列にどうやって保存量を見つけるか。**
+
+開いた戸田格子の無次元ハミルトニアンを
+
+$$
+H=\frac12\sum_{i=1}^N p_i^2+\sum_{i=1}^{N-1}e^{q_i-q_{i+1}}
+$$
+
+とする。$a_i=e^{(q_i-q_{i+1})/2}$、$a_0=a_N=0$ と書く。正準方程式から $\dot p_i=a_{i-1}^2-a_i^2$、$\dot a_i=a_i(p_i-p_{i+1})/2$。
+
+## 三粒子で行列を掛ける
+
+$$
+L=\begin{pmatrix}p_1&a_1&0\\a_1&p_2&a_2\\0&a_2&p_3\end{pmatrix},\quad B=\frac12\begin{pmatrix}0&-a_1&0\\a_1&0&-a_2\\0&a_2&0\end{pmatrix}.
+$$
+
+$[B,L]=BL-LB$ の $(1,1)$ 成分は $-a_1^2$、$(1,2)$ 成分は $a_1(p_1-p_2)/2$、$(1,3)$ 成分は $-a_1a_2/2+a_1a_2/2=0$。他の行も同様に $\dot L=[B,L]$ となる。この二つの行列をラックス対という。
+
+## スペクトルを保存する
+
+$\dot U=BU,\ U(0)=I$ とすると $(U^{-1}LU)^{\cdot}=U^{-1}(\dot L-[B,L])U=0$。従って固有値は時間に依存しない。$\operatorname{tr}L=\sum p_i$、$\operatorname{tr}L^2=2H$ に加え
+
+$$
+\operatorname{tr}L^3=\sum_i p_i^3+3\sum_i a_i^2(p_i+p_{i+1})
+$$
+
+も保存する。三粒子では三つとも並進不変で $H$ と可換なので互いに対合する。粒子間隔が大きく $p_i$ が互いに異なる極限で、運動量による微分の行列式は非零のヴァンデルモンド行列式の定数倍になる。解析性から一般の点で独立である。一般のラックス対では対合性と独立性は別途確認する。[戸田格子の講義](https://vu-ff.github.io/integrability/en/lectures/8/)も参照。
+
+## 実験　左端を押すと何が伝わるか {#lab-toda}
+
+初期位置を $(-1,0,1)$、初期運動量を $(k,0,0)$ とする。初めは $a_1^2=a_2^2=e^{-1}$ で中央の力はゼロだが、左の間隔が縮むと $a_1^2$ が大きくなる。実際、
+
+$$
+\ddot p_2(0)=\left[a_1^2(p_1-p_2)-a_2^2(p_2-p_3)\right]_{t=0}=k/e.
+$$
+
+従って中央の運動量は $p_2(t)\simeq kt^2/(2e)$ と増え始める。緑、青、橙は左から順に付けた粒子番号に対応する。
+
+<div class="analytical-demo" data-analytical="toda" role="group" aria-label="実験　左端を押すと何が伝わるか"></div>
+<script src="../advanced-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+左右の間隔が開くと指数関数の項が小さくなり、運動量の曲線は水平に近づく。このとき $L$ はほぼ対角行列なので、遠くまで離れた三粒子の運動量は初期の $L$ の固有値に近づく。表示の $H-H_0$ は[数値積分](../advanced/symplectic.qmd)の誤差を示す。
+
+## 理解を確かめる
+
+なぜ $\operatorname{tr}L^2$ に指数ポテンシャルの2倍が出るか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+対称な非対角成分が二か所にあり、どちらも二乗して対角和に入るからである。
+:::
+
+::: {.reading-links}
+[可積分系と保存量の目次](../integrable/index.qmd)
+
+[第14章　剛体の自由回転と可積分性](../integrable/euler.qmd)　／　[第Ⅳ編へ](../nonlinear/index.qmd)
+:::

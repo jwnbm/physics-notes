@@ -58,6 +58,106 @@ $$
 
 陽な時間依存がなければ $E_L$ は一定である。$T$ が速度の二次同次式で $U$ が速度に依存しないとき、$\sum_a p_a\dot q_a=2T$ より $E_L=T+U$ となる。
 
+## 時刻も動かすネーターの定理 {#general-noether .principle}
+
+時間並進や、回転する場の対称性まで同じ式で扱いたい。変換前の経路上の点 $(t,q)$ を次の点に移す。
+
+$$
+t'=t+\varepsilon\tau,\qquad q'_i(t')=q_i(t)+\varepsilon\xi_i.
+$$
+
+ここでは $\tau,\xi_i$ は $q,t$ の関数とし、$\delta$ は $\varepsilon=0$ での微分を表す。同じ時刻で比べた座標の差は $\xi_i-\dot q_i\tau$ になる。一方、移した点での速度は時間の目盛りも変換して求める。
+
+$$
+\begin{aligned}
+dt'&=(1+\varepsilon\dot\tau)\,dt,\\
+\frac{dq_i'}{dt'}&=\frac{\dot q_i+\varepsilon\dot\xi_i}{1+\varepsilon\dot\tau}\\
+&=\dot q_i+\varepsilon(\dot\xi_i-\dot q_i\dot\tau)+O(\varepsilon^2).
+\end{aligned}
+$$
+
+$p_i=L_{\dot q_i}$、$H=\sum_i p_i\dot q_i-L$ とする。作用の積分要素を変換して、$dt'$ から生じる $L\dot\tau$ まで含めると、
+
+$$
+\begin{aligned}
+\frac{\delta(L\,dt)}{dt}
+&=L_t\tau+\sum_i[L_{q_i}\xi_i+p_i(\dot\xi_i-\dot q_i\dot\tau)]+L\dot\tau\\
+&=L_t\tau+\sum_i(L_{q_i}\xi_i+p_i\dot\xi_i)-H\dot\tau.
+\end{aligned}
+$$
+
+運動方程式を満たす経路では $L_{q_i}=\dot p_i$、$L_t=-\dot H$ だから、右辺は $d(\sum_i p_i\xi_i-H\tau)/dt$ になる。変換による一次変化が**任意の経路**で境界項の微分 $dB/dt$ なら、解に沿って
+
+$$
+\boxed{Q=\sum_i p_i\xi_i-H\tau-B,\qquad \dot Q=0.}
+$$
+
+### 時間並進で負号を確かめる
+
+時刻だけをずらすと $\tau=1,\ \xi_i=0$。$L_t=0$ なら $B=0$ と取れる。上式は $Q=-H$ を与える。保存量を定数倍しても保存するので、先ほどのエネルギー保存と一致する。
+
+### 並進と回転を一つの系で比べる
+
+二粒子間の距離を $r=|\mathbf r_1-\mathbf r_2|$ とし、$U=U(r)$ とする。以下では $\tau=0$。両方に同じ変位 $\mathbf a$ を加えると $\delta(\mathbf r_1-\mathbf r_2)=0$、$\delta\mathbf v_i=0$。したがって $\delta L=0$ から $B=0$、$Q=\mathbf a\cdot\mathbf P$ を得る。
+
+回転の場合は $\boldsymbol\xi_i=\mathbf n\times\mathbf r_i$。$\mathbf d=\mathbf r_1-\mathbf r_2$ とおくと
+
+$$
+\begin{aligned}
+\delta r^2&=2\mathbf d\cdot(\mathbf n\times\mathbf d)=0,\\
+\delta T&=\sum_i m_i\mathbf v_i\cdot(\mathbf n\times\mathbf v_i)=0,\\
+Q&=\mathbf n\cdot\sum_i\mathbf r_i\times m_i\mathbf v_i.
+\end{aligned}
+$$
+
+一方だけを回すと、一般には距離が変わる。内力で個々の角運動量が変わっても、同時回転の対称性から**全角運動量**が保存する。
+
+### 境界項が必要なガリレイ・ブースト
+
+同じ系で $\boldsymbol\xi_i=t\mathbf u$ とする。相対位置は変わらないが、速度には一定の $\mathbf u$ が加わる。
+
+$$
+\begin{aligned}
+\delta L&=\sum_i m_i\mathbf v_i\cdot\mathbf u
+=\frac d{dt}\left(\sum_i m_i\mathbf r_i\cdot\mathbf u\right),\\
+B&=M\mathbf R\cdot\mathbf u,\\
+Q&=(t\mathbf P-M\mathbf R)\cdot\mathbf u.
+\end{aligned}
+$$
+
+$\mathbf u$ は任意だから $M\mathbf R-t\mathbf P$ が一定である。$t=0$ の値と等しく置くと $\mathbf R(t)=\mathbf R(0)+t\mathbf P/M$。これは[重心の等速運動](../mechanics/momentum.qmd)そのものだ。ここでは物体に速度を加えている。[観測者を動かす変換](../mechanics/frames.qmd)では符号が逆になる。
+
+### 時間並進と回転を組み合わせる
+
+$L=m(\dot r^2+r^2\dot\theta^2)/2-U(r,\theta-\Omega t)$ とし、$\Omega$ は一定とする。$\tau=1,\ \xi_r=0,\ \xi_\theta=\Omega$ なら $\delta(\theta-\Omega t)=0$ であり、速度も変化しない。したがって $B=0$ で
+
+$$
+Q=\Omega p_\theta-H,\qquad H-\Omega L_z=\text{一定}.
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　エネルギーと角運動量の変化率を比べる
+
+$\chi=\theta-\Omega t$ とする。角度の運動方程式とエネルギーの時間変化から
+
+$$
+\dot L_z=-U_\chi,\qquad
+\dot H=-L_t=U_t=-\Omega U_\chi=\Omega\dot L_z.
+$$
+
+$\Omega$ が一定だから差の微分はゼロである。回転が速くなったり遅くなったりすると、さらに $-\dot\Omega L_z$ が残る。
+:::
+
+### 実験　回転するばねと保存量 {#lab-rotating}
+
+質量1の粒子を、二方向で硬さが異なるばねの力で引く。回転する軸に沿う座標を $X=x\cos\Omega t+y\sin\Omega t,\ Y=-x\sin\Omega t+y\cos\Omega t$ とし、$U=X^2/2+Y^2$ とする。薄い楕円はその瞬間の等ポテンシャル線である。
+
+<div class="analytical-demo" data-analytical="rotating" role="group" aria-label="回転する異方的なばねと保存量"></div>
+
+緑の $H$ と青の $L_z$ が上下しても、橙の $H-\Omega L_z$ は水平になる。初期位置 $(1,0)$、初速度 $(0,0.6)$ なので、初期値は $0.68-0.6\Omega$。$\Omega=0$ ではエネルギーだけで一定になる。刻み $0.002$ の速度ベルレ法による近似値を表示した。
+
+[第Ⅲ編第2章](../integrable/symmetries.qmd)では回転座標でこの保存量を書き直し、スケール変換でも作用が保たれる条件を計算する。
+
 ## 実験　回転対称性を崩すと何が変わるか {#lab-noether}
 
 質量1の平面振動子で、$U=(x^2+w^2y^2)/2$、$w=\omega_y/\omega_x$ とする。$x=\cos t,\ y=\sin(wt)$ は運動方程式を満たし、橙の矢印は力 $(-x,-w^2y)$ を縮小して示す。
@@ -66,6 +166,8 @@ $$
 <script src="../analytical-labs.js" defer></script>
 
 $w=1$ では力の作用線が原点を通る。$w=1.5$ に変えると、$\dot L_z=xF_y-yF_x=(1-w^2)xy$ が一般にゼロでなくなる。同じ設定で時間を進める間、エネルギーはどちらの場合も一定だ。比を変えると初速度も変わるので、保存は各設定の中で比較しよう。
+
+逆に、すでに保存量が分かっているときはどうだろう。[第Ⅲ編第3章](inverse-noether.qmd)では、ここで登場した境界項と変換の両方を保存量から求める。
 
 ## 理解を確かめる
 

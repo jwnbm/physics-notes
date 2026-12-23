@@ -344,3 +344,4 @@ main.content figure:has(.lecture-figure) figcaption {
   .lab-plots { grid-template-columns: minmax(0, 1fr); }
   .parameter span { width: 100%; }
 }
+.analytical-demo .camera { margin-bottom: .7rem; }

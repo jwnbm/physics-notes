@@ -1,0 +1,56 @@
+---
+title: 多体系と重心運動
+subtitle: 第Ⅴ編　発展的な古典力学　第1章
+---
+
+**内部で力を及ぼし合う粒子の運動をどう分けるか。**
+
+全質量 $M$、重心 $\mathbf R$ とし、$\mathbf r_i=\mathbf R+\boldsymbol\rho_i$ を運動エネルギーに代入する。
+
+$$
+T=\frac12M\dot{\mathbf R}^2+\dot{\mathbf R}\cdot\sum_i m_i\dot{\boldsymbol\rho}_i+\frac12\sum_i m_i\dot{\boldsymbol\rho}_i^2.
+$$
+
+$\sum_i m_i\boldsymbol\rho_i=0$ より中央の項は消える。相対距離だけの相互作用では重心は循環座標であり、並進対称性から全運動量が得られる。
+
+## 三粒子のヤコビ座標
+
+$\mathbf x=\mathbf r_2-\mathbf r_1$、$\mathbf y=\mathbf r_3-\mathbf R_{12}$ とする。まず粒子1、2の重心と内部運動を分け、次に質量 $M_{12}=m_1+m_2$ の重心と粒子3で同じ操作を行う。
+
+$$
+T_{\rm int}=\tfrac12\frac{m_1m_2}{M_{12}}\dot{\mathbf x}^2+\tfrac12\frac{M_{12}m_3}{M}\dot{\mathbf y}^2.
+$$
+
+運動エネルギーに交差項がなくても、$|\mathbf r_3-\mathbf r_1|=|\mathbf y+(m_2/M_{12})\mathbf x|$ には両変数が残る。
+
+## 例題　三つの等質量を二段階でまとめる
+
+質量 $m$ の三粒子で $\mathbf u=\mathbf r_2-\mathbf r_1,\ \mathbf v=\mathbf r_3-(\mathbf r_1+\mathbf r_2)/2$ とする。最初の二粒子の重心は全重心から $-\mathbf v/3$ だけずれる。従って
+
+$$
+\mathbf r_{1,2}=\mathbf R-\mathbf v/3\mp\mathbf u/2,\qquad \mathbf r_3=\mathbf R+2\mathbf v/3.
+$$
+
+微分して二乗和を取ると $\dot{\mathbf u}$ を含む交差項は最初の二粒子で消え、$\dot{\mathbf R}\cdot\dot{\mathbf v}$ は三粒子を足すと消える。
+
+$$
+T=\frac{3m}2|\dot{\mathbf R}|^2+\frac m4|\dot{\mathbf u}|^2+\frac m3|\dot{\mathbf v}|^2.
+$$
+
+二つの相対運動の換算質量は $m/2$ と $2m/3$。後者は質量 $2m$ の組と質量 $m$ の粒子の組合せである。
+
+## 理解を確かめる
+
+相対座標が二つなら三体を二つの独立な二体問題にできるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+一般にポテンシャルが結合している。座標を減らすことと変数分離は別の条件である。
+:::
+
+::: {.reading-links}
+[発展的な古典力学の目次](../advanced/index.qmd)
+
+[第Ⅳ編へ](../nonlinear/index.qmd)　／　[第2章　ビリアル定理](../advanced/virial.qmd)
+:::

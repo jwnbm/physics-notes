@@ -1,0 +1,60 @@
+---
+title: 摂動論と共鳴
+subtitle: 第Ⅳ編　非線形力学とカオス　第5章
+---
+
+**小さな力の効果が長く積み重なる条件は何か。**
+
+$H=H_0(J)+\epsilon V(J,\varphi)$ で $V=A\cos(k\cdot\varphi)$ とする。無摂動の角度 $\varphi=\varphi_0+\omega t$ を使い、$\dot J=-\epsilon V_\varphi$ を積分する。
+
+## 小分母
+
+$$
+\Delta J\simeq\epsilon A k\frac{\cos\psi_0-\cos(\psi_0+\nu t)}{\nu},\quad \nu=k\cdot\omega,\quad\psi_0=k\cdot\varphi_0.
+$$
+
+$\nu\ne0$ なら分子は有界だが、$\nu$ が小さいと長時間の補正は大きくなりうる。$\nu=0$ の極限では $\epsilon Ak t\sin\psi_0$ が残る。これは長時間にわたり無摂動解の代入が正しいという意味ではない。
+
+## 正準摂動論の第一歩
+
+母関数 $F_2=\varphi\cdot J'+\epsilon S_1$ を使うと、変換後の一次項は $V+\omega\cdot\partial_\varphi S_1$。$\nu\ne0$ なら $S_1=-A\sin(k\cdot\varphi)/\nu$ で消える。共鳴項は別に残して、遅い角度 $\psi$ の運動を調べる。共鳴近くで二次まで展開した模型 $aI^2/2-\epsilon b\cos\psi$ は振り子になる。
+
+## 実験　位相のずれが蓄積を止めるまで {#lab-detuning}
+
+$\psi_0=\pi/2$ とし、$\Delta J=\epsilon A k I(t)$ と書く。左の緑の曲線の符号付き面積が右の橙の曲線になる。
+
+$$
+I(t)=\int_0^t\cos(\nu s)\,ds=\begin{cases}\sin(\nu t)/\nu&(\nu\ne0),\\ t&(\nu=0).\end{cases}
+$$
+
+<div class="analytical-demo" data-analytical="detuning" role="group" aria-label="実験　位相のずれが蓄積を止めるまで"></div>
+<script src="../advanced-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+$\nu=0.2$ で最初の極大は $t=\pi/(2\nu)\simeq7.85$、高さは5。離調を半分にすると、極大までの時間も高さも2倍になる。$\nu=0$ の直線は一次近似がいずれ破綻する目印である。
+
+## 共鳴島の幅
+
+$a,b,\epsilon>0$ として先の振り子模型を使う。鞍点 $(\psi,I)=(\pi,0)$ のエネルギーは $\epsilon b$。同じエネルギーで $\psi=0$ を横切るとき
+
+$$
+\frac a2 I^2-\epsilon b=\epsilon b\quad\Longrightarrow\quad |I|=2\sqrt{\epsilon b/a}.
+$$
+
+従って島の全幅は $4\sqrt{\epsilon b/a}$。摂動を4倍にすると幅は2倍になる。
+
+## 理解を確かめる
+
+二周と三周で戻る比 $\omega_2/\omega_1=3/2$ の共鳴ベクトルは何か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$k=(3,-2)$ なら $3\omega_1-2\omega_2=0$。
+:::
+
+::: {.reading-links}
+[非線形力学とカオスの目次](../nonlinear/index.qmd)
+
+[第4章　ポアンカレ断面](../nonlinear/section.qmd)　／　[第6章　KAM定理と不変トーラス](../nonlinear/kam.qmd)
+:::

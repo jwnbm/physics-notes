@@ -1,6 +1,7 @@
 (() => {
-  const root = document.querySelector('[data-analytical]');
-  if (!root) return;
+  document.querySelectorAll('[data-analytical]').forEach(mount);
+
+  function mount(root) {
   const { sin, cos, sqrt, PI } = Math;
   const tau = 2 * PI;
   const sea = '#00786d', rust = '#c04d11', navy = '#304f92', grid = '#c8d8df';
@@ -12,7 +13,8 @@
     const c = canvas.getContext('2d');
     c.setTransform(canvas.width / 320, 0, 0, canvas.height / 260, 0, 0);
     c.clearRect(0, 0, 320, 260);
-    const X = x => 39 + 260 * (x - xmin) / (xmax - xmin);
+    const square = horizontal==='φ₁ / 2π' || horizontal==='φx / 2π';
+    const X = x => (square ? 60 : 39) + (square ? 200 : 260) * (x - xmin) / (xmax - xmin);
     const Y = y => 225 - 200 * (y - ymin) / (ymax - ymin);
     function line(points, color = grid, width = 1.3, dash = [], fill = '') {
       c.beginPath();
@@ -61,13 +63,13 @@
       line([[x,ymin],[x,ymax]],'#849aa6',1.4,[4,4]);
     }
     if (horizontal) {
-      line([[xmin,0],[xmax,0]]);
-      line([[0,ymin],[0,ymax]]);
+      if (ymin<=0 && ymax>=0) line([[xmin,0],[xmax,0]]);
+      if (xmin<=0 && xmax>=0) line([[0,ymin],[0,ymax]]);
       text(49,15,vertical,navy,'left');
       text(169,249,horizontal,navy);
       for (const x of [xmin,xmax]) text(X(x),248,x);
       for (const y of [ymin,ymax]) text(35,Y(y)+5,y,'#405362','right');
-      if (ymin < 0) text(35,Y(0)+4,'0','#405362','right');
+      if (ymin < 0 && ymax>0) text(35,Y(0)+4,'0','#405362','right');
     }
     return {line, dot, text, graph, cursor, arrow};
   }
@@ -86,7 +88,424 @@
     return {r,b,x,y,u,a};
   }
 
+  let cacheKey, cacheValue;
+  function cached(key, create) {
+    if (key !== cacheKey) {
+      cacheValue = create();
+      cacheKey = key;
+    }
+    return cacheValue;
+  }
+
+  function rod(g, x, y, length, angle, color, radius = 7) {
+    const tip = [x + length*sin(angle), y - length*cos(angle)];
+    g.line([[x,y],tip],navy,2.3);
+    g.dot(x,y,navy,3);
+    g.dot(...tip,color,radius);
+  }
+
+  function oscillator(E, time) {
+    if (E === 2) return [4*Math.atan(Math.exp(time))-PI, 2/Math.cosh(time)];
+    let q=0, p=sqrt(2*E);
+    const count=Math.ceil(time*125);
+    const h=time/Math.max(1,count);
+    for (let i=0; i<count; i++) {
+      const a=-sin(q);
+      const b=-sin(q+h*p/2);
+      const c=-sin(q+h*p/2+h*h*a/4);
+      const d=-sin(q+h*p+h*h*b/2);
+      q+=h*p+h*h*(a+b+c)/6;
+      p+=h*(a+2*b+2*c+d)/6;
+    }
+    return [q,p];
+  }
+
+  function period(E) {
+    if (E===2) return Infinity;
+    let a=1, b=sqrt(1-(E<2 ? E/2 : 2/E));
+    for (let i=0; i<8; i++) [a,b]=[(a+b)/2,sqrt(a*b)];
+    return tau/a/(E<2 ? 1 : sqrt(2*E));
+  }
+
+  function surface(canvas, torus, yaw) {
+    const g=panel(canvas,-1.56,1.56,-1.2,1.2);
+    const tilt=torus ? .68 : .31;
+    function point(q,v) {
+      const angle=q+yaw;
+      const radius=torus ? .93+.42*cos(v) : .83;
+      const z=torus ? .42*sin(v) : .27*v;
+      return [radius*sin(angle),z*cos(tilt)-radius*cos(angle)*sin(tilt)];
+    }
+    for (let j=0;j<20;j++) {
+      const q=tau*j/20;
+      g.line(samples(s=>point(q,torus ? tau*s : 6*s-3),64),'#d4e2eb',.85);
+    }
+    for (let j=0;j<(torus?12:7);j++)
+      g.line(samples(s=>point(s*tau,torus?tau*j/12:j-3),96),'#bfd3df',.9);
+    return {g,point};
+  }
+
+  function wind(g,w,n) {
+    g.line([[0,1],[1,1],[1,0]]);
+    const cuts=[0,n];
+    for (const rate of [1,w])
+      for (let i=1;i<rate*n;i++) cuts.push(i/rate);
+    cuts.sort((a,b)=>a-b);
+    for (let i=1;i<cuts.length;i++) {
+      const lo=cuts[i-1], hi=cuts[i], mid=(lo+hi)/2;
+      const point=s=>[s-Math.floor(mid),w*s-Math.floor(w*mid)];
+      g.line([point(lo),point(hi)],sea,2);
+    }
+    g.dot(n%1,(w*n)%1);
+  }
+
   const scenes = {
+    cylinder: {
+      titles:['振り子と高さ','位置エネルギーと全エネルギー','位相図（左右が同じ角度）','位相円筒'],
+      control:['全エネルギー E',0,3,.01,1.9], sweep:'時間 t', view:true,
+      render(left,right,E,t,flat,solid,yaw) {
+        const time=t*16, [angle,p]=oscillator(E,time);
+        const q=Math.atan2(sin(angle),cos(angle)), v=1-cos(q);
+        const a=panel(left,-1.56,1.56,-1.2,1.2);
+        a.line(samples(u=>[sin(tau*u),-cos(tau*u)]));
+        a.line([[-1.2,-cos(q)],[1.2,-cos(q)]],sea,1.3,[4,4]);
+        rod(a,0,0,1,q,rust);
+        const b=panel(right,-1,1,0,3,'θ / π','U, E');
+        b.graph(x=>1-cos(PI*x));
+        b.graph(()=>E,navy);
+        b.line([[q/PI,v],[q/PI,E]],rust,3);
+        b.dot(q/PI,v);
+        const c=panel(flat,-1,1,-3,3,'θ / π','p');
+        const {g,point}=surface(solid,false,yaw);
+        g.line([point(PI,-3),point(PI,3)],navy,1.8,[4,3]);
+        for (const sign of [-1,1]) {
+          c.graph(x=>sign*2*cos(PI*x/2),'#a4b7cc');
+          const limit=E>=2?PI:Math.acos(1-E);
+          const path=samples(s=>{
+            const x=limit*sin(PI*(s-.5));
+            return [x,sign*sqrt(Math.max(0,2*(E-1+cos(x))))];
+          },220);
+          const color=sign<0 && E>=2 ? '#8296b5' : sea;
+          c.line(path.map(([x,y])=>[x/PI,y]),color,2.5);
+          g.line(path.map(([x,y])=>point(x,y)),color,2.6);
+        }
+        c.dot(q/PI,p);
+        g.dot(...point(q,p));
+        return [E===0?'静止':E<2?'往復':E===2?'セパラトリクス':'回転',
+          'θ = '+fmt(q)+' rad','p = '+fmt(p),'U = '+fmt(v),'K = '+fmt(p*p/2)];
+      }
+    },
+    period: {
+      titles:['往復・回転の周期','頂点付近での減速'],
+      control:['全エネルギー E',.01,3,.01,1.98], sweep:'時間 t',
+      render(left,right,E,t) {
+        const a=panel(left,0,3,0,22,'E','周期');
+        a.graph(period,sea,.001,1.999);
+        a.graph(period,navy,2.001,3);
+        a.cursor(2);
+        if(E!==2) a.dot(E,period(E));
+        const b=panel(right,0,16,-3,3,'t','p');
+        const orbit=cached(E,()=>samples(s=>[16*s,oscillator(E,16*s)[1]],400));
+        b.line(orbit,navy,2);
+        b.cursor(16*t);
+        b.dot(16*t,oscillator(E,16*t)[1]);
+        return ['周期 '+(E===2?'∞':fmt(period(E))),'緑　往復','青　回転'];
+      }
+    },
+    torus: {
+      titles:['振幅60°の二つの振り子','棒の角度と時間','位相の正方形','不変トーラス'],
+      control:['振動数比 w',0,4,1,3], labels:['1 : 1','2 : 1','3 : 2','√2 : 1','黄金比'],
+      sweep:'第1振り子の周期数', view:true,
+      render(left,right,index,t,flat,solid,yaw) {
+        const w=[1,2,1.5,Math.SQRT2,(1+sqrt(5))/2][index], n=12*t;
+        const angle=s=>oscillator(.5,period(.5)*(s%1))[0];
+        const a=panel(left,-1.56,1.56,-1.2,1.2);
+        rod(a,-.74,.45,.8,angle(n),sea);
+        rod(a,.74,.45,.8/(w*w),angle(w*n),rust);
+        a.text( 95,210,'第1',sea);
+        a.text(244,210,'第2',rust);
+        const b=panel(right,0,12,-60,60,'t / T₁','角度（度）');
+        const paths=cached(w,()=>[1,w].map(rate=>samples(s=>[12*s,angle(12*rate*s)*180/PI],960)));
+        b.line(paths[0],sea,2);
+        b.line(paths[1],rust,1.6);
+        b.cursor(n);
+        b.dot(n,angle(n)*180/PI,sea);
+        b.dot(n,angle(w*n)*180/PI,rust,3);
+        wind(panel(flat,0,1,0,1,'φ₁ / 2π','φ₂ / 2π'),w,n);
+        const {g,point}=surface(solid,true,yaw);
+        const loc=s=>point(tau*s,tau*w*s);
+        const trace=samples(s=>loc(n*s),Math.ceil(150*n)+1);
+        g.line(trace,'#87bab5',1.6);
+        const visible=[];
+        for(let i=0; i<trace.length; i++){
+          const q=tau*n*i/(trace.length-1), v=w*q;
+          const facing=cos(q+yaw)*cos(v)*cos(.68)+sin(v)*sin(.68);
+          if(facing>=0) visible.push(trace[i]);
+          else if(visible.length){g.line(visible,sea,2.3);visible.length=0;}
+        }
+        if(visible.length) g.line(visible,sea,2.3);
+        g.dot(...loc(0),navy,4);
+        g.dot(...loc(n));
+        return ['ℓ₂ / ℓ₁ = '+fmt(1/(w*w)),'第1 '+fmt(n)+' 周','第2 '+fmt(w*n)+' 周',
+          index<3?'周期運動':'準周期運動'];
+      }
+    },
+    rotating: {
+      titles:['回転する異方的なばね','エネルギーと角運動量'],
+      control:['回転角速度 Ω',0,.7,.05,.4], sweep:'時間 t',
+      render(left,right,w,t) {
+        const history=cached(w,()=>{
+          let x=1,y=0,vx=0,vy=.6;
+          const data=[], h=.002;
+          const force=(s)=>{
+            const c=cos(w*s), d=sin(w*s), u=c*x+d*y, v=-d*x+c*y;
+            return [-c*u+2*d*v,-d*u-2*c*v,.5*u*u+v*v];
+          };
+          for(let i=0;i<=8000;i++){
+            const s=i*h, [fx,fy,U]=force(s);
+            if(i%10===0) data.push([s,x,y,U+(vx*vx+vy*vy)/2,x*vy-y*vx]);
+            vx+=h*fx/2; vy+=h*fy/2;
+            x+=h*vx; y+=h*vy;
+            const [ax,ay]=force(s+h);
+            vx+=h*ax/2; vy+=h*ay/2;
+          }
+          return data;
+        });
+        const i=Math.round(800*t), [s,x,y,H,L]=history[i];
+        const a=panel(left,-2.08,2.08,-1.6,1.6,'x','y');
+        for(const r of [.55,1,1.45]){
+          a.line(samples(u=>{
+            const X=r*cos(tau*u),Y=r*sin(tau*u)/sqrt(2);
+            return [X*cos(w*s)-Y*sin(w*s),X*sin(w*s)+Y*cos(w*s)];
+          }));
+        }
+        a.line(history.slice(0,i+1).map(row=>[row[1],row[2]]),sea,2);
+        a.dot(x,y);
+        const b=panel(right,0,16,-1,2,'t','H, Lz, H − ΩLz');
+        for(const [f,color] of [[r=>r[3],sea],[r=>r[4],navy],[r=>r[3]-w*r[4],rust]]){
+          b.line(history.map(r=>[r[0],f(r)]),color,2);
+          b.dot(s,f(history[i]),color,4);
+        }
+        b.cursor(s);
+        return ['H = '+fmt(H),'Lz = '+fmt(L),'H − ΩLz = '+(H-w*L).toFixed(5)];
+      }
+    },
+    fradkin: {
+      titles:['楕円と主軸','位置と速度の交差項'],
+      control:['位相差 δ（度）',0,180,1,55], sweep:'一周期',
+      render(left,right,d,t){
+        const k=d*PI/180, f=s=>[cos(tau*s),.75*cos(tau*s+k)];
+        const a=panel(left,-1.56,1.56,-1.2,1.2,'x','y');
+        a.line(samples(f),sea,2);
+        const alpha=Math.atan2(1.5*cos(k),1-.75**2)/2;
+        for(const q of [alpha,alpha+PI/2]) a.line([[-1.1*cos(q),-1.1*sin(q)],[1.1*cos(q),1.1*sin(q)]],navy,1.5,[5,4]);
+        a.dot(...f(t));
+        const b=panel(right,0,1,-1,1,'t / T','xy, px py, Fxy');
+        b.graph(s=>.75*cos(tau*s)*cos(tau*s+k));
+        b.graph(s=>.75*sin(tau*s)*sin(tau*s+k),navy);
+        b.graph(()=>.75*cos(k),rust);
+        b.cursor(t);
+        return ['緑　xy','青　px py','橙　Fxy = '+fmt(.75*cos(k)),'長軸 '+fmt(alpha*180/PI)+'°'];
+      }
+    },
+    apsides: {
+      titles:['中心力による軌道','動径の変化'],
+      control:['指数 n',-1.4,3,.05,-.8], sweep:'方位角（回転）',
+      render(left,right,n,t) {
+        const data=cached(n,()=>{
+          const rows=[],h=8*tau/8000;
+          let u=1.25,v=0;
+          const f=z=>z**(-n-1)-z;
+          for(let i=0;i<=8000;i++){
+            const q=i*h;
+            const old=v;
+            if(i===0) v=h*f(u)/2;
+            else v+=h*f(u);
+            rows.push([cos(q)/u,sin(q)/u,i/1000,1/u,old>=0&&v<0]);
+            u+=h*v;
+          }
+          return rows;
+        });
+        const i=Math.floor(t*8000), [x,y,a,r]=data[i];
+        const g=panel(left,-2.34,2.34,-1.8,1.8,'x','y');
+        g.line(data.slice(0,i+1),sea,1.5);
+        g.dot(0,0,navy);
+        const b=panel(right,0,8,0,2,'φ / 2π','r');
+        b.line(data.map(d=>[d[2],d[3]]),sea,1.5);
+        let count=0;
+        for(let j=0;j<=i;j++)if(data[j][4]){
+          const d=data[j];g.dot(d[0],d[1],rust,3);b.dot(d[2],d[3],rust,3);count++;
+        }
+        g.dot(x,y,navy,4);
+        b.cursor(a);b.dot(a,r);
+        return ['r = '+fmt(r),'近点の通過 '+count+' 回','微小振動 κ/Ω = '+fmt(sqrt(n+2))];
+      }
+    },
+    henon: {
+      titles:['選んだ軌道と断面 x = 0','ポアンカレ断面'],
+      control:['エネルギー E',.04,.16,.01,.14], sweep:'時間 t',
+      render(left,right,E,t) {
+        const data=cached(E,()=>{
+          const path=[],hits=[],h=.025;
+          let error=0;
+          for(let j=0;j<16;j++){
+            let x=0,y=sqrt(2*E)*(-.77+j*.117);
+            let u=sqrt(2*E-y*y+2*y**3/3),v=0;
+            for(let i=0;i<=72000;i++){
+              if(j===6&&i%4===0) path.push([x,y]);
+              const x0=x,y0=y,v0=v;
+              u-=h*(x+2*x*y)/2; v-=h*(y+x*x-y*y)/2;
+              x+=h*u; y+=h*v;
+              u-=h*(x+2*x*y)/2; v-=h*(y+x*x-y*y)/2;
+              if(x0<0&&x>=0) {
+                const s=-x0/(x-x0);
+                hits.push([i,y0+s*(y-y0),v0+s*(v-v0),j]);
+              }
+              error=Math.max(error,Math.abs((x*x+y*y+u*u+v*v)/2+x*x*y-y**3/3-E));
+            }
+          }
+          return {path,hits,error};
+        });
+        const i=Math.floor(18000*t);
+        const a=panel(left,-1.3,1.3,-1,1,'x','y');
+        a.line(data.path.slice(Math.max(0,i-900),i+1),sea,1.35);
+        a.dot(...data.path[i]);
+        const b=panel(right,-.6,1,-.7,.7,'y','py');
+        let count=0;
+        for(const [step,y,v,j] of data.hits)if(step<=4*i){
+          b.dot(y,v,j===6?rust:'hsl('+(148+7*j)+' 64% 37%)',1.1);
+          count++;
+        }
+        return ['交点 '+count+' 個','全計算の最大 |ΔE| = '+data.error.toExponential(2)];
+      }
+    },
+    standard: {
+      titles:['16通りの初期条件','有限時間リアプノフ指数'],
+      control:['蹴りの強さ K',0,4,.05,1.15], sweep:'反復回数',
+      render(left,right,K,t) {
+        const a=panel(left,0,6.3,0,6.3,'q','p');
+        const b=panel(right,0,600,-.2,1.8,'反復回数','λ');
+        const N=Math.max(1,Math.round(t*600)),curve=[];
+        for(let i=0;i<16;i++){
+          let q=.5,p=.2+tau*i/16,u=1,v=0,sum=0;
+          for(let k=1;k<=N;k++){
+            v+=K*cos(q)*u; u+=v;
+            const length=Math.hypot(u,v);
+            sum+=Math.log(length);
+            u/=length; v/=length;
+            p=(p+K*sin(q)+tau)%tau; q=(q+p)%tau;
+            if(i) a.dot(q,p,i%2?navy:sea,.97);
+            else curve.push([k,sum/k,q,p]);
+          }
+        }
+        for(const d of curve) a.dot(d[2],d[3],rust,1.3);
+        b.line(curve,rust,1.6);
+        b.dot(N,curve[N-1][1]);
+        return ['K = '+fmt(K),'λ = '+curve[N-1][1].toFixed(3),'面積倍率 1'];
+      }
+    },
+    integrators: {
+      titles:['位相軌道','エネルギーの相対誤差'],
+      control:['刻み幅 h',.02,.4,.02,.16], sweep:'時間 t',
+      render(left,right,h,t){
+        const a=panel(left,-1.95,1.95,-1.5,1.5,'q','p');
+        const b=panel(right,0,40,-12,8,'t','log₁₀ |ΔE / E₀|');
+        const N=Math.floor(40*t/h);
+        for(const [method,color] of [rust,navy,sea,'#8e379e'].entries()){
+          let x=1,p=0;
+          const path=[],err=[];
+          for(let i=0;i<=N;i++){
+            if(Math.abs(x)<1.95&&Math.abs(p)<1.5) path.push([x,p]);
+            else if(path.length){a.line(path,color,1.6);path.length=0;}
+            err.push([i*h,Math.log10(Math.max(1e-12,Math.abs(x*x+p*p-1)))]);
+            if(method===0) [x,p]=[x+h*p,p-h*x];
+            if(method===1){p-=h*x;x+=h*p;}
+            if(method===2){p-=h*x/2;x+=h*p;p-=h*x/2;}
+            if(method===3){
+              const c=1-h*h/2+h**4/24,s=h-h**3/6;
+              [x,p]=[c*x+s*p,c*p-s*x];
+            }
+          }
+          if(path.length){a.line(path,color,1.6);a.dot(...path.at(-1),color,3);}
+          b.line(err,color,1.6);b.dot(...err.at(-1),color,3);
+        }
+        return ['時間 '+fmt(N*h),'ステップ数 '+N,'初期エネルギー 0.5'];
+      }
+    },
+    integrability: {
+      titles:['位置の軌跡','二つの位相（周）'],
+      control:['振動数比 w を選択',0,3,1,2], sweep:'横振動の周期数',
+      labels:['1','3/2','√2','2'],
+      render(left,right,index,t) {
+        const w = [1,1.5,Math.SQRT2,2][index];
+        const turns = 10*t;
+        const pos = s => [cos(tau*s),sin(tau*w*s)];
+        const a = panel(left,-1.56,1.56,-1.2,1.2,'x','y');
+        a.line(samples(s=>pos(s*turns),Math.ceil(100*turns)+1),sea,1.7);
+        a.dot(1,0,navy,4);
+        a.dot(...pos(turns));
+        const g = panel(right,0,1,0,1,'φx / 2π','φy / 2π');
+        g.line([[0,1],[1,1],[1,0]]);
+        wind(g,w,turns);
+        return ['横 '+fmt(turns)+' 周','縦 '+fmt(w*turns)+' 周',
+          'Hx = 0.50','Hy = '+fmt(w*w/2)];
+      }
+    },
+    'inverse-noether': {
+      titles:['基準解と変換後の解','位置の時間変化'],
+      control:['変換量 ε',-1,1,.05,.7], sweep:'一周期の時間',
+      render(left,right,e,t) {
+        const q = s => sin(tau*s)+e*cos(tau*s);
+        const p = s => cos(tau*s)-e*sin(tau*s);
+        const x=sin(tau*t), v=cos(tau*t);
+        const a = panel(left,-2.08,2.08,-1.6,1.6,'q','p');
+        a.line(samples(s=>[sin(tau*s),cos(tau*s)]),navy,2);
+        a.line(samples(s=>[q(s),p(s)]),rust,2);
+        a.arrow(x,v,q(t),p(t),sea);
+        a.dot(x,v,navy);
+        a.dot(q(t),p(t),rust,4);
+        const g = panel(right,0,1,-1.6,1.6,'t / 2π','q');
+        g.graph(s=>sin(tau*s),navy);
+        g.graph(q,rust);
+        g.cursor(t);
+        g.dot(t,x,navy);
+        g.dot(t,q(t),rust,4);
+        return ['基準解 H = 0.50','変換後 H = '+fmt((q(t)**2+p(t)**2)/2),
+          '変換後 G = '+fmt(p(t)*v+q(t)*x)];
+      }
+    },
+    'last-multiplier': {
+      titles:['減衰する点群','面積 D と重み付き面積 MD'],
+      control:['減衰率 γ',0,.4,.025,.15], sweep:'時間',
+      render(left,right,gamma,t) {
+        const time=6*t, w=sqrt(1-gamma*gamma);
+        const weight = s=>Math.exp(2*gamma*s);
+        function evolve(s) {
+          const f=Math.exp(-gamma*s), c=cos(w*s), h=sin(w*s)/w;
+          return (q,v)=>[f*(q*c+(v+gamma*q)*h), f*(v*c-(q+gamma*v)*h)];
+        }
+        const corners=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5],[-.5,-.5]];
+        function area(s) {
+          const move=evolve(s);
+          const [x,y]=move(1,0), [u,v]=move(0,1);
+          return x*v-y*u;
+        }
+        const a=panel(left,-1.17,1.17,-.9,.9,'q','v');
+        const move=evolve(time);
+        a.line(corners,navy,1.3,[4,4]);
+        a.line(corners.map(point=>move(...point)),sea,1.6,[],'#e1f4f2');
+        for (let i=-4;i<=4;i++) for (let j=-4;j<=4;j++)
+          a.dot(...move(i/8,j/8),j===4?rust:sea,2);
+        const g=panel(right,0,6,0,1.2,'t','D, MD');
+        g.graph(area);
+        g.graph(s=>area(s)*weight(s),rust);
+        g.cursor(time);
+        g.dot(time,area(time),sea);
+        g.dot(time,area(time)*weight(time));
+        return ['D = '+area(time).toFixed(3),'M = '+fmt(weight(time)),
+          'MD = '+fmt(area(time)*weight(time))];
+      }
+    },
     intro: {
       titles:['円周上の位置','座標の変化'],
       control:['棒の長さ ℓ',.5,1.5,.1,1], sweep:'角度 θ',
@@ -310,10 +729,20 @@
   };
 
   const key = root.dataset.analytical;
-  const scene = scenes[key];
+  const scene = scenes[key] ?? advancedScenes({panel,cached,samples,sea,navy,rust,fmt})[key];
   const angles = ['intro','virtual-work','constraints'].includes(key);
-  const steps = angles ? 360 : 1000;
+  const steps = angles ? 360 : key==='torus' ? 1200 : 1000;
   function position(t) {
+    if (scene.extent) return ['divisors','bifurcation'].includes(key)
+      ? String(Math.round(scene.extent*t)) : fmt(scene.extent*t);
+    if (['cylinder','period','rotating'].includes(key)) return fmt(16*t);
+    if (key==='torus') return fmt(12*t);
+    if (key==='apsides') return fmt(8*t);
+    if (key==='henon') return fmt(1800*t);
+    if (key==='standard') return String(Math.max(1,Math.round(t*600)));
+    if (key==='integrators') return fmt(40*t);
+    if (key==='integrability') return fmt(10*t);
+    if (key==='last-multiplier') return fmt(6*t);
     if (angles) return Math.round(t*360-(key==='virtual-work'?180:0))+'°';
     if (key==='action') return fmt(2*t-1);
     if (key==='noether') return fmt(12*t);
@@ -337,17 +766,28 @@
     </div>`;
   const [param,slider] = root.querySelectorAll('input');
   const [play,reset] = root.querySelectorAll('button');
-  const [left,right] = root.querySelectorAll('canvas');
+  const [left,right,flat,solid] = root.querySelectorAll('canvas');
+  let yaw;
+  if (scene.view) {
+    root.querySelector('.playback').insertAdjacentHTML('beforebegin',
+      '<label class="camera">立体図の向き<input type="range" min="-180" max="180" value="20"><output>20°</output></label>');
+    yaw=root.querySelector('.camera input');
+    yaw.oninput=draw;
+  }
   const values = root.querySelector('.lab-values');
-  const initialPhase = {action:.78, canonical:1, hamilton:.6, constraints:0, fields:.125, 'virtual-work':.65};
-  let phase=initialPhase[root.dataset.analytical] ?? .12;
+  const initialPhase = {action:.78, canonical:1, hamilton:.6, constraints:0, fields:.125, 'virtual-work':.65,
+    integrability:.4, 'last-multiplier':.45};
+  let phase=scene.start ?? initialPhase[key] ?? ({torus:.5,standard:.65,henon:.65,apsides:.6,integrators:.5}[key] ?? .12);
   let frame, last;
   function draw() {
-    root.querySelector('output').value=param.value;
+    const label=scene.labels?.[param.valueAsNumber] ?? param.value;
+    root.querySelector('output').value=label;
+    param.setAttribute('aria-valuetext',label);
     slider.value=Math.round(phase*steps);
     slider.nextElementSibling.textContent=position(phase);
     slider.setAttribute('aria-valuetext',position(phase));
-    const numbers=scene.render(left,right,param.valueAsNumber,phase);
+    if(yaw) yaw.nextElementSibling.value=yaw.value+'°';
+    const numbers=scene.render(left,right,param.valueAsNumber,phase,flat,solid,yaw?.valueAsNumber*PI/180);
     values.replaceChildren(...numbers.map(s=>{
       const el=document.createElement('span');
       el.textContent=s;
@@ -377,4 +817,5 @@
   slider.oninput=()=>{pause();phase=slider.valueAsNumber/steps;draw();};
   param.oninput=draw;
   draw();
+  }
 })();

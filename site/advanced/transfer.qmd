@@ -1,0 +1,56 @@
+---
+title: 軌道遷移と重力アシスト
+subtitle: 第Ⅴ編　発展的な古典力学　第5章
+---
+
+**速度をどこで変えると別の円軌道へ移れるか。**
+
+同一平面の二つの円軌道 $r_1<r_2$ を両方に接する楕円で結ぶ。瞬間的に速度を変えるホーマン遷移で、$\mu=GM$、長半径は $a=(r_1+r_2)/2$。
+
+$$
+v_{c,i}=\sqrt{\mu/r_i},\qquad v_{t,i}=\sqrt{\mu(2/r_i-1/a)}.
+$$
+
+近点で $\Delta v_1=v_{t,1}-v_{c,1}$、遠点で $\Delta v_2=v_{c,2}-v_{t,2}$ を進行方向に加える。遷移時間は楕円の半周期 $\pi\sqrt{a^3/\mu}$。例えば $\mu=r_1=1,\ r_2=2$ なら二回の増速は約 $0.155,0.130$。
+
+## 惑星を使った速度変更
+
+惑星の速度を $\mathbf V$ とし、接近中は一定と近似する。惑星に対する遠方の入射、出射速度を $\mathbf u_i,\mathbf u_f$ とすれば、二体散乱では大きさが等しい。太陽系での比運動エネルギーの差は
+
+$$
+\tfrac12(|\mathbf V+\mathbf u_f|^2-|\mathbf V+\mathbf u_i|^2)=\mathbf V\cdot(\mathbf u_f-\mathbf u_i).
+$$
+
+惑星の進行方向の成分を増やす通り方なら探査機は増速する。惑星も含めると運動量を交換している。
+
+## 実験　なぜ遠点でも増速するのか {#lab-transfer}
+
+$\mu=r_1=1,\ r_2=R$ とする。遷移楕円の速さと、同じ半径の円軌道の速さを二乗して引くと
+
+$$
+v_t^2-v_c^2=\left(\frac2r-\frac1a\right)-\frac1r=\frac{a-r}{ar}.
+$$
+
+近点では楕円のほうが速く、遠点では遅い。そのため最初は円から楕円へ、最後は楕円から円へ移るため、どちらでも増速する。
+
+<div class="analytical-demo" data-analytical="transfer" role="group" aria-label="実験　なぜ遠点でも増速するのか"></div>
+<script src="../advanced-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+左の点は $u-e\sin u=\pi s$ を解いて動かす。$s$ は飛行時間の割合、$e=(R-1)/(R+1)$ である。右で緑と青の速さが等しくなる $r=a$ は $u=\pi/2$ に対応し、$s=1/2-e/\pi$。半分の時間より早い。このとき楕円軌道には動径方向の速度があるため、速さが一致しても円軌道には移れない。
+
+## 理解を確かめる
+
+静止した惑星で同じ方法を使うとどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\mathbf V=0$ なので向きは変わっても遠方の速さは変わらない。
+:::
+
+::: {.reading-links}
+[発展的な古典力学の目次](../advanced/index.qmd)
+
+[第4章　潮汐力と軌道共鳴](../advanced/tides.qmd)　／　[第6章　中心力による散乱](../advanced/scattering.qmd)
+:::

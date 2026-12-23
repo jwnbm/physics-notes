@@ -90,5 +90,7 @@ $$
 ::: {.reading-links}
 [解析力学の目次](index.qmd)
 
+[第Ⅲ編へ　可積分系と保存量](../integrable/index.qmd)
+
 [第12章　ハミルトン＝ヤコビ理論](jacobi.qmd)　／　[運動の例へ](../mechanics/examples.qmd)
 :::

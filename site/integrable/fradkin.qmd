@@ -1,0 +1,74 @@
+---
+title: 等方調和振動子とフラドキンテンソル
+subtitle: 第Ⅲ編　可積分系と保存量　第11章
+---
+
+**楕円の傾きはどの保存量に記録されるか。**
+
+等方振動子 $\dot p_i=-m\omega^2x_i$ に対して、対称行列 $F_{ij}=p_ip_j/m+m\omega^2x_ix_j$ を作る。
+
+$$
+\dot F_{ij}=-\omega^2(x_i p_j+p_i x_j)+\omega^2(p_i x_j+x_i p_j)=0.
+$$
+
+対角成分は各軸のエネルギーの2倍であり、非対角成分は二つの振動の位相差も記録する。
+
+## 固有ベクトルを軌道で読む
+
+$\mathbf x=\mathbf a\cos\omega t+\mathbf b\sin\omega t$ を代入すれば
+
+$$
+F=m\omega^2(\mathbf a\mathbf a^{\mathsf T}+\mathbf b\mathbf b^{\mathsf T}).
+$$
+
+単位方向 $\mathbf n$ への射影の最大値の二乗は $(\mathbf n\cdot\mathbf a)^2+(\mathbf n\cdot\mathbf b)^2=\mathbf n^{\mathsf T}F\mathbf n/(m\omega^2)$。最大固有値の方向が長軸になる。
+
+<div class="analytical-demo" data-analytical="fradkin" role="group" aria-label="等方調和振動子とフラドキンテンソルの実験"></div>
+
+質量と振動数を1に取り、$x=\cos t,\ y=0.75\cos(t+\delta)$ とした。位相差を変えると $F_{xy}=0.75\cos\delta$ が変わる。各設定の中では主軸と行列は動かない。
+
+## 保存量の数と対称性
+
+三次元で $z_i=\sqrt{m\omega}\,x_i+i p_i/\sqrt{m\omega}$ と書くと $\dot z_i=-i\omega z_i$。共通位相は $z_i\bar z_j$ から消え、その実部は $F_{ij}/\omega$、虚部は $-(x_i p_j-x_jp_i)$ となる。ユニタリ変換はノルムと正準構造を保つ。これが $U(3)$ 対称性である。非零の複素三成分から共通位相を除いた独立量は実数で五つになる。
+
+## この保存量が生成する変換
+
+平面で $G=F_{xy}$ と選ぶ。[逆ネーターの定理](../analytical/inverse-noether.qmd)に代入すると
+
+$$
+\begin{aligned}
+(\delta x,\delta y)&=(p_y/m,p_x/m),\\
+(\delta p_x,\delta p_y)&=-m\omega^2(y,x),\\
+B&=p_x\delta x+p_y\delta y-G=p_xp_y/m-m\omega^2xy.
+\end{aligned}
+$$
+
+二つの位置の変化が互いの速度に依存する。$B$ にも運動量が残る。これが通常の空間回転だけを探していては見つけにくい理由である。
+
+## 例題　座標軸を選ばずに半軸を求める
+
+質量と角振動数を1とし $F=\mathbf p\mathbf p^T+\mathbf q\mathbf q^T$ と書く。平面内で行列式を展開すると
+
+$$
+\det F=(p_x^2+x^2)(p_y^2+y^2)-(p_xp_y+xy)^2=(xp_y-yp_x)^2.
+$$
+
+跡は $2E$ なので固有値は $E\pm\sqrt{E^2-L^2}$。これが二つの半軸の長さの二乗である。$|L|=E$ で固有値が重なれば円となり、長軸方向を一意に選べなくなる。
+
+## 理解を確かめる
+
+円軌道で主軸を一つに決められない理由は何か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+軌道面内の二つの固有値が等しく、どの方向への射影も同じ振幅になる。
+:::
+
+::: {.reading-links}
+[可積分系と保存量の目次](../integrable/index.qmd)
+
+[第10章　ケプラー問題の隠れた対称性](../integrable/kepler.qmd)　／　[第12章　ベルトランの定理と超可積分系](../integrable/bertrand.qmd)
+:::
+
+<script src="../analytical-labs.js" defer></script>

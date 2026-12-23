@@ -8,7 +8,7 @@ subtitle: 第Ⅱ編
 [ニュートン力学の復習](../mechanics/index.qmd)　／　[変分法の準備](../math/variation.qmd)　／　[第1章へ](intro.qmd)
 
 ::: {.callout-note collapse="true"}
-## 全13章の実験を選ぶ
+## 全13章と第Ⅲ編の関連実験を選ぶ
 
 1. [角度一つで二つの座標を動かす](intro.qmd#lab-intro)
 2. [仮想変位を反転させる](virtual-work.qmd#lab-virtual-work)
@@ -23,6 +23,9 @@ subtitle: 第Ⅱ編
 11. [二通りの拡大で面積を比べる](canonical.qmd#lab-canonical)
 12. [楕円上の運動を等速の角度に変える](jacobi.qmd#lab-jacobi)
 13. [定在波でもエネルギーは流れるか](fields.qmd#lab-fields)
+14. [閉じる軌道と閉じない軌道](integrability.qmd#lab-integrability)
+15. [保存量から別の解を作る](inverse-noether.qmd#lab-inverse-noether)
+16. [減衰で縮む面積を補う](last-multiplier.qmd#lab-last-multiplier)
 :::
 
 ## 座標を選び、運動方程式を立てる
@@ -58,3 +61,7 @@ subtitle: 第Ⅱ編
 ## 質点から場へ進む
 
 **[第13章　連続体と場の解析力学](fields.qmd)**　弦のどの点にも運動方程式を与えるには、何を変分すればよいか。
+
+## 第Ⅲ編へ　可積分系と保存量 {#integrals}
+
+[可積分系と保存量の目次](../integrable/index.qmd)から、第一積分の独立性、逆ネーターの定理、ヤコビの最終乗式へ進む。振り子の実験は[位相円筒](../integrable/pendula.qmd#cylinder)と[不変トーラス](../integrable/pendula.qmd#torus)で比較できる。

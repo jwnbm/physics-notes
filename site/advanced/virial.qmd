@@ -1,0 +1,56 @@
+---
+title: ビリアル定理
+subtitle: 第Ⅴ編　発展的な古典力学　第2章
+---
+
+**瞬間ごとに変動するエネルギーの平均はどう決まるか。**
+
+$G=\sum_i\mathbf r_i\cdot\mathbf p_i$ とする。運動量が $m_i\mathbf v_i$ のとき
+
+$$
+\dot G=2T+\sum_i\mathbf r_i\cdot\mathbf F_i.
+$$
+
+時間 $s$ にわたり平均すれば左辺は $[G(s)-G(0)]/s$。周期運動の一周期や、$G$ が有界な場合の長時間極限ではゼロになる。各平均が存在すると仮定する。
+
+## 同次性を使う
+
+$U(\lambda\mathbf r)=\lambda^k U(\mathbf r)$ を $\lambda=1$ で微分すれば $\sum_i\mathbf r_i\cdot\nabla_iU=kU$。従って $2\langle T\rangle=k\langle U\rangle$。ばねなら $k=2$、万有引力なら $k=-1$ である。
+
+[楕円軌道](../mechanics/gravitation.qmd)では $E=-\alpha/(2a)$ なので $\langle U\rangle=2E=-\alpha/a$。従って $\langle1/r\rangle=1/a$ になる。
+
+## 実験　近点からどこまで平均するか {#lab-virial}
+
+$m=GM=a=1$ とし、離心近点角を $u$ とする。近点からの時間は $t=u-e\sin u$、距離は $r=1-e\cos u$。$dt=r\,du$ が積分を簡単にする。
+
+$$
+-\langle U\rangle_t=\frac1t\int_0^t\frac{ds}{r(s)}=\frac ut,\qquad 2\langle T\rangle_t=2E-2\langle U\rangle_t=-1+\frac{2u}t.
+$$
+
+<div class="analytical-demo" data-analytical="virial" role="group" aria-label="実験　近点からどこまで平均するか"></div>
+<script src="../advanced-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+出発時は $u/t$ の極限 $1/(1-e)$ を使う。二つの曲線は一周後だけでなく遠点でも一致する。近点と遠点では速度が動径に垂直で、平均に残る端点の項がどちらでもゼロになるためである。
+
+距離そのものはどうか。同じ重みで積分すると
+
+$$
+\langle r\rangle=\frac1{2\pi}\int_0^{2\pi}(1-e\cos u)^2\,du=1+\frac{e^2}{2}.
+$$
+
+## 理解を確かめる
+
+この結果から $\langle r\rangle=a$ といえるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+逆数の平均と平均の逆数は一般に異なる。離心率が正なら遠点側に長く滞在する。
+:::
+
+::: {.reading-links}
+[発展的な古典力学の目次](../advanced/index.qmd)
+
+[第1章　多体系と重心運動](../advanced/many.qmd)　／　[第3章　三体問題とラグランジュ点](../advanced/three-body.qmd)
+:::

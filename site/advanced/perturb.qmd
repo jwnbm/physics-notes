@@ -1,0 +1,50 @@
+---
+title: 摂動と近点移動
+subtitle: 第Ⅴ編　発展的な古典力学　第7章
+---
+
+**逆二乗則をわずかに変えると何が失われるか。**
+
+$U=-\alpha/r+\beta/(2r^2)$ とする。中心力なので角運動量 $L$ は依然として一定。$u=1/r$ とし $F_r=-\alpha u^2+\beta u^3$ を使うと
+
+$$
+u''+u=-\frac{mF_r}{L^2u^2},\qquad u''+(1+m\beta/L^2)u=m\alpha/L^2.
+$$
+
+$\nu=\sqrt{1+m\beta/L^2}>0$ とすると解は $u=m\alpha[1+e\cos(\nu\phi)]/(L^2\nu^2)$。一回の動径振動で進む角度は $2\pi/\nu$。従って
+
+$$
+\Delta\phi=2\pi(1/\nu-1)\simeq-\pi m\beta/L^2.
+$$
+
+最後は $|m\beta/L^2|\ll1$ での一次近似である。$\beta>0$ では近点が後退する。
+
+## 何を測ればずれと分かるか
+
+近点を通るたびに位置の偏角を記録し、周回ごとの変化を積み上げる。元のケプラー問題の $\mathbf A$ は一定でなくなる。一方、$H$ と $L$ の対合性は残る。[可積分性](../analytical/integrability.qmd)と軌道の閉じ方はここでも区別される。
+
+## 保存していたベクトルはどちらを向くか
+
+ケプラー問題と同じ $\mathbf A=\mathbf p\times\mathbf L-m\alpha\hat{\mathbf r}$ を計算する。逆二乗力による項は単位ベクトルの微分と相殺する。残る力 $\beta\hat{\mathbf r}/r^3$ だけを使うと
+
+$$
+\dot{\mathbf A}=\frac{\beta}{r^3}\hat{\mathbf r}\times\mathbf L=-\frac{\beta L}{r^3}\hat{\boldsymbol\phi},\qquad \frac{d\mathbf A}{d\phi}=-\frac{m\beta}{r}\hat{\boldsymbol\phi}.
+$$
+
+近点を正の $x$ 軸に取り、一次までなら右辺に無摂動の $1/r=m\alpha(1+e\cos\phi)/L^2$ を使える。$\hat{\boldsymbol\phi}=(-\sin\phi,\cos\phi)$ なので一周で $\Delta A_x=0$、$\Delta A_y=-\pi m^2\alpha\beta e/L^2$。$A_x=m\alpha e$ で割ると、$e>0$ で先の近点移動と同じ角度が出る。
+
+## 理解を確かめる
+
+近点移動があれば必ずカオスか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+この例では明示的な解が得られ、無理数の振動数比でも規則的な準周期運動になりうる。
+:::
+
+::: {.reading-links}
+[発展的な古典力学の目次](../advanced/index.qmd)
+
+[第6章　中心力による散乱](../advanced/scattering.qmd)　／　[第8章　力学の数値計算法](../advanced/numerical.qmd)
+:::

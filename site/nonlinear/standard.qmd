@@ -1,0 +1,54 @@
+---
+title: 標準写像
+subtitle: 第Ⅳ編　非線形力学とカオス　第10章
+---
+
+**面積を保ちながら点の間隔は広がるか。**
+
+周期的に蹴られる回転子で、瞬間的な運動量の変化と次の蹴りまでの自由回転を順に書く。
+
+$$
+p'=p+K\sin q,\qquad q'=q+p'\pmod{2\pi}.
+$$
+
+ここでは表示のため運動量も $2\pi$ で折り返す。$(q,p)$ の順で微分すると
+
+$$
+D=\begin{pmatrix}1+K\cos q&1\\ K\cos q&1\end{pmatrix},\qquad\det D=1.
+$$
+
+伸びる方向があっても、それを補う縮みがあれば面積は一定である。
+
+## 実験　不変曲線と共鳴島
+
+<div class="analytical-demo" data-analytical="standard" role="group" aria-label="標準写像の実験"></div>
+
+左は複数の初期値の反復、右は橙の軌道で測った[有限時間指数](lyapunov.qmd)。$K=0$ では各点列は水平線上にある。$K$ を増やすと島や点の広がる領域が見える。有限時間の指数は規則運動でもゼロからずれるので、反復回数を増やして傾向を確かめる。
+
+## 弱い蹴りで島の幅を見積もる
+
+$K>0$ が小さく $p$ がゼロに近いとき、反復番号を連続時間と見なして $\dot p\simeq K\sin q,\ \dot q\simeq p$ と近似する。対応する振り子のエネルギーは $p^2/2+K\cos q$。鞍点 $(0,0)$ を通る曲線は
+
+$$
+p^2/2=K(1-\cos q)\quad\Longrightarrow\quad |p|=2\sqrt K\,|\sin(q/2)|.
+$$
+
+$q=\pi$ での全幅は約 $4\sqrt K$。表示の端で $p$ が折り返されるときは両側の幅を合わせて読む。離散写像では鞍点から延びる枝が分裂しうるので、この近似は境界の細部を再現しない。
+
+## 理解を確かめる
+
+$(q,p)=(\pi,0)$ が楕円型である $K$ の範囲は何か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+跡は $2-K$。$|2-K|<2$ なので $0<K<4$。境界では線形判定だけでは不十分である。
+:::
+
+::: {.reading-links}
+[非線形力学とカオスの目次](../nonlinear/index.qmd)
+
+[第9章　エノン＝ハイレス系](../nonlinear/henon.qmd)　／　[第Ⅴ編へ](../advanced/index.qmd)
+:::
+
+<script src="../analytical-labs.js" defer></script>

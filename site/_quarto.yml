@@ -5,6 +5,7 @@ project:
     - labs/*.html
     - diagrams.js
     - analytical-labs.js
+    - advanced-labs.js
 
 lang: ja
 
@@ -71,6 +72,83 @@ website:
             href: analytical/jacobi.qmd
           - text: "13. 連続体と場の解析力学"
             href: analytical/fields.qmd
+      - section: 第Ⅲ編　可積分系と保存量
+        contents:
+          - integrable/index.qmd
+          - text: "1. 第一積分と保存量の独立性"
+            href: integrable/independence.qmd
+          - text: "2. 対称性と保存則の具体例"
+            href: integrable/symmetries.qmd
+          - text: "3. 逆ネーターの定理"
+            href: analytical/inverse-noether.qmd
+          - text: "4. ヤコビの最終乗式"
+            href: analytical/last-multiplier.qmd
+          - text: "5. 保存量の探索法"
+            href: integrable/search.qmd
+          - text: "6. リウヴィル可積分性"
+            href: analytical/integrability.qmd
+          - text: "7. 振り子と不変トーラス"
+            href: integrable/pendula.qmd
+          - text: "8. 作用・角変数と断熱不変量"
+            href: integrable/adiabatic.qmd
+          - text: "9. ハミルトン＝ヤコビ方程式と変数分離"
+            href: integrable/separation.qmd
+          - text: "10. ケプラー問題の隠れた対称性"
+            href: integrable/kepler.qmd
+          - text: "11. 等方調和振動子とフラドキンテンソル"
+            href: integrable/fradkin.qmd
+          - text: "12. ベルトランの定理と超可積分系"
+            href: integrable/bertrand.qmd
+          - text: "13. 球面振り子とモノドロミー"
+            href: integrable/spherical.qmd
+          - text: "14. 剛体の自由回転と可積分性"
+            href: integrable/euler.qmd
+          - text: "15. ラックス対と戸田格子"
+            href: integrable/toda.qmd
+      - section: 第Ⅳ編　非線形力学とカオス
+        contents:
+          - nonlinear/index.qmd
+          - text: "1. 力学系と位相空間"
+            href: nonlinear/flow.qmd
+          - text: "2. 固定点と線形安定性"
+            href: nonlinear/stability.qmd
+          - text: "3. 非線形振動"
+            href: nonlinear/nonlinear.qmd
+          - text: "4. ポアンカレ断面"
+            href: nonlinear/section.qmd
+          - text: "5. 摂動論と共鳴"
+            href: nonlinear/resonance.qmd
+          - text: "6. KAM定理と不変トーラス"
+            href: nonlinear/kam.qmd
+          - text: "7. 分岐とカオス"
+            href: nonlinear/chaos.qmd
+          - text: "8. リアプノフ指数"
+            href: nonlinear/lyapunov.qmd
+          - text: "9. エノン＝ハイレス系"
+            href: nonlinear/henon.qmd
+          - text: "10. 標準写像"
+            href: nonlinear/standard.qmd
+      - section: 第Ⅴ編　発展的な古典力学
+        contents:
+          - advanced/index.qmd
+          - text: "1. 多体系と重心運動"
+            href: advanced/many.qmd
+          - text: "2. ビリアル定理"
+            href: advanced/virial.qmd
+          - text: "3. 三体問題とラグランジュ点"
+            href: advanced/three-body.qmd
+          - text: "4. 潮汐力と軌道共鳴"
+            href: advanced/tides.qmd
+          - text: "5. 軌道遷移と重力アシスト"
+            href: advanced/transfer.qmd
+          - text: "6. 中心力による散乱"
+            href: advanced/scattering.qmd
+          - text: "7. 摂動と近点移動"
+            href: advanced/perturb.qmd
+          - text: "8. 力学の数値計算法"
+            href: advanced/numerical.qmd
+          - text: "9. シンプレクティック積分法"
+            href: advanced/symplectic.qmd
       - section: 運動の例
         contents:
           - text: テーマ別一覧

@@ -1,0 +1,68 @@
+---
+title: 中心力による散乱
+subtitle: 第Ⅴ編　発展的な古典力学　第6章
+---
+
+**入射位置の小さな差が散乱角をどう変えるか。**
+
+斥力 $U=\alpha/r$、換算質量 $m$、無限遠の速さ $v$、衝突径数 $b$ とする。$E=mv^2/2,\ L=mvb$。動径の折り返し点では $E=\alpha/r+L^2/(2mr^2)$ となる。
+
+## 双曲線の漸近線
+
+$u=1/r$ の軌道方程式は $u''+u=-m\alpha/L^2$ なので、近点を角度ゼロに取れば $u=(m\alpha/L^2)(e\cos\phi-1)$。エネルギーから $e^2=1+(2Eb/\alpha)^2$。無限遠で $\cos\phi_\infty=1/e$、散乱角は $\chi=\pi-2\phi_\infty$ だから
+
+$$
+b=\frac{\alpha}{2E}\cot\frac\chi2.
+$$
+
+入射環の面積 $2\pi b|db|$ と散乱先の立体角 $2\pi\sin\chi\,|d\chi|$ の比を取ると
+
+$$
+\frac{d\sigma}{d\Omega}=\frac b{\sin\chi}\left|\frac{db}{d\chi}\right|=\left(\frac{\alpha}{4E}\right)^2\frac1{\sin^4(\chi/2)}.
+$$
+
+これが重心系のラザフォード散乱式である。実験室系へは各粒子の重心系速度に重心速度をベクトルとして加える。
+
+## 実験　近点距離と衝突径数を区別する {#lab-scattering}
+
+$2E=m=\alpha=1$ とする。折り返し点の式を $2r^2$ 倍すると $r^2-2r-b^2=0$。正の根は $r_{\min}=1+\sqrt{1+b^2}$ となり、入射漸近線と力の中心の距離 $b$ より必ず大きい。
+
+$e=\sqrt{1+b^2}$ として双曲線を次のように表す。時間の原点は近点通過時に取った。
+
+$$
+x=e+\cosh u,\quad y=b\sinh u,\quad r=1+e\cosh u,\quad t=u+e\sinh u.
+$$
+
+実際、$x\,dy/du-y\,dx/du=br$ なので角運動量 $L=b$ より $dt/du=r$ となる。
+
+<div class="analytical-demo" data-analytical="scattering" role="group" aria-label="実験　近点距離と衝突径数を区別する"></div>
+<script src="../advanced-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+破線は入射・出射の漸近線、青い点が力の中心である。再生範囲は $-6\le t\le6$。右の角度は無限遠での速度の向きから決まり、再生中は一定である。$b=1$ で直角に曲がることを確かめよう。
+
+## 小角散乱が多い理由
+
+$\chi\ll1$ をラジアンで測ると $b\simeq\alpha/(E\chi)$。$\chi$ が小さいほど入射環の半径が大きくなり、同じ角度幅に対応する $|db|$ も増える。角度 $\chi_0$ 以上に散乱される断面積は
+
+$$
+\sigma(\chi\ge\chi_0)=\int_0^{b(\chi_0)}2\pi b\,db=\pi\left(\frac{\alpha}{2E}\right)^2\cot^2\frac{\chi_0}2.
+$$
+
+遮蔽のない長距離力では $\chi_0\to0$ で発散する。実験値と比べる際は検出器の最小角度を指定する必要がある。
+
+## 理解を確かめる
+
+正面衝突に近づくと角度はどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$b\to0$ で $\chi\to\pi$。反対向きにはね返る。
+:::
+
+::: {.reading-links}
+[発展的な古典力学の目次](../advanced/index.qmd)
+
+[第5章　軌道遷移と重力アシスト](../advanced/transfer.qmd)　／　[第7章　摂動と近点移動](../advanced/perturb.qmd)
+:::
