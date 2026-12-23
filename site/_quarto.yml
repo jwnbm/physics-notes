@@ -44,6 +44,12 @@ website:
                 href: mechanics/damped.qmd
               - text: "例6　強制振動"
                 href: mechanics/forced.qmd
+              - text: "例7　ばねでつながれた2物体"
+                href: mechanics/two-body.qmd
+              - text: "例8　斜面を転がる剛体"
+                href: mechanics/rolling.qmd
+              - text: "例9　中心力を受ける質点の運動"
+                href: mechanics/central-force.qmd
       - section: 物理数学
         contents:
           - math/vectors.qmd

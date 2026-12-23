@@ -1,0 +1,75 @@
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f5f9fa; color:#193442; font:14px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { max-width:920px; margin:auto; padding:12px }
+header,nav,footer,label,.legend { display:flex; align-items:center; gap:8px; justify-content:space-between }
+header,footer,.legend { flex-wrap:wrap }
+select,button { font:inherit; color:inherit; background:white; border:1px solid #a5bec8; border-radius:6px; padding:5px; cursor:pointer }
+#play { background:#006f67; color:white; min-width:5em }
+input { flex:1; min-width:0; margin:0; height:34px; accent-color:#006f67 }
+nav,footer { margin:8px 0 }
+section { background:white; border-radius:8px; margin-top:8px; padding:8px }
+h2 { font-size:1em; margin:0 0 4px }
+svg { display:block; width:100%; font:16px system-ui,sans-serif; stroke-linejoin:round; stroke-linecap:round }
+.blue { color:#175e91 }.green { color:#006f67 }.rust { color:#aa441c }.purple { color:#614c98 }
+@media(max-width:600px){
+  body {font-size:12px} main,section {padding:6px}
+  header,nav,footer,label,.legend {gap:4px}
+  select,button {padding:4px 3px}
+}
+</style>
+<nav>
+<button id="play">再生</button><button id="reset">先頭</button>
+<input type="range" id="time" min="0" value="0" aria-label="時刻">
+<output id="clock"></output>
+</nav>
+<script>
+const data={{DATA}}, get=id=>document.getElementById(id);
+const slider=get("time"), play=get("play");
+const blue="#175e91",green="#006f67",rust="#aa441c",purple="#614c98",ink="#193442",grey="#536c7a";
+const format=n=>(Math.abs(n)<.005?0:n).toFixed(2);
+const line=(x,y,u,v,color=grey,width=1.5,dash="none")=>
+  `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
+const dot=(x,y,r,color)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
+const text=(x,y,s,color=ink,anchor="middle")=>
+  `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}">${s}</text>`;
+function arrow(x,y,dx,dy,color) {
+  const n=Math.hypot(dx,dy), h=Math.min(n,9);
+  if(n<.5) return "";
+  return `<g transform="translate(${x} ${y}) rotate(${Math.atan2(dy,dx)*180/Math.PI})">
+    ${line(0,0,n-h,0,color,3)}<path d="M${n} 0 l-${h} -4 v8 Z" fill="${color}"/></g>`;
+}
+function timeline(steps,render,duration) {
+  let frame=null;
+  slider.max=steps;
+  function draw(){
+    get("clock").value=format(render(slider.valueAsNumber))+" s";
+    slider.setAttribute("aria-valuetext",get("clock").value);
+  }
+  function stop(){
+    cancelAnimationFrame(frame);
+    frame=null;
+    play.textContent="再生";
+  }
+  function seek(i){
+    stop();
+    slider.value=i;
+    draw();
+  }
+  play.onclick=()=>{
+    if(frame!==null) return stop();
+    const start=performance.now(), initial=slider.valueAsNumber===steps ? 0 : slider.valueAsNumber;
+    play.textContent="停止";
+    function tick(now){
+      const i=Math.min(steps,initial+Math.floor(Math.max(0,now-start)*steps/(1000*duration())));
+      if(i!==slider.valueAsNumber){slider.value=i;draw()}
+      if(i===steps) stop();
+      else frame=requestAnimationFrame(tick);
+    }
+    frame=requestAnimationFrame(tick);
+  };
+  slider.oninput=()=>seek(slider.value);
+  get("reset").onclick=()=>seek(0);
+  return seek;
+}
+</script>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ばねでつながれた2物体と重心の運動</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f9fa; color: #193442; font: 14px/1.45 system-ui,sans-serif; font-variant-numeric: tabular-nums; }
+  main { max-width: 920px; margin: auto; padding: 12px; }
+  form { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px 14px; }
+  label,nav,header { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  button,select { font: inherit; color: inherit; background: white; border: 1px solid #a5bec8; border-radius: 5px; padding: 5px; cursor: pointer; }
+  select { flex: 1; min-width: 0; }
+  nav { margin: 8px 0; }
+  input { flex: 1; min-width: 0; accent-color: #006f67; height: 32px; margin: 0; }
+  #play { background: #006f67; color: white; min-width: 5.5em; }
+  section { background: white; margin-top: 8px; border-radius: 7px; padding: 7px; }
+  canvas { width: 100%; height: 119px; display: block; }
+  #track { height: 140px; }
+  header { flex-wrap: wrap; }
+  output { display: flex; justify-content: space-between; gap: 3px; }
+  .blue { color: #175e91; }
+  .green { color: #006f67; }
+  .red { color: #a6431a; }
+  .purple { color: #594b9b; }
+  @media (max-width: 600px) {
+    main { padding: 6px; }
+    body { font-size: 12px; }
+    form { grid-template-columns: repeat(2,1fr); gap: 5px; }
+    select,button { padding: 4px 2px; }
+    label,nav { gap: 4px; }
+    #play { min-width: 4.8em; }
+    section { padding: 5px; }
+  }
+</style>
+<main>
+  <form>
+    <label class="blue">A (kg)<select id="a"><option>1</option><option>2</option><option>3</option></select></label>
+    <label class="green">B (kg)<select id="b"><option>1</option><option selected>2</option><option>3</option></select></label>
+    <label>k (N/m)<select id="k"><option>3</option><option selected>6</option><option>12</option></select></label>
+    <label>初期伸び (m)<select id="extension"><option>-0.6</option><option>0</option><option>0.3</option><option selected>0.6</option></select></label>
+    <label>重心 V (m/s)<select id="speed"><option>-0.3</option><option>0</option><option selected>0.3</option></select></label>
+    <label>視点<select id="frame"><option>地上</option><option>重心系</option></select></label>
+  </form>
+  <section>
+    <header><strong id="state"></strong><span id="period"></span></header>
+    <canvas id="track" role="img" aria-label="ばねでつながれた A と B の位置、重心、力と速度の矢印"></canvas>
+  </section>
+  <nav>
+    <button id="play">再生</button><button id="start">先頭</button>
+    <input id="time" type="range" min="0" max="400" value="0" aria-label="時刻">
+    <span id="clock"></span>
+    <button id="quarter">¼周期進む</button>
+  </nav>
+  <section>
+    <header><b>運動量 (kg·m/s)</b><span class="red">破線は全運動量</span></header>
+    <canvas id="momentum" role="img" aria-label="A と B の運動量の増減と水平な全運動量の破線"></canvas>
+    <output id="p"></output>
+  </section>
+  <section>
+    <header><b>位置 (m)</b><span class="red">破線は重心</span></header>
+    <canvas id="position" role="img" aria-label="A と B の位置と重心位置の時間変化"></canvas>
+    <output id="x"></output>
+  </section>
+  <section>
+    <header><b>エネルギー (J)</b><span id="total" class="red"></span></header>
+    <canvas id="energy" role="img" aria-label="A と B の運動エネルギーとばねの位置エネルギーの積み上げグラフ"></canvas>
+    <output id="e"></output>
+  </section>
+</main>
+<script>
+const data = {{DATA}};
+const get = id => document.getElementById(id);
+const time = get("time"), play = get("play"), last = data.wave.length-1;
+const blue = "#175e91", green = "#006f67", red = "#a6431a", grey = "#526d7c", purple = "#594b9b";
+const fmt = n => (Math.abs(n)<0.005 ? 0 : n).toFixed(2);
+let samples, period, bounds, frame = null;
+
+function calculate() {
+  const [a,b,k,q0,V] = ["a","b","k","extension","speed"].map(id => Number(get(id).value));
+  const model = data.cases[[a,b,k]];
+  period = model.period;
+  const speed = get("frame").selectedIndex ? 0 : V;
+  samples = data.wave.map(([cos,sin],i) => {
+    const t = 2*period*i/last;
+    const center = speed*t, q = q0*cos, distance = data.length+q;
+    const xa = center-b*distance/(a+b), xb = center+a*distance/(a+b);
+    const exchanged = model.momentumFactor*q0*sin;
+    const pa = a*speed+exchanged, pb = b*speed-exchanged;
+    const ka = pa*pa/(2*a), kb = pb*pb/(2*b), u = k*q*q/2;
+    return {t,center,q,xa,xb,pa,pb,p:pa+pb,ka,kb,u,energy:ka+kb+u,
+            va:pa/a,vb:pb/b,force:k*q};
+  });
+  const peak = keys => Math.max(0.01,...samples.flatMap(s=>keys.map(key=>Math.abs(s[key]))));
+  bounds = {
+    x: [Math.min(...samples.map(s=>s.xa))-.45,Math.max(...samples.map(s=>s.xb))+.45],
+    p: Math.max(.5,peak(["pa","pb","p"])*1.14),
+    energy: Math.max(.1,samples[0].energy*1.1),
+    velocity: peak(["va","vb"]), force: peak(["force"])
+  };
+  get("period").textContent = "周期 "+fmt(period)+" s";
+}
+
+function surface(id) {
+  const canvas=get(id), w=canvas.clientWidth, h=canvas.clientHeight;
+  const scale=window.devicePixelRatio || 1;
+  canvas.width=Math.round(w*scale);
+  canvas.height=Math.round(h*scale);
+  const ctx=canvas.getContext("2d");
+  ctx.scale(scale,scale);
+  ctx.font=(w<400 ? 11 : 13)+"px system-ui";
+  function line(points,color,width=1.5,dash=[]) {
+    ctx.beginPath();
+    for(const [x,y] of points) ctx.lineTo(x,y);
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width;
+    ctx.setLineDash(dash);
+    ctx.stroke();
+  }
+  function label(x,y,value,color=grey,align="center") {
+    ctx.fillStyle=color;
+    ctx.textAlign=align;
+    ctx.fillText(value,x,y);
+  }
+  return {ctx,w,h,line,label};
+}
+
+function track(s) {
+  const {ctx,w,line,label}=surface("track");
+  const span=bounds.x[1]-bounds.x[0];
+  const margin=Math.min(70,w*.16,w*.66/(span+1.32));
+  const x=n=>margin+(w-2*margin)*(n-bounds.x[0])/(bounds.x[1]-bounds.x[0]);
+  const left=x(s.xa), right=x(s.xb), center=x(s.center);
+  const size=Math.min(15,.31*(w-2*margin)/span);
+  line([[8,88],[w-8,88]],grey);
+  for(let n=Math.ceil(bounds.x[0]); n<=bounds.x[1]; n++){
+    line([[x(n),88],[x(n),94]],grey);
+    label(x(n),107,n);
+  }
+  label(w-2,107,"m",grey,"right");
+  const coil=[[left+size,62]];
+  const turns=w<400 ? 10 : 16;
+  for(let i=1;i<turns;i++) coil.push([left+size+(right-left-2*size)*i/turns,62+(i%2 ? 7 : -7)]);
+  coil.push([right-size,62]);
+  line(coil,grey,2);
+  line([[center,32],[center,89]],red,1.5,[4,3]);
+  label(center,88,"◆",red);
+  function arrow(start,y,value,max,color) {
+    const dx=(margin-3)*value/max;
+    if(Math.abs(dx)<1) return;
+    const end=start+dx, head=end-Math.sign(dx)*Math.min(6,Math.abs(dx));
+    line([[start,y],[end,y]],color,2);
+    line([[head,y-4],[end,y],[head,y+4]],color,2);
+  }
+  for(const [name,pos,v,f,color] of [["A",left,s.va,s.force,blue],["B",right,s.vb,-s.force,green]]){
+    ctx.fillStyle=color;
+    ctx.fillRect(pos-size,49,2*size,26);
+    label(pos,66,name,"white");
+    arrow(pos,13,v,bounds.velocity,color);
+    arrow(pos,34,f,bounds.force,purple);
+  }
+  label(5,133,"上段  速度",blue,"left");
+  label(w/2,133,"下段  力",purple);
+  label(w-5,133,"◆ 重心",red,"right");
+}
+
+function chart(id,min,max,series,index,stack=false) {
+  const {ctx,w,h,line,label}=surface(id);
+  const x=i=>42+(w-51)*i/last, y=v=>h-23-(h-34)*(v-min)/(max-min);
+  for(let i=0;i<=4;i++) {
+    const j=last*i/4;
+    line([[x(j),10],[x(j),h-23]],"#d6e1e5",1);
+    label(x(j),h-5,fmt(samples[j].t)+(i===4 ? " s" : ""),grey,i===4 ? "right":"center");
+  }
+  for(const tick of [min,0,max].filter((v,i,a)=>a.indexOf(v)===i)){
+    line([[42,y(tick)],[w-9,y(tick)]],tick===0 ? "#8298a2":"#d6e1e5",1);
+    label(37,y(tick)+4,fmt(tick),grey,"right");
+  }
+  if(stack) {
+    let base=samples.map(()=>0);
+    for(const [key,color] of series) {
+      const top=samples.map((s,i)=>base[i]+s[key]);
+      const points=top.map((v,i)=>[x(i),y(v)]);
+      ctx.beginPath();
+      for(const [u,v] of points) ctx.lineTo(u,v);
+      for(let i=last;i>=0;i--) ctx.lineTo(x(i),y(base[i]));
+      ctx.fillStyle=color+"99";
+      ctx.fill();
+      base=top;
+    }
+    line(samples.map((s,i)=>[x(i),y(s.energy)]),red,2,[6,3]);
+  } else {
+    for(const [key,color,dash] of series) {
+      line(samples.map((s,i)=>[x(i),y(s[key])]),color,2,dash);
+    }
+  }
+  line([[x(index),6],[x(index),h-20]],"#193442",1.5);
+  if(!stack) for(const [key,color] of series) {
+    ctx.beginPath();
+    ctx.arc(x(index),y(samples[index][key]),4,0,2*Math.PI);
+    ctx.fillStyle=color;
+    ctx.fill();
+  }
+}
+
+function values(id,a,b,third,c) {
+  const format=id==="e" ? n=>n.toFixed(3) : fmt;
+  get(id).innerHTML='<span class="blue">A '+format(a)+'</span><span class="green">B '+format(b)+
+    '</span><span class="'+(id==="e" ? "purple":"red")+'">'+third+' '+format(c)+'</span>';
+}
+
+function draw() {
+  const i=time.valueAsNumber, s=samples[i];
+  get("state").textContent=(Math.abs(s.q)<1e-8 ? "自然長" : s.q>0 ? "伸び " : "縮み ")+
+    (Math.abs(s.q)<1e-8 ? "" : fmt(Math.abs(s.q))+" m");
+  get("clock").textContent=fmt(s.t)+" s";
+  time.setAttribute("aria-valuetext",get("clock").textContent);
+  track(s);
+  chart("momentum",-bounds.p,bounds.p,[["pa",blue],["pb",green],["p",red,[6,3]]],i);
+  chart("position",...bounds.x,[["xa",blue],["xb",green],["center",red,[6,3]]],i);
+  chart("energy",0,bounds.energy,[["ka",blue],["kb",green],["u",purple]],i,true);
+  values("p",s.pa,s.pb,"合計",s.p);
+  values("x",s.xa,s.xb,"重心",s.center);
+  values("e",s.ka,s.kb,"ばね",s.u);
+  get("total").textContent="合計 "+s.energy.toFixed(3)+" J";
+}
+
+function stop() {
+  cancelAnimationFrame(frame);
+  frame=null;
+  play.textContent="再生";
+}
+function seek(i) {
+  stop();
+  time.value=i;
+  draw();
+}
+play.onclick=()=>{
+  if(frame!==null) return stop();
+  const first=time.valueAsNumber===last ? 0 : time.valueAsNumber;
+  const start=performance.now();
+  play.textContent="停止";
+  function tick(now) {
+    const i=Math.min(last,first+Math.floor(Math.max(0,now-start)*last/(4000*period)));
+    if(i!==time.valueAsNumber) {
+      time.value=i;
+      draw();
+    }
+    if(i===last) stop();
+    else frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+};
+time.oninput=()=>seek(time.value);
+get("start").onclick=()=>seek(0);
+get("quarter").onclick=()=>seek(time.valueAsNumber===last ? 0 : time.valueAsNumber+last/8);
+document.querySelector("form").onchange=event=>{
+  calculate();
+  seek(event.target===get("frame") ? time.value : 0);
+};
+window.addEventListener("resize",draw);
+calculate();
+draw();
+</script>
+</html>

@@ -4,6 +4,7 @@ from math import cos, hypot, pi, radians, sin, sqrt
 from pathlib import Path
 
 from models.collision import disk_collision
+from models.rotation import central_force_lab, rolling_lab
 from models.fall import GRAVITY, drag_distances, drag_speeds, free_fall, landing_time, terminal_speeds
 from models.oscillation import (
     DRIVE_AMPLITUDE, MASS, STIFFNESS, forced_response, free_response, steady_coefficients,
@@ -12,6 +13,23 @@ from models.oscillation import (
 
 ROOT = Path(__file__).resolve().parent
 SAMPLES_PER_SECOND = 100
+
+
+def two_body_spring() -> dict:
+    cases = {}
+    for a, b, k in product((1, 2, 3), (1, 2, 3), (3, 6, 12)):
+        reduced_mass = a * b / (a + b)
+        omega = sqrt(k / reduced_mass)
+        cases[f"{a},{b},{k}"] = {
+            "period": 2 * pi / omega,
+            "momentumFactor": reduced_mass * omega,
+        }
+    phases = [pi * i / 100 for i in range(401)]
+    return {
+        "length": 2,
+        "cases": cases,
+        "wave": [[cos(phase), sin(phase)] for phase in phases],
+    }
 
 
 def flight_times(end: float) -> list[float]:
@@ -186,6 +204,9 @@ def build(root: Path = ROOT) -> None:
         (output / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")
 
     charts = {
+        "rolling": rolling_lab(),
+        "central-force": central_force_lab(),
+        "two-body": two_body_spring(),
         "collision": {
             f"{angle},{step}": disk_collision(angle, step / 10)
             for angle in range(-60, 61, 5) for step in range(11)
@@ -197,8 +218,10 @@ def build(root: Path = ROOT) -> None:
             "cases": {str(b): spring_energy(b) for b in (0, 0.5)},
         },
     }
+    controls = (root / "templates/rotation-controls.html.in").read_text(encoding="utf-8")
     for name, chart in charts.items():
         template = (root / f"templates/{name}.html.in").read_text(encoding="utf-8")
+        template = template.replace("{{ROTATION_CONTROLS}}", controls)
         data = json.dumps(chart, separators=(",", ":"), allow_nan=False)
         html = template.replace("{{ENERGY_BAR}}", energy_bar).replace("{{DATA}}", data)
         (output / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")

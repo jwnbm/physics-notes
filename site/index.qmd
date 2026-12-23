@@ -20,6 +20,8 @@ title: 物理ノート
 
 - 重力による運動　[自由落下](mechanics/free-fall.qmd)・[空気抵抗を受ける落下運動](mechanics/drag.qmd)・[放物運動](mechanics/projectile.qmd)
 - ばねの運動　[単振動](mechanics/harmonic.qmd)・[減衰振動](mechanics/damped.qmd)・[強制振動](mechanics/forced.qmd)
+- 2体問題　[ばねでつながれた2物体](mechanics/two-body.qmd)で、運動量の受け渡しと重心の運動を調べます。
+- 回転と角運動量　[斜面を転がる剛体](mechanics/rolling.qmd)・[中心力を受ける質点の運動](mechanics/central-force.qmd)
 
 ## 物理数学
 

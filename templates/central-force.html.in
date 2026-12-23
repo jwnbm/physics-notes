@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中心力と面積速度</title>
+<main>
+<header>
+<label>離心率 e<select id="ecc"><option>0</option><option>0.3</option><option selected>0.6</option><option>0.75</option></select></label>
+<label>矢印<select id="arrows"><option>位置・速度・力</option><option>速度の分解</option><option>非表示</option></select></label>
+</header>
+{{ROTATION_CONTROLS}}
+<style>
+#orbit {max-height:310px}
+#plots {max-height:338px}
+footer button {flex:1}
+#area {text-align:center}
+@media(min-width:700px){
+  article {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+}
+</style>
+<footer><button id="near">近点</button><button id="far">遠点</button><button id="next">1/12 周期進む</button></footer>
+<article>
+<section>
+<div id="legend" class="legend"></div>
+<svg id="orbit" viewBox="0 0 440 332" role="img" aria-label="力の中心を焦点にした楕円軌道と、近点と遠点から同じ時間に掃く二つの領域"></svg>
+<div class="legend"><b class="blue">■ 近点から</b><b class="green">■ 遠点から</b><span id="interval"></span></div>
+<div id="area"></div>
+</section>
+<section>
+<header><b>時間変化</b><span id="period"></span></header>
+<svg id="plots" viewBox="0 0 440 371" role="img" aria-label="距離、速さ、角速度、角運動量、面積速度、運動エネルギー、位置エネルギー、全エネルギー"></svg>
+<div class="legend"><span class="blue">運動 K</span><span class="green">位置 U</span><span class="rust">合計 E</span></div>
+<div id="energy" class="legend"></div>
+</section>
+</article>
+</main>
+<script>
+const steps=data.cases["0"].length-1;
+let states, background, curves;
+function prepare(){
+  const e=get("ecc").value;
+  states=data.cases[e].map(([x,y,vx,vy])=>{
+    const r=Math.hypot(x,y), v=Math.hypot(vx,vy), L=x*vy-y*vx;
+    const K=v*v/2, U=-data.strength/r;
+    return {x,y,vx,vy,r,v,L,rate:L/2,omega:L/(r*r),K,U,E:K+U};
+  });
+  const a=data.axis, ox=220+34*a*e, oy=166;
+  const point=i=>[ox+34*states[i].x,oy-34*states[i].y];
+  function sector(start,color){
+    const arc=states.slice(start,start+steps/12+1).map((_,i)=>point(i+start));
+    return `<polygon points="${ox},${oy} ${arc.join(" ")}" stroke="${color}" fill="${color}" fill-opacity=".25"/>`;
+  }
+  background=`<ellipse cx="220" cy="166" rx="${34*a}" ry="${34*a*Math.sqrt(1-e*e)}" stroke="${grey}" stroke-width="2" fill="none"/>
+    ${sector(0,blue)}${sector(steps/2,green)}`;
+  for(let i=0;i<steps;i+=steps/12) background+=dot(...point(i),3.5,grey);
+  get("interval").textContent="各 "+format(data.period/12)+" s";
+  get("area").textContent="どちらの面積も "+format(states[0].rate*data.period/12)+" m²";
+  get("period").textContent="周期 "+format(data.period)+" s";
+  const panels=[
+    ["距離 (m)",["r"],[blue]],
+    ["速さ (m/s)",["v"],[green]],
+    ["角速度 (rad/s)",["omega"],[purple]],
+    ["Lz (kg·m²/s)",["L"],[rust]],
+    ["面積速度 (m²/s)",["rate"],[rust]],
+    ["エネルギー (J)",["K","U","E"],[blue,green,rust]]
+  ];
+  curves=panels.map(([name,keys,colors],j)=>{
+    const values=states.flatMap(s=>keys.map(k=>s[k]));
+    const min=Math.min(0,...values), max=Math.max(0,...values);
+    const y=n=>j*56+49-40*(n-min)/(max-min);
+    const x=i=>141+286*i/steps;
+    const graph=keys.map((k,n)=>{
+      const pts=[];
+      for(let i=0;i<=steps;i+=3) pts.push([x(i),y(states[i][k])]);
+      return `<polyline points="${pts.join(" ")}" fill="none" stroke="${colors[n]}" stroke-width="2.4"/>`;
+    }).join("");
+    const base=text(3,j*56+21,name,ink,"start")+line(141,y(0),427,y(0),"#bdcfd5")+graph;
+    return i=>base+(j<5 ? text(3,j*56+43,format(states[i][keys[0]]),colors[0],"start") : "")+
+      keys.map((k,n)=>dot(x(i),y(states[i][k]),4,colors[n])).join("");
+  });
+}
+function render(i){
+  const s=states[i], mode=get("arrows").selectedIndex;
+  const ox=220+34*data.axis*get("ecc").value, oy=166;
+  const x=ox+34*s.x,y=oy-34*s.y, scale=62/states[0].v;
+  const dx=scale*s.vx,dy=-scale*s.vy;
+  let vectors=line(ox,oy,x,y,grey,1.3,"4 4"), legend="破線は動径";
+  if(mode===0){
+    const force=-Math.min(44,24*states[0].r)*(states[0].r/s.r)**2/s.r;
+    vectors=arrow(ox,oy,x-ox,y-oy,blue)+arrow(x,y,force*s.x,-force*s.y,rust)+arrow(x,y,dx,dy,green);
+    legend='<span class="blue">位置 r</span><span class="green">速度 v</span><span class="rust">中心力 F</span>';
+  }else if(mode===1){
+    const vr=(s.x*s.vx+s.y*s.vy)/s.r;
+    const u=scale*vr*s.x/s.r,w=-scale*vr*s.y/s.r;
+    vectors+=arrow(x,y,u,w,purple)+arrow(x+u,y+w,dx-u,dy-w,blue)+arrow(x,y,dx,dy,green);
+    legend=`<span class="purple">半径 ${format(vr)}</span><span class="blue">接線 ${format(s.L/s.r)}</span><span class="green">速さ ${format(s.v)} m/s</span>`;
+  }
+  get("legend").innerHTML=legend;
+  const begin=Math.max(0,i-steps/12);
+  const recent=states.slice(begin,i+1).map(q=>[ox+34*q.x,oy-34*q.y]);
+  const sweep=`<polygon points="${ox},${oy} ${recent.join(" ")}" fill="${rust}" fill-opacity=".16"/>`;
+  get("orbit").innerHTML=background+sweep+vectors+dot(ox,oy,5,rust)+text(ox-9,oy+20,"O",rust)+dot(x,y,6,ink);
+  const cursor=141+286*i/steps;
+  get("plots").innerHTML=line(cursor,3,cursor,335,grey,1,"4 3")+curves.map(draw=>draw(i)).join("")+
+    text(141,359,"0")+text(284,359,format(data.period/2))+text(433,359,format(data.period)+" s",ink,"end");
+  get("energy").innerHTML=[s.K,s.U,s.E].map(n=>"<span>"+format(n)+" J</span>").join("");
+  return i*data.period/steps;
+}
+const seek=timeline(steps,render,()=>data.period);
+get("ecc").onchange=()=>{prepare();seek(slider.value)};
+get("arrows").onchange=()=>seek(slider.value);
+get("near").onclick=()=>seek(0);
+get("far").onclick=()=>seek(steps/2);
+get("next").onclick=()=>seek(slider.valueAsNumber===steps ? 0 : slider.valueAsNumber+steps/12);
+prepare();
+seek(0);
+</script>
+</html>

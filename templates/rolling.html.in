@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斜面を転がる剛体の比較</title>
+<main>
+<header>
+<label>傾き<select id="angle"><option>10</option><option selected>20</option><option>30</option></select>°</label>
+<label>質量 (kg)<select id="mass"><option selected>1</option><option>2</option><option>5</option></select></label>
+<label>半径 (m)<select id="radius"><option>0.15</option><option selected>0.24</option><option>0.30</option></select></label>
+</header>
+{{ROTATION_CONTROLS}}
+<style>
+#race {display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.lane {background:white;border-radius:7px;padding:5px;text-align:center}
+.lane svg {max-height:155px}
+.lane b {color:#006f67}
+#detail {max-height:201px}
+.bar {display:flex;height:13px;border-radius:3px;overflow:hidden;background:#dce6eb}
+.row {display:grid;grid-template-columns:3.6em 1fr;align-items:center;margin-top:6px}
+#energies {font-size:.93em}
+#energies span {display:flex;justify-content:space-between}
+@media(max-width:460px){#race{gap:3px}.lane{padding:3px}}
+</style>
+<div id="race"></div>
+<footer><button id="first">最初の到着</button><button id="last">全員の到着</button><span>斜面の長さ 3 m</span></footer>
+<section>
+<header><h2>エネルギー (J)</h2><span id="total"></span></header>
+<div class="legend"><span class="blue">■ 並進</span><span class="green">■ 回転</span><span class="purple">■ 位置</span></div>
+<div id="energies"></div>
+</section>
+<section>
+<header><label>拡大<select id="body"><option>滑走体</option><option>球</option><option selected>円板</option><option>輪</option></select></label>
+<label>矢印<select id="mode"><option>速度</option><option>力</option></select></label></header>
+<svg id="detail" viewBox="0 0 390 216" role="img" aria-label="重心と接触点の速度、または重力と垂直抗力と静止摩擦力"></svg>
+<div id="legend" class="legend"></div>
+</section>
+</main>
+<script>
+const names=["滑走体","球","円板","輪"], colors=[grey,green,blue,purple];
+function shape(i,r,rotation){
+  const color=colors[i];
+  if(!i) return `<rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" fill="${color}"/>`;
+  const rim=i===3 ? dot(0,0,r*.78,"white") : "";
+  const meridian=i===1 ? `<ellipse rx="${r*.44}" ry="${r*.94}" fill="none" stroke="white"/>` : "";
+  return `<g transform="rotate(${rotation})">${dot(0,0,r,color)}${rim}${meridian}
+    ${line(0,0,0,-r,i===3 ? color : "white",2)}${dot(0,-r,3,rust)}</g>`;
+}
+function render(step){
+  const degrees=+get("angle").value, theta=degrees*Math.PI/180;
+  const m=+get("mass").value, radius=+get("radius").value;
+  const cases=data.cases[degrees], time=step/1000*cases[3].arrival;
+  const total=m*data.gravity*data.length*Math.sin(theta);
+  get("total").textContent="各物体の合計 "+format(total);
+  let cards="",bars="";
+  cases.forEach(({factor,acceleration,arrival},i)=>{
+    const t=Math.min(time,arrival), s=acceleration*t*t/2, v=acceleration*t;
+    const spin=i ? s/radius*180/Math.PI : 0;
+    const k=m*v*v/2, parts=[k,k*factor,Math.max(0,total-k*(1+factor))];
+    cards+=`<div class="lane"><strong style="color:${colors[i]}">${names[i]}</strong>　${format(v)} m/s
+      <svg viewBox="0 0 220 142" role="img" aria-label="${names[i]}の位置と回転">
+      <g transform="translate(110 77) rotate(${degrees})">
+        ${line(-100,0,100,0,grey,2)}${line(-81,-4,-81,6)}${line(81,-4,81,6,rust,3)}
+        <g transform="translate(${-81+54*s} ${-54*radius})">${shape(i,54*radius,spin)}</g>
+      </g></svg>
+      ${time+1e-9>=arrival ? "<b>到着</b>" : "到着時刻"} ${format(arrival)} s</div>`;
+    bars+=`<div class="row">${names[i]}<div><div class="bar">${parts.map((n,j)=>
+      `<div style="width:${100*n/total}%;background:${[blue,green,purple][j]}"></div>`).join("")}</div>
+      <span>${parts.map((n,j)=>`<b style="color:${[blue,green,purple][j]}">${format(n)}</b>`).join("")}</span></div></div>`;
+    if(i!==get("body").selectedIndex) return;
+    const force=get("mode").selectedIndex, speed=32*v/Math.sqrt(2*data.gravity*data.length*Math.sin(theta));
+    const length=74, friction=factor*Math.sin(theta)/(1+factor);
+    let vectors,legend;
+    if(force){
+      vectors=arrow(0,0,length*Math.sin(theta),length*Math.cos(theta),rust)+
+        arrow(0,41,0,-length*Math.cos(theta),green)+arrow(0,41,-length*friction,0,purple);
+      legend=`<span class="rust">重力 ${format(m*data.gravity)} N</span>
+      <span class="green">垂直抗力 ${format(m*data.gravity*Math.cos(theta))} N</span>
+      <span class="purple">摩擦 ${format(m*data.gravity*friction)} N</span>`;
+    }else{
+      vectors=arrow(0,0,speed*2,0,blue)+arrow(0,41,i?0:speed*2,0,rust)+
+        arrow(0,-41,speed*(i?4:2),0,green);
+      legend=`<span class="blue">重心 ${format(v)} m/s</span><span class="rust">接点 ${format(i?0:v)} m/s</span>
+        <span class="green">上端 ${format(i?2*v:v)} m/s</span>`;
+    }
+    get("detail").innerHTML=`<g transform="translate(174 91) rotate(${degrees})">
+      ${line(-145,41,145,41)}<g opacity=".28">${shape(i,41,spin)}</g>
+      ${dot(0,0,4,blue)}${dot(0,41,4,rust)}${vectors}</g>
+      ${text(195,208,"角速度の大きさ  "+format(i?v/radius:0)+" rad/s")}`;
+    get("legend").innerHTML=legend;
+  });
+  get("race").innerHTML=cards;
+  get("energies").innerHTML=bars;
+  return time;
+}
+const seek=timeline(1000,render,()=>5*data.cases[get("angle").value][3].arrival);
+get("first").onclick=()=>seek(Math.ceil(1000/Math.sqrt(2)));
+get("last").onclick=()=>seek(1000);
+for(const input of document.querySelectorAll("select")) input.onchange=()=>seek(slider.value);
+seek(400);
+</script>
+</html>

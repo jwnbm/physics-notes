@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斜面を転がる剛体の比較</title>
+<main>
+<header>
+<label>傾き<select id="angle"><option>10</option><option selected>20</option><option>30</option></select>°</label>
+<label>質量 (kg)<select id="mass"><option selected>1</option><option>2</option><option>5</option></select></label>
+<label>半径 (m)<select id="radius"><option>0.15</option><option selected>0.24</option><option>0.30</option></select></label>
+</header>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f5f9fa; color:#193442; font:14px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { max-width:920px; margin:auto; padding:12px }
+header,nav,footer,label,.legend { display:flex; align-items:center; gap:8px; justify-content:space-between }
+header,footer,.legend { flex-wrap:wrap }
+select,button { font:inherit; color:inherit; background:white; border:1px solid #a5bec8; border-radius:6px; padding:5px; cursor:pointer }
+#play { background:#006f67; color:white; min-width:5em }
+input { flex:1; min-width:0; margin:0; height:34px; accent-color:#006f67 }
+nav,footer { margin:8px 0 }
+section { background:white; border-radius:8px; margin-top:8px; padding:8px }
+h2 { font-size:1em; margin:0 0 4px }
+svg { display:block; width:100%; font:16px system-ui,sans-serif; stroke-linejoin:round; stroke-linecap:round }
+.blue { color:#175e91 }.green { color:#006f67 }.rust { color:#aa441c }.purple { color:#614c98 }
+@media(max-width:600px){
+  body {font-size:12px} main,section {padding:6px}
+  header,nav,footer,label,.legend {gap:4px}
+  select,button {padding:4px 3px}
+}
+</style>
+<nav>
+<button id="play">再生</button><button id="reset">先頭</button>
+<input type="range" id="time" min="0" value="0" aria-label="時刻">
+<output id="clock"></output>
+</nav>
+<script>
+const data={"length":3,"gravity":9.81,"cases":{"10":[{"factor":0,"acceleration":1.7034886229125867,"arrival":1.8767481934823396},{"factor":0.4,"acceleration":1.216777587794705,"arrival":2.220598409085919},{"factor":0.5,"acceleration":1.1356590819417245,"arrival":2.298537724860925},{"factor":1,"acceleration":0.8517443114562934,"arrival":2.6541227483819303}],"20":[{"factor":0,"acceleration":3.3552176060248105,"arrival":1.3372582293503341},{"factor":0.4,"acceleration":2.396584004303436,"arrival":1.5822652750886201},{"factor":0.5,"acceleration":2.2368117373498735,"arrival":1.6378001581230193},{"factor":1,"acceleration":1.6776088030124052,"arrival":1.8911687243422735}],"30":[{"factor":0,"acceleration":4.904999999999999,"arrival":1.1060025272186622},{"factor":0.4,"acceleration":3.5035714285714286,"arrival":1.3086398382670819},{"factor":0.5,"acceleration":3.2699999999999996,"arrival":1.3545709229571927},{"factor":1,"acceleration":2.4524999999999997,"arrival":1.5641237740115501}]}}, get=id=>document.getElementById(id);
+const slider=get("time"), play=get("play");
+const blue="#175e91",green="#006f67",rust="#aa441c",purple="#614c98",ink="#193442",grey="#536c7a";
+const format=n=>(Math.abs(n)<.005?0:n).toFixed(2);
+const line=(x,y,u,v,color=grey,width=1.5,dash="none")=>
+  `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
+const dot=(x,y,r,color)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
+const text=(x,y,s,color=ink,anchor="middle")=>
+  `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}">${s}</text>`;
+function arrow(x,y,dx,dy,color) {
+  const n=Math.hypot(dx,dy), h=Math.min(n,9);
+  if(n<.5) return "";
+  return `<g transform="translate(${x} ${y}) rotate(${Math.atan2(dy,dx)*180/Math.PI})">
+    ${line(0,0,n-h,0,color,3)}<path d="M${n} 0 l-${h} -4 v8 Z" fill="${color}"/></g>`;
+}
+function timeline(steps,render,duration) {
+  let frame=null;
+  slider.max=steps;
+  function draw(){
+    get("clock").value=format(render(slider.valueAsNumber))+" s";
+    slider.setAttribute("aria-valuetext",get("clock").value);
+  }
+  function stop(){
+    cancelAnimationFrame(frame);
+    frame=null;
+    play.textContent="再生";
+  }
+  function seek(i){
+    stop();
+    slider.value=i;
+    draw();
+  }
+  play.onclick=()=>{
+    if(frame!==null) return stop();
+    const start=performance.now(), initial=slider.valueAsNumber===steps ? 0 : slider.valueAsNumber;
+    play.textContent="停止";
+    function tick(now){
+      const i=Math.min(steps,initial+Math.floor(Math.max(0,now-start)*steps/(1000*duration())));
+      if(i!==slider.valueAsNumber){slider.value=i;draw()}
+      if(i===steps) stop();
+      else frame=requestAnimationFrame(tick);
+    }
+    frame=requestAnimationFrame(tick);
+  };
+  slider.oninput=()=>seek(slider.value);
+  get("reset").onclick=()=>seek(0);
+  return seek;
+}
+</script>
+
+<style>
+#race {display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.lane {background:white;border-radius:7px;padding:5px;text-align:center}
+.lane svg {max-height:155px}
+.lane b {color:#006f67}
+#detail {max-height:201px}
+.bar {display:flex;height:13px;border-radius:3px;overflow:hidden;background:#dce6eb}
+.row {display:grid;grid-template-columns:3.6em 1fr;align-items:center;margin-top:6px}
+#energies {font-size:.93em}
+#energies span {display:flex;justify-content:space-between}
+@media(max-width:460px){#race{gap:3px}.lane{padding:3px}}
+</style>
+<div id="race"></div>
+<footer><button id="first">最初の到着</button><button id="last">全員の到着</button><span>斜面の長さ 3 m</span></footer>
+<section>
+<header><h2>エネルギー (J)</h2><span id="total"></span></header>
+<div class="legend"><span class="blue">■ 並進</span><span class="green">■ 回転</span><span class="purple">■ 位置</span></div>
+<div id="energies"></div>
+</section>
+<section>
+<header><label>拡大<select id="body"><option>滑走体</option><option>球</option><option selected>円板</option><option>輪</option></select></label>
+<label>矢印<select id="mode"><option>速度</option><option>力</option></select></label></header>
+<svg id="detail" viewBox="0 0 390 216" role="img" aria-label="重心と接触点の速度、または重力と垂直抗力と静止摩擦力"></svg>
+<div id="legend" class="legend"></div>
+</section>
+</main>
+<script>
+const names=["滑走体","球","円板","輪"], colors=[grey,green,blue,purple];
+function shape(i,r,rotation){
+  const color=colors[i];
+  if(!i) return `<rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" fill="${color}"/>`;
+  const rim=i===3 ? dot(0,0,r*.78,"white") : "";
+  const meridian=i===1 ? `<ellipse rx="${r*.44}" ry="${r*.94}" fill="none" stroke="white"/>` : "";
+  return `<g transform="rotate(${rotation})">${dot(0,0,r,color)}${rim}${meridian}
+    ${line(0,0,0,-r,i===3 ? color : "white",2)}${dot(0,-r,3,rust)}</g>`;
+}
+function render(step){
+  const degrees=+get("angle").value, theta=degrees*Math.PI/180;
+  const m=+get("mass").value, radius=+get("radius").value;
+  const cases=data.cases[degrees], time=step/1000*cases[3].arrival;
+  const total=m*data.gravity*data.length*Math.sin(theta);
+  get("total").textContent="各物体の合計 "+format(total);
+  let cards="",bars="";
+  cases.forEach(({factor,acceleration,arrival},i)=>{
+    const t=Math.min(time,arrival), s=acceleration*t*t/2, v=acceleration*t;
+    const spin=i ? s/radius*180/Math.PI : 0;
+    const k=m*v*v/2, parts=[k,k*factor,Math.max(0,total-k*(1+factor))];
+    cards+=`<div class="lane"><strong style="color:${colors[i]}">${names[i]}</strong>　${format(v)} m/s
+      <svg viewBox="0 0 220 142" role="img" aria-label="${names[i]}の位置と回転">
+      <g transform="translate(110 77) rotate(${degrees})">
+        ${line(-100,0,100,0,grey,2)}${line(-81,-4,-81,6)}${line(81,-4,81,6,rust,3)}
+        <g transform="translate(${-81+54*s} ${-54*radius})">${shape(i,54*radius,spin)}</g>
+      </g></svg>
+      ${time+1e-9>=arrival ? "<b>到着</b>" : "到着時刻"} ${format(arrival)} s</div>`;
+    bars+=`<div class="row">${names[i]}<div><div class="bar">${parts.map((n,j)=>
+      `<div style="width:${100*n/total}%;background:${[blue,green,purple][j]}"></div>`).join("")}</div>
+      <span>${parts.map((n,j)=>`<b style="color:${[blue,green,purple][j]}">${format(n)}</b>`).join("")}</span></div></div>`;
+    if(i!==get("body").selectedIndex) return;
+    const force=get("mode").selectedIndex, speed=32*v/Math.sqrt(2*data.gravity*data.length*Math.sin(theta));
+    const length=74, friction=factor*Math.sin(theta)/(1+factor);
+    let vectors,legend;
+    if(force){
+      vectors=arrow(0,0,length*Math.sin(theta),length*Math.cos(theta),rust)+
+        arrow(0,41,0,-length*Math.cos(theta),green)+arrow(0,41,-length*friction,0,purple);
+      legend=`<span class="rust">重力 ${format(m*data.gravity)} N</span>
+      <span class="green">垂直抗力 ${format(m*data.gravity*Math.cos(theta))} N</span>
+      <span class="purple">摩擦 ${format(m*data.gravity*friction)} N</span>`;
+    }else{
+      vectors=arrow(0,0,speed*2,0,blue)+arrow(0,41,i?0:speed*2,0,rust)+
+        arrow(0,-41,speed*(i?4:2),0,green);
+      legend=`<span class="blue">重心 ${format(v)} m/s</span><span class="rust">接点 ${format(i?0:v)} m/s</span>
+        <span class="green">上端 ${format(i?2*v:v)} m/s</span>`;
+    }
+    get("detail").innerHTML=`<g transform="translate(174 91) rotate(${degrees})">
+      ${line(-145,41,145,41)}<g opacity=".28">${shape(i,41,spin)}</g>
+      ${dot(0,0,4,blue)}${dot(0,41,4,rust)}${vectors}</g>
+      ${text(195,208,"角速度の大きさ  "+format(i?v/radius:0)+" rad/s")}`;
+    get("legend").innerHTML=legend;
+  });
+  get("race").innerHTML=cards;
+  get("energies").innerHTML=bars;
+  return time;
+}
+const seek=timeline(1000,render,()=>5*data.cases[get("angle").value][3].arrival);
+get("first").onclick=()=>seek(Math.ceil(1000/Math.sqrt(2)));
+get("last").onclick=()=>seek(1000);
+for(const input of document.querySelectorAll("select")) input.onchange=()=>seek(slider.value);
+seek(400);
+</script>
+</html>
