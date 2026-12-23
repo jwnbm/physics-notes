@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" width="420" height="236" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>固定軸をもつ円板と接線方向から入射する小球</title>
+<circle cx="270" cy="134" r="84" stroke="#006f67" stroke-width="2" fill="#d9efeb"/>
+<path d="M30 50 L377 50" stroke="#516d7b" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+<circle cx="53" cy="50" r="10" stroke="#175e91" stroke-width="2" fill="#175e91"/>
+<path d="M65 50 L154.5 50.0" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M165 50 L154.50 54.62 L154.50 45.38 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+<text x="111" y="34" fill="#175e91" text-anchor="middle">mv</text>
+<path d="M270 134 L270 50" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M256 50 v14 h14" stroke="#ae4619" stroke-width="2" fill="none"/>
+<text x="288" y="101" fill="#ae4619" text-anchor="middle">R</text>
+<circle cx="270" cy="134" r="6" stroke="#193442" stroke-width="2" fill="#193442"/>
+<text x="250" y="142" fill="#193442" text-anchor="middle">O</text>
+<circle cx="270" cy="50" r="5" stroke="#175e91" stroke-width="2" fill="#175e91"/>
+<text x="270" y="30" fill="#175e91" text-anchor="middle">付着点</text>
+<path d="M310 125 A41 41 0 0 1 270 175" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M282 175 L270.5 175.0" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M260 175 L270.50 170.38 L270.50 179.62 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<text x="99" y="143" fill="#006f67" text-anchor="middle">時計回り</text>
+</svg>

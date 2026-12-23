@@ -499,6 +499,42 @@ def momentum():
     f.save("collision-energy")
 
 
+def rotation():
+    f = Figure(230, "直線運動する質点の角運動量")
+    f.line(20, 55, 400, 55, AXIS, 1.6, "6 5")
+    f.line(105, 183, 105, 55, RUST, 3)
+    f.path("M105 70 h15 v-15", RUST)
+    f.text(88, 126, "b", RUST)
+    for x in (50, 255):
+        f.arrow(105, 183, x, 55, BLUE)
+        f.arrow(x, 55, x+110, 55, TEAL)
+        f.dot(x, 55, BLUE, 6)
+        f.text(x+55, 36, "p", TEAL)
+    f.dot(105, 183, INK)
+    f.text(105, 211, "O")
+    f.text(201, 128, "r", BLUE)
+    f.text(298, 188, "Lz = −bp", RUST)
+    f.save("angular-momentum")
+
+    f = Figure(236, "固定軸をもつ円板と接線方向から入射する小球")
+    f.dot(270, 134, TEAL, 84, PALE)
+    f.line(30, 50, 377, 50, AXIS, 1.5, "5 5")
+    f.dot(53, 50, BLUE, 10)
+    f.arrow(65, 50, 165, 50, BLUE)
+    f.text(111, 34, "mv", BLUE)
+    f.line(270, 134, 270, 50, RUST, 3)
+    f.path("M256 50 v14 h14", RUST)
+    f.text(288, 101, "R", RUST)
+    f.dot(270, 134, INK, 6)
+    f.text(250, 142, "O")
+    f.dot(270, 50, BLUE, 5)
+    f.text(270, 30, "付着点", BLUE)
+    f.path("M310 125 A41 41 0 0 1 270 175", TEAL, 3)
+    f.arrow(282, 175, 260, 175, TEAL)
+    f.text(99, 143, "時計回り", TEAL)
+    f.save("disk-impact")
+
+
 if __name__ == "__main__":
     OUTPUT.mkdir(parents=True, exist_ok=True)
     newton()
@@ -507,6 +543,7 @@ if __name__ == "__main__":
     oscillations()
     energy()
     momentum()
+    rotation()
     vectors()
     calculus()
     line_integral()

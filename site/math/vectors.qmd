@@ -52,6 +52,28 @@ $$
 
 一つの軸上で、正方向に大きさ $P$、負方向に大きさ $Q$ の力が働くとする。合力の成分は $P-Q$、合力の大きさは $|P-Q|$ になる。$P<Q$ なら、合力は負方向を向く。
 
+## 外積
+
+::: {#def-cross-product}
+## ベクトルの外積
+
+右手系の直交座標で、二つのベクトル $\mathbf A,\mathbf B$ の**外積** $\mathbf C=\mathbf A\times\mathbf B$ を次の成分で定める。
+
+$$
+\begin{aligned}
+C_x&=A_yB_z-A_zB_y,\\
+C_y&=A_zB_x-A_xB_z,\\
+C_z&=A_xB_y-A_yB_x.
+\end{aligned}
+$$
+:::
+
+外積は両方のベクトルに垂直で、大きさは二つのベクトルを辺とする平行四辺形の面積 $|\mathbf A||\mathbf B|\sin\theta$ に等しい。ここで $\theta$ は $0$ から $\pi$ までのなす角である。平行な二つのベクトルの外積はゼロになる。
+
+右手の指を $\mathbf A$ から $\mathbf B$ へ小さい方の角を通って曲げると、親指が外積の向きを指す。例えば $\mathbf e_x\times\mathbf e_y=\mathbf e_z$ である。順序を入れ替えると $\mathbf B\times\mathbf A=-\mathbf A\times\mathbf B$ になる。
+
+[回転と角運動量](../mechanics/rotation.qmd)では、位置と力の外積を使って、力が物体を回す向きを表す。
+
 ## 時間微分
 
 基底ベクトルが時間に依存しないとき、ベクトルの微分は成分ごとに計算できる。

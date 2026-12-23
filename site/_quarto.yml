@@ -28,6 +28,8 @@ website:
             href: mechanics/energy.qmd
           - text: "4. 運動量と衝突"
             href: mechanics/momentum.qmd
+          - text: "5. 回転と角運動量"
+            href: mechanics/rotation.qmd
           - section: "運動の例"
             contents:
               - text: "例1　重力だけを受ける運動"

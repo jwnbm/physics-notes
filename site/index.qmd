@@ -6,12 +6,13 @@ title: 物理ノート
 
 ## [力学](mechanics/index.qmd)
 
-ニュートンの三法則から運動方程式を立て、仕事とエネルギー、力積と運動量の関係を導きます。さらに、運動量保存則を使って衝突の前後の運動を調べます。
+ニュートンの三法則から運動方程式を立て、仕事とエネルギー、力積と運動量の関係を導きます。さらに、運動量と角運動量の保存則を使って衝突や回転を調べます。
 
 1. [ニュートンの運動法則と基本量](mechanics/newton.qmd)
 2. [運動方程式と初期条件](mechanics/equation.qmd)
 3. [仕事とエネルギー](mechanics/energy.qmd)
 4. [運動量と衝突](mechanics/momentum.qmd)
+5. [回転と角運動量](mechanics/rotation.qmd)
 
 ### 運動の例
 

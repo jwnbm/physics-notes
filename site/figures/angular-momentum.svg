@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230" width="420" height="230" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>直線運動する質点の角運動量</title>
+<path d="M20 55 L400 55" stroke="#516d7b" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
+<path d="M105 183 L105 55" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M105 70 h15 v-15" stroke="#ae4619" stroke-width="2" fill="none"/>
+<text x="88" y="126" fill="#ae4619" text-anchor="middle">b</text>
+<path d="M105 183 L54.15 64.65" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M50 55 L58.39 62.82 L49.90 66.47 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+<path d="M50 55 L149.5 55.0" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M160 55 L149.50 59.62 L149.50 50.38 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<circle cx="50" cy="55" r="6" stroke="#175e91" stroke-width="2" fill="#175e91"/>
+<text x="105" y="36" fill="#006f67" text-anchor="middle">p</text>
+<path d="M105 183 L247.01 61.82" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M255 55 L250.01 65.33 L244.01 58.30 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+<path d="M255 55 L354.5 55.0" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M365 55 L354.50 59.62 L354.50 50.38 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<circle cx="255" cy="55" r="6" stroke="#175e91" stroke-width="2" fill="#175e91"/>
+<text x="310" y="36" fill="#006f67" text-anchor="middle">p</text>
+<circle cx="105" cy="183" r="5" stroke="#193442" stroke-width="2" fill="#193442"/>
+<text x="105" y="211" fill="#193442" text-anchor="middle">O</text>
+<text x="201" y="128" fill="#175e91" text-anchor="middle">r</text>
+<text x="298" y="188" fill="#ae4619" text-anchor="middle">Lz = −bp</text>
+</svg>

@@ -14,7 +14,70 @@
       <path d="M${length} 0 l${-head} -5 v10 Z" fill="${color}"/></g>`;
   };
 
+  function rotor(t) {
+    const u = Math.min(2, Math.max(0, t-1));
+    const phase = Math.PI*u/2;
+    const omega = 2.5 - 1.5*Math.cos(phase);
+    const angle = t + 1.5*u - 3*Math.sin(phase)/Math.PI + 3*Math.max(0,t-3);
+    return {omega, angle, radius: 1/Math.sqrt(omega)};
+  }
+  const curve = (count, point, color) =>
+    `<polyline points="${Array.from({length:count+1},(_,i)=>point(i)).join(" ")}" fill="none" stroke="${color}" stroke-width="3"/>`;
+
   const diagrams = {
+    torque: {
+      title: "力の向きと軸まわりのモーメント", height: 395,
+      min: 0, max: 360, step: 1, start: 45, end: 360,
+      value: a => `φ = ${a}°`,
+      draw(a) {
+        const c = Math.cos(a*Math.PI/180), s = Math.sin(a*Math.PI/180);
+        const x = 260-150*c*c, y = 115+150*c*s;
+        return `
+          ${label(16,25,"力 10 N",teal,"start")}
+          ${label(401,244,`τz = ${(a%180 === 0 ? 0 : 4*s).toFixed(2)} N·m`,rust,"end")}
+          ${line(110,115,260,115,blue,9)}
+          <clipPath id="force-window"><rect x="101" y="8" width="307" height="190"/></clipPath>
+          <g clip-path="url(#force-window)">
+          ${line(260-170*c,115+170*s,260+170*c,115-170*s,axis,1.6,"5 5")}</g>
+          ${line(110,115,x,y,rust,3)}${dot(x,y,rust,4)}
+          ${arrow(260,115,92*c,-92*s,teal)}
+          ${dot(110,115,axis,7)}${dot(260,115,blue)}
+          ${label(88,120,"O")}${label(16,218,"軸から作用線までの距離",rust,"start")}
+          ${label(401,218,`${(.4*Math.abs(s)).toFixed(2)} m`,rust,"end")}
+          ${line(49,248,49,362)}${line(49,305,390,305)}
+          ${label(52,244,"τz (N·m)",axis,"start")}
+          ${[4,0,-4].map(v=>label(34,311-13*v,v)).join("")}
+          ${[0,90,180,270,360].map(v=>label(49+.92*v,386,v+"°")).join("")}
+          ${curve(120,i=>[49+2.76*i,305-52*Math.sin(i*Math.PI/60)],rust)}
+          ${line(49+.92*a,253,49+.92*a,357,axis,1,"4 4")}
+          ${dot(49+.92*a,305-52*s,teal,6)}`;
+      },
+    },
+    rotor: {
+      title: "二つのおもりを引き寄せたときの角速度と角運動量", height: 365,
+      min: 0, max: 4, step: 0.01, start: 0, end: 4,
+      value: t => `t = ${t.toFixed(2)} s`,
+      draw(t) {
+        const {omega,angle,radius} = rotor(t);
+        const x = 84*radius*Math.cos(angle), y = -84*radius*Math.sin(angle);
+        return `
+          <circle cx="111" cy="106" r="84" fill="none" stroke="#93adb8" stroke-dasharray="5 5"/>
+          ${line(111-x,106-y,111+x,106+y,axis,3)}
+          ${dot(111,106,axis)}${dot(111+x,106+y,blue,12)}${dot(111-x,106-y,teal,12)}
+          ${label(220,46,`r = ${radius.toFixed(2)} m`,axis,"start")}
+          ${label(220,85,`I = ${(2/omega).toFixed(2)} kg·m²`,axis,"start")}
+          ${label(220,124,`ω = ${omega.toFixed(2)} rad/s`,blue,"start")}
+          ${label(220,163,"Lz = 2 kg·m²/s",rust,"start")}
+          ${label(18,226,"初期値に対する倍率",axis,"start")}
+          ${label(300,226,"ω",blue)}${label(363,226,"Lz",rust)}
+          ${line(47,240,47,330)}${line(47,330,395,330)}
+          ${[0,1,2,3,4].map(i=>label(47+84*i,354,i+" s")+label(31,336-21*i,i)).join("")}
+          ${line(47,309,383,309,rust,3,"6 4")}
+          ${curve(80,i=>[47+4.2*i,330-21*rotor(i/20).omega],blue)}
+          ${line(47+84*t,239,47+84*t,330,axis,1,"4 4")}
+          ${dot(47+84*t,309,rust,7)}${dot(47+84*t,330-21*omega,blue,4)}`;
+      },
+    },
     impulse: {
       title: "接触時間と台車 B の力積、二台の運動量", height: 356,
       min: 0, max: 20, step: 0.1, start: 10, end: 20,
