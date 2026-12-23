@@ -34,6 +34,12 @@ website:
             href: mechanics/oscillations.qmd
           - text: "7. 万有引力と軌道"
             href: mechanics/gravitation.qmd
+          - text: "8. 座標変換と非慣性系"
+            href: mechanics/frames.qmd
+          - text: "9. 剛体の三次元運動"
+            href: mechanics/rigid-body.qmd
+          - text: "10. 連続体と波動への導入"
+            href: mechanics/waves.qmd
           - section: "運動の例"
             contents:
               - text: "例1　重力だけを受ける運動"
@@ -54,6 +60,26 @@ website:
                 href: mechanics/rolling.qmd
               - text: "例9　中心力を受ける質点の運動"
                 href: mechanics/central-force.qmd
+              - text: "例10　等速円運動と単振動"
+                href: mechanics/projection.qmd
+              - text: "例11　大振幅の単振り子"
+                href: mechanics/pendulum.qmd
+              - text: "例12　地球を貫くトンネル"
+                href: mechanics/tunnel.qmd
+              - text: "例13　回転円盤上のボール"
+                href: mechanics/turntable.qmd
+              - text: "例14　エレベーターと体重計"
+                href: mechanics/elevator.qmd
+              - text: "例15　物理振り子"
+                href: mechanics/physical-pendulum.qmd
+              - text: "例16　コマの歳差運動"
+                href: mechanics/precession.qmd
+              - text: "例17　中間軸のまわりの回転"
+                href: mechanics/intermediate-axis.qmd
+              - text: "例18　最速降下曲線"
+                href: mechanics/brachistochrone.qmd
+              - text: "例19　多数のばねと質点"
+                href: mechanics/chain.qmd
       - section: 物理数学
         contents:
           - math/vectors.qmd
@@ -61,6 +87,10 @@ website:
           - math/calculus.qmd
           - math/separation.qmd
           - math/linear-ode.qmd
+          - math/dimensions.qmd
+          - math/polar.qmd
+          - math/elliptic.qmd
+          - math/variation.qmd
 
 format:
   html:

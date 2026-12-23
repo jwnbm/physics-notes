@@ -78,7 +78,7 @@ main.content h2:is(.principle, .assumptions, .math-step) {
 
 .drag-lab { height: 800px; }
 .motion-lab { height: 770px; }
-.two-body-lab, .rolling-lab, .central-force-lab, .coupled-lab, .runge-lenz-lab {
+.two-body-lab, .rolling-lab, .central-force-lab, .coupled-lab, .runge-lenz-lab, .advanced-lab {
   display: block;
   width: 100%;
   height: 875px;
@@ -88,6 +88,11 @@ main.content h2:is(.principle, .assumptions, .math-step) {
 }
 .rotation-experiment { container-type: inline-size; }
 .rolling-lab { height: 1090px; }
+.advanced-experiment { container-type: inline-size; }
+.advanced-lab { height: 750px; }
+@container (width <= 600px) {
+  .advanced-lab { height: min(735px, 242px + 106cqw); }
+}
 .coupled-experiment { container-type: inline-size; }
 .runge-lenz-experiment { container-type: inline-size; }
 .runge-lenz-lab { height: 705px; }

@@ -1,0 +1,143 @@
+---
+title: 剛体の三次元運動
+subtitle: 第9章
+---
+
+回転している本を空中に放すと、ある軸では素直に回り、別の軸では表裏が入れ替わる。外力のモーメントがゼロなら角運動量は一定のはずである。いったい何が向きを変えるのだろうか。[例17](intermediate-axis.qmd)では物体と一緒に動く三軸と、空間に固定された角運動量を同時に観察できる。
+
+## 重心の並進と自転 {.principle}
+
+::: {#def-rigid-dof}
+## 剛体の自由度
+
+配置を指定する独立な数の個数を**自由度**という。空間内の一般の自由な剛体では、重心の位置に三つ、姿勢に三つの合計六つが必要になる。姿勢は物体に固定した一本の軸の向きと、その軸まわりのひねりで決まる。
+:::
+
+重心を G、位置と速度を $\mathbf R,\mathbf V$ とし、質点 $i$ の G からの位置を $\boldsymbol\rho_i$ とする。[第8章の微分公式](frames.qmd#eq-transport)で物体に固定された成分は時間変化しないから、
+
+$$
+\mathbf r_i=\mathbf R+\boldsymbol\rho_i,\qquad
+\mathbf v_i=\mathbf V+\boldsymbol\omega\times\boldsymbol\rho_i.
+$$
+
+$\boldsymbol\omega$ は右ねじの向きをもつ**角速度ベクトル**で、大きさは瞬間の回転の角速度である。どの質点にも同じ $\boldsymbol\omega$ が使える。実際、二点の相対速度は両者を結ぶベクトルに垂直で、距離は変わらない。
+
+### 公転と自転の角運動量
+
+固定点 O まわりで $\mathbf r_i\times m_i\mathbf v_i$ を足す。$\sum_i m_i\boldsymbol\rho_i=\mathbf0$ とその時間微分から交差項が消え、
+
+$$
+\begin{aligned}
+\mathbf L_O&=\mathbf R\times M\mathbf V+\mathbf L_G,\\
+\mathbf L_G&=\sum_i m_i\boldsymbol\rho_i\times
+(\boldsymbol\omega\times\boldsymbol\rho_i).
+\end{aligned}
+$$
+
+第1項が重心の公転、第2項が重心まわりの自転に対応する。同様に運動エネルギーは $K=MV^2/2+\sum_i m_i|\boldsymbol\omega\times\boldsymbol\rho_i|^2/2$ に分かれる。[例8](rolling.qmd)で使った分解の三次元版である。
+
+## 慣性モーメントテンソル {.math-step}
+
+::: {#def-inertia-tensor}
+## 慣性テンソル
+
+重心を原点とした直交座標系で、角速度を重心まわりの角運動量に写す線形写像を**慣性モーメントテンソル** $\mathsf I$ という。成分は
+
+$$
+I_{ab}=\sum_i m_i(\rho_i^2\delta_{ab}-\rho_{ia}\rho_{ib})
+$$
+
+である。$\delta_{ab}$ は添字が同じとき1、異なるとき0で、$\rho_i=|\boldsymbol\rho_i|$ とした。
+:::
+
+[三重積](../math/vectors.qmd#eq-triple-product)を展開すると $\boldsymbol\rho\times(\boldsymbol\omega\times\boldsymbol\rho)=\rho^2\boldsymbol\omega-\boldsymbol\rho(\boldsymbol\rho\cdot\boldsymbol\omega)$ である。これが上の成分式を与える。
+
+$$
+\boxed{\mathbf L_G=\mathsf I\boldsymbol\omega},\qquad
+K_{\rm rot}=\tfrac12\boldsymbol\omega\cdot\mathsf I\boldsymbol\omega.
+$$
+
+例えば $I_{xx}=\int(y^2+z^2)\,dm$ は第5章で求めた軸まわりの慣性モーメントで、$I_{xy}=-\int xy\,dm$ は $y$ 方向の角速度が生む $x$ 方向の角運動量への寄与を表す。非対角成分は座標の選び方で変わる。
+
+### 慣性主軸と固有値
+
+::: {#def-principal-axis}
+## 慣性主軸
+
+$\mathsf I\mathbf e_j=I_j\mathbf e_j$ を満たす単位ベクトルの方向を**慣性主軸**、固有値 $I_j$ を**主慣性モーメント**という。
+:::
+
+実対称行列には互いに直交する固有ベクトルを選べる。$\det(\mathsf I-\lambda\mathsf 1)=0$ で固有値を求め、主軸を基底にすると $\mathbf L_G=(I_1\omega_1,I_2\omega_2,I_3\omega_3)$ となる。異なる慣性モーメントをもつ方向が混じると、一般には $\mathbf L_G$ と $\boldsymbol\omega$ は平行にならない。
+
+例えば質量2の点を $(1,1,0)$ と $(-1,-1,0)$ に一つずつ置くと、$xy$ 部分は $\begin{pmatrix}4&-4\\-4&4\end{pmatrix}$ となる。$(1,1)$ と $(1,-1)$ の方向で固有値はそれぞれ0と8である。前者の軸上には両質点が載るので、慣性モーメントがゼロになる。
+
+## 姿勢の表し方とオイラー方程式
+
+### オイラー角
+
+固定した座標から物体の姿勢を作る回転を $R=R_z(\phi)R_y(\theta)R_z(\psi)$ とする。これは最初に固定 $z$ 軸まわりに $\phi$、次に回転後の $y$ 軸まわりに $\theta$、最後に物体の第3軸まわりに $\psi$ 回す規約である。三つの角を**オイラー角**という。
+
+[回転行列](../math/polar.qmd)の各回転が生む角速度を空間で足すと、$\boldsymbol\omega=\dot\phi\,\mathbf e_z+\dot\theta\,\mathbf e_{y'}+\dot\psi\,\mathbf e_3$ となる。したがって $\omega_3=\dot\psi+\dot\phi\cos\theta$ である。$\theta=0$ では最初と最後の軸が重なり、$\phi$ と $\psi$ は和しか区別できない。
+
+### 物体とともに回る座標で書く
+
+主軸に固定した座標では $\mathsf I$ が一定になる。ただし、空間から見た角運動量の微分には基底の回転が加わる。重心まわりの外力のモーメントを $\boldsymbol\tau$ とすると、
+
+$$
+\boldsymbol\tau
+=\left(\frac{d\mathbf L_G}{dt}\right)_{\rm body}
++\boldsymbol\omega\times\mathbf L_G.
+$$
+
+主軸成分で書いた次の三式が**オイラーの運動方程式**である。
+
+$$
+\begin{aligned}
+I_1\dot\omega_1&=(I_2-I_3)\omega_2\omega_3+\tau_1,\\
+I_2\dot\omega_2&=(I_3-I_1)\omega_3\omega_1+\tau_2,\\
+I_3\dot\omega_3&=(I_1-I_2)\omega_1\omega_2+\tau_3.
+\end{aligned}
+$$ {#eq-euler-body}
+
+### 自由回転の安定性
+
+$I_1<I_2<I_3$、$\boldsymbol\tau=\mathbf0$ とする。第2軸を主に回し、$\omega_2\simeq W$、他の二成分を微小とすれば、$\dot\omega_2$ は微小量の積である。第1式を微分し第3式を代入すると、
+
+$$
+\ddot\omega_1\simeq
+\frac{(I_2-I_3)(I_1-I_2)}{I_1I_3}W^2\omega_1.
+$$
+
+右辺の係数は正で、微小なずれが指数関数的に育つ。第1軸または第3軸を主にすると対応する係数は負になり、小さなずれは振動する。完全に軸と一致すればどの軸でも解は持続する。違いは乱れへの応答に現れる。[例17](intermediate-axis.qmd)で比較しよう。
+
+## コマの歳差運動と章動 {.assumptions}
+
+今度は支点 O が固定された軸対称のコマを扱う。以下の $I_1=I_2,I_3$ はすべて**支点**まわりである。重心は対称軸 $\mathbf e_3$ 上、支点から距離 $d$ にある。重力のモーメントは $Mgd\,\mathbf e_z\times\mathbf e_3$ となる。
+
+対称軸が鉛直と一定角 $\theta$ を保って方位角を変える運動を**定常歳差**という。角運動量に垂直なモーメントがその向きを変えるのがジャイロ効果の一例である。$\dot\phi=\Omega$ が一定なら、
+
+$$
+\mathbf L_O=I_1\Omega\mathbf e_z+
+(L_3-I_1\Omega\cos\theta)\mathbf e_3.
+$$
+
+$\dot{\mathbf e}_3=\Omega\mathbf e_z\times\mathbf e_3$ を使い、傾いた場合の $\dot{\mathbf L}_O=\boldsymbol\tau$ を比較すると
+
+$$
+\Omega(L_3-I_1\Omega\cos\theta)=Mgd.
+$$ {#eq-steady-top}
+
+自転が速く $|I_1\Omega\cos\theta|\ll |L_3|$ となる遅い歳差では $\Omega\simeq Mgd/L_3$ と近似できる。[例16](precession.qmd)では正確な定常解と近似値を比較する。
+
+### 適用範囲と限界
+
+一般の初期条件では傾きも変動する。これを**章動**という。鉛直成分 $L_z$ と対称軸成分 $L_3$ はともに保存され、$\dot\phi=(L_z-L_3\cos\theta)/(I_1\sin^2\theta)$ である。エネルギーから一定の自転項を除けば、
+
+$$
+E-\frac{L_3^2}{2I_3}=
+\frac{I_1}{2}\dot\theta^2+
+\frac{(L_z-L_3\cos\theta)^2}{2I_1\sin^2\theta}
++Mgd\cos\theta.
+$$
+
+右辺後半の二項を有効位置エネルギーとして読むと、[第3章の折り返し点](energy.qmd#def-turning-point)と同じ考えで傾きの上下限が求まる。安定な定常歳差はその極小点での運動に対応する。摩擦を受けて停止するまでの過程には別途、散逸を含むモデルが必要である。

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<main>
+<header><label><span id="control"></span><select id="case"></select></label><button id="step">1/4 進む</button></header>
+{{CONTROLS}}
+<style>
+#scene{max-height:286px}
+h2{display:flex;align-items:center;justify-content:space-between}
+h2 button{font-size:.9em;padding:2px 4px}
+#plot{max-height:184px}
+#note{margin:4px 0;text-align:center}
+#numbers{gap:3px;display:flex;justify-content:space-around;flex-wrap:wrap;font-weight:600}
+#status{min-height:1.6em;color:#193442;text-align:center}
+@media(max-width:420px){header{gap:2px}label{gap:3px}#control{max-width:8em}}
+</style>
+<section>
+<h2>{{TITLE}}</h2>
+<svg id="scene" viewBox="0 0 420 268" role="img" aria-label="{{TITLE}}の位置と運動"></svg>
+<div id="status"></div>
+</section>
+<section>
+<div id="numbers"></div>
+<svg id="plot" viewBox="0 0 420 178" role="img" aria-label="各量の時間変化と現在の時刻"></svg>
+<div id="note"></div>
+</section>
+</main>
+<script>
+const select=get("case"), colors=[blue,green,rust], steps=data.cases[0].rows.length-1;
+const poly=(points,stroke,width=2,fill="none")=>
+  `<polyline points="${points.join(" ")}" stroke="${stroke}" stroke-width="${width}" fill="${fill}"/>`;
+const ring=(x,y,r,color=grey,fill="none")=>
+  `<circle cx="${x}" cy="${y}" r="${r}" stroke="${color}" fill="${fill}" stroke-width="1.6"/>`;
+const rect=(x,y,w,h,color)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${color}"/>`;
+const path=(n,point)=>Array.from({length:n+1},(_,i)=>point(i));
+const statusText=value=>get("status").textContent=value;
+let current, base, y;
+const x=i=>62+342*i/steps;
+function prepare(){
+  current=data.cases[select.selectedIndex];
+  get("note").textContent=current.note;
+  const all=current.rows.flatMap(row=>row.slice(0,data.labels.length));
+  const lo=Math.min(0,...all),hi=Math.max(0,...all);
+  y=v=>137-118*(v-lo)/(hi-lo || 1);
+  base="";
+  for(const v of new Set([hi,0,lo])){
+    base+=line(62,y(v),404,y(v),v===0?grey:"#d2dfe5",1)+text(56,y(v)+5,format(v),grey,"end");
+  }
+  for(let j=0;j<=4;j++){
+    const u=x(j*steps/4);
+    const tick=j*current.duration/4;
+    const label=current.duration>100 ? Math.round(tick) : format(tick);
+    base+=line(u,14,u,143,"#c0d3da",1,"3 4")+text(u,164,label+(j===4?" s":""),grey,j===4?"end":"middle");
+  }
+  data.labels.forEach((_,j)=>{
+    base+=poly(current.rows.map((row,i)=>[x(i),y(row[j])]),colors[j]);
+  });
+}
+{{SCENE}}
+function draw(i){
+  const row=current.rows[i], t=current.duration*i/steps;
+  get("scene").innerHTML=scene(row,i,t);
+  get("numbers").innerHTML=data.labels.map((name,j)=>
+    '<span style="color:'+colors[j]+'">'+name+' '+format(row[j])+'</span>').join("")+"<span>"+data.unit+"</span>";
+  get("plot").innerHTML=base+line(x(i),9,x(i),143,ink)+data.labels.map((_,j)=>dot(x(i),y(row[j]),4,colors[j])).join("");
+  return t;
+}
+get("control").textContent=data.control;
+for(const c of data.cases) select.add(new Option(c.name));
+const seek=timeline(steps,draw,()=>Math.max(6,Math.min(current.duration,16)));
+select.onchange=()=>{prepare();seek(0)};
+get("step").onclick=()=>seek(+slider.value===steps?0:+slider.value+steps/4);
+prepare();
+seek(0);
+</script>
+</html>

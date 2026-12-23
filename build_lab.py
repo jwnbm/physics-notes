@@ -4,6 +4,7 @@ from math import cos, hypot, pi, radians, sin, sqrt
 from pathlib import Path
 
 from models.collision import disk_collision
+from models.advanced import experiments
 from models.rotation import central_force_lab, rolling_lab
 from models.fall import GRAVITY, drag_distances, drag_speeds, free_fall, landing_time, terminal_speeds
 from models.oscillation import (
@@ -222,6 +223,16 @@ def build(root: Path = ROOT) -> None:
         },
     }
     controls = (root / "templates/rotation-controls.html.in").read_text(encoding="utf-8")
+    advanced = (root / "templates/experiment.html.in").read_text(encoding="utf-8")
+    projection = (root / "templates/axes.js").read_text(encoding="utf-8")
+    for name, lab in experiments().items():
+        scene = (root / f"templates/scenes/{name}.js").read_text(encoding="utf-8")
+        if name in ("precession", "intermediate-axis"):
+            scene = projection + "\n" + scene
+        data = json.dumps(lab, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        html = advanced.replace("{{CONTROLS}}", controls).replace("{{TITLE}}", lab["title"])
+        html = html.replace("{{SCENE}}", scene).replace("{{DATA}}", data)
+        (output / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")
     for name, chart in charts.items():
         template = (root / f"templates/{name}.html.in").read_text(encoding="utf-8")
         template = template.replace("{{ROTATION_CONTROLS}}", controls)

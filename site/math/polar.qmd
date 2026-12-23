@@ -1,0 +1,66 @@
+---
+title: 極座標と回転行列
+---
+
+天体までの距離が一定でも、向きが変われば速度はゼロにならない。動く基底を微分すると、円運動と回転座標系の式を同じ方法で求められる。
+
+::: {#def-polar}
+## 平面極座標
+
+原点からの距離 $r$ と正の $x$ 軸から反時計回りに測る角 $\theta$ で点を表す。$r>0$ での動径方向と角が増す方向の単位ベクトルは
+$$
+\mathbf e_r=(\cos\theta,\sin\theta),\qquad
+\mathbf e_\theta=(-\sin\theta,\cos\theta).
+$$
+:::
+
+成分を微分すれば $\dot{\mathbf e}_r=\dot\theta\,\mathbf e_\theta$、$\dot{\mathbf e}_\theta=-\dot\theta\,\mathbf e_r$ である。$\mathbf r=r\mathbf e_r$ に積の微分を二度使う。
+
+$$
+\begin{aligned}
+\mathbf v&=\dot r\mathbf e_r+r\dot\theta\mathbf e_\theta,\\
+\mathbf a&=(\ddot r-r\dot\theta^2)\mathbf e_r
++(r\ddot\theta+2\dot r\dot\theta)\mathbf e_\theta.
+\end{aligned}
+$$
+
+$r$ と $\dot\theta$ が一定なら加速度は中心向きに $r\dot\theta^2$ である。中心力のもとでは角方向の成分がゼロなので $d(r^2\dot\theta)/dt=0$ となり、[面積速度の保存](../mechanics/central-force.qmd#eq-area-rate)を得る。
+
+## ベクトルを回す場合と軸を回す場合
+
+列ベクトルを反時計回りに角 $\phi$ だけ回す行列は
+
+$$
+R(\phi)=\begin{pmatrix}
+\cos\phi&-\sin\phi\\
+\sin\phi&\cos\phi
+\end{pmatrix}.
+$$
+
+各列は元の基底を回した先の成分である。$R^{\mathsf T}R=1$（右辺は単位行列）なので長さも内積も保たれる。固定した矢印を回転後の基底で読み直すときは逆行列 $R^{\mathsf T}=R(-\phi)$ を掛ける。
+
+例えば $(1,0)$ を $90^\circ$ 回すと $(0,1)$、軸を $90^\circ$ 回して元の矢印を読むと $(0,-1)$ となる。[例13](../mechanics/turntable.qmd)ではこの後者を使う。
+
+### 三次元の回転
+
+右手系で $z$ 軸、$y$ 軸まわりの回転はそれぞれ
+
+$$
+R_z(\phi)=\begin{pmatrix}\cos\phi&-\sin\phi&0\\\sin\phi&\cos\phi&0\\0&0&1\end{pmatrix},
+$$
+$$
+R_y(\theta)=\begin{pmatrix}\cos\theta&0&\sin\theta\\0&1&0\\-\sin\theta&0&\cos\theta\end{pmatrix}.
+$$
+
+空間に固定した軸まわりの回転を続けて適用すると、右の行列が先に作用する。$\mathbf e_x$ を $y$ 軸、$z$ 軸の順にそれぞれ $90^\circ$ 回すと $-\mathbf e_z$、逆順なら $\mathbf e_y$ になる。
+
+## 無限小回転 {#sec-infinitesimal}
+
+$z$ 軸まわりの微小角 $d\phi$ について $\sin d\phi\simeq d\phi,\ \cos d\phi\simeq1$ とすれば、
+
+$$
+d\mathbf r=(-y,x,0)d\phi
+=(\mathbf e_z\,d\phi)\times\mathbf r.
+$$
+
+他の軸も足し合わせて一次まで残すと $d\mathbf r=d\boldsymbol\phi\times\mathbf r$ である。角度の積は二次なので、この精度では回転の順序に依存しない。$d\boldsymbol\phi/dt=\boldsymbol\omega$ とすれば、[剛体](../mechanics/rigid-body.qmd)に固定された点の回転による速度は $\boldsymbol\omega\times\mathbf r$ になる。

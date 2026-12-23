@@ -6,7 +6,7 @@ title: 物理ノート
 
 ## [力学](mechanics/index.qmd)
 
-ニュートンの三法則から運動方程式を立て、仕事とエネルギー、力積と運動量の関係を導きます。保存則を使って衝突や回転を調べ、振動では一つの質点から複数の質点が影響し合う系へと進みます。
+ニュートンの三法則から運動方程式を立て、仕事とエネルギー、力積と運動量の関係を導きます。保存則を使って衝突や天体の軌道を調べ、動く座標系と剛体の回転、多数の振動が生み出す波へと進みます。
 
 1. [ニュートンの運動法則と基本量](mechanics/newton.qmd)
 2. [運動方程式と初期条件](mechanics/equation.qmd)
@@ -15,6 +15,9 @@ title: 物理ノート
 5. [回転と角運動量](mechanics/rotation.qmd)
 6. [振動](mechanics/oscillations.qmd)
 7. [万有引力と軌道](mechanics/gravitation.qmd)
+8. [座標変換と非慣性系](mechanics/frames.qmd)
+9. [剛体の三次元運動](mechanics/rigid-body.qmd)
+10. [連続体と波動への導入](mechanics/waves.qmd)
 
 ### 運動の例
 
@@ -24,6 +27,10 @@ title: 物理ノート
 - ばねの運動　[単振動](mechanics/harmonic.qmd)・[減衰振動](mechanics/damped.qmd)・[強制振動](mechanics/forced.qmd)
 - 2体問題　[ばねでつながれた2物体](mechanics/two-body.qmd)で、運動量の受け渡しと重心の運動を調べます。
 - 回転と角運動量　[斜面を転がる剛体](mechanics/rolling.qmd)・[中心力を受ける質点の運動](mechanics/central-force.qmd)
+- 振動と重力　[等速円運動と単振動](mechanics/projection.qmd)・[大振幅の単振り子](mechanics/pendulum.qmd)・[地球を貫くトンネル](mechanics/tunnel.qmd)
+- 非慣性系　[回転円盤上のボール](mechanics/turntable.qmd)・[エレベーターと体重計](mechanics/elevator.qmd)
+- 剛体の運動　[物理振り子](mechanics/physical-pendulum.qmd)・[コマの歳差運動](mechanics/precession.qmd)・[中間軸のまわりの回転](mechanics/intermediate-axis.qmd)
+- 曲線と波　[最速降下曲線](mechanics/brachistochrone.qmd)・[多数のばねと質点](mechanics/chain.qmd)
 
 ## 物理数学
 
@@ -32,6 +39,10 @@ title: 物理ノート
 - [微分・積分と初期条件](math/calculus.qmd) で、グラフの傾きと面積から運動を読み取ります。
 - [変数分離法](math/separation.qmd) で、速度によって加速度が変わる方程式を解きます。
 - [定数係数の2階線形微分方程式](math/linear-ode.qmd) で、振動の方程式の一般解を求めます。
+- [次元解析と無次元化](math/dimensions.qmd) で、式の単位と物理量の尺度を確かめます。
+- [極座標と回転行列](math/polar.qmd) で、動く座標軸での微分を扱います。
+- [楕円積分と振り子の周期](math/elliptic.qmd) で、小角近似の誤差を調べます。
+- [変分法と最速降下曲線](math/variation.qmd) で、経路を変えて所要時間を最小にする方法を学びます。
 
 ## 今後調べたい問い
 
