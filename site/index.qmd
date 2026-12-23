@@ -14,6 +14,7 @@ title: 物理ノート
 4. [運動量と衝突](mechanics/momentum.qmd)
 5. [回転と角運動量](mechanics/rotation.qmd)
 6. [振動](mechanics/oscillations.qmd)
+7. [万有引力と軌道](mechanics/gravitation.qmd)
 
 ### 運動の例
 

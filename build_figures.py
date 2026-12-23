@@ -558,6 +558,53 @@ def equilibrium():
     f.save("equilibrium")
 
 
+def gravitation():
+    f = Figure(306, "質量比が二対一の二天体の重心系での軌道")
+    for scale, color in [(-1, BLUE), (2, TEAL)]:
+        points = []
+        for i in range(181):
+            u = pi * i / 90
+            x = 261 + scale * 70 * (cos(u) - 0.6)
+            y = 149 - scale * 56 * sin(u)
+            points.append(f"{x:.2f},{y:.2f}")
+        f.path("M" + " L".join(points), color, 2.5)
+    f.line(40, 149, 390, 149, GUIDE, 1.5, "4 5")
+    f.arrow(303, 205, 177, 37, RUST)
+    f.dot(303, 205, BLUE, 10)
+    f.dot(177, 37, TEAL, 7)
+    f.dot(261, 149, INK, 5)
+    f.text(329, 235, "天体 1", BLUE)
+    f.text(137, 25, "天体 2", TEAL)
+    f.text(214, 164, "重心", INK)
+    f.text(268, 95, "r", RUST)
+    f.text(210, 292, "重心からの距離の比は 1 対 2", AXIS)
+    f.save("binary-orbits")
+
+    f = Figure(336, "同じ近点から接線方向に異なる速さで出発する軌道")
+    f.line(22, 166, 296, 166, GUIDE, 1.5, "4 5")
+    for e, color, label in [(0, PURPLE, "円"), (0.5, BLUE, "楕円"),
+                            (1, TEAL, "放物線"), (1.5, RUST, "双曲線")]:
+        points = []
+        for i in range(-600, 601):
+            angle = pi*i/600
+            denominator = 1 + e*cos(angle)
+            if denominator <= 0:
+                continue
+            radius = 56*(1+e)/denominator
+            x, y = 200+radius*cos(angle), 166-radius*sin(angle)
+            if 14 <= y <= 318:
+                points.append(f"{x:.2f},{y:.2f}")
+        f.path("M" + " L".join(points), color, 2.5)
+        y = 90 + e*108
+        f.line(301, y, 321, y, color, 3)
+        f.text(333, y+6, label, color, "start")
+    f.dot(200, 166, INK, 5)
+    f.text(189, 189, "O")
+    f.dot(256, 166, INK, 5)
+    f.text(273, 191, "P")
+    f.save("orbit-types")
+
+
 if __name__ == "__main__":
     OUTPUT.mkdir(parents=True, exist_ok=True)
     newton()
@@ -568,6 +615,7 @@ if __name__ == "__main__":
     momentum()
     rotation()
     equilibrium()
+    gravitation()
     vectors()
     calculus()
     line_integral()

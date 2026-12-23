@@ -74,6 +74,28 @@ $$
 
 [回転と角運動量](../mechanics/rotation.qmd)では、位置と力の外積を使って、力が物体を回す向きを表す。
 
+### 三つのベクトルの積
+
+外積を二度とるときは、括弧の位置に注意する。成分の定義を代入して整理すると、次の**ベクトル三重積**の公式が得られる。
+
+$$
+\mathbf a\times(\mathbf b\times\mathbf c)
+=\mathbf b(\mathbf a\cdot\mathbf c)
+-\mathbf c(\mathbf a\cdot\mathbf b).
+$$ {#eq-triple-product}
+
+例えば $x$ 成分は $a_y(b_xc_y-b_yc_x)-a_z(b_zc_x-b_xc_z)$ である。互いに打ち消し合う $b_xa_xc_x-c_xa_xb_x$ を加えると、右辺の $x$ 成分になる。他の成分も同様である。
+
+一方、内積と外積を組み合わせた**スカラー三重積**では、三つのベクトルを巡回させても値が変わらない。
+
+$$
+\mathbf a\cdot(\mathbf b\times\mathbf c)
+=\mathbf b\cdot(\mathbf c\times\mathbf a)
+=\mathbf c\cdot(\mathbf a\times\mathbf b).
+$$
+
+[万有引力と軌道](../mechanics/gravitation.qmd#sec-runge-lenz)では、これらの公式を使って保存量から軌道の式を導く。
+
 ## 時間微分
 
 基底ベクトルが時間に依存しないとき、ベクトルの微分は成分ごとに計算できる。

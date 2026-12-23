@@ -203,10 +203,12 @@ def build(root: Path = ROOT) -> None:
         html = template.replace("{{TITLE}}", lab["title"]).replace("{{DATA}}", data)
         (output / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")
 
+    orbits = central_force_lab()
     charts = {
+        "runge-lenz": orbits,
         "coupled": coupled_modes(),
         "rolling": rolling_lab(),
-        "central-force": central_force_lab(),
+        "central-force": orbits,
         "two-body": two_body_spring(),
         "collision": {
             f"{angle},{step}": disk_collision(angle, step / 10)

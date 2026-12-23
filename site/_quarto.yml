@@ -32,6 +32,8 @@ website:
             href: mechanics/rotation.qmd
           - text: "6. 振動"
             href: mechanics/oscillations.qmd
+          - text: "7. 万有引力と軌道"
+            href: mechanics/gravitation.qmd
           - section: "運動の例"
             contents:
               - text: "例1　重力だけを受ける運動"
