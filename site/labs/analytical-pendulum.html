@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>単振り子と位相軌道</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; padding:12px; background:#f6fafb; color:#18394a; font:15px/1.5 system-ui,sans-serif}
+.controls, label {display:flex; align-items:center; flex-wrap:wrap; gap:8px}
+label {flex:1 1 240px}
+input {width:90px; flex:1; accent-color:#05675f}
+button {font:inherit; color:white; background:#05675f; border:0; border-radius:5px; padding:7px 12px}
+#reset {color:#194d79; background:#deecf7}
+.views {display:flex; justify-content:space-evenly; margin:10px auto}
+svg {width:49%; max-height:265px; background:white; border-radius:8px; fill:#244456}
+text {font-size:16px}
+.values {display:flex; gap:6px 20px; flex-wrap:wrap; font-variant-numeric:tabular-nums}
+p {margin:8px 0 0}
+@media(max-width:480px) {
+ body {font-size:14px; padding:8px}
+ .views {flex-wrap:wrap; margin:6px auto; gap:4px}
+ svg {width:100%; height:175px}
+}
+</style>
+</head>
+<body>
+<div class="controls">
+<label>初期角度 <input id="angle" type="range" min="10" max="170" value="60" step="5"><output id="initial" for="angle"></output></label>
+<button id="play">再生</button><button id="reset">初めに戻す</button>
+</div>
+<div class="views">
+<svg viewBox="0 0 270 246" role="img" aria-label="振り子と接線方向の力">
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b45014"/></marker></defs>
+<text x="10" y="20">振り子と接線力</text>
+<circle cx="135" cy="132" r="88" fill="none" stroke="#a6c4cc" stroke-dasharray="4 4"/>
+<path d="M135 132V230" stroke="#a6c4cc"/>
+<g id="rod">
+<path d="M135 132V220" stroke="#194d79" stroke-width="3"/>
+<circle cx="135" cy="220" r="9" fill="#05675f"/>
+<path id="force" stroke="#b45014" stroke-width="4" marker-end="url(#tip)"/>
+</g>
+<circle cx="135" cy="132" r="4"/>
+</svg>
+<svg viewBox="0 0 270 246" role="img" aria-label="角度と正準運動量の位相平面">
+<text x="10" y="20">位相軌道</text>
+<path d="M16 132H254 M135 35V230" stroke="#8cabb7"/>
+<text x="142" y="45">pθ</text><text x="246" y="125">θ</text>
+<text x="10" y="152">−π</text><text x="242" y="152">π</text><text x="119" y="151">0</text>
+<path id="orbit" fill="none" stroke="#05675f" stroke-width="2.5"/>
+<circle id="state" r="6" fill="#b45014"/>
+</svg>
+</div>
+<div class="values"><span id="position"></span><span id="tangent"></span><span id="momentum"></span></div>
+<p>橙の矢印は接線力、橙の点は現在の状態。質量 1 kg、長さ 1 m、重力加速度 9.8 m/s²。実時間の半分の速さで再生します。</p>
+<script>
+const el = id => document.getElementById(id);
+const g = 9.8, rad = Math.PI / 180;
+let theta, p, frame, last;
+const x = q => 135 + 118 * q / Math.PI;
+const y = v => 132 - 15 * v;
+
+function draw() {
+  const force = -g * Math.sin(theta);
+  el('rod').setAttribute('transform', 'rotate(' + (-theta / rad) + ' 135 132)');
+  el('force').setAttribute('d', Math.abs(force) < .4 ? '' : 'M135 220h' + 5 * force);
+  el('state').setAttribute('cx', x(theta));
+  el('state').setAttribute('cy', y(p));
+  el('position').textContent = 'θ = ' + (theta / rad).toFixed(1) + '°';
+  el('tangent').textContent = '接線力 = ' + force.toFixed(2) + ' N';
+  el('momentum').textContent = 'pθ = ' + p.toFixed(2) + ' kg·m²/s';
+}
+
+function advance(dt) {
+  p -= .5 * dt * g * Math.sin(theta);
+  theta += dt * p;
+  p -= .5 * dt * g * Math.sin(theta);
+}
+
+function animate(now) {
+  const dt = Math.min(80, now - last) / 2000;
+  last = now;
+  const n = Math.ceil(dt * 500);
+  for (let i = 0; i < n; i++) advance(dt / n);
+  draw();
+  frame = requestAnimationFrame(animate);
+}
+
+function stop() {
+  cancelAnimationFrame(frame);
+  frame = null;
+  el('play').textContent = '再生';
+}
+
+function reset() {
+  stop();
+  theta = el('angle').valueAsNumber * rad;
+  p = 0;
+  el('initial').value = el('angle').value + '°';
+  const points = [];
+  for (let i = 0; i < 360; i++) {
+    const q = theta * Math.cos(i * rad);
+    const v = (i < 180 ? -1 : 1) * Math.sqrt(Math.max(0, 2 * g * (Math.cos(q) - Math.cos(theta))));
+    points.push(x(q) + ',' + y(v));
+  }
+  el('orbit').setAttribute('d', 'M' + points.join('L') + 'Z');
+  draw();
+}
+
+el('angle').oninput = reset;
+el('reset').onclick = reset;
+el('play').onclick = () => {
+  if (frame) return stop();
+  last = performance.now();
+  frame = requestAnimationFrame(animate);
+  el('play').textContent = '一時停止';
+};
+reset();
+</script>
+</body>
+</html>

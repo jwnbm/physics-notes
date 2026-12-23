@@ -207,9 +207,21 @@ main.content figure:has(.lecture-figure) figcaption {
   .motion-lab { height: 840px; }
   .projectile-lab { height: 920px; }
 }
+.pendulum-panel { container-type: inline-size; }
+.analytical-lab {
+  width: 100%;
+  height: 490px;
+  border: 1px solid #a7c0c8;
+  border-radius: .6rem;
+}
+
+@container (max-width: 482px) {
+  .analytical-lab { height: 665px; }
+}
+
 .study-paths {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, 40%)), 1fr));
   gap: 1rem;
   margin-block: 1.75rem;
 }

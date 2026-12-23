@@ -1,0 +1,59 @@
+---
+title: 対称性と保存則
+subtitle: 第Ⅱ編　解析力学　第5章
+---
+
+**なぜ並進には運動量、回転には角運動量が対応するのか。**
+
+物理系全体を同じ向きに少しずらしても相互作用が変わらないとき、その事実から何が言えるだろうか。連続的な変換に対する作用の対称性と保存量を結びつけるのが**ネーターの定理**である。
+
+## 変換に沿って微分する {.math-step}
+
+まず時刻を変えず $q_a\to q_a+\varepsilon\xi_a(q,t)$ とする。運動方程式 $\partial L/\partial q_a=\dot p_a$ を満たす軌道上では
+
+$$
+\left.\frac{dL}{d\varepsilon}\right|_0
+=\sum_a(\dot p_a\xi_a+p_a\dot\xi_a)
+=\frac{d}{dt}\sum_a p_a\xi_a.
+$$
+
+変換による $L$ の一次変化が任意の経路で全時間微分 $dB/dt$ に等しければ、$\sum_a p_a\xi_a-B$ が保存する。特に $L$ が不変なら $B=0$ と取れる。
+
+## 平行移動と回転
+
+二粒子の相互作用が距離だけに依存する場合を考える。両方を同じ $\varepsilon\mathbf a$ だけずらすと距離も速度も変わらない。保存量は $\mathbf a\cdot(\mathbf p_1+\mathbf p_2)$。方向を自由に選べるので全運動量の各成分が保存する。
+
+一方、微小回転の変位は $\varepsilon\mathbf n\times\mathbf r_i$。三重積の順序を変えると
+
+$$
+\sum_i\mathbf p_i\cdot(\mathbf n\times\mathbf r_i)
+=\mathbf n\cdot\sum_i\mathbf r_i\times\mathbf p_i.
+$$
+
+回転軸方向の全角運動量が得られる。[ばねで結んだ二物体](../mechanics/two-body.qmd)では、ばねの両端を一緒に動かす並進に注目してみよう。
+
+## 時間並進とエネルギー
+
+時間の原点を変えても同じ法則が働く場合を、直接計算で確かめる。$E_L=\sum_a p_a\dot q_a-L$ を微分すると、運動方程式により
+
+$$
+\dot E_L=-\frac{\partial L}{\partial t}.
+$$
+
+陽な時間依存がなければ $E_L$ は一定である。$T$ が速度の二次同次式で $U$ が速度に依存しないとき、$\sum_a p_a\dot q_a=2T$ より $E_L=T+U$ となる。
+
+## 理解を確かめる
+
+水平な床の上で一端を壁に固定したばねは、なぜおもりの水平運動量を保存しないのか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+壁を固定したままおもりをずらすと伸びが変わる。おもりだけの並進は対称性にならない。摩擦がなく固定端が動かなければ時間並進対称性は残る。
+:::
+
+::: {.reading-links}
+[解析力学の目次](index.qmd)
+
+[第4章　ラグランジュ力学](lagrange.qmd)　／　次へ　[第6章　拘束系の力学](constraints.qmd)
+:::

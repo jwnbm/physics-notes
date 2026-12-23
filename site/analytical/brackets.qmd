@@ -1,0 +1,85 @@
+---
+title: ポアソン括弧
+subtitle: 第Ⅱ編　解析力学　第10章
+---
+
+**軌道の向きが保存することを、位相空間の式からどう読めるか。**
+
+物理量 $F(q,p,t)$ を運動に沿って微分すると、正準方程式の二つの項が対になって現れる。この組を独立した演算として取り出そう。
+
+## 時間発展と生成子 {.principle}
+
+$$
+\{F,G\}=\sum_i(F_{q_i}G_{p_i}-F_{p_i}G_{q_i}),
+\qquad \dot F=\{F,H\}+F_t.
+$$
+
+$\{q_i,p_j\}=\delta_{ij}$ である。微小変換 $\delta F=\varepsilon\{F,G\}$ を生む量 $G$ を生成子という。例えば $G=p_x$ なら $\delta x=\varepsilon$、$\delta p_x=0$。$G=L_z=xp_y-yp_x$ では $(\delta x,\delta y)=\varepsilon(-y,x)$ となり、回転を生む。
+
+## ルンゲ＝レンツベクトルの保存 {#lenz-bracket}
+
+[ニュートン力学の記号](../mechanics/gravitation.qmd#sec-runge-lenz)で換算質量を $m=m_{\rm r}$ と略記する。$r>0$ で
+
+$$
+H=\frac{\mathbf p^2}{2m}-\frac{\alpha}{r},\quad
+\mathbf L=\mathbf r\times\mathbf p,\quad
+\mathbf A=\mathbf p\times\mathbf L-m\alpha\hat{\mathbf r}.
+$$
+
+回転対称性から $\{\mathbf L,H\}=0$。$p_r=\hat{\mathbf r}\cdot\mathbf p$ と書くと、括弧の積の法則と三重積により
+
+$$
+\begin{aligned}
+\{\mathbf p\times\mathbf L,H\}
+&=-\frac{\alpha}{r^2}\hat{\mathbf r}\times\mathbf L
+=\frac{\alpha}{r}(\mathbf p-p_r\hat{\mathbf r}),\\
+\{m\alpha\hat{\mathbf r},H\}
+&=\frac{\alpha}{r}(\mathbf p-p_r\hat{\mathbf r}).
+\end{aligned}
+$$
+
+差はゼロになる。したがって $\mathbf A$ の各成分が生成する変換も $H$ を保つ。通常の空間回転だけからは見えない対称性である。
+
+## 束縛軌道で現れる SO(4)
+
+添字 $k$ は和を取り、$\epsilon_{123}=1$ とする。$\mathbf L$ が両ベクトルを回転させるので $\{L_i,L_j\}=\epsilon_{ijk}L_k$、$\{L_i,A_j\}=\epsilon_{ijk}A_k$。残る括弧は $A_i=(p^2-m\alpha/r)r_i-(\mathbf r\cdot\mathbf p)p_i$ を使って計算できる。
+
+$$
+\begin{aligned}
+\partial_{p_j} A_i&=2p_jr_i-r_jp_i-(\mathbf r\cdot\mathbf p)\delta_{ij},\\
+\partial_{r_j} A_i&=(p^2-m\alpha/r)\delta_{ij}
++m\alpha r_ir_j/r^3-p_ip_j.
+\end{aligned}
+$$
+
+括弧に代入すると $i,j$ に対称な項が消え、
+
+$$
+\{A_i,A_j\}=(2m\alpha/r-p^2)(r_i p_j-r_j p_i)
+=-2mH\epsilon_{ijk}L_k.
+$$
+
+$H<0$ で $\mathbf D=\mathbf A/\sqrt{-2mH}$ とおく。$H$ は両ベクトルと括弧を取るとゼロになるので $\{D_i,D_j\}=\epsilon_{ijk}L_k$。さらに $\mathbf J_\pm=(\mathbf L\pm\mathbf D)/2$ とすると
+
+$$
+\{J_{\pm i},J_{\pm j}\}=\epsilon_{ijk}J_{\pm k},
+\qquad \{J_{+i},J_{-j}\}=0.
+$$
+
+互いに可換な二組の回転の代数は四次元回転群 $\mathrm{SO}(4)$ のリー代数 $\mathfrak{so}(4)$ に対応する。ここで示したのは位相空間での局所的な対称性である。実空間の軌道は依然として平面内にある。
+
+## 理解を確かめる
+
+六つの成分 $L_i,A_i$ は、エネルギーを固定したとき自由に選べるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\mathbf L\cdot\mathbf A=0$ と $A^2=m^2\alpha^2+2mHL^2$ があるため独立には選べない。円軌道では $\mathbf A=0$ となる。
+:::
+
+::: {.reading-links}
+[解析力学の目次](index.qmd)
+
+[第9章　ハミルトン力学](hamilton.qmd)　／　次へ　[第11章　正準変換](canonical.qmd)
+:::

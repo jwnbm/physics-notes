@@ -1,0 +1,62 @@
+---
+title: ラグランジュ力学
+subtitle: 第Ⅱ編　解析力学　第4章
+---
+
+**同じ振り子を力・作用・位相空間からどう記述するか。**
+
+[第1章](intro.qmd)の振り子を使い、棒の力を式に書かずに運動を決めよう。まず独立な座標を選んで、拘束を位置の式に組み込む。
+
+## エネルギーから方程式へ {.math-step}
+
+$x=\ell\sin\theta,\ y=-\ell\cos\theta$ を微分すると $\dot x^2+\dot y^2=\ell^2\dot\theta^2$。最下点を位置エネルギーの基準に取ると
+
+$$
+L=\frac12m\ell^2\dot\theta^2-mg\ell(1-\cos\theta).
+$$
+
+$\theta$ と $\dot\theta$ を独立な引数として偏微分する。$\partial L/\partial\dot\theta=m\ell^2\dot\theta$、$\partial L/\partial\theta=-mg\ell\sin\theta$ だから
+
+$$
+m\ell^2\ddot\theta=-mg\ell\sin\theta.
+$$
+
+両辺を $\ell$ で割るとニュートンの接線方向の式が戻る。独立な座標が複数あれば、同じ操作を各座標について行う。
+
+## 一つの運動を三通りに読む {#pendulum-lab}
+
+初期角度を決めて静かに放そう。最下点を通るとき、接線方向の力と正準運動量の大きさのうち、どちらが最大になるだろうか。
+
+::: {.pendulum-panel}
+<iframe title="単振り子の運動、接線力と位相軌道の同期実験" class="analytical-lab" src="../labs/analytical-pendulum.html"></iframe>
+:::
+
+緑の曲線は初期エネルギーから求めた位相軌道で、橙の点は正準方程式を速度ベルレ法で数値積分した結果である。角度を変えると区別しやすいように、初期角度の変更時には運動を停止して初期状態に戻す。
+
+| 見方 | 読み取る量 |
+|---|---|
+| ニュートン | 接線力 $F_t=-mg\sin\theta$ が速度を変える。 |
+| ラグランジュ | 一般化力 $\ell F_t$ が正準運動量の変化率に等しい。 |
+| [ハミルトン](hamilton.qmd) | 位相平面上の点は横に $\dot\theta=p_\theta/(m\ell^2)$、縦に $\dot p_\theta=\ell F_t$ の割合で進む。 |
+
+最下点では力の接線成分がゼロでも、おもりには中心向きの加速度がある。折り返し点では $p_\theta=0$ になり、位相軌道の接線は鉛直になる。
+
+## 循環座標 {.principle}
+
+$p_a=\partial L/\partial\dot q_a$ を**一般化運動量**または**正準運動量**という。$L$ に $q_a$ が陽に現れないとき、$q_a$ は循環座標であり、$\dot p_a=0$ となる。振り子では重力のため $\theta$ が式に現れる。水平面内で摩擦なく回る棒に替えると位置エネルギーは一定になり、角運動量が保存する。
+
+## 理解を確かめる
+
+棒の長さを2倍にし、同じ質量と角速度で比べたとき、正準運動量は何倍か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$p_\theta=m\ell^2\dot\theta$ より4倍になる。接線方向の運動量 $m\ell\dot\theta$ は2倍である。
+:::
+
+::: {.reading-links}
+[解析力学の目次](index.qmd)
+
+[第3章　変分法と作用原理](action.qmd)　／　次へ　[第5章　対称性と保存則](noether.qmd)
+:::

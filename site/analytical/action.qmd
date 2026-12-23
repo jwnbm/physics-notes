@@ -1,0 +1,66 @@
+---
+title: 変分法と作用原理
+subtitle: 第Ⅱ編　解析力学　第3章
+---
+
+**運動の途中だけを少し変えると、何が変わるか。**
+
+[最速降下曲線](../math/variation.qmd)では道の形を変えて所要時間を比べた。ここでは始点と終点に加えて両端の時刻も固定し、途中の運動 $q(t)$ を変える。
+
+## 経路に一つの数を対応させる {.principle}
+
+運動エネルギーを $T$、位置エネルギーを $U$ とする。速度に依存しないポテンシャルで力が表される系について、ラグランジアン $L=T-U$ の時間積分を**作用**とする。
+
+$$
+S[q]=\int_{t_0}^{t_1}L(q,\dot q,t)\,dt.
+$$
+
+作用の単位は $\mathrm{J\,s}$ である。経路全体を受け取って一つの数を返す規則を汎関数と呼ぶ。
+
+## 両端を固定して変分する {.math-step}
+
+$q_\varepsilon=q+\varepsilon\eta$ とおく。端点で $\eta(t_0)=\eta(t_1)=0$ とし、途中は任意に選ぶ。$\dot q$ の変化も $\varepsilon\dot\eta$ と決まる。作用の一次の変化は
+
+$$
+\begin{aligned}
+\left.\frac{dS[q_\varepsilon]}{d\varepsilon}\right|_0
+&=\int_{t_0}^{t_1}(L_q\eta+L_{\dot q}\dot\eta)\,dt\\
+&=[L_{\dot q}\eta]_{t_0}^{t_1}
++\int_{t_0}^{t_1}\left(L_q-\frac{d}{dt}L_{\dot q}\right)\eta\,dt.
+\end{aligned}
+$$
+
+添字は偏微分を表す。境界項は消える。実際の運動ではどの $\eta$ に対しても一次の変化がゼロになるというのが**停留作用の原理**である。任意の短い区間だけで $\eta$ を変えられるため、各時刻で
+
+$$
+\frac{d}{dt}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}
+$$
+
+が必要になる。これがオイラー＝ラグランジュ方程式である。
+
+## 停留は最小を意味するか
+
+角振動数 $\omega$ の調和振動子で、両端の位置をゼロ、所要時間を $\tau$ とする。静止解を $q_\varepsilon=\varepsilon\sin(\pi t/\tau)$ に変えると
+
+$$
+S[q_\varepsilon]-S[0]=\frac{m\varepsilon^2\tau}{4}
+\left(\frac{\pi^2}{\tau^2}-\omega^2\right).
+$$
+
+一次の変化は常にゼロだが、半周期より長いとこの変形で作用は減る。一方、同じ時間に十分多く振動する変形では増える。静止解はこの場合、鞍点になる。
+
+## 理解を確かめる
+
+自由粒子で $L=m\dot x^2/2$ のとき、離れた二点を指定された時間で結ぶ停留経路は何か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$m\ddot x=0$ なので等速直線運動になる。両端の位置の差を経過時間で割れば速度が決まる。
+:::
+
+::: {.reading-links}
+[解析力学の目次](index.qmd)
+
+[第2章　一般化座標と仮想仕事](virtual-work.qmd)　／　次へ　[第4章　ラグランジュ力学](lagrange.qmd)
+:::

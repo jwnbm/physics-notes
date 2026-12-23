@@ -1,0 +1,65 @@
+---
+title: 連続体と場の解析力学
+subtitle: 第Ⅱ編　解析力学　第13章
+---
+
+**弦のどの点にも運動方程式を与えるには、何を変分すればよいか。**
+
+[多数の質点](../mechanics/chain.qmd)では各点に座標 $q_j(t)$ を与えた。点の間隔を小さくして、位置 $x$ ごとの横変位を一つの場 $u(x,t)$ で記述しよう。
+
+## 和から積分へ {.assumptions}
+
+長さ $d$、線密度 $\rho$、一定の張力 $F$ をもつ弦を考える。変位の傾きが小さければ、長さ $dx$ の部分の伸びは $(\sqrt{1+u_x^2}-1)dx\simeq u_x^2 dx/2$。よって単位長さあたりのラグランジアンは
+
+$$
+\mathcal L=\frac12\rho u_t^2-\frac12 F u_x^2,\qquad
+S=\int_{t_0}^{t_1}\!\!dt\int_0^d\mathcal L\,dx.
+$$
+
+添字 $t,x$ は偏微分を表す。第一項は運動エネルギー密度、第二項の大きさは弦を伸ばす仕事から得られる。
+
+## 時間と空間で部分積分する {.math-step}
+
+両端を固定し、始めと終わりの形も固定する。$\delta u$ は時空領域の境界でゼロなので
+
+$$
+\begin{aligned}
+\delta S&=\int dt\,dx\,(\rho u_t\partial_t\delta u-Fu_x\partial_x\delta u)\\
+&=\int dt\,dx\,(-\rho u_{tt}+Fu_{xx})\delta u.
+\end{aligned}
+$$
+
+任意の内部変分でゼロになるため $\rho u_{tt}=Fu_{xx}$。波速は $\sqrt{F/\rho}$ となり、[ニュートン力学からの導出](../mechanics/waves.qmd)と一致する。一般の密度では
+
+$$
+\partial_t\frac{\partial\mathcal L}{\partial u_t}
++\partial_x\frac{\partial\mathcal L}{\partial u_x}
+=\frac{\partial\mathcal L}{\partial u}.
+$$
+
+## 場のエネルギー保存
+
+波動方程式に $u_t$ を掛け、積の微分を使うと
+
+$$
+\partial_t\underbrace{\left(\frac12\rho u_t^2+\frac12 Fu_x^2\right)}_{\mathcal E}
++\partial_x\underbrace{(-Fu_tu_x)}_{j}=0.
+$$
+
+区間 $[a,b]$ で積分すれば、内部エネルギーの増加率は $j(a)-j(b)$ に等しい。時間並進対称性に対応する保存則が、各点での流入と流出を含む形で現れた。
+
+## 理解を確かめる
+
+右端の横変位を自由にし、横方向の外力が働かないとき、部分積分の境界項から何が分かるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+右端の $-Fu_x\delta u$ が任意の $\delta u$ で消える必要があるので $u_x(d,t)=0$。固定端では $u_t=0$、自由端では $u_x=0$ となり、どちらも端でエネルギー流がゼロになる。
+:::
+
+::: {.reading-links}
+[解析力学の目次](index.qmd)
+
+[第12章　ハミルトン＝ヤコビ理論](jacobi.qmd)　／　[運動の例へ](../mechanics/examples.qmd)
+:::

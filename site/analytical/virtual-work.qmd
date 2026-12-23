@@ -1,0 +1,56 @@
+---
+title: 一般化座標と仮想仕事
+subtitle: 第Ⅱ編　解析力学　第2章
+---
+
+**棒の力を計算せずに振り子の運動を求められるのはなぜか。**
+
+円周の接線に運動方程式を投影する方法を、多数の質点に広げよう。独立な変数 $q_1,\dots,q_n$ を**一般化座標**と呼び、各質点の位置を $\mathbf r_i(q,t)$ と書く。
+
+## 時計を止めて比べる {.principle}
+
+同じ時刻で拘束を満たす隣の配置との差を、一次まで取ったものが**仮想変位**である。
+
+$$
+\delta\mathbf r_i=\sum_a\frac{\partial\mathbf r_i}{\partial q_a}\delta q_a.
+$$
+
+実際の微小変位にはさらに $(\partial\mathbf r_i/\partial t)\,dt$ が加わる。例えば支点が動く振り子では、仮想変位を考える間は支点の位置を固定する。支点の運動によって棒がおもりに実際の仕事をすることはある。
+
+## 力を座標ごとにまとめる
+
+拘束力を除く力 $\mathbf F_i$ がする仮想仕事は
+
+$$
+\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i
+=\sum_a Q_a\delta q_a,\qquad
+Q_a=\sum_i\mathbf F_i\cdot\frac{\partial\mathbf r_i}{\partial q_a}.
+$$
+
+$Q_a$ を**一般化力**という。振り子では $\partial_\theta\mathbf r=\ell\mathbf e_\theta$ だから $Q_\theta=-mg\ell\sin\theta$。角度に対応する一般化力は[力のモーメント](../mechanics/rotation.qmd)になる。
+
+## ダランベールの原理 {.math-step}
+
+拘束力 $\mathbf R_i$ の仮想仕事の総和がゼロとなる拘束を理想拘束という。静力学のつり合いでは、すべての許される仮想変位に対して $\delta W=0$ となる。運動中は $\mathbf F_i+\mathbf R_i=m_i\mathbf a_i$ を使うと
+
+$$
+\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0.
+$$
+
+これがダランベールの原理である。振り子なら $(-mg\ell\sin\theta-m\ell^2\ddot\theta)\delta\theta=0$。任意の $\delta\theta$ で成り立つので、括弧内がゼロになる。
+
+## 理解を確かめる
+
+振り子が折り返して瞬間的に静止したとき、仮想変位もゼロか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+接線方向に隣の配置を選べるのでゼロとは限らない。瞬間の速度がゼロでも、配置の選び方は制限されない。
+:::
+
+::: {.reading-links}
+[解析力学の目次](index.qmd)
+
+[第1章　解析力学への導入](intro.qmd)　／　次へ　[第3章　変分法と作用原理](action.qmd)
+:::

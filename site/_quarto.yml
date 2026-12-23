@@ -18,7 +18,7 @@ website:
     contents:
       - text: ホーム
         href: index.qmd
-      - section: 力学
+      - section: 第Ⅰ編　ニュートン力学
         contents:
           - mechanics/index.qmd
           - text: "1. ニュートンの運動法則と基本量"
@@ -41,6 +41,35 @@ website:
             href: mechanics/rigid-body.qmd
           - text: "10. 連続体と波動への導入"
             href: mechanics/waves.qmd
+      - section: 第Ⅱ編　解析力学
+        contents:
+          - analytical/index.qmd
+          - text: "1. 解析力学への導入"
+            href: analytical/intro.qmd
+          - text: "2. 一般化座標と仮想仕事"
+            href: analytical/virtual-work.qmd
+          - text: "3. 変分法と作用原理"
+            href: analytical/action.qmd
+          - text: "4. ラグランジュ力学"
+            href: analytical/lagrange.qmd
+          - text: "5. 対称性と保存則"
+            href: analytical/noether.qmd
+          - text: "6. 拘束系の力学"
+            href: analytical/constraints.qmd
+          - text: "7. 微小振動と基準振動"
+            href: analytical/modes.qmd
+          - text: "8. 中心力問題"
+            href: analytical/central.qmd
+          - text: "9. ハミルトン力学"
+            href: analytical/hamilton.qmd
+          - text: "10. ポアソン括弧"
+            href: analytical/brackets.qmd
+          - text: "11. 正準変換"
+            href: analytical/canonical.qmd
+          - text: "12. ハミルトン＝ヤコビ理論"
+            href: analytical/jacobi.qmd
+          - text: "13. 連続体と場の解析力学"
+            href: analytical/fields.qmd
       - section: 運動の例
         contents:
           - text: テーマ別一覧
