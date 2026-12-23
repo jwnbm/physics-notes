@@ -7,9 +7,16 @@ subtitle: 第Ⅲ編
 
 ## 実験から読む
 
+- [周期格子を貼り合わせてトーラスを作る](../analytical/integrability.qmd#glue)
+- [ナンブ力学と剛体の二つの保存面](euler.qmd#nambu)
+
 - [同じ硬さまで何秒かけて変えるか](adiabatic.qmd#lab-adiabatic)
 - [一往復で方位角は何周進むか](spherical.qmd#lab-monodromy)
 - [左端を押すと何が伝わるか](toda.qmd#lab-toda)
+
+## 導出をたどる
+
+[保存量を見つける四つの方法](search.qmd#compare)から[リウヴィル＝アーノルドの定理の証明](../analytical/integrability.qmd#period-lattice)へ進む。[五つの系の作用積分](adiabatic.qmd#actions)と[ケプラー問題の対称性](kepler.qmd#radial-action)を比べよう。
 
 ## 保存量の発見と復元
 

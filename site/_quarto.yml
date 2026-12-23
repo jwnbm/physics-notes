@@ -6,6 +6,7 @@ project:
     - diagrams.js
     - analytical-labs.js
     - advanced-labs.js
+    - geometry-labs.js
 
 lang: ja
 

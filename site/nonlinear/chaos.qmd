@@ -39,9 +39,52 @@ $$
 
 <div class="analytical-demo" data-analytical="bifurcation" role="group" aria-label="実験　周期倍化と初期値の差"></div>
 <script src="../advanced-labs.js" defer></script>
+<script src="../geometry-labs.js" defer></script>
 <script src="../analytical-labs.js" defer></script>
 
 左は各 $r$ で最初の560回を捨て、続く60点を描いたもの。橙の点は右の青い系列の現在値であり、過渡状態では緑の帯から外れてよい。$r=3.2$ での交互の値、$3.5$ での四つの値、$3.88$ での二系列の離れ方を見比べよう。この写像では引き込みが起きる。[面積を保つ写像](standard.qmd)の島の中心では、周囲の面積が一点に縮むことはない。
+
+## メルニコフ法　安定多様体と不安定多様体のずれ {#melnikov}
+
+無摂動系 $H_0$ に鞍点へ戻る軌道 $z_0(t)$ があるとする。周期摂動 $\epsilon H_1$ の下で $\dot H_0=\epsilon\{H_0,H_1\}$。横断線まで不安定枝を過去から積分し、安定枝を未来から逆に積分して差を取ると、一次で二つの積分がつながる。
+
+$$
+M(t_0)=\int_{-\infty}^{\infty}\{H_0,H_1\}(z_0(t),t+t_0)\,dt.
+$$
+
+$t_0$ は外力の位相を決める時刻である。通常の滑らかさと双曲性の仮定の下で、横断線でのエネルギー差は $\epsilon M(t_0)+O(\epsilon^2)$。$M=0,\ M'\ne0$ となる単純零点があれば、十分小さい非零の摂動で横断的交差が残る。[メルニコフ法の講義](https://www.cds.caltech.edu/~marsden/volume/LecturesOnMechanics/lom.pdf#page=221)も参照。
+
+### 計算例　減衰と周期外力を受けるダフィング振動子
+
+二重井戸 $H_0=p^2/2-q^2/2+q^4/4$ に $\dot p=q-q^3+\epsilon(F\cos\Omega t-\delta p)$ を与える。$\delta>0$ の減衰はハミルトニアン摂動に含めず、直接 $\dot H_0=\epsilon p(F\cos\Omega t-\delta p)$ を使う。原点に戻る右枝は $q_0=\sqrt2/\cosh t,\ p_0=-q_0\tanh t$。代入すると $H_0=0$ が確かめられる。
+
+$$
+\int p_0^2dt=2\int_{-1}^1 u^2du=\frac43\quad(u=\tanh t),\qquad\int p_0\sin\Omega t\,dt=-\Omega\int q_0\cos\Omega t\,dt.
+$$
+
+ここで時刻の積分範囲は実数全体。$p_0$ が奇関数なので余弦との積は消える。残る積分は $x=e^{2t}$ とすると $\int_0^\infty x^{(1+i\Omega)/2-1}/(1+x)\,dx$ の実部に $\sqrt2$ を掛けたもの。オイラーの公式 $\int_0^\infty x^{s-1}/(1+x)\,dx=\pi/\sin(\pi s)$（$0<\Re s<1$）を使えば
+
+$$
+M(t_0)=-\frac43\delta+\frac{\sqrt2\pi F\Omega}{\cosh(\pi\Omega/2)}\sin(\Omega t_0).
+$$
+
+<div class="analytical-demo" data-analytical="melnikov" role="group" aria-label="ダフィング振動子のホモクリニック軌道とメルニコフ関数"></div>
+
+$\delta=0.3,\ \Omega=1$ で $F$ を変える。左は基準となる無摂動軌道、右は外力の位相ごとの一次のずれ。再生では左を $-6\le t\le6$、右を一周期走査する。両グラフの横方向は別の変数である。
+
+$F$ が約 $0.226$ を越えると右の曲線がゼロを横切る。接するだけの境界では一次の計算からは判定できない。交差が現れても、全初期値がカオスになるわけではない。
+
+::: {.callout-note collapse="true"}
+## 自習　交差の閾値を判定する
+
+$\delta=0.3,\ \Omega=1$ で $F=0.2$ と0.3を比べよう。
+
+**解き方**　$M_{\max}=-0.4+1.77F$ は約 $-0.046$ と $0.131$。後者だけで符号が変わる。
+
+**条件を変えると**　前者で零点がないという結果は、すべての領域でカオスがないことを意味しない。
+
+**[さらに確かめる](#melnikov)**　外力を二つの値に合わせ、水平軸との交点を数える。
+:::
 
 ## 理解を確かめる
 

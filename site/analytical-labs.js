@@ -9,12 +9,11 @@
   const pair = (x, y) => '(' + fmt(x) + ', ' + fmt(y) + ')';
   const samples = (f, n = 180) => Array.from({length:n+1}, (_, i) => f(i/n));
 
-  function panel(canvas, xmin, xmax, ymin, ymax, horizontal, vertical) {
+  function panel(canvas, xmin, xmax, ymin, ymax, horizontal, vertical, equalSides=false) {
     const c = canvas.getContext('2d');
     c.setTransform(canvas.width / 320, 0, 0, canvas.height / 260, 0, 0);
     c.clearRect(0, 0, 320, 260);
-    const square = horizontal==='φ₁ / 2π' || horizontal==='φx / 2π';
-    const X = x => (square ? 60 : 39) + (square ? 200 : 260) * (x - xmin) / (xmax - xmin);
+    const X = x => (equalSides ? 60 : 39) + (equalSides ? 200 : 260) * (x - xmin) / (xmax - xmin);
     const Y = y => 225 - 200 * (y - ymin) / (ymax - ymin);
     function line(points, color = grid, width = 1.3, dash = [], fill = '') {
       c.beginPath();
@@ -231,7 +230,7 @@
         b.cursor(n);
         b.dot(n,angle(n)*180/PI,sea);
         b.dot(n,angle(w*n)*180/PI,rust,3);
-        wind(panel(flat,0,1,0,1,'φ₁ / 2π','φ₂ / 2π'),w,n);
+        wind(panel(flat,0,1,0,1,'φ₁ / 2π','φ₂ / 2π',true),w,n);
         const {g,point}=surface(solid,true,yaw);
         const loc=s=>point(tau*s,tau*w*s);
         const trace=samples(s=>loc(n*s),Math.ceil(150*n)+1);
@@ -444,7 +443,7 @@
         a.line(samples(s=>pos(s*turns),Math.ceil(100*turns)+1),sea,1.7);
         a.dot(1,0,navy,4);
         a.dot(...pos(turns));
-        const g = panel(right,0,1,0,1,'φx / 2π','φy / 2π');
+        const g = panel(right,0,1,0,1,'φx / 2π','φy / 2π',true);
         g.line([[0,1],[1,1],[1,0]]);
         wind(g,w,turns);
         return ['横 '+fmt(turns)+' 周','縦 '+fmt(w*turns)+' 周',
@@ -729,10 +728,12 @@
   };
 
   const key = root.dataset.analytical;
-  const scene = scenes[key] ?? advancedScenes({panel,cached,samples,sea,navy,rust,fmt})[key];
+  const helpers = {panel,cached,samples,sea,navy,rust,fmt};
+  const scene = scenes[key] ?? window.geometryScenes?.(helpers)[key] ?? window.advancedScenes?.(helpers)[key];
   const angles = ['intro','virtual-work','constraints'].includes(key);
   const steps = angles ? 360 : key==='torus' ? 1200 : 1000;
   function position(t) {
+    if (scene.position) return scene.position(t);
     if (scene.extent) return ['divisors','bifurcation'].includes(key)
       ? String(Math.round(scene.extent*t)) : fmt(scene.extent*t);
     if (['cylinder','period','rotating'].includes(key)) return fmt(16*t);

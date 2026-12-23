@@ -39,6 +39,44 @@ $$
 
 左の点は $u-e\sin u=\pi s$ を解いて動かす。$s$ は飛行時間の割合、$e=(R-1)/(R+1)$ である。右で緑と青の速さが等しくなる $r=a$ は $u=\pi/2$ に対応し、$s=1/2-e/\pi$。半分の時間より早い。このとき楕円軌道には動径方向の速度があるため、速さが一致しても円軌道には移れない。
 
+## 軌道六要素と状態ベクトルを相互に変換する {#elements}
+
+束縛された楕円軌道の形は長半径 $a$ と離心率 $e$、平面の向きは傾斜角 $i$ と昇交点経度 $\Omega$、面内の向きは近点引数 $\omega$ で決まる。最後に指定時刻の真近点角 $f$ を与える。昇交点は基準面を負側から正側へ横切る点である。
+
+### 六要素から位置と速度へ
+
+半通径 $p=a(1-e^2)$、比角運動量 $h=\sqrt{\mu p}$ とする。近点を第1軸とした軌道面で $r=p/(1+e\cos f)$ を微分し、$\dot f=h/r^2$ を使うと $\dot r=\mu e\sin f/h$。動径と接線の成分から
+
+$$
+\mathbf r_* = r\begin{pmatrix}\cos f\\\sin f\\0\end{pmatrix},\qquad \mathbf v_* =\sqrt{\frac{\mu}p}\begin{pmatrix}-\sin f\\ e+\cos f\\0\end{pmatrix}.
+$$
+
+右手系の能動回転を列ベクトルに作用させ、両ベクトルを $R_z(\Omega)R_x(i)R_z(\omega)$ で回せば慣性系の成分となる。
+
+### 位置と速度から六要素へ
+
+まず $\mathbf h=\mathbf r\times\mathbf v,\ \mathbf n=\hat{\mathbf z}\times\mathbf h$ を作る。比エネルギーと[ルンゲ＝レンツベクトル](../integrable/kepler.qmd)から
+
+$$
+a=\left(\frac2r-\frac{v^2}{\mu}\right)^{-1},\qquad\mathbf e=\frac{\mathbf v\times\mathbf h}{\mu}-\frac{\mathbf r}{r},\qquad e=|\mathbf e|.
+$$
+
+$i=\arccos(h_z/h),\ \Omega=\operatorname{atan2}(n_y,n_x)$。面内で向き付き角を $\angle_h(u,v)=\operatorname{atan2}(\hat{\mathbf h}\cdot(u\times v),u\cdot v)$ と定義すれば $\omega=\angle_h(\mathbf n,\mathbf e),\ f=\angle_h(\mathbf e,\mathbf r)$。必要なら角を $[0,2\pi)$ に戻す。
+
+**例題**　$\mu=1,\ \mathbf r=(1,0,0),\ \mathbf v=(0,1,1/\sqrt2)$ なら $v^2=3/2$ から $a=2$、$\mathbf e=(1/2,0,0)$。昇交点と近点が現在位置に重なるので $\Omega=\omega=f=0$、$i=\arctan(1/\sqrt2)$。$e=0$ なら $\omega$ と $f$ の和を使う。$i=0$ では昇交点も消えるため基準軸からの経度を使う。
+
+::: {.callout-note collapse="true"}
+## 自習　半径を2倍にする二つの増速
+
+$\mu=r_1=1,\ R=2$ なら、全増速量と飛行時間はいくらか。
+
+**解き方**　$a=1.5$。$\Delta v_1=\sqrt{4/3}-1$、$\Delta v_2=1/\sqrt2-1/\sqrt3$。和は約0.2845、飛行時間は $\pi a^{3/2}\simeq5.77$。
+
+**条件を変えると**　$R\to1$ では二つの増速はゼロに近づくが、半周する設定では飛行時間はゼロにならない。
+
+**[さらに確かめる](#lab-transfer)**　外側の半径を2にして最後まで再生する。
+:::
+
 ## 理解を確かめる
 
 静止した惑星で同じ方法を使うとどうなるか。

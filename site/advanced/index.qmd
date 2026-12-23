@@ -7,10 +7,18 @@ subtitle: 第Ⅴ編
 
 ## 実験から読む
 
+- [三体の直線解、正三角形解、8の字解を比べる](three-body.qmd#choreography)
+
 - [近点からどこまで平均するか](virial.qmd#lab-virial)
 - [ゼロ速度曲線が開く順序](three-body.qmd#lab-hill)
 - [なぜ遠点でも増速するのか](transfer.qmd#lab-transfer)
 - [近点距離と衝突径数を区別する](scattering.qmd#lab-scattering)
+
+## 導出をたどる
+
+- [多体系の広がり](virial.qmd#lj)と[ラグランジュ点の線形安定性](three-body.qmd#linear-lagrange)
+- [軌道六要素への変換](transfer.qmd#elements)と[ガウスの惑星方程式](perturb.qmd#gauss)
+- [一般の中心力での散乱積分](scattering.qmd#deflection)と[後退誤差解析](symplectic.qmd#modified)
 
 ## 多体系と時間平均
 

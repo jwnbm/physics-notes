@@ -169,6 +169,37 @@ $w=1$ では力の作用線が原点を通る。$w=1.5$ に変えると、$\dot 
 
 逆に、すでに保存量が分かっているときはどうだろう。[第Ⅲ編第3章](inverse-noether.qmd)では、ここで登場した境界項と変換の両方を保存量から求める。
 
+## 境界項の有無を同じ手順で確かめる {#boundary-examples}
+
+運動方程式をまだ使わず、$R_i=L_{q_i}-\dot p_i$ と置く。積の微分と $\dot H=-L_t-\sum_i R_i\dot q_i$ を使うと
+
+$$
+\frac{\delta(L\,dt)}{dt}-\dot B=\sum_i R_i(\xi_i-\tau\dot q_i)+\frac d{dt}\left(\sum_i p_i\xi_i-H\tau-B\right).
+$$
+
+左辺が任意の経路で消えることを確かめてから、解に沿って $R_i=0$ とする。自由粒子 $L=m\mathbf v^2/2$ で、一定の単位ベクトルを $\mathbf a$ として各係数を求めてみよう。
+
+| 変換 | $(\tau,\boldsymbol\xi)$ | $B$ | 保存量 |
+|---|---|---|---|
+| 空間並進 | $(0,\mathbf a)$ | $0$ | $\mathbf a\cdot\mathbf p$ |
+| 軸回転 | $(0,\mathbf a\times\mathbf r)$ | $0$ | $\mathbf a\cdot\mathbf L$ |
+| 時間並進 | $(1,0)$ | $0$ | $-H$ |
+| ガリレイ変換 | $(0,t\mathbf a)$ | $m\mathbf a\cdot\mathbf r$ | $\mathbf a\cdot(t\mathbf p-m\mathbf r)$ |
+
+最後の行では $\delta\mathbf v=\mathbf a$ なので $\delta L=m\mathbf v\cdot\mathbf a=d(m\mathbf r\cdot\mathbf a)/dt$。$B$ を落とすと $t\mathbf p$ が保存するという誤った結論になる。初期位置を読み取れる量が、速度の原点を動かす対称性から得られた。
+
+::: {.callout-note collapse="true"}
+## 自習　対称性の破れを測る
+
+質量1、$U=(x^2+4y^2)/2$ で $(x,y)=(1,2)$ にいる瞬間の $\dot L_z$ は？
+
+**解き方**　$\dot L_z=x(-4y)-y(-x)=-3xy=-6$。力が原点を向かないのでトルクが生じる。
+
+**条件を変えると**　軸上では瞬間的にゼロになる。全状態で消える条件は二つのばね定数の一致である。
+
+**[さらに確かめる](#lab-noether)**　振動数比を1と2で切り替えて角運動量を追う。
+:::
+
 ## 理解を確かめる
 
 水平な床の上で一端を壁に固定したばねは、なぜおもりの水平運動量を保存しないのか。

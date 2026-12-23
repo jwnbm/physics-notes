@@ -35,9 +35,62 @@ $$
 
 <div class="analytical-demo" data-analytical="hill" role="group" aria-label="実験　ゼロ速度曲線が開く順序"></div>
 <script src="../advanced-labs.js" defer></script>
+<script src="../geometry-labs.js" defer></script>
 <script src="../analytical-labs.js" defer></script>
 
 薄緑は進入可能、灰色は進入禁止。右は破線上の $2W$ を青で描き、天体の近くで発散する部分を上端で切っている。橙の水平線を下げ、青の各谷底を通る瞬間に左の地図を確認しよう。$L_1$ で二天体の近傍がつながり、$L_2$ で外部への道ができる。再生では異なる $C$ を比較している。通路があっても、特定の初期速度でそこを通る保証はない。
+
+## ラグランジュ点の安定性を二階微分から導く {#linear-lagrange}
+
+平衡点からの変位を $(\xi,\eta)=(u,v)e^{\lambda t}$ とし、$A=W_{xx},B=W_{xy},D=W_{yy}$ を平衡点で評価する。線形化した式が非自明な解をもつには
+
+$$
+0=\begin{vmatrix}\lambda^2-A&-2\lambda-B\\2\lambda-B&\lambda^2-D\end{vmatrix}=\lambda^4+(4-A-D)\lambda^2+AD-B^2.
+$$
+
+各主天体からの変位を $\mathbf s$ とすれば $\partial_i\partial_j(1/r)=3s_i s_j/r^5-\delta_{ij}/r^3$。三角点で $r=1,\ s_x=\pm1/2,\ s_y=\pm\sqrt3/2$ を質量で重み付けして足すと
+
+$$
+A=\frac34,\quad D=\frac94,\quad B=\pm\frac{3\sqrt3}{4}(1-2\mu),\qquad AD-B^2=\frac{27}{4}\mu(1-\mu).
+$$
+
+従って $\lambda^2=(-1\pm\sqrt{1-27\mu(1-\mu)})/2$。$0<\mu\le1/2$ なら $\mu<(1-\sqrt{23/27})/2\simeq0.03852$ で異なる純虚根二対となる。等号では重根の扱いが必要で、ここでは線形安定性だけを判定した。
+
+軸上では $S=(1-\mu)/r_1^3+\mu/r_2^3$ とすると $A=1+2S,\ D=1-S,\ B=0$。内側は両距離が1未満だから $S>1$。外側では $x(1-S)=\mu(1-\mu)(1/r_1^3-1/r_2^3)$ を $W_x=0$ から得る。右側でも左側でも $1-S<0$。従って $AD<0$ で正の $\lambda^2$ が一つあり、三つとも不安定である。
+
+## 三体すべてが引き合う周期解 {#choreography}
+
+ここからは三体とも質量1、$G=1$ とし、慣性系で $\ddot{\mathbf r}_i=\sum_{j\ne i}(\mathbf r_j-\mathbf r_i)/|\mathbf r_j-\mathbf r_i|^3$ を解く。重心を原点に取る。
+
+**オイラーの直線解**　$x=-1,0,1$ に並べると両端の加速度は中心へ $1+1/4$、中央はゼロ。従って角速度 $\sqrt{5/4}$ で剛体のように回れる。
+
+**ラグランジュの正三角形解**　一辺 $d$ のとき $\sum_{j\ne i}(\mathbf r_j-\mathbf r_i)=-3\mathbf r_i$。どの点でも $\ddot{\mathbf r}_i=-3\mathbf r_i/d^3$ だから、$\omega^2=3/d^3$ が形を保つ。ここでは外接円半径を1として $d=\sqrt3$ に取る。
+
+**8の字解**　[シモの数値初期値](https://people.ucsc.edu/~rmont/Nbdy/NbdyC1.html)を使う。
+
+$$
+\begin{aligned}\mathbf r_1&=-\mathbf r_2=(-0.97000436,0.24308753),\qquad \mathbf r_3=0,\\ \mathbf v_3&=(0.93240737,0.86473146),\qquad\mathbf v_1=\mathbf v_2=-\mathbf v_3/2.\end{aligned}
+$$
+
+初めの全角運動量はゼロだが三体は動いている。約 $6.3259$ の周期を三等分した時間差で同じ曲線をたどる。[シャンシネとモンゴメリーの存在証明](https://ftp.gwdg.de/pub/misc/EMIS/journals/Annals/152_3/chencine.pdf#page=1)では対称性を課した作用の最小化を使う。
+
+<div class="analytical-demo" data-analytical="three" role="group" aria-label="等質量三体の直線解、正三角形解、8の字解の運動と三辺の長さ"></div>
+
+左は軌道、右は緑が距離 $r_{12}$、青が $r_{23}$、橙が $r_{31}$。円運動の二例では重なる水平線の本数を考えよう。8の字では距離が周期的に入れ替わる。全例を同じ速度ベルレ法で一周期あたり24000刻みに分けて計算した。最後の位置のずれには丸めた初期値と積分誤差の両方が含まれる。
+
+**刻み幅の検算**　8の字では周期の3分の2の時点で、ちょうど一体が重心に戻るはずである。最も近い天体と重心の距離は12000刻みで約 $1.53\times10^{-6}$、24000刻みで約 $3.98\times10^{-7}$。刻み幅を半分にすると誤差がほぼ4分の1になることは、[二次の収束](numerical.qmd)と整合する。
+
+::: {.callout-note collapse="true"}
+## 自習　三角点の質量比を変える
+
+$\mu=0.01$ と0.05で三角点の線形安定性を判定しよう。
+
+**解き方**　$27\mu(1-\mu)$ は0.2673と1.2825。前者は異なる純虚根、後者には成長するモードがある。
+
+**条件を変えると**　通行可能な領域が広いことと平衡点が安定であることは別の条件である。
+
+**[さらに確かめる](#lab-hill)**　質量比を変え、ゼロ速度曲線だけからは分からない情報を考える。
+:::
 
 ## 理解を確かめる
 

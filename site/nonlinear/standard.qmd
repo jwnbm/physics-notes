@@ -21,7 +21,7 @@ $$
 
 ## 実験　不変曲線と共鳴島
 
-<div class="analytical-demo" data-analytical="standard" role="group" aria-label="標準写像の実験"></div>
+<div id="lab-standard" class="analytical-demo" data-analytical="standard" role="group" aria-label="標準写像の実験"></div>
 
 左は複数の初期値の反復、右は橙の軌道で測った[有限時間指数](lyapunov.qmd)。$K=0$ では各点列は水平線上にある。$K$ を増やすと島や点の広がる領域が見える。有限時間の指数は規則運動でもゼロからずれるので、反復回数を増やして傾向を確かめる。
 
@@ -34,6 +34,18 @@ p^2/2=K(1-\cos q)\quad\Longrightarrow\quad |p|=2\sqrt K\,|\sin(q/2)|.
 $$
 
 $q=\pi$ での全幅は約 $4\sqrt K$。表示の端で $p$ が折り返されるときは両側の幅を合わせて読む。離散写像では鞍点から延びる枝が分裂しうるので、この近似は境界の細部を再現しない。
+
+::: {.callout-note collapse="true"}
+## 自習　島の中心の回転角
+
+$K=2$ で $(\pi,0)$ のまわりを線形化した一歩の回転角の大きさは？
+
+**解き方**　跡 $2-K=0$ と行列式1から固有値は $\pm i$。線形近似では四歩で戻る。
+
+**条件を変えると**　中心から有限に離れると非線形項が位相を変え、厳密な四周期とは限らない。
+
+**[さらに確かめる](#lab-standard)**　蹴りの強さを変えて島の周囲の点列を追う。
+:::
 
 ## 理解を確かめる
 

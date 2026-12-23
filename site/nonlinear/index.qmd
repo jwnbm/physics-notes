@@ -7,9 +7,17 @@ subtitle: 第Ⅳ編
 
 ## 実験から読む
 
+- [エルゴード性と混合性を点群で比べる](flow.qmd#mixing)
+- [メルニコフ関数がゼロを横切る条件](chaos.qmd#melnikov)
+- [微小球の変形](lyapunov.qmd#spectrum)、[ボックス次元](lyapunov.qmd#box-counting)、[自己相関と周波数解析](lyapunov.qmd#frequency)
+
 - [位相のずれが蓄積を止めるまで](resonance.qmd#lab-detuning)
 - [整数格子で小分母を探す](kam.qmd#lab-divisors)
 - [周期倍化と初期値の差](chaos.qmd#lab-bifurcation)
+
+## 導出をたどる
+
+[振り子のセパラトリクス](../integrable/pendula.qmd#homoclinic)を解析的に解き、[共鳴正規形](resonance.qmd#normal-form)に現れる振り子と比べる。[連分数と共鳴の重なり](kam.qmd#continued-fractions)から多自由度系の拡散に進む。
 
 ## 力学系の見方
 

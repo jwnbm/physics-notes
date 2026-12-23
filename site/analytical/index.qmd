@@ -7,6 +7,12 @@ subtitle: 第Ⅱ編
 
 [ニュートン力学の復習](../mechanics/index.qmd)　／　[変分法の準備](../math/variation.qmd)　／　[第1章へ](intro.qmd)
 
+## 導出をたどる
+
+- [停留経路が極小になる条件](action.qmd#second-variation)と[座標変換の連鎖律](lagrange.qmd#covariance)
+- [境界項と保存則](noether.qmd#boundary-examples)から[速度拘束とディラック括弧](constraints.qmd#nonholonomic)へ
+- [シンプレクティック形式](hamilton.qmd#two-form)、[ヤコビ恒等式](brackets.qmd#jacobi-proof)、[四つの母関数](canonical.qmd#four-functions)
+
 ::: {.callout-note collapse="true"}
 ## 全13章と第Ⅲ編の関連実験を選ぶ
 

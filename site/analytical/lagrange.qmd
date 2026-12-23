@@ -72,6 +72,36 @@ $$
 
 $p_a=\partial L/\partial\dot q_a$ を**一般化運動量**または**正準運動量**という。$L$ に $q_a$ が陽に現れないとき、$q_a$ は循環座標であり、$\dot p_a=0$ となる。振り子では重力のため $\theta$ が式に現れる。水平面内で摩擦なく回る棒に替えると位置エネルギーは一定になり、角運動量が保存する。
 
+## 時間に依存する座標でも式の形が保たれる理由 {#covariance}
+
+滑らかで可逆な $q_i=q_i(Q,t)$ に移り、$A_{ia}=\partial q_i/\partial Q_a$ と書く。$\dot q_i=\sum_b A_{ib}\dot Q_b+\partial_tq_i$ より
+
+$$
+\frac{\partial\dot q_i}{\partial\dot Q_a}=A_{ia},\qquad \frac{\partial\dot q_i}{\partial Q_a}=\sum_b\partial_{Q_b}A_{ia}\dot Q_b+\partial_tA_{ia}=\dot A_{ia}.
+$$
+
+$L'=L(q(Q,t),\dot q(Q,\dot Q,t),t)$ で連鎖律を使うと
+
+$$
+L'_{\dot Q_a}=\sum_i p_i A_{ia},\qquad L'_{Q_a}=\sum_i(L_{q_i}A_{ia}+p_i\dot A_{ia}).
+$$
+
+一式目の時間微分から二式目を引くと $p_i\dot A_{ia}$ が消え、残るのは $\sum_i A_{ia}(\dot p_i-L_{q_i})$ である。$A$ が正則なら新旧の方程式は同値になる。
+
+**例題**　自由粒子で $q=Q+at^2/2$ と置く。$L'=m(\dot Q+at)^2/2$ から $m(\ddot Q+a)=0$。加速系の慣性力が現れる。極座標の原点のように $A$ が特異な点にはこの証明を使えない。
+
+::: {.callout-note collapse="true"}
+## 自習　全微分と運動量
+
+$L=m\dot q^2/2$ に $d(cq^2/2)/dt$ を足すと運動は変わるか。
+
+**解き方**　$L'=L+cq\dot q$ だから $p'=m\dot q+cq$。$\dot p'-L'_q=m\ddot q+c\dot q-c\dot q=m\ddot q$。
+
+**条件を変えると**　端点が自由なら作用の端点条件が変わり得る。運動方程式と端点条件を区別しよう。
+
+**[さらに確かめる](noether.qmd#boundary-examples)**　並進とガリレイ変換で境界項の違いを確かめる。
+:::
+
 ## 理解を確かめる
 
 棒の長さを2倍にし、同じ質量と角速度で比べたとき、正準運動量は何倍か。
