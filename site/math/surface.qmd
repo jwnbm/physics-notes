@@ -1,0 +1,56 @@
+---
+title: 面積分と流束
+subtitle: 物理数学　微分積分学　ベクトル解析
+---
+
+**一様な風の中で窓を傾けると、単位時間に通り抜ける空気の体積はどう変わるか。**
+
+## 曲面の媒介変数表示と面積要素
+
+二つの媒介変数で曲面上の点を $\mathbf r(u,v)$ と書く。片方だけを動かして得る接ベクトル $\mathbf r_u,\mathbf r_v$ が独立なら二本は接平面を張る。小長方形の像を接平面上の平行四辺形で近似すると、その面積と単位法線は
+
+$$
+dS=\|\mathbf r_u\times\mathbf r_v\|\,du\,dv,\qquad
+\mathbf n=\frac{\mathbf r_u\times\mathbf r_v}{\|\mathbf r_u\times\mathbf r_v\|}.
+$$
+
+曲面を重複なく覆い、面密度 $\sigma$ を面積要素に掛けて足す**面積分** $\int_S\sigma\,dS$ は薄い膜の質量になる。媒介変数の順序を交換すると法線は反転するが、質量は変わらない。
+
+## 流束と向き {#flux}
+
+面を通り抜けるのは流速 $\mathbf v$ の法線成分である。面の向きを連続に選び、単位時間に正の側へ抜ける体積を符号付きで足した量を**体積流束**という。
+
+$$
+\Phi=\int_S\mathbf v\cdot\mathbf n\,dS
+=\iint_D\mathbf v(\mathbf r)\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv.
+$$
+
+右辺の外積の向きは指定した法線に合わせる。一様な速さ $V$ の風と平面の法線のなす角が $\alpha$、面積が $A$ なら $\Phi=VA\cos\alpha$。正面から60度傾けると半分、90度でゼロとなる。単位は $\mathrm{m^3/s}$。$\mathbf v$ に密度を掛けた $\rho\mathbf v$ を積分すれば[質量流束](../continuum/continuity.qmd)になる。
+
+## 球面を貫く点電荷の電場
+
+半径 $R$ の球を[球座標](coordinates.qmd#spherical)で表すと、$\mathbf r_\theta,\mathbf r_\phi$ の長さは $R,R\sin\theta$ で互いに直交する。この順の外積は外向きで $dS=R^2\sin\theta\,d\theta\,d\phi$。全表面積は $4\pi R^2$ である。
+
+真空中で中心の点電荷 $Q$ が作る電場を $\mathbf E=Q\mathbf n/(4\pi\varepsilon_0R^2)$ とする。$\varepsilon_0$ は真空の誘電率である。球面上では法線成分が一定だから
+
+$$
+\int_S\mathbf E\cdot\mathbf n\,dS
+=\frac{Q}{4\pi\varepsilon_0R^2}\,4\pi R^2
+=\frac{Q}{\varepsilon_0}.
+$$
+
+半径を2倍にすると法線成分は4分の1、面積は4倍で流束は一定である。中心では電場が定義されず、球全体にそのまま発散定理は使えない。
+
+## 理解を確かめる
+
+$z=h(x,y)$ で与えられる屋根の上向き面を、鉛直に降る雨 $\mathbf v=(0,0,-V)$ が通る。水平投影面積が $A$ なら流束はいくらか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\mathbf r=(x,y,h)$ から $\mathbf r_x\times\mathbf r_y=(-h_x,-h_y,1)$。雨との内積は $-V$ なので流束は $-VA$。傾きによる面積の増加と法線成分の減少が相殺する。
+:::
+
+::: {.reading-links}
+[線積分と保存力](line-integral.qmd)　／　[物理数学の目次](index.qmd)　／　[発散・回転・ラプラシアン](operators.qmd)
+:::

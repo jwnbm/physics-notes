@@ -32,5 +32,5 @@ $\mathbf n^T\sigma\mathbf n=s\cos^2 45^\circ=s/2$。接線方向にも大きさ 
 :::
 
 ::: {.reading-links}
-[物理数学の目次](index.qmd)　／　[連続体力学](../continuum/index.qmd)　／　[計算物理学](../computational/index.qmd)
+[二次形式と正定値性](quadratic.qmd)　／　[物理数学の目次](index.qmd)　／　[連続体力学](../continuum/index.qmd)　／　[計算物理学](../computational/index.qmd)
 :::

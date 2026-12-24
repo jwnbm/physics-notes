@@ -84,7 +84,9 @@ $$
 s(t)=\int_0^t v(u)\,du.
 $$
 
-二つの速度の式をそれぞれ[積分](../math/calculus.qmd)すると、比例抵抗では
+二乗抵抗の速度の式は[部分分数分解](../math/techniques.qmd)で導ける。[双曲線関数の微分](../math/elementary.qmd)を使えば元の運動方程式も確かめられる。
+
+二つの速度の式をそれぞれ[積分](../math/integral.qmd)すると、比例抵抗では
 
 $$
 s(t)=Vt-\frac{V^2}{g}(1-e^{-gt/V}),

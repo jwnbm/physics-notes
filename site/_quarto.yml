@@ -314,17 +314,46 @@ website:
             contents:
               - math/vectors.qmd
               - math/matrix.qmd
+              - math/systems.qmd
               - math/eigen.qmd
+              - math/polynomial.qmd
+              - math/jordan.qmd
               - math/quadratic.qmd
               - math/tensors.qmd
           - section: 微分積分学
             contents:
-              - math/calculus.qmd
-              - math/taylor.qmd
-              - math/partial.qmd
-              - math/jacobian.qmd
-              - math/line-integral.qmd
-              - math/vector-fields.qmd
+              - section: 1変数の微分積分学
+                contents:
+                  - math/limits.qmd
+                  - math/calculus.qmd
+                  - math/elementary.qmd
+                  - math/mean-value.qmd
+                  - math/taylor.qmd
+                  - math/integral.qmd
+                  - math/techniques.qmd
+                  - math/improper.qmd
+                  - math/parameters.qmd
+              - section: 多変数の微分積分学
+                contents:
+                  - math/limits-many.qmd
+                  - math/derivatives.qmd
+                  - math/partial.qmd
+                  - math/jacobian.qmd
+                  - math/implicit.qmd
+                  - math/extrema.qmd
+                  - math/multipliers.qmd
+              - section: 重積分と変数変換
+                contents:
+                  - math/multiple.qmd
+                  - math/coordinates.qmd
+                  - math/moments.qmd
+              - section: ベクトル解析
+                contents:
+                  - math/fields.qmd
+                  - math/line-integral.qmd
+                  - math/surface.qmd
+                  - math/operators.qmd
+                  - math/vector-fields.qmd
           - section: 解析学
             contents:
               - math/complex.qmd
