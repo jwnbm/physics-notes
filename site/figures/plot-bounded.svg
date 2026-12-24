@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 287" width="420" height="287" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>関数と導関数のノルム</title>
+<text x="20" y="26" fill="#193442" text-anchor="start">関数と導関数のノルム</text>
+<path d="M61.0 44 L61.0 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="61.0" y="271" fill="#516d7b" text-anchor="middle">1</text>
+<path d="M108.28571428571428 44 L108.28571428571428 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="108.28571428571428" y="271" fill="#516d7b" text-anchor="middle">2</text>
+<path d="M202.85714285714286 44 L202.85714285714286 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="202.85714285714286" y="271" fill="#516d7b" text-anchor="middle">4</text>
+<path d="M297.42857142857144 44 L297.42857142857144 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="297.42857142857144" y="271" fill="#516d7b" text-anchor="middle">6</text>
+<path d="M392.0 44 L392.0 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="392.0" y="271" fill="#516d7b" text-anchor="middle">8</text>
+<path d="M61 248.0 L392 248.0" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<text x="51" y="254.0" fill="#516d7b" text-anchor="end">0</text>
+<path d="M61 222.5 L392 222.5" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="228.5" fill="#516d7b" text-anchor="end">1</text>
+<path d="M61 197.0 L392 197.0" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="203.0" fill="#516d7b" text-anchor="end">2</text>
+<path d="M61 146.0 L392 146.0" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="152.0" fill="#516d7b" text-anchor="end">4</text>
+<path d="M61 95.0 L392 95.0" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="101.0" fill="#516d7b" text-anchor="end">6</text>
+<path d="M61 44.0 L392 44.0" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="50.0" fill="#516d7b" text-anchor="end">8</text>
+<text x="397" y="26" fill="#516d7b" text-anchor="end">次数 n →</text>
+<circle cx="61.0" cy="222.5" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="61.0" cy="222.5" r="4" stroke="#ae4619" stroke-width="2" fill="white"/>
+<circle cx="108.28571428571428" cy="222.5" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="108.28571428571428" cy="197.0" r="4" stroke="#ae4619" stroke-width="2" fill="white"/>
+<circle cx="155.57142857142856" cy="222.5" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="155.57142857142856" cy="171.5" r="4" stroke="#ae4619" stroke-width="2" fill="white"/>
+<circle cx="202.85714285714286" cy="222.5" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="202.85714285714286" cy="146.0" r="4" stroke="#ae4619" stroke-width="2" fill="white"/>
+<circle cx="250.14285714285714" cy="222.5" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="250.14285714285714" cy="120.5" r="4" stroke="#ae4619" stroke-width="2" fill="white"/>
+<circle cx="297.42857142857144" cy="222.5" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="297.42857142857144" cy="95.0" r="4" stroke="#ae4619" stroke-width="2" fill="white"/>
+<circle cx="344.7142857142857" cy="222.5" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="344.7142857142857" cy="69.5" r="4" stroke="#ae4619" stroke-width="2" fill="white"/>
+<circle cx="392.0" cy="222.5" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="392.0" cy="44.0" r="4" stroke="#ae4619" stroke-width="2" fill="white"/>
+</svg>

@@ -29,6 +29,10 @@ $$
 
 [減衰振動](../mechanics/damped.qmd)の厳密な角振動数は $\sqrt{1-\varepsilon^2}$ で、$t=O(1/\varepsilon)$ でも位相差は $O(\varepsilon)$ にとどまる。初速度の $O(\varepsilon)$ のずれは次の次数で直す。
 
+$\varepsilon=0.06$ とする。速い時刻で何度も振動する間に、振幅はどう変わるか。
+
+![最低次の近似 $e^{-0.06t}\cos t$ を実線で描いた。破線は上下の包絡線で、$t=1/0.06$ で振幅は初めの $1/e$ になる。](../figures/plot-scales.svg){.lecture-figure fig-alt="速い余弦振動を上下の指数減衰曲線が挟む。"}
+
 ## 理解を確かめる
 
 $t=1/\varepsilon$ で、包絡線を $1-\varepsilon t$ と近似した場合の誤差はどれだけか。

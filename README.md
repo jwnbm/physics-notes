@@ -73,7 +73,7 @@ $env:APPDATA = Join-Path $PWD '.cache\quarto-roaming'
 
 例8と例9の運動は `models/rotation.py`、画面は `templates/rolling.html.in` と `templates/central-force.html.in`、共通の再生操作は `templates/rotation-controls.html.in` にあります。例9では1周期を720等分し、各時刻の位置と速度を求めます。
 
-- 本文の静止図とグラフは `build_figures.py` で作図します。変更後は `python build_figures.py` で `site/figures/` の SVG を再生成します。本文中で操作できる6つの図は `site/diagrams.js` にあります。
+- 本文の静止図とグラフは `python build_figures.py` で `site/figures/` に再生成します。物理数学のグラフと図解は `math_figures.py` と `build_figures.py` に、共通の SVG 描画処理は `figure_svg.py` にあります。本文中で操作できる力学の図は `site/diagrams.js` にあります。
 - 物理計算は `models/fall.py` と `models/oscillation.py`、運動の再生画面は `templates/fall.html.in`、共振曲線は `templates/resonance.html.in`、エネルギー図は `templates/energy.html.in` にあります。棒グラフと数値表示の切り替えは `templates/energy-bar.html.in` にまとめています。
 - モデルや画面を変更したら、`python build_lab.py` で実験 HTML を再生成します。例1〜6では解析解を 0.01 秒刻みで計算し、自由落下と放物運動では着地の瞬間も含めます。例7では `build_lab.py` の `two_body_spring` と `templates/two-body.html.in` で1周期を200等分して2周期分を描きます。生成元と生成物を一緒に管理します。
 - `python -m unittest discover -s tests -v` で、着地条件、終端速度、運動方程式、振動の初期条件と記事の数値を検証します。

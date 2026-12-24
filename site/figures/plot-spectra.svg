@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 287" width="420" height="287" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>二つの矩形の重なり幅</title>
+<text x="20" y="26" fill="#193442" text-anchor="start">二つの矩形の重なり幅</text>
+<path d="M61.0 44 L61.0 248" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<text x="61.0" y="271" fill="#516d7b" text-anchor="middle">0</text>
+<path d="M143.75 44 L143.75 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="143.75" y="271" fill="#516d7b" text-anchor="middle">0.5</text>
+<path d="M226.5 44 L226.5 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="226.5" y="271" fill="#516d7b" text-anchor="middle">1</text>
+<path d="M309.25 44 L309.25 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="309.25" y="271" fill="#516d7b" text-anchor="middle">1.5</text>
+<path d="M392.0 44 L392.0 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="392.0" y="271" fill="#516d7b" text-anchor="middle">2</text>
+<path d="M61 248.0 L392 248.0" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<text x="51" y="254.0" fill="#516d7b" text-anchor="end">0</text>
+<path d="M61 197.0 L392 197.0" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="203.0" fill="#516d7b" text-anchor="end">0.25</text>
+<path d="M61 146.0 L392 146.0" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="152.0" fill="#516d7b" text-anchor="end">0.5</text>
+<path d="M61 95.0 L392 95.0" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="101.0" fill="#516d7b" text-anchor="end">0.75</text>
+<path d="M61 44.0 L392 44.0" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="50.0" fill="#516d7b" text-anchor="end">1</text>
+<text x="397" y="26" fill="#516d7b" text-anchor="end">t →</text>
+<path d="M61.00,248.00 226.50,44.00 392.00,248.00" stroke="#006f67" stroke-width="3" fill="#d9efeb"/>
+<path d="M143.75,248.00 143.75,146.00" stroke="#ae4619" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+<circle cx="143.75" cy="146.0" r="4" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+</svg>

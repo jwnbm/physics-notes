@@ -31,6 +31,10 @@ $$
 
 となる。従って $T<\pi/\omega$ では非零変分で必ず増加し、$T>\pi/\omega$ では第1モードで減少、高次では増加するので鞍点になる。
 
+時間 $T$ を延ばすと、どの変分から先に作用を減らせるようになるか。
+
+![縦軸は $\delta^2 S$ を $mT\omega^2/2$ で割った値。$\omega T/\pi$ が1を超えると第1モードが負になり、第2モードは2まで正に残る。](../figures/plot-second-variation.svg){.lecture-figure fig-alt="二つの曲線が右下がりに進み、それぞれ横軸の1と2でゼロになる。"}
+
 ## 共役点と等号
 
 $T=\pi/\omega$ では第1モードの第二変分がゼロとなる。この変分自体が同次運動方程式を満たし両端でゼロになるため、停留経路が一つあればその任意の定数倍のずれを加えても同じ端点に達する。[共役点](endpoints.qmd#jacobi-variation)と[作用の極小条件](../analytical/action.qmd#second-variation)の境目が一致する。

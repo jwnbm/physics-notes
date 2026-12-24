@@ -30,6 +30,10 @@ $$
 
 実偶関数の変換は実偶関数になる。逆変換に[留数定理で求めた積分](residues.qmd)を使うと $(2a/2\pi)(\pi/a)e^{-a|t|}$ で元に戻る。時間幅の尺度 $1/a$ が小さいほど周波数側の半値半幅 $a$ は大きくなる。
 
+$e^{-a|x|}$ が急に減衰するほど、波数の分布は狭まるだろうか。
+
+![ゼロ波数の値で割ると $a^2/(a^2+k^2)$。半分の高さになるのは $|k|=a$ で、空間で局在するほど波数側では広がる。](../figures/plot-transform.svg){.lecture-figure fig-alt="原点で高さ1の二つの山のうち、減衰率2の方が幅広い。"}
+
 ## ガウス関数の変換を微分で求める
 
 $g(t)=e^{-at^2}$ なら $g'=-2atg$。境界項が消えるので部分積分から $\widehat{g'}=i\omega\widehat g$、積分内の微分から $\widehat{tg}=i\widehat g'$ である。従って $\widehat g'=-(\omega/2a)\widehat g$。初期値は[ガウス積分](moments.qmd#gaussian)だから

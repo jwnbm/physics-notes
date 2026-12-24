@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 287" width="420" height="287" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>調和級数の部分和</title>
+<text x="20" y="26" fill="#193442" text-anchor="start">調和級数の部分和</text>
+<path d="M61.0 44 L61.0 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="61.0" y="271" fill="#516d7b" text-anchor="middle">1</text>
+<path d="M93.03225806451613 44 L93.03225806451613 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="93.03225806451613" y="271" fill="#516d7b" text-anchor="middle">4</text>
+<path d="M135.74193548387098 44 L135.74193548387098 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="135.74193548387098" y="271" fill="#516d7b" text-anchor="middle">8</text>
+<path d="M221.16129032258064 44 L221.16129032258064 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="221.16129032258064" y="271" fill="#516d7b" text-anchor="middle">16</text>
+<path d="M306.58064516129036 44 L306.58064516129036 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="306.58064516129036" y="271" fill="#516d7b" text-anchor="middle">24</text>
+<path d="M392.0 44 L392.0 248" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="392.0" y="271" fill="#516d7b" text-anchor="middle">32</text>
+<path d="M61 248.0 L392 248.0" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<text x="51" y="254.0" fill="#516d7b" text-anchor="end">0</text>
+<path d="M61 202.66666666666666 L392 202.66666666666666" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="208.66666666666666" fill="#516d7b" text-anchor="end">1</text>
+<path d="M61 157.33333333333331 L392 157.33333333333331" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="163.33333333333331" fill="#516d7b" text-anchor="end">2</text>
+<path d="M61 112.0 L392 112.0" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="118.0" fill="#516d7b" text-anchor="end">3</text>
+<path d="M61 44.0 L392 44.0" stroke="#d3e1e6" stroke-width="1.5" fill="none"/>
+<text x="51" y="50.0" fill="#516d7b" text-anchor="end">4.5</text>
+<text x="397" y="26" fill="#516d7b" text-anchor="end">項数 →</text>
+<circle cx="61.0" cy="202.66666666666666" r="4" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+<circle cx="71.6774193548387" cy="180.0" r="4" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+<circle cx="82.35483870967742" cy="164.88888888888889" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="93.03225806451613" cy="153.55555555555557" r="4" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+<circle cx="103.70967741935485" cy="144.48888888888888" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="114.38709677419355" cy="136.93333333333334" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="125.06451612903226" cy="130.45714285714286" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="135.74193548387098" cy="124.79047619047621" r="4" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+<circle cx="146.4193548387097" cy="119.75343915343916" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="157.09677419354838" cy="115.22010582010583" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="167.7741935483871" cy="111.0988936988937" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="178.4516129032258" cy="107.32111592111593" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="189.1290322580645" cy="103.83393643393643" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="199.80645161290323" cy="100.59584119584119" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="210.48387096774192" cy="97.57361897361895" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="221.16129032258064" cy="94.7402856402856" r="4" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+<circle cx="231.83870967741936" cy="92.07361897361895" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="242.51612903225808" cy="89.55510045510044" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="253.19354838709677" cy="87.16913554281976" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="263.8709677419355" cy="84.90246887615308" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="274.5483870967742" cy="82.74373871742293" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="285.2258064516129" cy="80.68313265681687" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="295.9032258064516" cy="78.71211816406324" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="306.58064516129036" cy="76.82322927517436" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="317.258064516129" cy="75.00989594184102" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="327.93548387096774" cy="73.2663061982513" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="338.61290322580646" cy="71.58729385257229" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="349.2903225806452" cy="69.96824623352464" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="359.96774193548384" cy="68.40502784272007" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="370.64516129032256" cy="66.89391673160895" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="381.3225806451613" cy="65.4315511402111" r="4" stroke="#006f67" stroke-width="2" fill="#006f67"/>
+<circle cx="392.0" cy="64.01488447354441" r="4" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+</svg>

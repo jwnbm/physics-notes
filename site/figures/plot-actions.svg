@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" width="420" height="280" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>正方形の頂点の軌道</title>
+<path d="M115 45 H305 V235 H115 Z" stroke="#006f67" stroke-width="3" fill="#d9efeb"/>
+<path d="M87 17 L333 263" stroke="#ae4619" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<circle cx="115" cy="45" r="6" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+<text x="91" y="51" fill="#193442" text-anchor="middle">A</text>
+<circle cx="305" cy="45" r="6" stroke="#175e91" stroke-width="2" fill="#175e91"/>
+<text x="328" y="51" fill="#193442" text-anchor="middle">B</text>
+<circle cx="305" cy="235" r="6" stroke="#175e91" stroke-width="2" fill="#175e91"/>
+<text x="329" y="241" fill="#193442" text-anchor="middle">C</text>
+<circle cx="115" cy="235" r="6" stroke="#175e91" stroke-width="2" fill="#175e91"/>
+<text x="91" y="241" fill="#193442" text-anchor="middle">D</text>
+<circle cx="210" cy="140" r="3" stroke="#516d7b" stroke-width="2" fill="#516d7b"/>
+<path d="M252 140 A42 42 0 0 0 210 98" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M220 98 L217.5 98.0" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M207 98 L217.50 93.38 L217.50 102.62 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+</svg>
