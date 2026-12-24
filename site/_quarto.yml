@@ -8,6 +8,7 @@ project:
     - advanced-labs.js
     - geometry-labs.js
     - study-labs.js
+    - dynamics-labs.js
 
 lang: ja
 
@@ -218,6 +219,50 @@ website:
                 href: advanced/scattering.qmd
               - text: "7. 摂動と近点移動"
                 href: advanced/perturb.qmd
+      - section: 第Ⅵ編　連続体力学
+        contents:
+          - text: "目次と学び方"
+            href: continuum/index.qmd
+          - section: "第1部　連続体の一般論"
+            contents:
+              - text: "1. 連続体モデルと物質点"
+                href: continuum/model.qmd
+              - text: "2. 物質表示と空間表示"
+                href: continuum/coordinates.qmd
+              - text: "3. 物質微分と輸送定理"
+                href: continuum/transport.qmd
+              - text: "4. 質量保存と連続の式"
+                href: continuum/continuity.qmd
+              - text: "5. 応力テンソルと運動量保存"
+                href: continuum/stress.qmd
+              - text: "6. 連続体のエネルギー保存"
+                href: continuum/energy.qmd
+          - section: "第2部　弾性体力学"
+            contents:
+              - text: "7. 変形とひずみ"
+                href: continuum/strain.qmd
+              - text: "8. フックの法則と弾性定数"
+                href: continuum/elasticity.qmd
+              - text: "9. 弾性波と縦波・横波"
+                href: continuum/elastic-waves.qmd
+              - text: "10. はりの曲げと座屈"
+                href: continuum/beam.qmd
+          - section: "第3部　流体力学"
+            contents:
+              - text: "11. 静止流体と圧力"
+                href: continuum/pressure.qmd
+              - text: "12. 完全流体とオイラー方程式"
+                href: continuum/euler.qmd
+              - text: "13. ベルヌーイの定理"
+                href: continuum/bernoulli.qmd
+              - text: "14. 渦度と循環"
+                href: continuum/vorticity.qmd
+              - text: "15. ナビエ・ストークス方程式"
+                href: continuum/navier-stokes.qmd
+              - text: "16. レイノルズ数と相似則"
+                href: continuum/reynolds.qmd
+              - text: "17. 流体の安定性と乱流への導入"
+                href: continuum/turbulence.qmd
       - text: 研究案内と参考文献
         href: research.qmd
       - section: 運動の例
@@ -271,6 +316,7 @@ website:
               - math/matrix.qmd
               - math/eigen.qmd
               - math/quadratic.qmd
+              - math/tensors.qmd
           - section: 微分積分学
             contents:
               - math/calculus.qmd
@@ -283,6 +329,7 @@ website:
             contents:
               - math/complex.qmd
               - math/fourier.qmd
+              - math/spectra.qmd
               - math/elliptic.qmd
               - math/variation.qmd
               - math/endpoints.qmd
@@ -292,6 +339,7 @@ website:
               - math/linear-ode.qmd
               - math/ode.qmd
               - math/floquet.qmd
+              - math/pde.qmd
           - section: 幾何学
             contents:
               - math/polar.qmd
@@ -323,6 +371,20 @@ website:
             href: computational/symplectic.qmd
           - text: "6. 数値解の誤差と検証"
             href: computational/errors.qmd
+          - text: "7. 変分積分法と離散ネーターの定理"
+            href: computational/variational.qmd
+          - text: "8. 拘束付き積分とSHAKE・RATTLE法"
+            href: computational/rattle.qmd
+          - text: "9. リアプノフ指数とQR分解"
+            href: computational/spectrum.qmd
+          - text: "10. 周期軌道のシューティング法と分岐追跡"
+            href: computational/shooting.qmd
+          - text: "11. 離散フーリエ変換とFFT"
+            href: computational/fft.qmd
+          - text: "12. 有限差分法と安定条件"
+            href: computational/differences.qmd
+          - text: "13. 有限要素法と弱形式"
+            href: computational/fem.qmd
 
 format:
   html:

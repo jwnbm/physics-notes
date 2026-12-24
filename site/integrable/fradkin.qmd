@@ -5,7 +5,7 @@ subtitle: 第Ⅲ編　対称性・保存量と可積分系　第11章
 
 **楕円の傾きはどの保存量に記録されるか。**
 
-等方振動子 $\dot p_i=-m\omega^2x_i$ に対して、対称行列 $F_{ij}=p_ip_j/m+m\omega^2x_ix_j$ を作る。
+どの軸方向にも同じ角振動数 $\omega$ で振動する系を**等方調和振動子**という。この系の位置と運動量から作る対称行列 $F_{ij}=p_ip_j/m+m\omega^2x_ix_j$ が、ここで使う**フラドキンテンソル**である。$\dot p_i=-m\omega^2x_i$ と $\dot x_i=p_i/m$ を使うと、
 
 $$
 \dot F_{ij}=-\omega^2(x_i p_j+p_i x_j)+\omega^2(p_i x_j+x_i p_j)=0.

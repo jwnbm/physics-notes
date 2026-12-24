@@ -46,6 +46,8 @@ toc-depth: 2
 
 ## 実験から読む {#experiments}
 
+- [古在・リドフ機構で傾きと離心率を比べる](three-body.qmd#kozai)
+
 - [三体の直線解、正三角形解、8の字解を比べる](three-body.qmd#choreography)
 - [近点からどこまで平均するか](virial.qmd#lab-virial)
 - [ゼロ速度曲線が開く順序](three-body.qmd#lab-hill)
@@ -59,5 +61,5 @@ toc-depth: 2
 - [一般の中心力での散乱積分](scattering.qmd#deflection)と[後退誤差解析](../computational/symplectic.qmd#modified)
 
 ::: {.reading-links}
-[ホーム](../index.qmd)　／　[運動の例](../mechanics/examples.qmd)　／　[物理数学](../math/index.qmd)　／　[計算物理学へ](../computational/index.qmd)
+[ホーム](../index.qmd)　／　[運動の例](../mechanics/examples.qmd)　／　[物理数学](../math/index.qmd)　／　[第Ⅵ編　連続体力学へ](../continuum/index.qmd)
 :::

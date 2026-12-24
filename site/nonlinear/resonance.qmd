@@ -5,9 +5,13 @@ subtitle: 第Ⅳ編　非線形力学とカオス　第5章
 
 **小さな力の効果が長く積み重なる条件は何か。**
 
+解きやすい系を出発点にして、小さな相互作用などの効果を順に計算する方法を**摂動論**という。
+
 $H=H_0(J)+\epsilon V(J,\varphi)$ で $V=A\cos(k\cdot\varphi)$ とする。無摂動の角度 $\varphi=\varphi_0+\omega t$ を使い、$\dot J=-\epsilon V_\varphi$ を積分する。
 
 ## 小分母
+
+摂動の振動成分を時間積分すると、振動数の整数結合が分母に現れる。共鳴の近くでこれがゼロに近づき、補正を大きくするのが**小分母**の問題である。
 
 $$
 \Delta J\simeq\epsilon A k\frac{\cos\psi_0-\cos(\psi_0+\nu t)}{\nu},\quad \nu=k\cdot\omega,\quad\psi_0=k\cdot\varphi_0.
@@ -16,6 +20,8 @@ $$
 $\nu\ne0$ なら分子は有界だが、$\nu$ が小さいと長時間の補正は大きくなりうる。$\nu=0$ の極限では $\epsilon Ak t\sin\psi_0$ が残る。これは長時間にわたり無摂動解の代入が正しいという意味ではない。
 
 ## 正準摂動論の第一歩
+
+正準変換を使い、ハミルトニアンから角度に依存する項を摂動の次数ごとに取り除いたり整理したりする方法を**正準摂動論**という。
 
 母関数 $F_2=\varphi\cdot J'+\epsilon S_1$ を使うと、変換後の一次項は $V+\omega\cdot\partial_\varphi S_1$。$\nu\ne0$ なら $S_1=-A\sin(k\cdot\varphi)/\nu$ で消える。共鳴項は別に残して、遅い角度 $\psi$ の運動を調べる。共鳴近くで二次まで展開した模型 $aI^2/2-\epsilon b\cos\psi$ は振り子になる。
 

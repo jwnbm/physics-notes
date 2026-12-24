@@ -23,6 +23,16 @@ $$
 
 停留経路を少しずつ変えた解の族で、線形化した変位が始点と再びある点でゼロになれば後者は共役点である。単振動の変位は $\ddot\eta+\omega^2\eta=0$ を満たすので、始点を0にすると非自明な $\eta=A\sin\omega t$ の最初の再会は $\pi/\omega$。[第二変分](../analytical/action.qmd#second-variation)の符号が変わる境界に一致する。
 
+## 第二変分からヤコビ方程式へ {#jacobi-variation}
+
+一自由度で両端を固定し、停留経路に沿って $P=L_{\dot q\dot q},\ B=L_{q\dot q},\ C=L_{qq}$ とする。第二変分の交差項は $2B\eta\dot\eta=B(d/dt)\eta^2$ だから、部分積分により
+
+$$
+\delta^2 S=\int [P\dot\eta^2+(C-\dot B)\eta^2]dt.
+$$
+
+この二次形式を $\eta$ について停留させると、線形方程式 $d(P\dot\eta)/dt-(C-\dot B)\eta=0$ を得る。これがヤコビ方程式である。$L=m\dot q^2/2-U(q)$ なら $m\ddot\eta+U''(q(t))\eta=0$。単振動の例は係数が一定になる場合である。
+
 ## 理解を確かめる
 
 終点が曲線 $q_b=g(b)$ 上を動くときの端点条件は？

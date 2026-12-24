@@ -35,7 +35,7 @@ toc: false
 ::: {.study-path}
 **[物理数学を引く](math/index.qmd)**
 
-8分野27項目。式の途中で迷ったら、必要な計算方法を調べて元の問題に戻れます。
+8分野30項目。式の途中で迷ったら、必要な計算方法を調べて元の問題に戻れます。
 
 [ベクトルの基本を読む](math/vectors.qmd)
 :::
@@ -46,6 +46,7 @@ toc: false
 - **[第Ⅲ編　対称性・保存量と可積分系](integrable/index.qmd)**　全15章。[二つの振り子](integrable/pendula.qmd#torus)で、不変トーラスがどう現れるかを見ます。
 - **[第Ⅳ編　非線形力学とカオス](nonlinear/index.qmd)**　全10章。[標準写像](nonlinear/standard.qmd)で、規則的な軌道と複雑な点群を比較します。
 - **[第Ⅴ編　多体問題と天体力学](advanced/index.qmd)**　全7章。天体の運動や散乱を調べます。
+- **[第Ⅵ編　連続体力学](continuum/index.qmd)**　全17章。微小な部分の運動から[弾性波](continuum/elastic-waves.qmd)と[粘性流](continuum/navier-stokes.qmd)を調べます。
 
 ## [力学の研究案内と参考文献](research.qmd)
 
@@ -53,7 +54,14 @@ toc: false
 
 ## [計算物理学](computational/index.qmd)
 
-全6章。[ニュートン法](computational/newton.qmd)で天体の位置を求め、[ルンゲ・クッタ法](computational/runge-kutta.qmd)と[シンプレクティック積分法](computational/symplectic.qmd)で軌道を追い、誤差を検証します。
+全13章。[ニュートン法](computational/newton.qmd)で天体の位置を求め、[ルンゲ・クッタ法](computational/runge-kutta.qmd)と[シンプレクティック積分法](computational/symplectic.qmd)で軌道を追い、誤差を検証します。
+
+## 条件を変えて試す
+
+- [振動数が変化しても保存する量](integrable/adiabatic.qmd#ermakov)
+- [ソリトンが衝突したあとの位置](integrable/toda.qmd#soliton)
+- [支点を揺らして倒立を安定させる](nonlinear/nonlinear.qmd#kapitza)
+- [古在・リドフ機構による離心率と傾きの交換](advanced/three-body.qmd#kozai)
 
 ## 一つの問いを追う
 

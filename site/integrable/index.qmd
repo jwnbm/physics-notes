@@ -74,6 +74,9 @@ toc-depth: 2
 
 ## 実験から読む {#experiments}
 
+- [振動数を変えてエルマコフ・ルイス不変量を測る](adiabatic.qmd#ermakov)
+- [ソリトンの衝突と独立な二波を比べる](toda.qmd#soliton)
+
 - [周期格子を貼り合わせてトーラスを作る](../analytical/integrability.qmd#glue)
 - [ナンブ力学と剛体の二つの保存面](euler.qmd#nambu)
 - [同じ硬さまで何秒かけて変えるか](adiabatic.qmd#lab-adiabatic)

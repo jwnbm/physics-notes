@@ -1,0 +1,44 @@
+---
+title: 変形とひずみ
+subtitle: 第Ⅵ編　連続体力学　第7章
+---
+
+**小さな回転と、形の変化をどう区別するか。**
+
+物体内の二点の距離や、二つの線分のなす角が変わることを、ここでは**変形**と呼ぶ。剛体をそのまま回すだけなら、二点の位置は変わっても距離は変わらない。
+
+## 隣り合う二点を追う
+
+変位 $\mathbf u(\mathbf X)$ によって $\mathbf x=\mathbf X+\mathbf u$ とする。隣の点との差は $d\mathbf x=F\,d\mathbf X$、$F=I+\nabla_{\!X}\mathbf u$ である。
+
+$$
+|d\mathbf x|^2-|d\mathbf X|^2=d\mathbf X^T(F^TF-I)d\mathbf X.
+$$
+
+変位勾配の二乗を捨てると $F^TF-I\simeq2\varepsilon$、$\varepsilon=(\nabla\mathbf u+\nabla\mathbf u^T)/2$。方向 $\mathbf n$ の相対伸びは $\mathbf n^T\varepsilon\mathbf n$ となる。
+
+## 回転とせん断を比べる
+
+$\mathbf u=(-ay,ax)$ は微小回転で対称部分がゼロ。一方、$\mathbf u=(ay,0)$ なら $\varepsilon_{xy}=\varepsilon_{yx}=a/2$。直角の変化を測る工学せん断ひずみは $2\varepsilon_{xy}=a$ である。
+
+大回転で一次近似を使うと見かけの伸びが出る。有限回転 $F=R$ には元の式を使えば $R^TR=I$ から厳密にゼロになる。
+
+## この章の要点
+
+変位勾配の対称部分が一次の長さの変化を決める。
+
+## 理解を確かめる
+
+一様伸び $\mathbf u=(0.01x,0)$ で45度方向の一次の伸びは？
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+方向余弦の二乗を掛けて $0.01\cos^2 45^\circ=0.005$、すなわち0.5パーセント。
+:::
+
+::: {.reading-links}
+[第Ⅵ編の目次](index.qmd)
+
+[第6章　連続体のエネルギー保存](energy.qmd)　／　[第8章　フックの法則と弾性定数](elasticity.qmd)
+:::

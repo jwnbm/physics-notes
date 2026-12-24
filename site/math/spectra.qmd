@@ -1,0 +1,40 @@
+---
+title: 畳み込みとスペクトル
+subtitle: 物理数学　解析学
+---
+
+## 衝撃応答から任意の外力へ
+
+静止している系に時刻ゼロで単位力積を与えた後の応答を**衝撃応答**という。線形で時間移動に対して性質が変わらない系では、これを時間方向にずらして重ね合わせられる。
+
+時刻 $s$ の単位力積が時刻 $t$ に $g(t-s)$ の変位を作る線形時不変系を考える。短い区間の力積は $f(s)ds$ なので、初期の自由運動を除いた変位は
+
+$$
+x(t)=(g*f)(t)=\int_{-\infty}^\infty g(t-s)f(s)\,ds.
+$$
+
+因果的な応答では負の引数で $g=0$。$\hat f(\omega)=\int f(t)e^{-i\omega t}dt$ とする。絶対可積分な場合に積分順序を交換して $u=t-s$ と置けば
+
+$$
+\hat x(\omega)=\int f(s)e^{-i\omega s}ds\int g(u)e^{-i\omega u}du=\hat f(\omega)\hat g(\omega).
+$$
+
+## 振動子をフィルターとして読む
+
+端で消える信号では部分積分から $\widehat{\dot x}=i\omega\hat x$。[強制振動](../mechanics/driven.qmd)の式を変換すると $\hat g=1/(k-m\omega^2+i b\omega)$。絶対値が増幅率、偏角が位相の変化を決める。
+
+有限時間の切り出しは窓との積なので、周波数側では窓の変換との畳み込みになる。矩形窓の幅を $T$ とすると変換は $2\sin(\omega T/2)/\omega$。隣の周波数へ広がる理由を[FFT](../computational/fft.qmd)の格子間隔と比べよう。
+
+## 理解を確かめる
+
+時間を $\tau$ だけ遅らせた信号のスペクトルはどう変わるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+積分変数を $u=t-\tau$ と置けば $e^{-i\omega\tau}\hat f(\omega)$。絶対値は変わらない。
+:::
+
+::: {.reading-links}
+[物理数学の目次](index.qmd)　／　[連続体力学](../continuum/index.qmd)　／　[計算物理学](../computational/index.qmd)
+:::

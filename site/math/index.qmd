@@ -14,6 +14,7 @@ title: 物理数学の目次
 - [行列・行列式と階数](matrix.qmd)
 - [固有値と固有ベクトル](eigen.qmd)
 - [二次形式と正定値性](quadratic.qmd)
+- [テンソルと座標変換](tensors.qmd)
 
 ## 微分積分学
 
@@ -32,6 +33,7 @@ title: 物理数学の目次
 
 - [複素数と振動](complex.qmd)
 - [フーリエ級数とフーリエ変換](fourier.qmd)
+- [畳み込みとスペクトル](spectra.qmd)
 - [楕円積分と振り子の周期](elliptic.qmd)
 - [変分法と最速降下曲線](variation.qmd)
 - [変分の基本補題と自然境界条件](endpoints.qmd)
@@ -44,6 +46,7 @@ title: 物理数学の目次
 - [定数係数の2階線形微分方程式](linear-ode.qmd)
 - [初期値問題と線形化](ode.qmd)
 - [周期係数とフロケ理論](floquet.qmd)
+- [偏微分方程式と境界条件](pde.qmd)
 
 ## 幾何学
 

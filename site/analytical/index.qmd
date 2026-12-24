@@ -106,6 +106,9 @@ toc-depth: 2
 
 ## 導出をたどる {#derivations}
 
+- [チャプリギンそりの速度拘束](constraints.qmd#sleigh)
+- [場のネーター定理と運動量流](fields.qmd#field-momentum)
+
 - [停留経路が極小になる条件](action.qmd#second-variation)と[座標変換の連鎖律](lagrange.qmd#covariance)
 - [境界項と保存則](noether.qmd#boundary-examples)から[速度拘束](constraints.qmd#nonholonomic)と[ディラック括弧](dirac.qmd#dirac)へ
 - [シンプレクティック形式](phase.qmd#two-form)、[ヤコビ恒等式](brackets.qmd#jacobi-proof)、[四つの母関数](canonical.qmd#four-functions)

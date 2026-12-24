@@ -39,6 +39,8 @@ $$
 
 ## ナンブ力学と双ハミルトン構造 {#nambu}
 
+ここでの**ナンブ力学**は、二つの保存量の勾配の外積で三次元の状態の時間変化を表す方法である。どちらの保存量を固定するかによって、同じ運動を二通りの両立するポアソン括弧で書ける。この性質を**双ハミルトン構造**という。
+
 物体座標で $C=\mathbf M^2/2,\ H=\sum_i a_i M_i^2/2$ と置く。保存量が二つあると、軌道の接線は二つの勾配に直交する。自由剛体では時間の尺度まで含めて
 
 $$
@@ -70,7 +72,7 @@ $$
 
 ## ポアンソーの楕円体と一周期後の姿勢
 
-今度は角速度を使い、物体に固定した楕円体 $\mathbf x\cdot I\mathbf x=1$ を考える。$\mathbf x=\boldsymbol\omega/\sqrt{2E}$ で法線は $I\mathbf x=\mathbf M/\sqrt{2E}$。空間から見ると接平面は $\mathbf L\cdot\mathbf x=\sqrt{2E}$ で固定され、接点に来た物体上の点の速度は $\boldsymbol\omega\times\mathbf x=0$。従って楕円体はこの平面上を滑らずに転がる。
+今度は角速度を使い、物体に固定した**ポアンソーの楕円体** $\mathbf x\cdot I\mathbf x=1$ を考える。$\mathbf x=\boldsymbol\omega/\sqrt{2E}$ で法線は $I\mathbf x=\mathbf M/\sqrt{2E}$。空間から見ると接平面は $\mathbf L\cdot\mathbf x=\sqrt{2E}$ で固定され、接点に来た物体上の点の速度は $\boldsymbol\omega\times\mathbf x=0$。従って楕円体はこの平面上を滑らずに転がる。
 
 物体内の $\mathbf M/L$ が周期 $T$ で描く閉曲線の向き付き立体角を $\Omega$ とすると、姿勢の残りの回転角は[モンゴメリーの公式](https://arxiv.org/pdf/1807.03867#page=1)で
 

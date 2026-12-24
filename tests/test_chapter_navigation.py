@@ -10,6 +10,7 @@ BOOKS = {
     "integrable": ("Ⅲ", 15),
     "nonlinear": ("Ⅳ", 10),
     "advanced": ("Ⅴ", 7),
+    "continuum": ("Ⅵ", 17),
 }
 
 

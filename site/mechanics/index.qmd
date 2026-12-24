@@ -76,6 +76,11 @@ toc-depth: 2
 
 ## 導出をたどる {#derivations}
 
+- [フレネ標構と曲率半径](kinematics.qmd#frenet)
+- [滑りと転倒の境界](planar.qmd#statics)
+- [打撃の中心と摩擦のある衝突](planar.qmd#percussion)
+- [重力場とポアソン方程式](gravitation.qmd#poisson)
+
 [エネルギー図](energy.qmd#energy-diagram)から[中心力の有効ポテンシャル](central-motion.qmd)へ進み、[ルンゲ＝レンツベクトルの保存](gravitation.qmd#sec-runge-lenz)が軌道の向きまで決める理由を調べる。
 
 ::: {.reading-links}

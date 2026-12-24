@@ -5,6 +5,8 @@ subtitle: 第Ⅳ編　非線形力学とカオス　第3章
 
 **振幅を大きくすると振動数はどう変わるか。**
 
+変位や速度の二乗、三乗など、重ね合わせが成り立たない項を運動方程式に含む振動を**非線形振動**という。復元力に三乗の項を加えて、振動の周期が振幅にどう依存するかを調べる。
+
 復元力に三次の補正を持つダフィング振動子 $\ddot x+x+\beta x^3=0$ を考える。$|\beta|A^2\ll1$ とし $x\simeq A\cos\Omega t$ を代入する。
 
 ## 基本波を合わせる
@@ -16,6 +18,8 @@ $$
 基本波の係数をゼロにすれば $(1-\Omega^2)A+3\beta A^3/4=0$。従って $\Omega\simeq1+3\beta A^2/8$。三倍波もわずかに残るため、波形は厳密な正弦波ではない。単振り子の $\sin x\simeq x-x^3/6$ では $\Omega\simeq1-A^2/16$ となり、[楕円積分からの周期](../math/elliptic.qmd)と一致する。
 
 ## パラメトリック共振
+
+ばねの硬さなど系のパラメータを周期的に変化させ、振動の振幅が増大する現象を**パラメトリック共振**という。
 
 ばね定数を変える $\ddot x+[1+h\cos(2t)]x=0$ では、$x\simeq A\cos t$ に掛かる $\cos(2t)\cos t=(\cos3t+\cos t)/2$ が基本波を生む。$E=(\dot x^2+k(t)x^2)/2$ なら $\dot E=\dot k x^2/2$。伸びの大きいときに硬くし、小さいときに戻すと仕事が蓄積する。
 
@@ -43,6 +47,8 @@ $t\sin t$ が永年項で、$t\sim1/|\epsilon|$ では小さくない。これ�
 
 ## マシュー方程式の不安定領域 {#mathieu}
 
+変位に掛かる係数が定数と単一の余弦波の和である二階線形振動方程式を**マシュー方程式**という。係数の変調の強さと振動数で、振幅の増え方が変わる。
+
 $\ddot x+[1+\epsilon(\delta+h\cos2t)]x=0$ で $\epsilon>0$ を小さく取る。多重尺度法で速い時刻 $t$ と遅い時刻 $s=\epsilon t$ を分け、$x=A(s)\cos t+B(s)\sin t+\cdots$ とする。$d/dt=\partial_t+\epsilon\partial_s$ だから二階微分の混合項は $2\epsilon(-A_s\sin t+B_s\cos t)$。変調項を積和公式で分け、基本波の係数をゼロにすると
 
 $$
@@ -60,6 +66,48 @@ r\dot r\simeq\epsilon(r^2/2-r^4/8),\qquad \dot r\simeq\epsilon r(1-r^2/4)/2.
 $$
 
 $0<r<2$ で増加し、$r>2$ で減少する。弱い非線形性では振幅約2の孤立した周期軌道へ近づく。これが[ファン・デル・ポール振動子](https://www.scholarpedia.org/article/Van_der_Pol_oscillator)の安定なリミットサイクルである。
+
+## カピッツァの振り子と動的安定化 {#kapitza}
+
+支点を鉛直に高速振動させる振り子を**カピッツァの振り子**という。支点が静止していると不安定な倒立状態が、支点の運動によって安定になる現象が**動的安定化**である。
+
+鉛直上向きに $y$ を取り、支点を $y_0=a\cos\Omega t$ で動かす。下向きから測った角度 $\theta$ に対し、支点と動く系では重力加速度を $g+\ddot y_0$ に置き換える。
+
+$$
+\ell\ddot\theta=-(g-a\Omega^2\cos\Omega t)\sin\theta.
+$$
+
+$\Omega\gg\sqrt{g/\ell},\ a/\ell\ll1$ とし、遅い角度 $\Theta$ に速い変動 $\xi$ を重ねる。速い項を二度積分すると $\xi\simeq-(a/\ell)\cos\Omega t\sin\Theta$。$\sin(\Theta+\xi)\simeq\sin\Theta+\xi\cos\Theta$ を代入し、$\langle\cos^2\Omega t\rangle=1/2$ を使う。
+
+$$
+\ell^2\ddot\Theta\simeq-\partial_\Theta U,\qquad U=-g\ell\cos\Theta+\frac{a^2\Omega^2}{4}\sin^2\Theta.
+$$
+
+倒立点の曲率は $U''(\pi)=-g\ell+a^2\Omega^2/2$。従って平均化の範囲で $a\Omega>\sqrt{2g\ell}$ なら倒立点が局所的な谷になる。
+
+<div class="analytical-demo" data-analytical="kapitza" role="group" aria-label="鉛直駆動による倒立安定化"></div>
+
+初期設定は $g=\ell=1,\Omega=40$、初期角は $\pi-0.1$、初速度はゼロ。左は[四次法](../computational/runge-kutta.qmd)で元の式を積分した結果。右の青点は倒立点、橙点は瞬間角を平均ポテンシャルに重ねた目印である。$b=a\Omega$ を1と2で比べよう。下段の時間グラフでは、上端に一度戻った場合と、ずっと上端の近くにいる場合を区別できる。
+
+下段左は[フロケ理論](../math/floquet.qmd)による線形安定性の数値判定。倒立からのずれを $\delta$、$\tau=\Omega t$ とすると $\delta''=(\Omega^{-2}-b\cos\tau/\Omega)\delta$。独立な初期値 $(1,0),(0,1)$ を駆動一周期にわたり128分割で進め、得られた二列を並べた行列の跡の絶対値が2未満となる領域を緑、2を超える領域を橙で示した。表示範囲で最初の境界を二分法で求めた近似図である。破線は平均化の予測 $b=\sqrt2$。角振動数だけを変えると $a=b/\Omega$ も変わる。有限の初期ずれや数値誤差により境界付近では判定が異なり得る。
+
+参考　[University of Florida, Kapitza’s Inverted Pendulum](https://cmp.phys.ufl.edu/files/Kapitza-pendulum.html)。
+
+## 結合振動子の同期と蔵本モデル {#sync}
+
+自励振動が安定した振幅に落ち着いた後、弱い相互作用による位相の変化を調べる。蔵本モデルでは
+
+$$
+\dot\theta_i=\omega_i+\frac{K}{N}\sum_j\sin(\theta_j-\theta_i),\qquad Re^{i\psi}=\frac1N\sum_j e^{i\theta_j}.
+$$
+
+二つなら $\delta=\theta_2-\theta_1$ の式は $\dot\delta=\omega_2-\omega_1-K\sin\delta$。$K>|\omega_2-\omega_1|$ で $\cos\delta>0$ の固定点が安定になり、二つは同じ平均角速度で回り続ける。
+
+<div class="analytical-demo" data-analytical="sync" role="group" aria-label="位相の同期"></div>
+
+固有角振動数は1と2、初期位相差は2ラジアン。$K=0.5$ と $1.3$ で比べる。二体の秩序変数は $R=|\cos(\delta/2)|$。周波数が同期しても位相差が残るため $R$ は1に届かなくてよい。実際の結合振り子では支持台がどう動くかで結合の符号や形も変わる。
+
+参考　[Scholarpedia, Synchronization](https://www.scholarpedia.org/article/Synchronization)。
 
 ::: {.callout-note collapse="true"}
 ## 自習　非線形性の符号を推定する
@@ -88,3 +136,6 @@ $0<r<2$ で増加し、$r>2$ で減少する。弱い非線形性では振幅約
 
 [第2章　固定点と線形安定性](stability.qmd)　／　[第4章　ポアンカレ断面](section.qmd)
 :::
+
+<script src="../dynamics-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>

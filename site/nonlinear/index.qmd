@@ -57,6 +57,10 @@ toc-depth: 2
 
 ## 実験から読む {#experiments}
 
+- [カピッツァの振り子を倒立させる](nonlinear.qmd#kapitza)
+- [結合を強めて二つの振動子を同期させる](nonlinear.qmd#sync)
+- [整数の範囲と共鳴網](kam.qmd#network)
+
 - [エルゴード性と混合性を点群で比べる](flow.qmd#mixing)
 - [メルニコフ関数がゼロを横切る条件](chaos.qmd#melnikov)
 - [微小球の変形](lyapunov.qmd#spectrum)、[ボックス次元](lyapunov.qmd#box-counting)、[自己相関と周波数解析](lyapunov.qmd#frequency)

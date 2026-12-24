@@ -730,7 +730,8 @@
   const key = root.dataset.analytical;
   const helpers = {panel,cached,samples,sea,navy,rust,fmt};
   const scene = scenes[key] ?? window.geometryScenes?.(helpers)[key]
-    ?? window.advancedScenes?.(helpers)[key] ?? window.studyScenes?.(helpers)[key];
+    ?? window.advancedScenes?.(helpers)[key] ?? window.studyScenes?.(helpers)[key]
+    ?? window.dynamicsScenes?.(helpers)[key];
   const angles = ['intro','virtual-work','constraints'].includes(key);
   const steps = angles ? 360 : key==='torus' ? 1200 : 1000;
   function position(t) {
@@ -770,6 +771,13 @@
   const [play,reset] = root.querySelectorAll('button');
   const [left,right,flat,solid] = root.querySelectorAll('canvas');
   let yaw;
+  let frequency;
+  if (scene.frequency) {
+    root.querySelector('.lab-plots').insertAdjacentHTML('beforebegin',
+      '<label class="parameter">駆動角振動数 Ω<input type="range" min="10" max="50" value="40"><output>40</output></label>');
+    frequency=root.querySelectorAll('.parameter input')[1];
+    frequency.oninput=draw;
+  }
   if (scene.view) {
     root.querySelector('.playback').insertAdjacentHTML('beforebegin',
       '<label class="camera">立体図の向き<input type="range" min="-180" max="180" value="20"><output>20°</output></label>');
@@ -789,7 +797,8 @@
     slider.nextElementSibling.textContent=position(phase);
     slider.setAttribute('aria-valuetext',position(phase));
     if(yaw) yaw.nextElementSibling.value=yaw.value+'°';
-    const numbers=scene.render(left,right,param.valueAsNumber,phase,flat,solid,yaw?.valueAsNumber*PI/180);
+    if(frequency) frequency.nextElementSibling.value=frequency.value;
+    const numbers=scene.render(left,right,param.valueAsNumber,phase,flat,solid,yaw?.valueAsNumber*PI/180,frequency?.valueAsNumber);
     values.replaceChildren(...numbers.map(s=>{
       const el=document.createElement('span');
       el.textContent=s;

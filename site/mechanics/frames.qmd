@@ -5,6 +5,8 @@ subtitle: 第Ⅰ編　ニュートン力学　第15章
 
 回転する円盤の中心から、水平にボールを滑らせる。地上のカメラには直線、円盤に固定したカメラには曲線が映る。どちらの映像にも同じ運動方程式を使えるだろうか。[例13](turntable.qmd)で二つの映像を比べてみよう。
 
+座標軸そのものが慣性系に対して回る座標系を**回転座標系**という。円盤に固定したカメラは、この座標系でのボールの位置を記録する。
+
 ## ガリレイ変換 {.principle}
 
 ::: {#def-galilean}
@@ -150,6 +152,16 @@ $$
 $$
 
 高さ $H$ から静かに放す場合は $\Delta x=\Omega g\cos\lambda\,(2H/g)^{3/2}/3$。北半球でも南半球でも東向きで、極ではゼロである。緯度45度、高さ100 m、$\Omega\simeq7.29\times10^{-5}\,\mathrm{s^{-1}}$ では約1.55 cm。空気抵抗を無視した値である。水平に投げた場合は第一項も効き、着地位置を求めるには鉛直のずれによる着地時刻の変化も加える。
+
+## 加速する車両の中で円盤を回す {#moving-origin}
+
+車両の原点が加速度 $\mathbf A$ で進み、円盤に固定した軸が角速度 $\boldsymbol\Omega$ で回る。原点の速度に $\mathbf v'+\boldsymbol\Omega\times\mathbf r'$ を加え、もう一度微分すると
+
+$$
+\mathbf a=\mathbf A+\mathbf a'+2\boldsymbol\Omega\times\mathbf v'+\dot{\boldsymbol\Omega}\times\mathbf r'+\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r').
+$$
+
+半径 $R$ の位置で手を放し、水平な実在力が消えた瞬間を考える。$\mathbf v'=0$、一定角速度なら $\mathbf a'=-\mathbf A+\Omega^2\mathbf r'$。車両の加速方向にある点では二項が相殺しても、反対側では加算される。動き始めた後はコリオリ項も復活する。
 
 ## この章の要点
 

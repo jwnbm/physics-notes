@@ -68,6 +68,19 @@ main.content h2 {
 }
 
 @media (max-width: 767px) {
+  .quarto-secondary-nav .breadcrumb-item:not(:last-child),
+  .quarto-secondary-nav .breadcrumb-item::before {
+    display: none;
+  }
+
+  .quarto-secondary-nav .breadcrumb-item:last-child {
+    padding-left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 65vw;
+  }
+
   main.content:has(.book-start) h2 {
     font-size: 1.15rem;
     line-height: 1.45;
