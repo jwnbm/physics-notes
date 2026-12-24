@@ -35,6 +35,17 @@ $$
 
 第二行から第一行の2倍を引いた。階数は2で、同次方程式には一つの自由度が残る。[保存量の独立性](../integrable/independence.qmd)では微分を並べた行列に同じ操作を行う。
 
+## 操作実験　行列式の符号と面積 {#lab-mapGrid}
+
+写像 $(u,v)\mapsto(u+v/2,bv)$ で、上辺を示す点と縦の矢印はどう動くか。
+
+<div class="analytical-demo" data-analytical="mapGrid" role="group" aria-label="行列式の符号と面積"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+$b=0.6$ では面積が0.6になり、$b=0$ で線分につぶれる。$b=-0.6$ では面積は同じでも矢印の向きが逆になる。
+
 ## 理解を確かめる
 
 二本の糸がともに鉛直なら張力は一意か。

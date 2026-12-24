@@ -35,6 +35,21 @@ class MathNavigationTests(unittest.TestCase):
                     for neighbor in names[max(0, i - 1):i] + names[i + 1:i + 2]:
                         self.assertIn(f"]({neighbor})", footer)
 
+    def test_visual_labels_match_embedded_experiments_and_figures(self):
+        index = (MATH / "index.qmd").read_text(encoding="utf-8")
+        for line in index.splitlines():
+            entry = re.match(r"^- \[.+?\]\(([\w-]+\.qmd)\)", line)
+            if not entry:
+                continue
+            with self.subTest(page=entry[1]):
+                source = (MATH / entry[1]).read_text(encoding="utf-8")
+                figures = re.findall(r"\]\((\.\./figures/[^)]+)\)", source)
+                self.assertEqual("[操作実験]{.math-visual-tag}" in line,
+                                 "data-analytical=" in source)
+                self.assertEqual("[図解]{.math-visual-tag}" in line, bool(figures))
+                for figure in figures:
+                    self.assertTrue((MATH / figure).is_file())
+
     def test_published_counts_match_the_index(self):
         index = (MATH / "index.qmd").read_text(encoding="utf-8")
         groups = len(re.findall(r"^## ", index, re.M))

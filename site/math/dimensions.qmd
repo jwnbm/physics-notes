@@ -77,6 +77,17 @@ $$
 
 プライムは $\tau$ での微分である。初期の $X,X'$ と $\zeta$ が同じなら、異なる質量やばねでも同じ無次元グラフになる。[例5](../mechanics/damped.qmd)の臨界減衰は $\zeta=1$ に対応する。
 
+## 操作実験　異なるばねの時間をそろえる {#lab-timeScale}
+
+ばね定数と初期変位を1、初速度と減衰をゼロとする。質量1の青い波形に、質量 $m$ の緑の波形をどう重ねられるか。
+
+<div class="analytical-demo" data-analytical="timeScale" role="group" aria-label="異なるばねの時間をそろえる"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+左は $x=\cos(t/\sqrt m)$。質量4なら周期は2倍になる。右では $\tau=t/\sqrt m$ に直すと青の破線と緑の実線が一致する。橙の点は両図で同じ物理時刻を示す。
+
 ## 理解を確かめる
 
 質量を 4 倍にし、ばね定数を変えない。無次元の減衰比を保つには $b$ をどうするか。

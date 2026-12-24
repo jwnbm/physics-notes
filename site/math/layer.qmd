@@ -32,6 +32,17 @@ $$
 
 全区間での最大誤差は $e^{-1/\varepsilon}$。薄い層では係数の小さい拡散項も無視できない。
 
+## 操作実験　境界層を拡大して比べる {#lab-boundaryZoom}
+
+小係数を変えると左端の急な変化はどこまで縮むか。右は $X=x/\varepsilon$ で拡大した同じ厳密解である。
+
+<div class="analytical-demo" data-analytical="boundaryZoom" role="group" aria-label="境界層を拡大して比べる"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+左の青は外側の解1、右の破線は $1-e^{-X}$。$\varepsilon=0.1$ では $X=1$ が $x=0.1$ に対応し、最大誤差は約 $4.54\times10^{-5}$ となる。
+
 ## 理解を確かめる
 
 $\varepsilon y''-y'=0$ に変えると層はどちらにできるか。

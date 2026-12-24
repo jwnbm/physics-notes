@@ -86,6 +86,17 @@ $$
 
 他の軸も足し合わせて一次まで残すと $d\mathbf r=d\boldsymbol\phi\times\mathbf r$ である。角度の積は二次なので、この精度では回転の順序に依存しない。$d\boldsymbol\phi/dt=\boldsymbol\omega$ とすれば、[剛体](../mechanics/rigid-body.qmd)に固定された点の回転による速度は $\boldsymbol\omega\times\mathbf r$ になる。
 
+## 操作実験　点の回転と軸の回転 {#lab-turnAxes}
+
+単位ベクトルを角度 $\theta$ だけ回す場合と、点を固定して座標軸を回す場合で、成分の変化を比べよう。
+
+<div class="analytical-demo" data-analytical="turnAxes" role="group" aria-label="点の回転と軸の回転"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+灰色は元の成分、橙は回転後の成分。右図は新しい軸を紙面の縦横にそろえた。$\phi=0$、$\theta=\pi/2$ では左が $(0,1)$、右が $(0,-1)$ となる。
+
 ## 理解を確かめる
 
 半径 $R$、一定角速度 $\omega$ で反時計回りに動く点の速度と加速度を求めよう。時刻0では正の $x$ 軸上にあるとする。

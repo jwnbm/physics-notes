@@ -86,6 +86,17 @@ $$
 
 従って異なる固有値なら $v_j^TMv_i=0$。$M$ が[正定値](quadratic.qmd)ならこれを内積に使える。重複する固有値ではその空間内で直交する基底を選び直す。
 
+## 操作実験　固有方向を探す {#lab-eigenAxes}
+
+単位円上の点に $\operatorname{diag}(1,\lambda)$ を作用させる。右図で灰色の元の矢印と橙色の像が同じ直線に乗るのはどこか。
+
+<div class="analytical-demo" data-analytical="eigenAxes" role="group" aria-label="固有方向を探す"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+$\lambda=0.5$ では座標軸上で重なる。負にすると縦軸で向きが反転する。$\lambda=1$ ではどの方向も固有方向になる。
+
 ## 理解を確かめる
 
 $A$ の対角成分の和と行列式は固有値とどう対応するか。

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 242" width="420" height="242" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>直交射影と残差</title>
+<path d="M24 204 L394 204" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<path d="M274 204 v-16 h16" stroke="#516d7b" stroke-width="2" fill="none"/>
+<path d="M48 204 L281.17 53.69" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M290 48 L283.68 57.57 L278.67 49.81 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+<path d="M48 204 L278.0 204.0" stroke="#006f67" stroke-width="4" fill="none"/>
+<path d="M290 204 L278.00 209.28 L278.00 198.72 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<path d="M290 204 L290.0 58.5" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M290 48 L294.62 58.50 L285.38 58.50 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<text x="149" y="113" fill="#175e91" text-anchor="middle">y</text>
+<text x="323" y="126" fill="#ae4619" text-anchor="middle">残差 r</text>
+<text x="167" y="230" fill="#006f67" text-anchor="middle">射影 Py</text>
+<text x="375" y="193" fill="#193442" text-anchor="middle">W</text>
+<text x="36" y="227" fill="#193442" text-anchor="middle">O</text>
+</svg>

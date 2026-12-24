@@ -347,6 +347,15 @@ main.content figure:has(.lecture-figure) figcaption {
 .reading-links p {
   margin-bottom: .45rem;
 }
+.math-visual-tag {
+  color: #075e58;
+  background: #e0f2ef;
+  border-radius: .25rem;
+  padding: .12em .45em;
+  font-size: .78em;
+  white-space: nowrap;
+}
+
 .analytical-demo {
   container-type: inline-size;
   background: #f3f8f9;

@@ -45,6 +45,17 @@ $$
 
 [空気抵抗のある落下](../mechanics/drag.qmd)で下向きを正、終端速度を $V>0$、$u=gt/V$ とする。$v=V\tanh u$ なら $\dot v=g(1-v^2/V^2)$ で抵抗は速度の二乗に比例する。$t=0$ で加速度は $g$、長時間後は $\tanh u=(1-e^{-2u})/(1+e^{-2u})\to1$ なので加速度はゼロに近づく。
 
+## 操作実験　速度の飽和と接線の傾き {#lab-tanhSlope}
+
+$f(x)=\tanh(ax)$ の接線を動かそう。$a$ を大きくすると、どこで傾きの変化が目立つか。
+
+<div class="analytical-demo" data-analytical="tanhSlope" role="group" aria-label="速度の飽和と接線の傾き"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+$a=1$ で原点の傾きは1。$f'=a(1-f^2)$ だから、両端で速度の絶対値が1に近づくと傾きはゼロに近づく。
+
 ## 理解を確かめる
 
 $v=V(1-e^{-gt/V})$ はどのような抵抗に対応するか。

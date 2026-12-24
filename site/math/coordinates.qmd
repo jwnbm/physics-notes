@@ -45,6 +45,17 @@ $$
 
 球対称の密度 $\rho(r)$ なら角度積分は $2\pi[-\cos\theta]_0^\pi=4\pi$。従って半径 $R$ 内の質量は $4\pi\int_0^R\rho(r)r^2dr$ となる。[球対称の重力場](../mechanics/gravitation.qmd)ではこの内側の質量が現れる。
 
+## 操作実験　小長方形が扇形の帯になる {#lab-polarGrid}
+
+幅 $\Delta r=0.3$、高さ $\Delta\theta=0.2$ の領域を $(r\cos\theta,r\sin\theta)$ へ写す。角度と半径のどちらで面積が変わるか。
+
+<div class="analytical-demo" data-analytical="polarGrid" role="group" aria-label="小長方形が扇形の帯になる"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+角度はラジアンで測る。円弧に挟まれた帯の面積は $[(r+0.3)^2-r^2]\,0.2/2$。面積比は中央の半径 $r+0.15$ で、内半径0.8では0.95になる。
+
 ## 理解を確かめる
 
 $\rho(r)=C/r^2$（$C>0$）は原点で発散する。半径 $R$ の球の質量も発散するか。

@@ -32,6 +32,17 @@ $$
 
 時刻に依存する回転では $RR^T=I$ を微分して $\dot R R^T$ が反対称と分かる。三次元ではそれを一つのベクトル $\omega$ による外積として表せる。従って物体に固定された点 $r(t)=R(t)r_0$ の速度は $\dot r=\omega\times r$。[剛体の回転](../mechanics/rigid-body.qmd)での空間表示に対応する。
 
+## 操作実験　回転の順序を入れ替える {#lab-order3d}
+
+初期ベクトル $(0,1,0)$ を固定した2軸のまわりに回す。二つの角を90度にすると、先端はどこへ移るか。
+
+<div class="analytical-demo" data-analytical="order3d" role="group" aria-label="回転の順序を入れ替える"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+左は北極 $(0,0,1)$、右は $(-1,0,0)$。各軸の回転行列を順に掛けた。緑は $\alpha$ を固定して $\beta$ だけを変えた先端の軌跡で、球面の裏側を破線で示す。
+
 ## 理解を確かめる
 
 $R$ が $x,y,z$ 軸を巡回して $e_x\mapsto e_y\mapsto e_z\mapsto e_x$ と移す。回転軸と角度を求めよう。

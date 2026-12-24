@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 262" width="420" height="262" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>移流の特性線を初期時刻までたどる</title>
+<path d="M52 227 L52.0 24.4" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M52 16 L55.70 24.40 L48.30 24.40 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<path d="M52 212 L373.6 212.0" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<path d="M382 212 L373.60 215.70 L373.60 208.30 Z" stroke="#516d7b" stroke-width="1" fill="#516d7b"/>
+<text x="42" y="25" fill="#516d7b" text-anchor="end">t</text>
+<text x="392" y="218" fill="#516d7b" text-anchor="start">x</text>
+<path d="M76 212 L213.44 40.2" stroke="#93adb8" stroke-width="3" fill="none"/>
+<path d="M220 32 L217.05 43.09 L209.83 37.31 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M124 212 L261.44 40.2" stroke="#006f67" stroke-width="3" fill="none"/>
+<path d="M268 32 L265.05 43.09 L257.83 37.31 Z" stroke="#006f67" stroke-width="1" fill="#006f67"/>
+<path d="M172 212 L309.44 40.2" stroke="#93adb8" stroke-width="3" fill="none"/>
+<path d="M316 32 L313.05 43.09 L305.83 37.31 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M220 212 L357.44 40.2" stroke="#93adb8" stroke-width="3" fill="none"/>
+<path d="M364 32 L361.05 43.09 L353.83 37.31 Z" stroke="#93adb8" stroke-width="1" fill="#93adb8"/>
+<path d="M52 92 L220 92" stroke="#516d7b" stroke-width="1" stroke-dasharray="5 4" fill="none"/>
+<path d="M220 92 L220 212" stroke="#516d7b" stroke-width="1" stroke-dasharray="5 4" fill="none"/>
+<circle cx="220" cy="92" r="5" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+<circle cx="124" cy="212" r="5" stroke="#ae4619" stroke-width="2" fill="#ae4619"/>
+<text x="35" y="98" fill="#193442" text-anchor="middle">t₁</text>
+<text x="124" y="243" fill="#193442" text-anchor="middle">x₁ − ct₁</text>
+<text x="220" y="243" fill="#193442" text-anchor="middle">x₁</text>
+<text x="228" y="78" fill="#ae4619" text-anchor="end">P</text>
+</svg>

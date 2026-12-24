@@ -25,6 +25,17 @@ $$
 
 $L^2[-\pi,\pi]$ 上で余弦だけを観測すると、どの奇関数も全係数がゼロになる。定数、正弦、余弦をすべて含めて正規化した系は完全である。ただし収束はノルムの意味であり、不連続点を含む各点での復元には[フーリエ級数の収束条件](gibbs.qmd)が別に必要になる。
 
+## 操作実験　直交して見えない成分 {#lab-missingMode}
+
+$[-\pi,\pi]$ で $\cos x+a\sin x$ を余弦だけで復元する。余弦の本数を増やせば緑の波形に近づけるだろうか。
+
+<div class="analytical-demo" data-analytical="missingMode" role="group" aria-label="直交して見えない成分"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+青い射影は常に $\cos x$。右図の残差 $a\sin x$ はすべての余弦と直交する。$a=0.6$ なら残差の二乗積分は $0.36\pi$ で、$a=0$ のときだけ消える。
+
 ## 理解を確かめる
 
 $\ell^2$ で標準基底から最初の一本だけを抜いた。$u=(1,1/2,1/4,\ldots)$ の復元誤差はいくらまで減らせるか。

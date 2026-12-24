@@ -41,6 +41,17 @@ $$
 
 力の大きさは $GMm/r^2$ で、等位面である球面に垂直に中心へ向かう。原点にはこの式を適用できない。
 
+## 操作実験　矢印に沿って粒子を流す {#lab-fieldFlow}
+
+速度場 $\mathbf v=(ax-y,x+ay)$ を固定して粒子を放す。$a$ の符号を変えると渦の巻き方と半径はどう変わるか。
+
+<div class="analytical-demo" data-analytical="fieldFlow" role="group" aria-label="矢印に沿って粒子を流す"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+灰色の矢印は速度の0.15倍。初期位置 $(0.55,0)$ からの厳密解は $0.55e^{at}(\cos t,\sin t)$。$a=0$ で円、正で外向き、負で内向きになる。破線はこの先の軌道を示す。
+
 ## 理解を確かめる
 
 $T=x^2+2y^2$ の点 $(2,1)$ で最急上昇方向と等高線の接線方向を一つずつ求めよう。

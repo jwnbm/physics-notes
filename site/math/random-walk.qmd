@@ -31,6 +31,17 @@ $$
 
 滑らかな密度で近似し $D=a^2/(2\tau)$ を固定して格子を細かくすると、差分から $\partial_t\rho=D\partial_x^2\rho$ が現れる。格子の偶奇による振動があるので、確率分布を区間ごとに見た連続極限を考える。[熱核](heat.qmd)の分散 $2Dt$ は $t=n\tau$ で $na^2$ と一致する。
 
+## 操作実験　歩数と分布の広がり {#lab-walkLaw}
+
+原点から毎回独立に右へ1または左へ1進む。右に進む確率を変えると、分布の中心と幅はどう変わるか。
+
+<div class="analytical-demo" data-analytical="walkLaw" role="group" aria-label="歩数と分布の広がり"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+左図は各点の確率を次の左右の点へ $p$ と $1-p$ の比で分けた厳密な分布。右図は平均とその上下1標準偏差である。$p=0.5$ で16歩なら平均0、標準偏差4。偶数歩では奇数の位置には着かない。
+
 ## 理解を確かめる
 
 一歩の長さを半分にした。拡散係数を固定するには、一歩にかける時間をどう変えるか。

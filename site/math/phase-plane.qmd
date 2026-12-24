@@ -35,6 +35,17 @@ $$
 
 $\omega_0>0$ とすると、$0<\gamma<\omega_0$ で渦状に近づき、$\gamma>\omega_0$ では実根二つで振動せず近づく。間の重根が[臨界減衰](../mechanics/damped.qmd)である。非線形系では実部ゼロの固有値があると、線形化だけでは[安定性の判定](../nonlinear/stability.qmd)ができないことがある。
 
+## 操作実験　減衰と位相軌道 {#lab-dampedOrbit}
+
+$\omega_0=1$、$\zeta=\gamma/\omega_0$ とし、$x''+2\zeta x'+x=0$ を初期値 $(x,x')=(1,0)$ から解く。減衰比を0、1、2と変え、原点への近づき方を比べよう。
+
+<div class="analytical-demo" data-analytical="dampedOrbit" role="group" aria-label="減衰と位相軌道"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+右図の青い円は現在のエネルギー $(x^2+x'^2)/2$ が等しい点の集合。特性根から求めた解を描いた。減衰がなければ軌道は単位円、臨界減衰では $x=(1+t)e^{-t}$ となり、変位の符号は変わらない。
+
 ## 理解を確かめる
 
 $\dot x=-y+ax(x^2+y^2),\ \dot y=x+ay(x^2+y^2)$ の原点の安定性は $a$ でどう変わるか。

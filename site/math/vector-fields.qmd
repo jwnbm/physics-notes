@@ -105,6 +105,17 @@ $$
 
 $F=(-y,x,0)/(x^2+y^2)$ は $z$ 軸以外で回転ゼロだが、単位円 $r=(\cos t,\sin t,0)$ では $F\cdot dr=dt$ で一周の積分は $2\pi$。円板の中心で場を定義できない。単連結な開領域では滑らかな渦なしの場に大域的ポテンシャルがある。[仕事の経路独立性](line-integral.qmd)と[閉曲線の変形](topology.qmd)を参照。
 
+## 操作実験　流束と循環を見分ける {#lab-fluxLoop}
+
+反時計回りに円をたどり、橙の矢印が外向き法線と接線のどちらに沿うかを調べよう。
+
+<div class="analytical-demo" data-analytical="fluxLoop" role="group" aria-label="流束と循環を見分ける"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+矢印は場の0.4倍。左の発散と右の回転の鉛直成分はどちらも2。半径1のとき左の流束と右の循環は $2\pi$ で、半径を半分にすると両方とも4分の1になる。
+
 ## 理解を確かめる
 
 $F=(-y,x,0)$ の半径2の円に沿う正の循環は？

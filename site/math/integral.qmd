@@ -48,6 +48,17 @@ $$
 
 一定質量の物体で $\dot p=F(t)$ とすると $p(T)-p(0)=\int_0^T F(t)\,dt$。力が $F_0$ から0まで直線的に減るなら $F=F_0(1-t/T)$ で、積分は $F_0[T-T/2]=F_0T/2$。これは[力積のグラフ](../mechanics/momentum.qmd)の三角形の面積に等しく、単位も $\mathrm{N\,s}=\mathrm{kg\,m/s}$ である。
 
+## 操作実験　長方形の和から積分へ {#lab-areaSum}
+
+区間 $[0,x]$ を等分し、$u^2$ を各区間の左端で評価する。上端を1に合わせ、分割数を増やすとどうなるか。
+
+<div class="analytical-demo" data-analytical="areaSum" role="group" aria-label="長方形の和から積分へ"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+右図の橙は左端和、緑は $x^3/3$。$x=1$ で5分割なら和は0.24となる。増加関数なので左端和は常に積分以下になる。
+
 ## 理解を確かめる
 
 $0\le t\le 2$ 秒で速度の数値が $v(t)=2-2t$（$\mathrm{m/s}$）なら、変位と移動距離はいくらか。

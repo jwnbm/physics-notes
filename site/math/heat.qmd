@@ -36,6 +36,17 @@ $$
 
 広がりの尺度は $\sqrt{2\kappa t}$。一方、高さは $t^{-1/2}$ に比例する。$t>0$ で熱核はどれだけ遠くでも正である。有限速度で情報が届く[波動方程式](wave-equation.qmd)との違いは拡散モデルの性質である。有限の棒では端での条件を満たすように解を修正する必要がある。
 
+## 操作実験　広がる熱核 {#lab-heatSpread}
+
+原点に単位量の熱を集中させた。中心の高さが下がるとき、橙の2点の間隔はどう変わるか。
+
+<div class="analytical-demo" data-analytical="heatSpread" role="group" aria-label="広がる熱核"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+破線は $t=0.1$ の熱核、橙は中心から標準偏差だけ離れた点。厳密解の分散は $2\kappa t$ で、$\kappa=0.5$ なら時刻1で1となる。表示範囲外も含めた面積は常に1である。
+
 ## 理解を確かめる
 
 初期温度 $u=A\cos(kx)$ の振幅が半分になる時間を求めよう。波長を2倍にしたらどうなるか。

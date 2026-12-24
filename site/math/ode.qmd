@@ -31,6 +31,17 @@ $$
 
 固定点では係数一定、周期軌道上では周期係数になる。[数値的に解く方法](../computational/runge-kutta.qmd)と[初期値の感度](../nonlinear/lyapunov.qmd)を参照。
 
+## 操作実験　初期値の差を追う {#lab-initialGap}
+
+$x'=ax$ を初期値1と0.9から解く。初期値が近ければ、長い時間がたっても差は小さいままだろうか。
+
+<div class="analytical-demo" data-analytical="initialGap" role="group" aria-label="初期値の差を追う"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+厳密解 $x(t)=x(0)e^{at}$ から差の倍率は $e^{at}$。$a=0.25$ では時刻4で約2.72倍、$a=-0.25$ では約0.37倍となる。
+
 ## 理解を確かめる
 
 $\dot x=-3x$ で二つの解の差は時間1の間に何倍になるか。

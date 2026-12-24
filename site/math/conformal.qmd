@@ -31,6 +31,17 @@ $$
 
 電位とその共役調和関数をまとめた $F$ を**複素ポテンシャル**という。正則なので電位はラプラス方程式を満たす。電場の角度成分は $E_\theta=-(1/r)\partial_\theta V=-V_0/(\alpha r)$。頂点に近づくほど場が強くなる。実際の電極先端の丸みは無視している。
 
+## 操作実験　複素平面の格子を曲げる {#lab-squareMap}
+
+$z=x+iy$ を $w=z^2$ で写す。橙の水平線と青の鉛直線は曲がっても直角に交わるだろうか。
+
+<div class="analytical-demo" data-analytical="squareMap" role="group" aria-label="複素平面の格子を曲げる"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+像の座標は $(x^2-y^2,2xy)$。$x=y=0.5$ なら像は $(0,0.5)$。接ベクトル $(2x,2y)$ と $(-2y,2x)$ は直交する。原点では両方ともゼロになり、この議論は使えない。
+
 ## 理解を確かめる
 
 一様な流れの複素ポテンシャル $F(z)=Uz$（$U$ は実定数）で、実部を速度ポテンシャルとする。流速と流線を求めよう。

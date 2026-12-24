@@ -35,6 +35,17 @@ $$
 
 $v/(2M)$ とその正弦の比がこの有限区間で一様に1へ近づくことを使った。高さ1を超える分は跳び幅2の約9%。山が跳びに近づきながら行き過ぎが消えない現象を**ギブス現象**という。
 
+## 操作実験　縮んでも消えない山 {#lab-gibbsZoom}
+
+左図の破線は元の矩形波。右図では $v=2Mx$ として正の側を拡大した。項数を増やすと最初の山の位置と高さはどうなるか。
+
+<div class="analytical-demo" data-analytical="gibbsZoom" role="group" aria-label="縮んでも消えない山"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+$M=8$ なら最初の山は $x=\pi/16$。右図では常に $v=\pi$ に残り、高さは約1.179に近づく。左図の波は有限和を直接計算した。
+
 ## 理解を確かめる
 
 奇数次を5項から20項に増やすと、最初の山の位置と原点での値はどう変わるか。

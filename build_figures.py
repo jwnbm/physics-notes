@@ -605,6 +605,73 @@ def gravitation():
     f.save("orbit-types")
 
 
+def math_geometry():
+    f = Figure(242, "直交射影と残差")
+    f.line(24, 204, 394, 204, AXIS)
+    f.path("M274 204 v-16 h16", AXIS)
+    f.arrow(48, 204, 290, 48, BLUE)
+    f.arrow(48, 204, 290, 204, TEAL, 4)
+    f.arrow(290, 204, 290, 48, RUST)
+    f.text(149, 113, "y", BLUE)
+    f.text(323, 126, "残差 r", RUST)
+    f.text(167, 230, "射影 Py", TEAL)
+    f.text(375, 193, "W")
+    f.text(36, 227, "O")
+    f.save("math-projection")
+
+    f = Figure(280, "実軸をはさんだ共役複素数")
+    f.axes(80, 140, 16, 264, 360, "実部", "虚部")
+    f.line(260, 50, 260, 230, GUIDE, 2, "5 5")
+    for sign, label, color in [(1, "2 + i", TEAL), (-1, "2 − i", RUST)]:
+        y = 140 - 90*sign
+        f.arrow(80, 140, 260, y, color)
+        f.line(80, y, 260, y, GUIDE, 1, "4 5")
+        f.text(295, y+5, label, color)
+        f.text(61, y+5, str(sign))
+    f.text(269, 161, "2")
+    f.text(64, 161, "0")
+    f.save("math-conjugate")
+
+    f = Figure(242, "ヤコビ行列の列と平行四辺形")
+    f.path("M62 208 L230 166 L314 40 L146 82 Z", GUIDE, 2, fill=PALE)
+    f.arrow(62, 208, 230, 166, TEAL)
+    f.arrow(62, 208, 146, 82, RUST)
+    f.text(67, 116, "(2, 3)", RUST)
+    f.text(186, 214, "(4, 1)", TEAL)
+    f.text(317, 26, "(6, 4)")
+    f.text(43, 223, "O")
+    f.text(192, 130, "面積 10")
+    f.save("math-jacobian")
+
+    f = Figure(288, "円の接ベクトルと主法線")
+    f.dot(177, 150, GUIDE, 116, "none")
+    f.line(177, 150, 269.8, 80.4, GUIDE, 2, "4 4")
+    f.arrow(269.8, 80.4, 333.8, 32.4, TEAL)
+    f.arrow(269.8, 80.4, 221.8, 16.4, BLUE)
+    f.arrow(269.8, 80.4, 205.8, 128.4, RUST)
+    f.dot(269.8, 80.4, INK, 3)
+    f.dot(177, 150, INK, 3)
+    f.text(162, 171, "O")
+    f.text(202, 22, "T", BLUE)
+    f.text(188, 117, "N", RUST)
+    f.text(361, 34, "外向き", TEAL)
+    f.save("math-frenet")
+
+    f = Figure(262, "移流の特性線を初期時刻までたどる")
+    f.axes(52, 212, 16, 227, 382, "x", "t")
+    for x in [76, 124, 172, 220]:
+        f.arrow(x, 212, x+144, 32, TEAL if x == 124 else GUIDE, 3)
+    f.line(52, 92, 220, 92, AXIS, 1, "5 4")
+    f.line(220, 92, 220, 212, AXIS, 1, "5 4")
+    f.dot(220, 92, RUST)
+    f.dot(124, 212, RUST)
+    f.text(35, 98, "t₁")
+    f.text(124, 243, "x₁ − ct₁")
+    f.text(220, 243, "x₁")
+    f.text(228, 78, "P", RUST, "end")
+    f.save("math-characteristics")
+
+
 if __name__ == "__main__":
     OUTPUT.mkdir(parents=True, exist_ok=True)
     newton()
@@ -619,3 +686,4 @@ if __name__ == "__main__":
     vectors()
     calculus()
     line_integral()
+    math_geometry()

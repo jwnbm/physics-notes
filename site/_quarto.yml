@@ -9,6 +9,7 @@ project:
     - geometry-labs.js
     - study-labs.js
     - special-labs.js
+    - math-labs.js
     - dynamics-labs.js
 
 lang: ja

@@ -32,6 +32,17 @@ $$
 
 $|u_n(x)|\le M_n$ が全点で成り立ち $\sum M_n<\infty$ なら、関数項級数の残りは $\sum_{n>N}M_n$ 以下で一様収束する。[弦の例](function-series.qmd)では $M_n=|A|/n^2$ が使えた。
 
+## 操作実験　端点に近づく半値点 {#lab-uniformLimit}
+
+$x^n$ が $1/2$ になる青い点を追おう。右図は端から幅 $1/n$ の範囲だけを取り出し、左端を $x=1$ として描いた。
+
+<div class="analytical-demo" data-analytical="uniformLimit" role="group" aria-label="端点に近づく半値点"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+$n=8$ では半値点は約0.917。次数を上げても右図の青い点は消えず、横座標 $n(1-2^{-1/n})$ は $\log 2$ に近づく。橙の点は選んだ $x$ が拡大範囲に入ると両図に現れる。
+
 ## 理解を確かめる
 
 緩和曲線 $f_n(t)=e^{-nt}$ は $t\ge0$ で一様収束するか。測定開始を $t_0>0$ に遅らせるとどうか。

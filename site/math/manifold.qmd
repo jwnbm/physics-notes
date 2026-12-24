@@ -29,6 +29,17 @@ $$
 
 例えば $F=q^2+p^2$ では正の値に対する等位面は円だが、ゼロでは一点になる。二つの独立な振動子を各々正のエネルギーに固定すると二つの円の直積が残る。[不変トーラスの証明](../analytical/integrability.qmd#period-lattice)での次元計算である。
 
+## 操作実験　球面を一枚の地図に写す {#lab-sphereChart}
+
+緯度 $h$ と経度 $\phi$ をラジアンで指定する。上半球の緯線を真上から平面に写すと、どんな円になるか。
+
+<div class="analytical-demo" data-analytical="sphereChart" role="group" aria-label="球面を一枚の地図に写す"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+球面の奥は破線と白抜きの点で示す。右の座標は $(\cos h\cos\phi,\cos h\sin\phi)$。$h=0.6$ で半径は約0.825。赤道に近づくと $z=\sqrt{1-x^2-y^2}$ の傾きが急になり、別の座標が必要になる。
+
 ## 理解を確かめる
 
 $F(x,y,z)=(x^2+y^2+z^2,z)$ の値 $(1,0)$ と $(1,1)$ を比べよう。

@@ -37,6 +37,17 @@ $\eta=\sin(\pi x/L)$ なら増分の主項は $\pi^2\varepsilon^2/(4L)$。小さ
 
 [作用原理](../analytical/action.qmd)では $q(t)$ の候補を変えると、同じ時刻での速度も $\dot q+\varepsilon\dot\eta$ に変わる。位置と速度の寄与を別々に計算してから、同じ $\eta$ に対する係数をまとめることが方程式の導出につながる。
 
+## 操作実験　道の長さと振幅の二乗 {#lab-pathLength}
+
+$L=1$ として $y=\varepsilon\sin(n\pi x)$ の振幅を負から正へ動かす。直線の近くで長さはどの程度変わるか。
+
+<div class="analytical-demo" data-analytical="pathLength" role="group" aria-label="道の長さと振幅の二乗"></div>
+
+<script src="../math-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+緑は弧長積分を半波あたり80等分の中点則で計算した増分、青は $(n\pi\varepsilon)^2/4$。$n=2$ で振幅を0.05から0.1にすると、二次近似の増分は約0.025から約0.099になる。
+
 ## 理解を確かめる
 
 水平な道を $n$ 個の半波からなる $\eta=\sin(n\pi x/L)$ に変えた。増分の二次の係数はどう変わるか。

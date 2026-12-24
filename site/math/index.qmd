@@ -18,16 +18,18 @@ title: 物理数学の目次
 
 [振動を解く](../analytical/modes.qmd)なら線形代数、[不変トーラスの証明](../analytical/integrability.qmd#period-lattice)を読むなら幾何学と微分幾何学を選ぼう。数値を求めたり誤差を調べたりする手順は[計算物理学](../computational/index.qmd)にまとめた。
 
+**図と操作実験から学ぶ**　[関数の傾き](elementary.qmd#lab-tanhSlope)・[座標変換](coordinates.qmd#lab-polarGrid)・[ベクトル場](fields.qmd#lab-fieldFlow)・[球面の地図](manifold.qmd#lab-sphereChart)・[微分方程式の解](phase-plane.qmd#lab-dampedOrbit)から始められる。「操作実験」では再生を止め、スライダーで気になる位置に戻れる。
+
 ## 線形代数
 
 力のつり合いから解の自由度を数え、固有方向を見つけて連成振動を分ける。観測値への当てはめや複素振幅の扱いにも進む。
 
-- [ベクトルと成分](vectors.qmd)
+- [ベクトルと成分](vectors.qmd)　[図解]{.math-visual-tag}
 - [ベクトル空間と線形写像](spaces.qmd)
-- [行列・行列式と階数](matrix.qmd)
+- [行列・行列式と階数](matrix.qmd)　[操作実験]{.math-visual-tag}
 - [連立一次方程式と解の自由度](systems.qmd)　力のつり合いから何が決まるか。
-- [内積空間と直交化](projection.qmd)
-- [固有値と固有ベクトル・対角化](eigen.qmd)　振動を独立な成分に分けられるか。
+- [内積空間と直交化](projection.qmd)　[図解]{.math-visual-tag}
+- [固有値と固有ベクトル・対角化](eigen.qmd)　振動を独立な成分に分けられるか。　[操作実験]{.math-visual-tag}
 - [ケーリー・ハミルトンの定理と最小多項式](polynomial.qmd)　行列の高い累乗をどう減らすか。
 - [ジョルダン標準形と時間発展](jordan.qmd)　固有ベクトルが足りないと何が起こるか。
 - [二次形式と正定値性](quadratic.qmd)　平衡点はどの方向にも谷底か。
@@ -44,11 +46,11 @@ title: 物理数学の目次
 速度から位置を復元し、近似や積分が成り立つ条件を確かめる。
 
 - [極限と連続性](limits.qmd)
-- [微分と導関数](calculus.qmd)
-- [初等関数の微分](elementary.qmd)
+- [微分と導関数](calculus.qmd)　[図解]{.math-visual-tag}
+- [初等関数の微分](elementary.qmd)　[操作実験]{.math-visual-tag}
 - [平均値の定理とその応用](mean-value.qmd)
-- [テイラー展開と近似誤差](taylor.qmd)
-- [定積分と微積分の基本定理](integral.qmd)
+- [テイラー展開と近似誤差](taylor.qmd)　[操作実験]{.math-visual-tag}
+- [定積分と微積分の基本定理](integral.qmd)　[操作実験]{.math-visual-tag}
 - [積分の計算法](techniques.qmd)
 - [広義積分](improper.qmd)
 - [パラメータを含む積分](parameters.qmd)
@@ -60,7 +62,7 @@ title: 物理数学の目次
 - [多変数関数の極限と連続性](limits-many.qmd)
 - [偏微分と高階偏微分](derivatives.qmd)
 - [全微分と連鎖律](partial.qmd)
-- [ヤコビ行列と逆関数定理](jacobian.qmd)
+- [ヤコビ行列と逆関数定理](jacobian.qmd)　[図解]{.math-visual-tag}
 - [陰関数定理と拘束条件](implicit.qmd)
 - [多変数のテイラー展開と極値](extrema.qmd)
 - [条件付き極値と未定乗数法](multipliers.qmd)
@@ -70,18 +72,18 @@ title: 物理数学の目次
 積分する領域と座標を選び、質量や慣性モーメントを求める。
 
 - [二重積分と三重積分](multiple.qmd)
-- [重積分の変数変換](coordinates.qmd)
+- [重積分の変数変換](coordinates.qmd)　[操作実験]{.math-visual-tag}
 - [重積分の応用](moments.qmd)
 
 ### ベクトル解析
 
 力のする仕事、面を横切る流れ、境界を巡る循環を結び付ける。
 
-- [スカラー場とベクトル場](fields.qmd)
-- [線積分と保存力](line-integral.qmd)
+- [スカラー場とベクトル場](fields.qmd)　[操作実験]{.math-visual-tag}
+- [線積分と保存力](line-integral.qmd)　[図解]{.math-visual-tag}
 - [面積分と流束](surface.qmd)
 - [発散・回転・ラプラシアン](operators.qmd)
-- [ベクトル解析の積分定理](vector-fields.qmd)
+- [ベクトル解析の積分定理](vector-fields.qmd)　[操作実験]{.math-visual-tag}
 
 ## 実解析学
 
@@ -91,7 +93,7 @@ title: 物理数学の目次
 - [数列と級数の収束](series.qmd)
 - [絶対収束と条件収束](absolute.qmd)
 - [関数列と関数項級数](function-series.qmd)
-- [各点収束と一様収束](uniform.qmd)
+- [各点収束と一様収束](uniform.qmd)　[操作実験]{.math-visual-tag}
 - [べき級数と収束半径](power-series.qmd)
 - [項別微分と項別積分](termwise.qmd)
 - [測度とルベーグ積分](measure.qmd)
@@ -101,7 +103,7 @@ title: 物理数学の目次
 
 振動の位相を複素数で扱い、特異点の情報から実積分や二次元の場を求める。
 
-- [複素数と複素平面](complex-plane.qmd)
+- [複素数と複素平面](complex-plane.qmd)　[図解]{.math-visual-tag}
 - [複素指数関数と振動](complex.qmd)
 - [複素初等関数と対数の枝](branches.qmd)
 - [正則関数と複素微分](holomorphic.qmd)
@@ -112,7 +114,7 @@ title: 物理数学の目次
 - [テイラー展開とローラン展開](laurent.qmd)
 - [孤立特異点の分類](singularities.qmd)
 - [留数定理と実積分](residues.qmd)
-- [等角写像と複素ポテンシャル](conformal.qmd)
+- [等角写像と複素ポテンシャル](conformal.qmd)　[操作実験]{.math-visual-tag}
 
 ## フーリエ解析・積分変換
 
@@ -120,8 +122,8 @@ title: 物理数学の目次
 
 - [関数の内積と直交関数系](orthogonality.qmd)
 - [フーリエ級数と対称性](real-fourier.qmd)
-- [複素フーリエ級数と振動数](fourier.qmd)
-- [フーリエ級数の収束とギブス現象](gibbs.qmd)
+- [複素フーリエ級数と振動数](fourier.qmd)　[操作実験]{.math-visual-tag}
+- [フーリエ級数の収束とギブス現象](gibbs.qmd)　[操作実験]{.math-visual-tag}
 - [フーリエ変換と逆変換](transform.qmd)
 - [パーセバルの等式とプランシュレルの定理](parseval.qmd)
 - [畳み込みと相関関数](spectra.qmd)
@@ -133,24 +135,24 @@ title: 物理数学の目次
 
 積分や境界値問題に現れる関数を、定義、漸化式、グラフ、適用例から調べる。
 
-- [ガンマ関数と階乗](gamma.qmd)
-- [ベータ関数と定積分](beta.qmd)
-- [誤差関数と拡散](erf.qmd)
-- [ルジャンドル多項式](legendre.qmd)
-- [ルジャンドル陪関数](associated.qmd)
-- [球面調和関数](spherical.qmd)
-- [ベッセル関数と円形膜](bessel.qmd)
-- [変形ベッセル関数](modified-bessel.qmd)
-- [エルミート多項式](hermite.qmd)
-- [ラゲール多項式](laguerre.qmd)
-- [超幾何関数](hypergeometric.qmd)
-- [楕円積分と楕円関数](elliptic.qmd)
+- [ガンマ関数と階乗](gamma.qmd)　[操作実験]{.math-visual-tag}
+- [ベータ関数と定積分](beta.qmd)　[操作実験]{.math-visual-tag}
+- [誤差関数と拡散](erf.qmd)　[操作実験]{.math-visual-tag}
+- [ルジャンドル多項式](legendre.qmd)　[操作実験]{.math-visual-tag}
+- [ルジャンドル陪関数](associated.qmd)　[操作実験]{.math-visual-tag}
+- [球面調和関数](spherical.qmd)　[操作実験]{.math-visual-tag}
+- [ベッセル関数と円形膜](bessel.qmd)　[操作実験]{.math-visual-tag}
+- [変形ベッセル関数](modified-bessel.qmd)　[操作実験]{.math-visual-tag}
+- [エルミート多項式](hermite.qmd)　[操作実験]{.math-visual-tag}
+- [ラゲール多項式](laguerre.qmd)　[操作実験]{.math-visual-tag}
+- [超幾何関数](hypergeometric.qmd)　[操作実験]{.math-visual-tag}
+- [楕円積分と楕円関数](elliptic.qmd)　[操作実験]{.math-visual-tag}
 
 ## 変分法
 
 道や場の形を少し変えたときの変化を計算し、停留条件と最小条件を区別する。
 
-- [汎関数と第一変分](functional.qmd)
+- [汎関数と第一変分](functional.qmd)　[操作実験]{.math-visual-tag}
 - [オイラー・ラグランジュ方程式と最速降下曲線](variation.qmd)
 - [変分の基本補題と自然境界条件](endpoints.qmd)
 - [拘束条件付き変分問題](constraints-variation.qmd)
@@ -163,20 +165,20 @@ title: 物理数学の目次
 力の法則と初期値から時間変化を求める。解の一意性、共振、平衡点や周期軌道の安定性を調べる。
 
 - [常微分方程式の分類と解](ode-types.qmd)
-- [初期値問題と線形化](ode.qmd)
-- [変数分離法](separation.qmd)
+- [初期値問題と線形化](ode.qmd)　[操作実験]{.math-visual-tag}
+- [変数分離法](separation.qmd)　[図解]{.math-visual-tag}
 - [1階線形方程式と積分因子](integrating-factor.qmd)
 - [同次形・ベルヌーイ型・リッカチ型](substitutions.qmd)
 - [完全微分方程式と積分因子](exact-ode.qmd)
 - [高階線形方程式の解空間](linear-theory.qmd)
 - [ロンスキアンと一次独立性](wronskian.qmd)
-- [定数係数線形微分方程式](linear-ode.qmd)
+- [定数係数線形微分方程式](linear-ode.qmd)　[図解]{.math-visual-tag}
 - [未定係数法と定数変化法](particular.qmd)
 - [オイラー型微分方程式](euler-ode.qmd)
 - [級数解法とフロベニウス法](frobenius.qmd)
 - [連立線形微分方程式と基本行列](fundamental.qmd)
 - [行列指数関数と時間発展](exponential.qmd)
-- [相平面と平衡点の安定性](phase-plane.qmd)
+- [相平面と平衡点の安定性](phase-plane.qmd)　[操作実験]{.math-visual-tag}
 - [周期係数とフロケ理論](floquet.qmd)
 
 ## 偏微分方程式
@@ -185,11 +187,11 @@ title: 物理数学の目次
 
 - [偏微分方程式の分類](pde-types.qmd)
 - [初期条件と境界条件](pde.qmd)
-- [特性曲線法と移流](characteristics.qmd)
-- [変数分離と固有モード](separate-pde.qmd)
+- [特性曲線法と移流](characteristics.qmd)　[図解]{.math-visual-tag}
+- [変数分離と固有モード](separate-pde.qmd)　[操作実験]{.math-visual-tag}
 - [スツルム・リウヴィル理論](sturm.qmd)
-- [波動方程式とダランベールの解](wave-equation.qmd)
-- [熱伝導方程式と熱核](heat.qmd)
+- [波動方程式とダランベールの解](wave-equation.qmd)　[操作実験]{.math-visual-tag}
+- [熱伝導方程式と熱核](heat.qmd)　[操作実験]{.math-visual-tag}
 - [ラプラス方程式と最大値原理](laplace-equation.qmd)
 - [ポアソン方程式と基本解](poisson-equation.qmd)
 - [ヘルムホルツ方程式と固有振動](helmholtz.qmd)
@@ -201,7 +203,7 @@ title: 物理数学の目次
 距離や角度を保つ変換と、連続に変形しても保たれる性質を調べる。
 
 - [ユークリッド空間と等長変換](euclidean.qmd)
-- [極座標と回転行列](polar.qmd)
+- [極座標と回転行列](polar.qmd)　[操作実験]{.math-visual-tag}
 - [円錐曲線と軌道](conics.qmd)
 - [距離空間と位相](metric-spaces.qmd)
 - [連結性とコンパクト性](connected.qmd)
@@ -213,14 +215,14 @@ title: 物理数学の目次
 
 曲がった面で長さや向きを比較し、測地線と曲率を計算する。微分形式で保存則を表す。
 
-- [曲線と曲面の微分幾何学](curves.qmd)
-- [多様体・接空間と正則値](manifold.qmd)
+- [曲線と曲面の微分幾何学](curves.qmd)　[図解]{.math-visual-tag}
+- [多様体・接空間と正則値](manifold.qmd)　[操作実験]{.math-visual-tag}
 - [接空間と余接空間](cotangent.qmd)
 - [テンソル場と座標変換](tensor-fields.qmd)
 - [計量テンソルと線素](metric.qmd)
 - [接続と共変微分](connection.qmd)
 - [クリストッフェル記号](christoffel.qmd)
-- [平行移動と測地線](geodesic.qmd)
+- [平行移動と測地線](geodesic.qmd)　[操作実験]{.math-visual-tag}
 - [リーマン曲率テンソル](riemann.qmd)
 - [リッチテンソルとスカラー曲率](ricci.qmd)
 - [微分形式と外微分](forms.qmd)
@@ -240,7 +242,7 @@ title: 物理数学の目次
 - [指標と直交関係](characters.qmd)
 - [リー群とリー代数](lie.qmd)
 - [指数写像と交換関係](generators.qmd)
-- [三次元回転群 SO(3)](rotations.qmd)
+- [三次元回転群 SO(3)](rotations.qmd)　[操作実験]{.math-visual-tag}
 - [ユニタリ群と特殊ユニタリ群](unitary-groups.qmd)
 - [SU(2) とスピノル](spinors.qmd)
 - [角運動量の合成とクレブシュ・ゴルダン係数](coupling.qmd)
@@ -258,7 +260,7 @@ title: 物理数学の目次
 - [大数の法則と中心極限定理](limit-laws.qmd)
 - [推定と最尤法](likelihood.qmd)
 - [ベイズの定理とベイズ推定](bayes.qmd)
-- [ランダムウォーク](random-walk.qmd)
+- [ランダムウォーク](random-walk.qmd)　[操作実験]{.math-visual-tag}
 - [マルコフ過程](markov.qmd)
 - [ブラウン運動と確率微分方程式](brownian.qmd)
 
@@ -268,7 +270,7 @@ title: 物理数学の目次
 
 - [ノルム空間とバナッハ空間](banach.qmd)
 - [ヒルベルト空間](hilbert.qmd)
-- [正規直交基底と完全性](basis.qmd)
+- [正規直交基底と完全性](basis.qmd)　[操作実験]{.math-visual-tag}
 - [線形作用素と定義域](linear-operator.qmd)
 - [有界作用素と非有界作用素](bounded.qmd)
 - [随伴作用素と自己共役性](adjoint.qmd)
@@ -286,7 +288,7 @@ title: 物理数学の目次
 - [リンステット・ポアンカレ法](lindstedt.qmd)
 - [多重尺度法](scales.qmd)
 - [平均法](average.qmd)
-- [特異摂動と境界層](layer.qmd)
+- [特異摂動と境界層](layer.qmd)　[操作実験]{.math-visual-tag}
 - [WKB近似](wkb.qmd)
 - [ラプラス法・鞍点法・停留位相法](saddle.qmd)
 
@@ -295,7 +297,7 @@ title: 物理数学の目次
 単位をそろえて模型と実物を比べ、測定値から物理量とその不確かさを求める。
 
 - [単位系と物理定数](units.qmd)
-- [次元解析と無次元化](dimensions.qmd)
+- [次元解析と無次元化](dimensions.qmd)　[操作実験]{.math-visual-tag}
 - [バッキンガムのΠ定理と相似則](similarity.qmd)
 - [有効数字と測定の不確かさ](uncertainty.qmd)
 - [誤差伝播と最小二乗法](propagation.qmd)
