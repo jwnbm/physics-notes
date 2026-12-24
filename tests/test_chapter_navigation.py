@@ -21,6 +21,26 @@ def chapters(folder):
 
 
 class ChapterNavigationTests(unittest.TestCase):
+    def test_mechanics_groups_the_volumes_and_examples(self):
+        config = (SITE / "_quarto.yml").read_text(encoding="utf-8")
+        group = config.split("\n      - section: 力学\n", 1)[1].split("\n      - ", 1)[0]
+        sections = re.findall(r"^          - section: (\S+)", group, re.M)
+        volumes = [f"第{volume}編" for volume, _ in BOOKS.values()]
+        self.assertEqual(sections, [*volumes, "運動の例"])
+        home = (SITE / "index.qmd").read_text(encoding="utf-8")
+        mechanics = home.split("## 力学\n", 1)[1].split("\n## ", 1)[0]
+        links = re.findall(r"\]\(([\w-]+/(?:index|examples)\.qmd)\)", mechanics)
+        contents = [f"{folder}/index.qmd" for folder in BOOKS]
+        self.assertEqual(links, contents + ["mechanics/examples.qmd"])
+
+    def test_research_and_references_stay_last(self):
+        config = (SITE / "_quarto.yml").read_text(encoding="utf-8")
+        sidebar = config.split("  sidebar:\n", 1)[1].split("\nformat:", 1)[0]
+        self.assertTrue(sidebar.rstrip().endswith(
+            "\n      - text: 研究案内と参考文献\n        href: research.qmd"))
+        home = (SITE / "index.qmd").read_text(encoding="utf-8")
+        self.assertIn("](research.qmd)", home.rsplit("\n## ", 1)[1].splitlines()[0])
+
     def test_research_topics_and_references_link_both_ways(self):
         guide = (SITE / "research.qmd").read_text(encoding="utf-8")
         topics, references = guide.split("## 参考文献")

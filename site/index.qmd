@@ -7,9 +7,11 @@ toc: false
 
 各章の「自習」では数値を使って一問ずつ解き、条件を変えたときの違いを考えます。章末の「理解を確かめる」では、答えを開く前に自分の言葉で説明してみましょう。
 
+## 力学
+
 :::: {.study-paths}
 ::: {.study-path}
-**[ニュートン力学](mechanics/index.qmd)**
+**[第Ⅰ編　ニュートン力学](mechanics/index.qmd)**
 
 全18章。力の図から運動方程式を立て、保存則を使って天体の軌道や波の伝わり方を調べます。
 
@@ -17,7 +19,7 @@ toc: false
 :::
 
 ::: {.study-path}
-**[解析力学](analytical/index.qmd)**
+**[第Ⅱ編　解析力学](analytical/index.qmd)**
 
 全20章。単振り子から作用原理を学び、対称性と保存則を結びつけます。
 
@@ -25,61 +27,70 @@ toc: false
 :::
 
 ::: {.study-path}
-**[運動の例を試す](mechanics/examples.qmd)**
+**[第Ⅲ編　対称性・保存量と可積分系](integrable/index.qmd)**
+
+全15章。[二つの振り子](integrable/pendula.qmd#torus)で、不変トーラスがどう現れるかを見ます。
+:::
+
+::: {.study-path}
+**[第Ⅳ編　非線形力学とカオス](nonlinear/index.qmd)**
+
+全10章。[標準写像](nonlinear/standard.qmd)で、規則的な軌道と複雑な点群を比較します。
+:::
+
+::: {.study-path}
+**[第Ⅴ編　多体問題と天体力学](advanced/index.qmd)**
+
+全7章。天体の運動や散乱を調べます。
+:::
+
+::: {.study-path}
+**[第Ⅵ編　連続体力学](continuum/index.qmd)**
+
+全17章。微小な部分の運動から[弾性波](continuum/elastic-waves.qmd)と[粘性流](continuum/navier-stokes.qmd)を調べます。
+:::
+::::
+
+### [運動の例](mechanics/examples.qmd)
 
 全19例。条件を一つずつ変え、アニメーションとグラフを見比べます。
 
 [自由落下を試す](mechanics/free-fall.qmd)
-:::
 
-::: {.study-path}
-**[物理数学を引く](math/index.qmd)**
-
-16分野185項目。式の途中で迷ったら、必要な計算方法を調べて元の問題に戻れます。
-
-[ベクトルの基本を読む](math/vectors.qmd)
-:::
-::::
-
-## 保存量から複雑な運動へ
-
-- **[第Ⅲ編　対称性・保存量と可積分系](integrable/index.qmd)**　全15章。[二つの振り子](integrable/pendula.qmd#torus)で、不変トーラスがどう現れるかを見ます。
-- **[第Ⅳ編　非線形力学とカオス](nonlinear/index.qmd)**　全10章。[標準写像](nonlinear/standard.qmd)で、規則的な軌道と複雑な点群を比較します。
-- **[第Ⅴ編　多体問題と天体力学](advanced/index.qmd)**　全7章。天体の運動や散乱を調べます。
-- **[第Ⅵ編　連続体力学](continuum/index.qmd)**　全17章。微小な部分の運動から[弾性波](continuum/elastic-waves.qmd)と[粘性流](continuum/navier-stokes.qmd)を調べます。
-
-## [力学の研究案内と参考文献](research.qmd)
-
-2025〜2026年の研究を9つの問いから読みます。[ケプラー問題の大円](integrable/kepler.qmd#hodograph)、[FPUT再帰](integrable/toda.qmd#fput)、[共鳴捕獲](nonlinear/resonance.qmd#crossing)では、条件を変えて動きを確かめられます。
-
-## [計算物理学](computational/index.qmd)
-
-全13章。[ニュートン法](computational/newton.qmd)で天体の位置を求め、[ルンゲ・クッタ法](computational/runge-kutta.qmd)と[シンプレクティック積分法](computational/symplectic.qmd)で軌道を追い、誤差を検証します。
-
-## 条件を変えて試す
+### 条件を変えて試す
 
 - [振動数が変化しても保存する量](integrable/adiabatic.qmd#ermakov)
 - [ソリトンが衝突したあとの位置](integrable/toda.qmd#soliton)
 - [支点を揺らして倒立を安定させる](nonlinear/nonlinear.qmd#kapitza)
 - [古在・リドフ機構による離心率と傾きの交換](advanced/three-body.qmd#kozai)
 
-## 一つの問いを追う
+### 一つの問いを追う
 
-### 同じ振り子をどう記述する？
+#### 同じ振り子をどう記述する？
 
 [振幅と周期](mechanics/oscillations.qmd)を調べたら、[仮想仕事](analytical/virtual-work.qmd)と[作用原理](analytical/action.qmd)の二通りで棒の力を消す方法を比べます。[単振り子の位相軌道](analytical/lagrange.qmd#pendulum-lab)から[二つの振り子の不変トーラス](integrable/pendula.qmd#torus)へ進みましょう。
 
-### 衝突で、どの矢印が変わらない？
+#### 衝突で、どの矢印が変わらない？
 
 [平面上の衝突](mechanics/collisions.qmd#sec-plane-collision)で、一方の運動量の矢印の先に、もう一方の矢印の始点を合わせてみましょう。次に[ばねでつながれた2物体](mechanics/two-body.qmd)で、力を及ぼし合っている間も重心の速度が変わらないことを確かめます。
 
-### 惑星の軌道の向きは何で決まる？
+#### 惑星の軌道の向きは何で決まる？
 
 [中心力と面積速度](mechanics/central-force.qmd)から出発し、逆二乗の引力で保存する[ルンゲ＝レンツベクトル](mechanics/gravitation.qmd#sec-runge-lenz)を導きます。[軌道の実験](mechanics/gravitation.qmd#sec-orbit-lab)で矢印と近点の向きを比べましょう。
 
-### 二つの振動から、どうやって波が生まれる？
+#### 二つの振動から、どうやって波が生まれる？
 
 [連成振動の実験](mechanics/coupled.qmd#sec-coupled-lab)で二つの質点が同じ向きに動く場合と逆向きに動く場合を比べます。[質点の数を増やす](mechanics/chain.qmd)と、隣へ伝わる変位を[波動方程式](mechanics/waves.qmd)で表す道筋が見えてきます。
+
+## [物理数学](math/index.qmd)
+
+16分野185項目。式の途中で迷ったら、必要な計算方法を調べて元の問題に戻れます。
+
+[ベクトルの基本を読む](math/vectors.qmd)
+
+## [計算物理学](computational/index.qmd)
+
+全13章。[ニュートン法](computational/newton.qmd)で天体の位置を求め、[ルンゲ・クッタ法](computational/runge-kutta.qmd)と[シンプレクティック積分法](computational/symplectic.qmd)で軌道を追い、誤差を検証します。
 
 ::: {.callout-note collapse="true"}
 ## 今後調べたい問い
@@ -93,3 +104,7 @@ toc: false
 | 一般相対論 | 地表と高い場所に置いた二つの時計は、どれだけ違う速さで進む？ |
 
 :::
+
+## [力学の研究案内と参考文献](research.qmd)
+
+2025〜2026年の研究を9つの問いから読みます。[ケプラー問題の大円](integrable/kepler.qmd#hodograph)、[FPUT再帰](integrable/toda.qmd#fput)、[共鳴捕獲](nonlinear/resonance.qmd#crossing)では、条件を変えて動きを確かめられます。
