@@ -1,0 +1,44 @@
+---
+title: 多重尺度法
+subtitle: 物理数学　摂動法・漸近解析
+---
+
+**一周期ではほとんど見えない減衰を、何百周期も追うにはどうするか。**
+
+## 速い時刻と遅い時刻
+
+$x''+2\varepsilon x'+x=0$ で $0<\varepsilon\ll1$ とする。$t$ と $T=\varepsilon t$ をいったん独立に扱い、最後に同じ軌道上へ戻す。連鎖律から
+
+$$
+\frac{d}{dt}=\partial_t+\varepsilon\partial_T,\quad
+\frac{d^2}{dt^2}=\partial_t^2+2\varepsilon\partial_t\partial_T+\varepsilon^2\partial_T^2.
+$$
+
+$x=X_0(t,T)+\varepsilon X_1(t,T)+\cdots$ の最低次では $X_0=A(T)\cos t+B(T)\sin t$ と書ける。
+
+## 包絡線を決める
+
+一次の式は
+
+$$
+(\partial_t^2+1)X_1
+=2(A'+A)\sin t-2(B'+B)\cos t
+$$
+
+となる。プライムは $T$ 微分である。共鳴を避ける条件から $A'=-A,\ B'=-B$。初期変位 1、初速度 0 なら最低次で $x\simeq e^{-\varepsilon t}\cos t$ を得る。
+
+[減衰振動](../mechanics/damped.qmd)の厳密な角振動数は $\sqrt{1-\varepsilon^2}$ で、$t=O(1/\varepsilon)$ でも位相差は $O(\varepsilon)$ にとどまる。初速度の $O(\varepsilon)$ のずれは次の次数で直す。
+
+## 理解を確かめる
+
+$t=1/\varepsilon$ で、包絡線を $1-\varepsilon t$ と近似した場合の誤差はどれだけか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+一次式はゼロだが包絡線は $e^{-1}\simeq0.368$。$\varepsilon$ を小さくしても、この時刻での誤差は小さくならない。
+:::
+
+::: {.reading-links}
+[リンステット・ポアンカレ法](lindstedt.qmd)　／　[物理数学の目次](index.qmd)　／　[平均法](average.qmd)
+:::

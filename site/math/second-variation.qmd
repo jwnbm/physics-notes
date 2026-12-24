@@ -1,0 +1,50 @@
+---
+title: 第二変分と極小条件
+subtitle: 物理数学　変分法
+---
+
+**同じ単振動の軌道が、観測時間を延ばすと最小の作用を与えなくなるのはなぜか。**
+
+## 第二変分を二次形式として読む
+
+両端固定の作用 $S[q]=\int_0^T L(q,\dot q,t)\,dt$ で $q$ が停留経路とする。滑らかな変分 $q+\varepsilon\eta$ に対し
+
+$$
+S[q+\varepsilon\eta]-S[q]=\frac{\varepsilon^2}{2}\delta^2S[q;\eta]+o(\varepsilon^2).
+$$
+
+$\varepsilon$ で二度微分した $\delta^2 S$ を**第二変分**という。局所最小ならどの方向でも非負であることが必要で、負の方向を一つ示せば最小ではない。一般の汎関数で十分条件を言うには、方向ごとの符号に加えて剰余の一様な評価も必要になる。
+
+## 単振動で変分の周波数を変える
+
+$L=m(\dot q^2-\omega^2q^2)/2$ では三次以上の項がなく、第二変分は厳密に
+
+$$
+\delta^2S=m\int_0^T(\dot\eta^2-\omega^2\eta^2)dt.
+$$
+
+端でゼロになる $\eta_n=\sin(n\pi t/T)$ を入れると $mT[(n\pi/T)^2-\omega^2]/2$。最も早く符号を変えるのは $n=1$ である。一般の滑らかな端点固定変分でも正弦展開と[パーセバルの等式](parseval.qmd)により
+
+$$
+\int_0^T\dot\eta^2dt\ge(\pi/T)^2\int_0^T\eta^2dt
+$$
+
+となる。従って $T<\pi/\omega$ では非零変分で必ず増加し、$T>\pi/\omega$ では第1モードで減少、高次では増加するので鞍点になる。
+
+## 共役点と等号
+
+$T=\pi/\omega$ では第1モードの第二変分がゼロとなる。この変分自体が同次運動方程式を満たし両端でゼロになるため、停留経路が一つあればその任意の定数倍のずれを加えても同じ端点に達する。[共役点](endpoints.qmd#jacobi-variation)と[作用の極小条件](../analytical/action.qmd#second-variation)の境目が一致する。
+
+## 理解を確かめる
+
+$T=5\pi/(2\omega)$ のとき作用を減らす正弦モードは何本あるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$n\pi/T<\omega$ すなわち $n<5/2$ で負になる。正整数では $n=1,2$ の2本で、これらの張る空間上で第二変分は負定値である。
+:::
+
+::: {.reading-links}
+[拘束条件付き変分問題](constraints-variation.qmd)　／　[物理数学の目次](index.qmd)　／　[多変数関数と場の変分](field-variation.qmd)
+:::

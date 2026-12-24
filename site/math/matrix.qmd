@@ -46,5 +46,5 @@ $$
 :::
 
 ::: {.reading-links}
-[ベクトルと成分](vectors.qmd)　／　[物理数学の目次](index.qmd)　／　[連立一次方程式と解の自由度](systems.qmd)
+[ベクトル空間と線形写像](spaces.qmd)　／　[物理数学の目次](index.qmd)　／　[連立一次方程式と解の自由度](systems.qmd)
 :::

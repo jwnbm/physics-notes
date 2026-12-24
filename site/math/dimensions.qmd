@@ -1,5 +1,6 @@
 ---
 title: 次元解析と無次元化
+subtitle: 物理数学　物理量の扱い
 ---
 
 長さをメートルからセンチメートルに替えると数値は100倍になる。振り子の運動そのものは変わらない。この要請だけで周期の式をどこまで絞れるだろうか。
@@ -76,8 +77,18 @@ $$
 
 プライムは $\tau$ での微分である。初期の $X,X'$ と $\zeta$ が同じなら、異なる質量やばねでも同じ無次元グラフになる。[例5](../mechanics/damped.qmd)の臨界減衰は $\zeta=1$ に対応する。
 
-::: {.reading-links}
-[物理数学の目次](index.qmd)　／　[第4章　運動方程式と初期条件](../mechanics/equation.qmd)
+## 理解を確かめる
 
-[例5　減衰振動](../mechanics/damped.qmd)
+質量を 4 倍にし、ばね定数を変えない。無次元の減衰比を保つには $b$ をどうするか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\zeta=b/(2\sqrt{mk})$ の分母が 2 倍になるので $b$ も 2 倍にする。時間の尺度 $\sqrt{m/k}$ も 2 倍になる。
+:::
+
+::: {.reading-links}
+[単位系と物理定数](units.qmd)　／　[物理数学の目次](index.qmd)　／　[バッキンガムのΠ定理と相似則](similarity.qmd)
+
+[第4章　運動方程式と初期条件](../mechanics/equation.qmd)　／　[例5　減衰振動](../mechanics/damped.qmd)
 :::

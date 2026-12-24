@@ -1,6 +1,6 @@
 ---
 title: リー群とリー代数
-subtitle: 物理数学　群論
+subtitle: 物理数学　群論・表現論
 ---
 
 **回転を無限小に分けたとき、操作の順序の違いはどこに残るか。**
@@ -32,5 +32,5 @@ $X(Yf)=f_y+xf_{xy}$、$Y(Xf)=xf_{yx}$ なので $[X,Y]=\partial_y$。
 :::
 
 ::: {.reading-links}
-[群と対称変換](groups.qmd)　／　[物理数学の目次](index.qmd)
+[指標と直交関係](characters.qmd)　／　[物理数学の目次](index.qmd)　／　[指数写像と交換関係](generators.qmd)
 :::

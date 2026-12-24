@@ -156,6 +156,8 @@ $$
 回転角を累積して測れば $x-a\phi$ が一定になる。[斜面を転がる剛体](../mechanics/rolling.qmd)でも進行方向が固定されている。
 :::
 
+軌道全体に条件を課すときは、[拘束条件付き変分問題](../math/constraints-variation.qmd)で乗数の時間依存性を調べよう。
+
 ::: {.reading-links}
 [第Ⅱ編の目次](index.qmd)
 

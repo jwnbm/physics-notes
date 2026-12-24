@@ -97,5 +97,5 @@ $A$ の対角成分の和と行列式は固有値とどう対応するか。
 :::
 
 ::: {.reading-links}
-[連立一次方程式と解の自由度](systems.qmd)　／　[物理数学の目次](index.qmd)　／　[ケーリー・ハミルトンの定理と最小多項式](polynomial.qmd)
+[内積空間と直交化](projection.qmd)　／　[物理数学の目次](index.qmd)　／　[ケーリー・ハミルトンの定理と最小多項式](polynomial.qmd)
 :::

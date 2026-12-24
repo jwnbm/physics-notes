@@ -1,0 +1,51 @@
+---
+title: 多変数関数と場の変分
+subtitle: 物理数学　変分法
+---
+
+**一本の線の形を変える計算を、面の上の変位や時間とともに動く場へどう広げるか。**
+
+## 多変数関数の変分
+
+滑らかな境界をもつ領域 $\Omega$ で、場 $u(x)$ に依存する汎関数を $J[u]=\int_\Omega F(x,u,\nabla u)dV$ とする。$u+\varepsilon\eta$ を入れ、勾配の引数についての偏微分を並べたベクトルを $P=\partial F/\partial(\nabla u)$ とすると
+
+$$
+\delta J=\int_\Omega(F_u\eta+P\cdot\nabla\eta)\,dV.
+$$
+
+$\nabla\cdot(\eta P)=P\cdot\nabla\eta+\eta\nabla\cdot P$ と発散定理を使うと
+
+$$
+\delta J=\int_\Omega(F_u-\nabla\cdot P)\eta\,dV
++\int_{\partial\Omega}\eta P\cdot n\,dS.
+$$
+
+内部で自由に選んだ変分から $F_u-\nabla\cdot P=0$ が従う。境界で $u$ を指定する部分では $\eta=0$。自由な部分では境界に別の寄与がなければ $P\cdot n=0$ が自然境界条件となる。
+
+## 膜の形とポアソン方程式
+
+張力係数 $T$ が一定の膜に面荷重 $p(x)$ が加わる。傾きが小さいときのエネルギー密度を $F=T|\nabla u|^2/2-pu$ とすれば $P=T\nabla u$、$F_u=-p$ なので $-T\Delta u=p$。[ポアソン方程式](poisson-equation.qmd)がエネルギーの停留条件として得られた。
+
+## 時間も独立変数にする
+
+長さ $d$ の弦で $\mathcal L=\rho u_t^2/2-Fu_x^2/2$ と書く。ここで $F$ は弦の張力である。時間端の変分をゼロにして $t,x$ の各方向に部分積分すると、内部で
+
+$$
+-\partial_t(\rho u_t)+\partial_x(Fu_x)=0.
+$$
+
+一定の張力と線密度なら波速は $\sqrt{F/\rho}$。空間端に残る項は $[-Fu_x\eta]_0^d$ の時間積分であり、自由端では $u_x=0$ となる。[連続体と場の解析力学](../analytical/fields.qmd)で離散系からこの作用を組み立てる。
+
+## 理解を確かめる
+
+張力 $T$ が場所により変わる膜では $-T\Delta u=p$ のままでよいか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$P=T(x)\nabla u$ なので $-\nabla\cdot(T\nabla u)=p$。積の微分により $-T\Delta u-\nabla T\cdot\nabla u=p$ となる。係数を微分の外へ出せるのは一定の場合である。
+:::
+
+::: {.reading-links}
+[第二変分と極小条件](second-variation.qmd)　／　[物理数学の目次](index.qmd)　／　[汎関数微分と応答](functional-derivative.qmd)
+:::

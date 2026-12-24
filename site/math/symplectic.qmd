@@ -63,5 +63,5 @@ $\mathcal H_S=0$ なら最初の二式は通常の正準方程式になる。[�
 :::
 
 ::: {.reading-links}
-[微分形式と外微分](forms.qmd)　／　[物理数学の目次](index.qmd)
+[リー微分と流れ](lie-derivative.qmd)　／　[物理数学の目次](index.qmd)
 :::

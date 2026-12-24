@@ -1,0 +1,57 @@
+---
+title: 変数分離と固有モード
+subtitle: 物理数学　偏微分方程式
+---
+
+**同じ初期分布を、固定した弦の変位と棒の温度差に与える。細かな凹凸はどちらに長く残るか。**
+
+## 変数分離による固有モードの選択
+
+$0<x<L$ で両端の値はゼロとする。$u=X(x)T(t)$ と仮定すると $u_t=\kappa u_{xx}$ では $T'/(\kappa T)=X''/X$、$u_{tt}=c^2u_{xx}$ では $T''/(c^2 T)=X''/X$ となる。非零の部分で両辺は別々の変数にしか依存しないので定数である。$-X''=\lambda X$ と書く。
+
+実関数 $X$ を掛けて部分積分すると境界項が消え $\lambda\int X^2 dx=\int (X')^2dx$。従って $\lambda\ge0$。等号の場合は定数関数で両端ゼロから自明解しかない。正の $\lambda$ では $X(0)=0$ から正弦だけが残り、$X(L)=0$ より
+
+$$
+k_n=n\pi/L,\quad X_n=\sin(k_n x),\quad\lambda_n=k_n^2
+\quad(n=1,2,\ldots).
+$$
+
+これらが境界条件に適合した**固有モード**である。
+
+## 初期分布から振幅を決める
+
+初期形 $f$ を[正弦波に射影](orthogonality.qmd)して $a_n=(2/L)\int_0^L f(x)X_n(x)\,dx$ とする。時間の方程式を初期値 $T_n(0)=a_n$ で解く。波の初速度をゼロとすれば
+
+$$
+\begin{aligned}
+u_{\rm wave}&=\sum_n a_n X_n(x)\cos(ck_nt),\\
+u_{\rm heat}&=\sum_n a_n X_n(x)e^{-\kappa k_n^2t}.
+\end{aligned}
+$$
+
+線形性から有限和には厳密に成り立つ。無限和を代入して古典解を得るにはさらに[微分の交換条件](termwise.qmd)を確かめる。波では高次ほど速く振動し、拡散では高次ほど速く消える。
+
+## 操作実験　同じ初期形から出発する
+
+無次元化して $L=c=1,\ \kappa=1/\pi^2$ とし、$f(x)=\sin(\pi x)+a\sin(3\pi x)$ を与える。横軸は位置、縦軸は各場を同じ初期振幅の尺度で割った値である。破線が初期形、実線が時刻 $t$ の解で、二つの項を上式で直接計算した。
+
+<div class="analytical-demo" data-analytical="waveHeat" role="group" aria-label="波動と熱拡散の時間変化を比較する"></div>
+
+<script src="../study-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+まず $a=0$ にして時刻1で符号を比べ、次に $a=0.5$ で初期のくぼみを追おう。熱の第3モードの時定数は基本モードの $1/9$。波は時刻2で初期形に戻るが、熱には同じ回復がない。[有限差分法](../computational/differences.qmd)で計算する場合の検算にも使える。
+
+## 理解を確かめる
+
+波の時刻 $t=1/2$ では全点で変位がゼロになる。このまま静止するか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+両モードの余弦因子はゼロだが、基本モードの時間微分は $-\pi\sin(\pi x)$。速度場はゼロでなく、運動エネルギーが残っている。次の半周期に向けて形は反転する。
+:::
+
+::: {.reading-links}
+[特性曲線法と移流](characteristics.qmd)　／　[物理数学の目次](index.qmd)　／　[スツルム・リウヴィル理論](sturm.qmd)
+:::

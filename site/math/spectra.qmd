@@ -1,6 +1,6 @@
 ---
-title: 畳み込みとスペクトル
-subtitle: 物理数学　解析学
+title: 畳み込みと相関関数
+subtitle: 物理数学　フーリエ解析・積分変換
 ---
 
 ## 衝撃応答から任意の外力へ
@@ -19,6 +19,18 @@ $$
 \hat x(\omega)=\int f(s)e^{-i\omega s}ds\int g(u)e^{-i\omega u}du=\hat f(\omega)\hat g(\omega).
 $$
 
+## 相関関数で時間差を探す
+
+二つの信号 $f,g$ をどれだけずらせば形が重なるかを測るのが**相互相関関数**である。ここでは
+
+$$
+R_{fg}(\tau)=\int_{\mathbb R}\overline{f(t)}g(t+\tau)\,dt
+$$
+
+と定める。$g=f$ のときは自己相関関数という。$\tilde f(t)=\overline{f(-t)}$ と置いて畳み込みの変数を替えれば $R_{fg}=\tilde f*g$。絶対可積分かつ二乗可積分な信号ではフーリエ変換が $\overline{\hat f}\hat g$ になり、自己相関なら $|\hat f|^2$ が得られる。
+
+例えば $0\le t\le T$ だけ1のパルスなら $R_{ff}(\tau)=\max(T-|\tau|,0)$。二つの長方形が重なる時間がそのまま積分値である。$g(t)=f(t-d)$ なら $R_{fg}(\tau)=R_{ff}(\tau-d)$ なので山の位置から遅れ $d$ を測れる。
+
 ## 振動子をフィルターとして読む
 
 端で消える信号では部分積分から $\widehat{\dot x}=i\omega\hat x$。[強制振動](../mechanics/driven.qmd)の式を変換すると $\hat g=1/(k-m\omega^2+i b\omega)$。絶対値が増幅率、偏角が位相の変化を決める。
@@ -36,5 +48,7 @@ $$
 :::
 
 ::: {.reading-links}
-[物理数学の目次](index.qmd)　／　[連続体力学](../continuum/index.qmd)　／　[計算物理学](../computational/index.qmd)
+[パーセバルの等式とプランシュレルの定理](parseval.qmd)　／　[物理数学の目次](index.qmd)　／　[ディラックのデルタ関数と超関数](delta.qmd)
+
+[連続体力学](../continuum/index.qmd)　／　[計算物理学](../computational/index.qmd)
 :::

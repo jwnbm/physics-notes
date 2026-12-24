@@ -1,0 +1,58 @@
+---
+title: 接続と共変微分
+subtitle: 物理数学　微分幾何学
+---
+
+**地図上でベクトルの成分が変わっていなくても、矢印そのものは回転しているかもしれない。変化をどう測るか。**
+
+## 基底の変化を含める
+
+平面極座標の単位基底を $e_r=(\cos\phi,\sin\phi),\ e_\phi=(-\sin\phi,\cos\phi)$ とする。$V=V_r e_r+V_\phi e_\phi$ を角度で微分すれば
+
+$$
+\partial_\phi V=(\partial_\phi V_r-V_\phi)e_r+
+(\partial_\phi V_\phi+V_r)e_\phi.
+$$
+
+係数が一定でも基底自身の微分が残る。[極座標の加速度](polar.qmd)に速度の積が現れる原因である。曲面では異なる点の接空間が異なるため、そもそもベクトルを比較する規則を定める必要がある。
+
+## 接続の規則
+
+ベクトル場 $Y$ の $X$ 方向への変化を接ベクトル場 $\nabla_XY$ として指定する規則を**接続**という。両引数に加法的で、滑らかな関数 $f$ について
+
+$$
+\nabla_{fX}Y=f\nabla_XY,\qquad
+\nabla_X(fY)=X[f]Y+f\nabla_XY
+$$
+
+を満たす。$\nabla_XY$ を**共変微分**という。座標基底で $\nabla_{\partial_i}\partial_j=\Gamma^k{}_{ij}\partial_k$ と置けば、積の微分則から
+
+$$
+(\nabla_i Y)^k=\partial_iY^k+\Gamma^k{}_{ij}Y^j.
+$$
+
+ここでは繰り返した添字を足す。上の極座標の例の単位基底と異なり、座標基底 $\partial_\phi$ は長さ $r$ をもつので混同しないようにする。
+
+## 一形式の共変微分
+
+$\alpha(Y)$ はスカラーなので通常の微分を使う。$\partial_i(\alpha_jY^j)=(\nabla_i\alpha)_jY^j+\alpha_j(\nabla_iY)^j$ に先の式を入れると
+
+$$
+(\nabla_i\alpha)_j=\partial_i\alpha_j-\Gamma^k{}_{ij}\alpha_k.
+$$
+
+上付きと下付きで補正の符号が反対になるのは、縮約した量の微分で接続の項が消えるためである。
+
+## 理解を確かめる
+
+平面で一定の矢印 $(1,0)$ を極座標の単位基底で表し、角度による変化を計算しよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$V_r=\cos\phi,\ V_\phi=-\sin\phi$。各成分の微分は非零だが $\partial_\phi V_r-V_\phi=0,\ \partial_\phi V_\phi+V_r=0$。基底の回転まで含めると矢印は変わらない。
+:::
+
+::: {.reading-links}
+[計量テンソルと線素](metric.qmd)　／　[物理数学の目次](index.qmd)　／　[クリストッフェル記号](christoffel.qmd)
+:::

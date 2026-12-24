@@ -2,21 +2,39 @@
 title: 物理数学の目次
 ---
 
-力学の問題から必要な計算を選べる。初めて学ぶときは、ベクトルで向きを表し、微分と積分で時間変化を追うところから始めよう。
+初めて学ぶときは、ベクトルで向きを表し、微分と積分で時間変化を追うところから始めよう。
+
+::: {.book-start}
+[ベクトルと成分](vectors.qmd) [微分](calculus.qmd) [積分](integral.qmd)
+:::
+
+**連成振動を解く**　[対角化](eigen.qmd) → [行列指数関数](exponential.qmd) → [弱い非線形性と永年項](secular.qmd)
+
+**膜の振動を調べる**　[フーリエ級数](real-fourier.qmd) → [変数分離](separate-pde.qmd) → [円形膜とベッセル関数](bessel.qmd)
+
+**回転と対称性を調べる**　[極座標](polar.qmd) → [群作用](actions.qmd) → [三次元回転群](rotations.qmd)
+
+**実験を計画する**　[無次元化](dimensions.qmd) → [相似則](similarity.qmd) → [測定の不確かさ](uncertainty.qmd) → [最小二乗法](propagation.qmd)
 
 [振動を解く](../analytical/modes.qmd)なら線形代数、[不変トーラスの証明](../analytical/integrability.qmd#period-lattice)を読むなら幾何学と微分幾何学を選ぼう。数値を求めたり誤差を調べたりする手順は[計算物理学](../computational/index.qmd)にまとめた。
 
 ## 線形代数
 
-力を成分に分け、連成した振動の方向を選ぶ。
+力のつり合いから解の自由度を数え、固有方向を見つけて連成振動を分ける。観測値への当てはめや複素振幅の扱いにも進む。
 
 - [ベクトルと成分](vectors.qmd)
+- [ベクトル空間と線形写像](spaces.qmd)
 - [行列・行列式と階数](matrix.qmd)
 - [連立一次方程式と解の自由度](systems.qmd)　力のつり合いから何が決まるか。
+- [内積空間と直交化](projection.qmd)
 - [固有値と固有ベクトル・対角化](eigen.qmd)　振動を独立な成分に分けられるか。
 - [ケーリー・ハミルトンの定理と最小多項式](polynomial.qmd)　行列の高い累乗をどう減らすか。
 - [ジョルダン標準形と時間発展](jordan.qmd)　固有ベクトルが足りないと何が起こるか。
 - [二次形式と正定値性](quadratic.qmd)　平衡点はどの方向にも谷底か。
+- [複素ベクトル空間と随伴](hermitian.qmd)
+- [正規行列とユニタリ対角化](unitary.qmd)
+- [行列の分解と特異値](factorizations.qmd)
+- [行列関数とスペクトル分解](matrix-functions.qmd)
 - [テンソルと座標変換](tensors.qmd)
 
 ## 微分積分学
@@ -65,51 +83,219 @@ title: 物理数学の目次
 - [発散・回転・ラプラシアン](operators.qmd)
 - [ベクトル解析の積分定理](vector-fields.qmd)
 
-## 解析学
+## 実解析学
 
-波を振動数に分け、積分で決まる周期や最短経路を読む。
+近似の列が何に収束するかを調べ、極限と微分・積分を交換する条件を確かめる。
 
-- [複素数と振動](complex.qmd)
-- [フーリエ級数とフーリエ変換](fourier.qmd)
-- [畳み込みとスペクトル](spectra.qmd)
-- [楕円積分と振り子の周期](elliptic.qmd)
-- [変分法と最速降下曲線](variation.qmd)
+- [実数の完備性](completeness.qmd)
+- [数列と級数の収束](series.qmd)
+- [絶対収束と条件収束](absolute.qmd)
+- [関数列と関数項級数](function-series.qmd)
+- [各点収束と一様収束](uniform.qmd)
+- [べき級数と収束半径](power-series.qmd)
+- [項別微分と項別積分](termwise.qmd)
+- [測度とルベーグ積分](measure.qmd)
+- [収束定理と極限操作の交換](convergence.qmd)
+
+## 複素関数論
+
+振動の位相を複素数で扱い、特異点の情報から実積分や二次元の場を求める。
+
+- [複素数と複素平面](complex-plane.qmd)
+- [複素指数関数と振動](complex.qmd)
+- [複素初等関数と対数の枝](branches.qmd)
+- [正則関数と複素微分](holomorphic.qmd)
+- [調和関数と共役調和関数](harmonic-functions.qmd)
+- [複素線積分](contour.qmd)
+- [コーシーの積分定理](cauchy-theorem.qmd)
+- [コーシーの積分公式](cauchy-formula.qmd)
+- [テイラー展開とローラン展開](laurent.qmd)
+- [孤立特異点の分類](singularities.qmd)
+- [留数定理と実積分](residues.qmd)
+- [等角写像と複素ポテンシャル](conformal.qmd)
+
+## フーリエ解析・積分変換
+
+音や振動を波の重ね合わせに分け、衝撃を与えたときの応答から任意の外力に対する運動を求める。
+
+- [関数の内積と直交関数系](orthogonality.qmd)
+- [フーリエ級数と対称性](real-fourier.qmd)
+- [複素フーリエ級数と振動数](fourier.qmd)
+- [フーリエ級数の収束とギブス現象](gibbs.qmd)
+- [フーリエ変換と逆変換](transform.qmd)
+- [パーセバルの等式とプランシュレルの定理](parseval.qmd)
+- [畳み込みと相関関数](spectra.qmd)
+- [ディラックのデルタ関数と超関数](delta.qmd)
+- [ラプラス変換と逆変換](laplace-transform.qmd)
+- [グリーン関数と応答関数](response.qmd)
+
+## 特殊関数
+
+積分や境界値問題に現れる関数を、定義、漸化式、グラフ、適用例から調べる。
+
+- [ガンマ関数と階乗](gamma.qmd)
+- [ベータ関数と定積分](beta.qmd)
+- [誤差関数と拡散](erf.qmd)
+- [ルジャンドル多項式](legendre.qmd)
+- [ルジャンドル陪関数](associated.qmd)
+- [球面調和関数](spherical.qmd)
+- [ベッセル関数と円形膜](bessel.qmd)
+- [変形ベッセル関数](modified-bessel.qmd)
+- [エルミート多項式](hermite.qmd)
+- [ラゲール多項式](laguerre.qmd)
+- [超幾何関数](hypergeometric.qmd)
+- [楕円積分と楕円関数](elliptic.qmd)
+
+## 変分法
+
+道や場の形を少し変えたときの変化を計算し、停留条件と最小条件を区別する。
+
+- [汎関数と第一変分](functional.qmd)
+- [オイラー・ラグランジュ方程式と最速降下曲線](variation.qmd)
 - [変分の基本補題と自然境界条件](endpoints.qmd)
+- [拘束条件付き変分問題](constraints-variation.qmd)
+- [第二変分と極小条件](second-variation.qmd)
+- [多変数関数と場の変分](field-variation.qmd)
+- [汎関数微分と応答](functional-derivative.qmd)
 
-## 微分方程式
+## 常微分方程式
 
-初期条件から運動を定め、近くの軌道との差を追う。
+力の法則と初期値から時間変化を求める。解の一意性、共振、平衡点や周期軌道の安定性を調べる。
 
-- [変数分離法](separation.qmd)
-- [定数係数の2階線形微分方程式](linear-ode.qmd)
+- [常微分方程式の分類と解](ode-types.qmd)
 - [初期値問題と線形化](ode.qmd)
+- [変数分離法](separation.qmd)
+- [1階線形方程式と積分因子](integrating-factor.qmd)
+- [同次形・ベルヌーイ型・リッカチ型](substitutions.qmd)
+- [完全微分方程式と積分因子](exact-ode.qmd)
+- [高階線形方程式の解空間](linear-theory.qmd)
+- [ロンスキアンと一次独立性](wronskian.qmd)
+- [定数係数線形微分方程式](linear-ode.qmd)
+- [未定係数法と定数変化法](particular.qmd)
+- [オイラー型微分方程式](euler-ode.qmd)
+- [級数解法とフロベニウス法](frobenius.qmd)
+- [連立線形微分方程式と基本行列](fundamental.qmd)
+- [行列指数関数と時間発展](exponential.qmd)
+- [相平面と平衡点の安定性](phase-plane.qmd)
 - [周期係数とフロケ理論](floquet.qmd)
-- [偏微分方程式と境界条件](pde.qmd)
 
-## 幾何学
+## 偏微分方程式
 
-座標の選び方と、角度を一周して戻る意味を調べる。
+初期分布と境界条件を指定し、波の伝播、熱の拡散、静的な場を比較する。
 
+- [偏微分方程式の分類](pde-types.qmd)
+- [初期条件と境界条件](pde.qmd)
+- [特性曲線法と移流](characteristics.qmd)
+- [変数分離と固有モード](separate-pde.qmd)
+- [スツルム・リウヴィル理論](sturm.qmd)
+- [波動方程式とダランベールの解](wave-equation.qmd)
+- [熱伝導方程式と熱核](heat.qmd)
+- [ラプラス方程式と最大値原理](laplace-equation.qmd)
+- [ポアソン方程式と基本解](poisson-equation.qmd)
+- [ヘルムホルツ方程式と固有振動](helmholtz.qmd)
+- [グリーン関数と境界値問題](green-boundary.qmd)
+- [円柱座標と球座標での変数分離](separate-curved.qmd)
+
+## 幾何学・位相数学
+
+距離や角度を保つ変換と、連続に変形しても保たれる性質を調べる。
+
+- [ユークリッド空間と等長変換](euclidean.qmd)
 - [極座標と回転行列](polar.qmd)
+- [円錐曲線と軌道](conics.qmd)
+- [距離空間と位相](metric-spaces.qmd)
+- [連結性とコンパクト性](connected.qmd)
 - [位相・周期格子と閉曲線](topology.qmd)
+- [ホモトピーと基本群](homotopy.qmd)
+- [境界とホモロジー](homology.qmd)
 
 ## 微分幾何学
 
-曲面に沿う変位から位相空間の面積と保存量を考える。
+曲がった面で長さや向きを比較し、測地線と曲率を計算する。微分形式で保存則を表す。
 
+- [曲線と曲面の微分幾何学](curves.qmd)
 - [多様体・接空間と正則値](manifold.qmd)
+- [接空間と余接空間](cotangent.qmd)
+- [テンソル場と座標変換](tensor-fields.qmd)
+- [計量テンソルと線素](metric.qmd)
+- [接続と共変微分](connection.qmd)
+- [クリストッフェル記号](christoffel.qmd)
+- [平行移動と測地線](geodesic.qmd)
+- [リーマン曲率テンソル](riemann.qmd)
+- [リッチテンソルとスカラー曲率](ricci.qmd)
 - [微分形式と外微分](forms.qmd)
+- [一般化されたストークスの定理](stokes.qmd)
+- [リー微分と流れ](lie-derivative.qmd)
 - [シンプレクティック幾何学](symplectic.qmd)
 
-## 群論
+## 群論・表現論
 
-有限の回転と微小変換の関係を調べる。
+対称操作を行列で表し、回転や量子状態の合成に現れる規則を導く。
 
-- [群と対称変換](groups.qmd)
+- [群・部分群と商群](groups.qmd)
+- [準同型と同型定理](homomorphism.qmd)
+- [群作用と軌道](actions.qmd)
+- [群の表現](representation.qmd)
+- [既約表現とシューアの補題](irreducible.qmd)
+- [指標と直交関係](characters.qmd)
 - [リー群とリー代数](lie.qmd)
+- [指数写像と交換関係](generators.qmd)
+- [三次元回転群 SO(3)](rotations.qmd)
+- [ユニタリ群と特殊ユニタリ群](unitary-groups.qmd)
+- [SU(2) とスピノル](spinors.qmd)
+- [角運動量の合成とクレブシュ・ゴルダン係数](coupling.qmd)
+
+## 確率論・統計学
+
+観測のばらつきを確率で表し、限られた測定から未知量を推定する。粒子のランダムな運動と拡散を結び付ける。
+
+- [確率の公理と条件付き確率](probability.qmd)
+- [確率変数と確率分布](random-variable.qmd)
+- [期待値・分散・共分散](expectation.qmd)
+- [二項分布とポアソン分布](counts.qmd)
+- [正規分布と多変量正規分布](normal.qmd)
+- [母関数と特性関数](generating.qmd)
+- [大数の法則と中心極限定理](limit-laws.qmd)
+- [推定と最尤法](likelihood.qmd)
+- [ベイズの定理とベイズ推定](bayes.qmd)
+- [ランダムウォーク](random-walk.qmd)
+- [マルコフ過程](markov.qmd)
+- [ブラウン運動と確率微分方程式](brownian.qmd)
+
+## 関数解析
+
+波形を無限次元のベクトルとして扱い、作用素の定義域が固有値や時間発展に与える影響を調べる。
+
+- [ノルム空間とバナッハ空間](banach.qmd)
+- [ヒルベルト空間](hilbert.qmd)
+- [正規直交基底と完全性](basis.qmd)
+- [線形作用素と定義域](linear-operator.qmd)
+- [有界作用素と非有界作用素](bounded.qmd)
+- [随伴作用素と自己共役性](adjoint.qmd)
+- [固有値とスペクトル](spectrum.qmd)
+- [スペクトル定理と関数計算](spectral-theorem.qmd)
+- [射影作用素と測定](projectors.qmd)
+- [ブラ・ケット記法](dirac.qmd)
+
+## 摂動法・漸近解析
+
+弱い非線形性、薄い境界層、波の短い波長を手がかりに、近似が成立する範囲を調べる。
+
+- [正則摂動法](regular.qmd)
+- [永年項と近似の破綻](secular.qmd)
+- [リンステット・ポアンカレ法](lindstedt.qmd)
+- [多重尺度法](scales.qmd)
+- [平均法](average.qmd)
+- [特異摂動と境界層](layer.qmd)
+- [WKB近似](wkb.qmd)
+- [ラプラス法・鞍点法・停留位相法](saddle.qmd)
 
 ## 物理量の扱い
 
-異なる装置で得た測定値を同じ尺度で比べる。
+単位をそろえて模型と実物を比べ、測定値から物理量とその不確かさを求める。
 
+- [単位系と物理定数](units.qmd)
 - [次元解析と無次元化](dimensions.qmd)
+- [バッキンガムのΠ定理と相似則](similarity.qmd)
+- [有効数字と測定の不確かさ](uncertainty.qmd)
+- [誤差伝播と最小二乗法](propagation.qmd)

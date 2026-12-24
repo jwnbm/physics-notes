@@ -1,0 +1,41 @@
+---
+title: 準同型と同型定理
+subtitle: 物理数学　群論・表現論
+---
+
+**回転と鏡映を組み合わせた履歴から、最後に左右が反転しているかだけを取り出すことはできるか。**
+
+## 群準同型と核
+
+群 $G,H$ の間の写像 $\phi$ が任意の $a,b\in G$ に対して $\phi(ab)=\phi(a)\phi(b)$ を満たせば**群準同型**という。$\phi(e)=\phi(e)^2$ から単位元は単位元に移り、$\phi(a)\phi(a^{-1})=\phi(e)$ なので逆元を取る操作とも両立する。全単射な準同型を同型という。
+
+$\ker\phi=\{a:\phi(a)=e_H\}$ を核という。$k$ が核なら $\phi(gkg^{-1})=\phi(g)e_H\phi(g)^{-1}=e_H$。従って核は正規部分群である。像 $\operatorname{Im}\phi$ は $H$ の部分群になる。
+
+## 第一同型定理
+
+$\phi(a)=\phi(b)$ は $b^{-1}a\in\ker\phi$ と同値で、これは左剰余類 $a\ker\phi=b\ker\phi$ の条件である。従って
+
+$$
+G/\ker\phi\longrightarrow\operatorname{Im}\phi,\qquad
+g\ker\phi\longmapsto\phi(g)
+$$
+
+は代表の選び方によらず一対一で、像の定義から全射。積も保存する。これを群の**第一同型定理**という。
+
+## 直交変換の向き
+
+$\det:O(3)\to\{1,-1\}$ は行列式の積の公式から準同型である。鏡映は $-1$、回転は1を与えるので全射で、核は $SO(3)$。従って $O(3)/SO(3)$ には二つの元だけが残る。鏡映が偶数回なら向きは元に戻るが、どの方向を向くかまでは決まらない。
+
+## 理解を確かめる
+
+$\phi:\mathbb R\to SO(2)$ を角度 $\theta$ の回転 $R(\theta)$ とする。実数の加法が積に移るとき、核と商群はどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$R(\theta)=I$ となるのは $2\pi$ の整数倍だから核は $2\pi\mathbb Z$。全回転が得られるので $\mathbb R/(2\pi\mathbb Z)\simeq SO(2)$ である。
+:::
+
+::: {.reading-links}
+[群・部分群と商群](groups.qmd)　／　[物理数学の目次](index.qmd)　／　[群作用と軌道](actions.qmd)
+:::

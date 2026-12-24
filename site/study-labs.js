@@ -316,6 +316,24 @@ function studyScenes({panel, cached, samples, sea, navy, rust, fmt}) {
         return ['θ = '+fmt(u),'一次の誤差 '+abs(u-sin(u)).toExponential(2),'三次の誤差 '+abs(c(u)-sin(u)).toExponential(2)];
       }
     },
+    waveHeat:{
+      titles:['弦の変位','棒の温度差'],
+      control:['第3モードの初期振幅 a',-.5,.5,.05,.5],sweep:'時刻 t',extent:2,start:0,
+      render(left,right,a,phase){
+        const t=2*phase;
+        const profile=(first,third)=>x=>first*sin(PI*x)+third*sin(3*PI*x);
+        const initial=profile(1,a);
+        const wave=profile(cos(PI*t),a*cos(3*PI*t));
+        const heat=profile(exp(-t),a*exp(-9*t));
+        for(const [canvas,f,color] of [[left,wave,sea],[right,heat,rust]]){
+          const g=panel(canvas,0,1,-1.6,1.6,'位置 x','無次元値');
+          g.line(samples(x=>[x,initial(x)]),navy,1.5,[4,3]);
+          g.graph(f,color);
+          g.dot(.5,f(.5),color,4);
+        }
+        return ['時刻 '+fmt(t),'弦の中央 '+fmt(wave(.5)),'棒の中央 '+fmt(heat(.5))];
+      }
+    },
     harmonics:{
       titles:['矩形波と部分和','正弦係数'],
       control:['奇数次の項数',1,25,1,6],sweep:'位相',start:.54,

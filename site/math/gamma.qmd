@@ -1,0 +1,60 @@
+---
+title: ガンマ関数と階乗
+subtitle: 物理数学　特殊関数
+---
+
+**階乗の引数を半整数に広げると、なぜ球の体積の計算に円周率が現れるか。**
+
+## ガンマ関数の積分表示
+
+実数 $s>0$ に対して
+
+$$
+\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\,dt
+$$
+
+と定める。原点付近は $t^{s-1}$ と比較でき、無限遠では指数関数がどのべきより速く減衰する。従って積分は収束し、この範囲では常に正で零点をもたない。部分積分で
+
+$$
+\Gamma(s+1)=[-t^se^{-t}]_0^\infty+s\Gamma(s)=s\Gamma(s).
+$$
+
+$\Gamma(1)=1$ から $\Gamma(n+1)=n!$。引数のずれに注意しよう。$t=x^2$ と置けば $\Gamma(1/2)=2\int_0^\infty e^{-x^2}dx=\sqrt\pi$。従って $\Gamma(3/2)=\sqrt\pi/2$ である。
+
+## 多次元のガウス積分
+
+$d$ 次元単位球の体積を $V_d$ とすると、半径 $r$ の球の体積は $V_dr^d$。同じガウス積分を各座標で計算した結果と球殻で計算した結果を比べる。
+
+$$
+\pi^{d/2}=dV_d\int_0^\infty e^{-r^2}r^{d-1}dr
+=\frac{dV_d}{2}\Gamma(d/2).
+$$
+
+よって $V_d=\pi^{d/2}/\Gamma(1+d/2)$。$d=2,3$ で $\pi,4\pi/3$ を再現する。
+
+## 微分と大きな引数
+
+$s$ を正の閉区間に限れば積分内で微分でき、$\Gamma'(s)=\int_0^\infty t^{s-1}e^{-t}\log t\,dt$。整数 $n$ が大きいとき $\Gamma(n+1)$ の被積分関数の対数 $n\log t-t$ は $t=n$ で最大である。$t=n+\sqrt n\,u$ と置くと固定した $u$ で $n\log n-n-u^2/2+O(n^{-1/2})$。山をガウス関数で近似するとスターリングの公式 $n!\sim\sqrt{2\pi n}(n/e)^n$ の主項が得られる。
+
+## 操作実験　階乗で面積をそろえた曲線
+
+<div class="analytical-demo" data-analytical="gammaLaw" role="group" aria-label="階乗で面積をそろえた曲線"></div>
+
+<script src="../special-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+整数 $n$ で $x^{n-1}e^{-x}/(n-1)!$ を描いた。全半直線での面積は1だが表示は $0\le x\le14$ に限る。形状を増やし、山の位置が $n-1$ に動くことを確認しよう。
+
+## 理解を確かめる
+
+$\int_0^\infty x^4 e^{-ax^2}dx$ を $a>0$ で求めよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$t=ax^2$ で $\Gamma(5/2)/(2a^{5/2})$。漸化式を二回使えば $\Gamma(5/2)=3\sqrt\pi/4$ だから $3\sqrt\pi/(8a^{5/2})$。ガウス積分を $a$ で二回微分しても一致する。
+:::
+
+::: {.reading-links}
+[物理数学の目次](index.qmd)　／　[ベータ関数と定積分](beta.qmd)
+:::

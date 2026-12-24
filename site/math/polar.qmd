@@ -1,5 +1,6 @@
 ---
 title: 極座標と回転行列
+subtitle: 物理数学　幾何学・位相数学
 ---
 
 天体までの距離が一定でも、向きが変われば速度はゼロにならない。動く基底を微分すると、円運動と回転座標系の式を同じ方法で求められる。
@@ -85,8 +86,18 @@ $$
 
 他の軸も足し合わせて一次まで残すと $d\mathbf r=d\boldsymbol\phi\times\mathbf r$ である。角度の積は二次なので、この精度では回転の順序に依存しない。$d\boldsymbol\phi/dt=\boldsymbol\omega$ とすれば、[剛体](../mechanics/rigid-body.qmd)に固定された点の回転による速度は $\boldsymbol\omega\times\mathbf r$ になる。
 
-::: {.reading-links}
-[物理数学の目次](index.qmd)　／　[第15章　非慣性系と回転座標系](../mechanics/frames.qmd)
+## 理解を確かめる
 
-[例13　回転円盤上のボール](../mechanics/turntable.qmd)
+半径 $R$、一定角速度 $\omega$ で反時計回りに動く点の速度と加速度を求めよう。時刻0では正の $x$ 軸上にあるとする。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\mathbf r=R(\cos\omega t,\sin\omega t)$ を微分すると速度は $R\omega(-\sin\omega t,\cos\omega t)$。もう一度微分すると加速度は $-\omega^2\mathbf r$。半径の時間変化はゼロでも、単位基底が回るため加速度は消えない。
+:::
+
+::: {.reading-links}
+[ユークリッド空間と等長変換](euclidean.qmd)　／　[物理数学の目次](index.qmd)　／　[円錐曲線と軌道](conics.qmd)
+
+[第15章　非慣性系と回転座標系](../mechanics/frames.qmd)　／　[例13　回転円盤上のボール](../mechanics/turntable.qmd)
 :::

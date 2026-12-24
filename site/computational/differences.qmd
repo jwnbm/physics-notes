@@ -9,7 +9,7 @@ subtitle: 計算物理学　第12章
 
 ## 隣の値で曲率を測る
 
-[拡散方程式](../math/pde.qmd) $u_t=\kappa u_{xx}$ で、$x\pm h$ のテイラー展開を足すと奇数次が消える。$u_{xx}=(u_{j+1}-2u_j+u_{j-1})/h^2+O(h^2)$。時間を陽的オイラー法で進めると
+[拡散方程式](../math/heat.qmd) $u_t=\kappa u_{xx}$ で、$x\pm h$ のテイラー展開を足すと奇数次が消える。$u_{xx}=(u_{j+1}-2u_j+u_{j-1})/h^2+O(h^2)$。時間を陽的オイラー法で進めると
 
 $$
 u_j^{n+1}=r u_{j-1}^n+(1-2r)u_j^n+r u_{j+1}^n,\qquad r=\kappa\Delta t/h^2.

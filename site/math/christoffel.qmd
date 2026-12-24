@@ -1,0 +1,59 @@
+---
+title: クリストッフェル記号
+subtitle: 物理数学　微分幾何学
+---
+
+**距離の測り方を指定しただけで、基底の変化を計算できるだろうか。**
+
+## レヴィ・チヴィタ接続
+
+座標基底の接続係数 $\Gamma^k{}_{ij}$ を**クリストッフェル記号**という。ここでは内積の微分が積の微分則を満たす計量整合性 $\nabla g=0$ と、ねじれがない条件 $\Gamma^k{}_{ij}=\Gamma^k{}_{ji}$ を課す。この二条件で一意に決まる接続がレヴィ・チヴィタ接続である。
+
+基底の内積を微分する。以下、重複する上下の添字は足す。
+
+$$
+\partial_i g_{j\ell}=\Gamma^m{}_{ij}g_{m\ell}+\Gamma^m{}_{i\ell}g_{jm}.
+$$
+
+添字 $i,j$ を入れ替えた式を足し、$\partial_\ell g_{ij}$ の式を引く。対称性で交差項が消え、残るのは $2g_{m\ell}\Gamma^m{}_{ij}$。逆計量を掛けると
+
+$$
+\Gamma^k{}_{ij}=\frac12 g^{k\ell}
+(\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij}).
+$$
+
+## 平面の極座標
+
+$g_{rr}=1,\ g_{\phi\phi}=r^2,\ g_{r\phi}=0$ で非零の微分は $\partial_r g_{\phi\phi}=2r$ だけである。従って非零の係数は
+
+$$
+\Gamma^r{}_{\phi\phi}=-r,\qquad
+\Gamma^\phi{}_{r\phi}=\Gamma^\phi{}_{\phi r}=1/r.
+$$
+
+直交デカルト座標ならすべてゼロである。同じ平面でも値が変わることから、接続係数だけをテンソルとして変換することはできない。
+
+## 球面の座標
+
+半径 $R$ の球面で $g_{\theta\theta}=R^2,\ g_{\phi\phi}=R^2\sin^2\theta$ を使う。唯一の非零の計量微分は $2R^2\sin\theta\cos\theta$ となるので
+
+$$
+\Gamma^\theta{}_{\phi\phi}=-\sin\theta\cos\theta,\qquad
+\Gamma^\phi{}_{\theta\phi}=\Gamma^\phi{}_{\phi\theta}=\cot\theta.
+$$
+
+一定の倍率 $R^2$ は計量と逆計量で消える。半径による物理的な曲がりの違いは後で長さを使って比較する。
+
+## 理解を確かめる
+
+平面の極座標で $\nabla_{\partial_r}\partial_\phi$ と $\nabla_{\partial_r}(r^{-1}\partial_\phi)$ を求めよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+前者は $r^{-1}\partial_\phi$。後者では係数の微分が $-r^{-2}\partial_\phi$、基底の微分が $r^{-2}\partial_\phi$ で相殺する。一定の方位で外へ進むと単位接線は回転しない。
+:::
+
+::: {.reading-links}
+[接続と共変微分](connection.qmd)　／　[物理数学の目次](index.qmd)　／　[平行移動と測地線](geodesic.qmd)
+:::

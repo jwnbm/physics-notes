@@ -109,5 +109,5 @@ $U=x^2+y^4$ と $x^2-y^4$ を原点の二次項で区別できるか。
 :::
 
 ::: {.reading-links}
-[ジョルダン標準形と時間発展](jordan.qmd)　／　[物理数学の目次](index.qmd)　／　[テンソルと座標変換](tensors.qmd)
+[ジョルダン標準形と時間発展](jordan.qmd)　／　[物理数学の目次](index.qmd)　／　[複素ベクトル空間と随伴](hermitian.qmd)
 :::

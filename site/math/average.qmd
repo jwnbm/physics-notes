@@ -1,0 +1,48 @@
+---
+title: 平均法
+subtitle: 物理数学　摂動法・漸近解析
+---
+
+**速く振動する力のうち、長い時間をかけて振幅を変えるのはどの成分か。**
+
+## 一周期のエネルギー収支
+
+ファン・デル・ポール方程式
+
+$$
+x''+x=\varepsilon(1-x^2)x',\qquad 0<\varepsilon\ll1
+$$
+
+では、小さな変位でエネルギーが入り、大きな変位で失われる。$E=(x'^2+x^2)/2$ とすると $E'=\varepsilon(1-x^2)x'^2$ は厳密である。
+
+一周期だけ振幅 $r=\sqrt{2E}$ を固定し、$x=r\cos\theta,\ x'=-r\sin\theta$ とおく。最低次で $\theta'=1$ なので、時間平均を角度の平均に置き換えられる。
+
+$$
+\langle\sin^2\theta\rangle=\frac12,\qquad
+\langle\cos^2\theta\sin^2\theta\rangle=\frac18.
+$$
+
+## 安定な振幅
+
+$r>0$ で $E'=rr'$ を使えば、平均した振幅の方程式は
+
+$$
+\frac{dr}{dt}\simeq\frac{\varepsilon r}{2}
+\left(1-\frac{r^2}{4}\right).
+$$
+
+$0<r<2$ で増え、$r>2$ で減る。弱い非線形性のもとで振幅が約 2 の安定な周期運動を予測できる。平均法は周期内の細かい波形を捨てる。外力との位相差もゆっくり変わる共鳴付近では、その位相差を残して平均する必要がある。
+
+## 理解を確かめる
+
+$r=2+\eta$ として小さなずれの緩和時間を見積もれ。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+右辺を $r=2$ で微分すると $-\varepsilon$。$\eta'\simeq-\varepsilon\eta$ だから緩和時間は $1/\varepsilon$。
+:::
+
+::: {.reading-links}
+[多重尺度法](scales.qmd)　／　[物理数学の目次](index.qmd)　／　[特異摂動と境界層](layer.qmd)
+:::

@@ -1,6 +1,6 @@
 ---
 title: 変分の基本補題と自然境界条件
-subtitle: 物理数学　解析学
+subtitle: 物理数学　変分法
 ---
 
 **積分した結果がゼロなら、いつ被積分関数までゼロになるか。**
@@ -44,5 +44,5 @@ $\delta q_b=g'(b)\delta b$ を代入し、任意の $\delta b$ に対し $p g'-H
 :::
 
 ::: {.reading-links}
-[変分法と最速降下曲線](variation.qmd)　／　[物理数学の目次](index.qmd)
+[オイラー・ラグランジュ方程式と最速降下曲線](variation.qmd)　／　[物理数学の目次](index.qmd)　／　[拘束条件付き変分問題](constraints-variation.qmd)
 :::

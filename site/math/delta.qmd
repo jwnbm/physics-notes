@@ -1,0 +1,61 @@
+---
+title: ディラックのデルタ関数と超関数
+subtitle: 物理数学　フーリエ解析・積分変換
+---
+
+**ハンマーがごく短時間だけ物体を押すとき、力の波形のどこまでを残せば速度の変化を説明できるか。**
+
+## 面積を保つ近似列と超関数
+
+滑らかで有界な区間の外ではゼロになる試験関数 $\varphi$ に対して、面積1の細い矩形を作用させる。
+
+$$
+\delta_\varepsilon(t)=\frac{\mathbf1_{[-\varepsilon,\varepsilon]}(t)}{2\varepsilon},
+\qquad
+\int\delta_\varepsilon(t-a)\varphi(t)\,dt\to\varphi(a).
+$$
+
+積分と $\varphi(a)$ の差は $|t-a|\le\varepsilon$ における $|\varphi(t)-\varphi(a)|$ の最大値以下である。この極限を試験関数に対する作用として定めたものが**ディラックのデルタ関数** $\delta_a$ である。試験関数上の連続線形汎関数をここでは**超関数**と呼ぶ。$\delta_a$ は通常の関数の点ごとの極限としては扱えない。
+
+## 合成関数と座標変換 {#delta-change}
+
+$a\ne0$ なら置換積分で $\delta(ax)=\delta(x)/|a|$。滑らかな $g$ の零点 $x_j$ がすべて単純であれば、各零点の近くで $u=g(x)$ を使って
+
+$$
+\delta(g(x))=\sum_j\frac{\delta(x-x_j)}{|g'(x_j)|}.
+$$
+
+例えば $b>0$ なら $\delta(x^2-b^2)=[\delta(x-b)+\delta(x+b)]/(2b)$。$g(x)=x^2$ の原点では逆関数の条件が破れる。
+
+三次元の点質量は $\rho(\mathbf r)=m\delta^{(3)}(\mathbf r-\mathbf a)$ と表せる。直交座標では各成分のデルタの積であり、$\int\rho\,d^3r=m$。正則な一対一の座標変換 $\mathbf r=F(q)$ では
+
+$$
+\delta^{(3)}(F(q)-F(q_0))=
+\frac{\delta^{(3)}(q-q_0)}{|\det DF(q_0)|}.
+$$
+
+体積要素の倍率が分母と相殺する。球座標の原点のようにヤコビアンがゼロの場所ではこの式を直接使えない。
+
+## 微分とフーリエ変換
+
+超関数の微分は部分積分によって $\langle T',\varphi\rangle=-\langle T,\varphi'\rangle$ と定める。従って $\langle\delta_a',\varphi\rangle=-\varphi'(a)$。負の側で0、正の側で1のヘヴィサイドの階段関数 $H$ は
+
+$$
+\langle H',\varphi\rangle=-\int_0^\infty\varphi'(t)\,dt=\varphi(0)
+$$
+
+だから $H'=\delta_0$ である。急減少する試験関数まで広げてフーリエ変換すると、$\widehat{\delta_a}=e^{-i\omega a}$、特に $\widehat{\delta_0}=1$。逆変換で現れる $\int e^{i\omega t}d\omega/(2\pi)=\delta_0(t)$ も超関数の意味で読む。
+
+## 理解を確かめる
+
+$m\dot v=J\delta(t-t_0)$ を衝撃の前後で積分し、速度の跳びと $J$ の単位を求めよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+積分して $m[v(t_0+)-v(t_0-)]=J$。従って速度は $J/m$ 増える。デルタの単位が時間の逆数だから $J$ は力積で単位は $\mathrm{N\,s}$。[運動量の法則](../mechanics/momentum.qmd)と一致する。
+:::
+
+::: {.reading-links}
+[畳み込みと相関関数](spectra.qmd)　／　[物理数学の目次](index.qmd)　／　[ラプラス変換と逆変換](laplace-transform.qmd)
+:::

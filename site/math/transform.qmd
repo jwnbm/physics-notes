@@ -1,0 +1,55 @@
+---
+title: フーリエ変換と逆変換
+subtitle: 物理数学　フーリエ解析・積分変換
+---
+
+**一度だけ起きる衝撃には周期がない。どのように周波数成分へ分けるのか。**
+
+## フーリエ変換と逆変換の規約
+
+時間 $t$、角振動数 $\omega$ を使い、フーリエ変換と逆変換を
+
+$$
+\begin{aligned}
+\widehat f(\omega)&=\int_{\mathbb R} f(t)e^{-i\omega t}\,dt,\\
+f(t)&=\frac1{2\pi}\int_{\mathbb R}\widehat f(\omega)e^{i\omega t}\,d\omega
+\end{aligned}
+$$
+
+とする。$f$ が絶対可積分なら第1式は存在する。さらに $\widehat f$ も絶対可積分なら第2式が $f$ の連続点で成り立つ。普通の振動数 $\nu$ を使えば $d\omega=2\pi d\nu$ なので逆変換の係数は変わる。
+
+## 両側指数関数と逆変換の検算
+
+$a>0$ として $f(t)=e^{-a|t|}$ を原点で二分する。負側は変数の符号を変えて
+
+$$
+\widehat f(\omega)
+=\frac1{a-i\omega}+\frac1{a+i\omega}
+=\frac{2a}{a^2+\omega^2}.
+$$
+
+実偶関数の変換は実偶関数になる。逆変換に[留数定理で求めた積分](residues.qmd)を使うと $(2a/2\pi)(\pi/a)e^{-a|t|}$ で元に戻る。時間幅の尺度 $1/a$ が小さいほど周波数側の半値半幅 $a$ は大きくなる。
+
+## ガウス関数の変換を微分で求める
+
+$g(t)=e^{-at^2}$ なら $g'=-2atg$。境界項が消えるので部分積分から $\widehat{g'}=i\omega\widehat g$、積分内の微分から $\widehat{tg}=i\widehat g'$ である。従って $\widehat g'=-(\omega/2a)\widehat g$。初期値は[ガウス積分](moments.qmd#gaussian)だから
+
+$$
+\widehat g(\omega)=\sqrt{\frac\pi a}\,e^{-\omega^2/(4a)}.
+$$
+
+時間の単位を秒とすれば $\widehat g$ の単位は秒で、逆変換の $d\omega$ がこれを打ち消す。
+
+## 理解を確かめる
+
+$b>0$ とし $h(t)=f(bt)$ と置く。変換と面積はどう変わるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$u=bt$ とすると $\widehat h(\omega)=\widehat f(\omega/b)/b$。周波数幅は $b$ 倍、面積 $\widehat h(0)$ は元の $1/b$ 倍。振幅を変えずに時間だけ縮めた結果と整合する。
+:::
+
+::: {.reading-links}
+[フーリエ級数の収束とギブス現象](gibbs.qmd)　／　[物理数学の目次](index.qmd)　／　[パーセバルの等式とプランシュレルの定理](parseval.qmd)
+:::

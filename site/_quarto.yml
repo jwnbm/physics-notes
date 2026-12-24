@@ -8,6 +8,7 @@ project:
     - advanced-labs.js
     - geometry-labs.js
     - study-labs.js
+    - special-labs.js
     - dynamics-labs.js
 
 lang: ja
@@ -313,12 +314,18 @@ website:
           - section: 線形代数
             contents:
               - math/vectors.qmd
+              - math/spaces.qmd
               - math/matrix.qmd
               - math/systems.qmd
+              - math/projection.qmd
               - math/eigen.qmd
               - math/polynomial.qmd
               - math/jordan.qmd
               - math/quadratic.qmd
+              - math/hermitian.qmd
+              - math/unitary.qmd
+              - math/factorizations.qmd
+              - math/matrix-functions.qmd
               - math/tensors.qmd
           - section: 微分積分学
             contents:
@@ -354,37 +361,181 @@ website:
                   - math/surface.qmd
                   - math/operators.qmd
                   - math/vector-fields.qmd
-          - section: 解析学
+          - section: 実解析学
             contents:
+              - math/completeness.qmd
+              - math/series.qmd
+              - math/absolute.qmd
+              - math/function-series.qmd
+              - math/uniform.qmd
+              - math/power-series.qmd
+              - math/termwise.qmd
+              - math/measure.qmd
+              - math/convergence.qmd
+          - section: 複素関数論
+            contents:
+              - math/complex-plane.qmd
               - math/complex.qmd
+              - math/branches.qmd
+              - math/holomorphic.qmd
+              - math/harmonic-functions.qmd
+              - math/contour.qmd
+              - math/cauchy-theorem.qmd
+              - math/cauchy-formula.qmd
+              - math/laurent.qmd
+              - math/singularities.qmd
+              - math/residues.qmd
+              - math/conformal.qmd
+          - section: フーリエ解析・積分変換
+            contents:
+              - math/orthogonality.qmd
+              - math/real-fourier.qmd
               - math/fourier.qmd
+              - math/gibbs.qmd
+              - math/transform.qmd
+              - math/parseval.qmd
               - math/spectra.qmd
+              - math/delta.qmd
+              - math/laplace-transform.qmd
+              - math/response.qmd
+          - section: 特殊関数
+            contents:
+              - math/gamma.qmd
+              - math/beta.qmd
+              - math/erf.qmd
+              - math/legendre.qmd
+              - math/associated.qmd
+              - math/spherical.qmd
+              - math/bessel.qmd
+              - math/modified-bessel.qmd
+              - math/hermite.qmd
+              - math/laguerre.qmd
+              - math/hypergeometric.qmd
               - math/elliptic.qmd
+          - section: 変分法
+            contents:
+              - math/functional.qmd
               - math/variation.qmd
               - math/endpoints.qmd
-          - section: 微分方程式
+              - math/constraints-variation.qmd
+              - math/second-variation.qmd
+              - math/field-variation.qmd
+              - math/functional-derivative.qmd
+          - section: 常微分方程式
             contents:
-              - math/separation.qmd
-              - math/linear-ode.qmd
+              - math/ode-types.qmd
               - math/ode.qmd
+              - math/separation.qmd
+              - math/integrating-factor.qmd
+              - math/substitutions.qmd
+              - math/exact-ode.qmd
+              - math/linear-theory.qmd
+              - math/wronskian.qmd
+              - math/linear-ode.qmd
+              - math/particular.qmd
+              - math/euler-ode.qmd
+              - math/frobenius.qmd
+              - math/fundamental.qmd
+              - math/exponential.qmd
+              - math/phase-plane.qmd
               - math/floquet.qmd
-              - math/pde.qmd
-          - section: 幾何学
+          - section: 偏微分方程式
             contents:
+              - math/pde-types.qmd
+              - math/pde.qmd
+              - math/characteristics.qmd
+              - math/separate-pde.qmd
+              - math/sturm.qmd
+              - math/wave-equation.qmd
+              - math/heat.qmd
+              - math/laplace-equation.qmd
+              - math/poisson-equation.qmd
+              - math/helmholtz.qmd
+              - math/green-boundary.qmd
+              - math/separate-curved.qmd
+          - section: 幾何学・位相数学
+            contents:
+              - math/euclidean.qmd
               - math/polar.qmd
+              - math/conics.qmd
+              - math/metric-spaces.qmd
+              - math/connected.qmd
               - math/topology.qmd
+              - math/homotopy.qmd
+              - math/homology.qmd
           - section: 微分幾何学
             contents:
+              - math/curves.qmd
               - math/manifold.qmd
+              - math/cotangent.qmd
+              - math/tensor-fields.qmd
+              - math/metric.qmd
+              - math/connection.qmd
+              - math/christoffel.qmd
+              - math/geodesic.qmd
+              - math/riemann.qmd
+              - math/ricci.qmd
               - math/forms.qmd
+              - math/stokes.qmd
+              - math/lie-derivative.qmd
               - math/symplectic.qmd
-          - section: 群論
+          - section: 群論・表現論
             contents:
               - math/groups.qmd
+              - math/homomorphism.qmd
+              - math/actions.qmd
+              - math/representation.qmd
+              - math/irreducible.qmd
+              - math/characters.qmd
               - math/lie.qmd
+              - math/generators.qmd
+              - math/rotations.qmd
+              - math/unitary-groups.qmd
+              - math/spinors.qmd
+              - math/coupling.qmd
+          - section: 確率論・統計学
+            contents:
+              - math/probability.qmd
+              - math/random-variable.qmd
+              - math/expectation.qmd
+              - math/counts.qmd
+              - math/normal.qmd
+              - math/generating.qmd
+              - math/limit-laws.qmd
+              - math/likelihood.qmd
+              - math/bayes.qmd
+              - math/random-walk.qmd
+              - math/markov.qmd
+              - math/brownian.qmd
+          - section: 関数解析
+            contents:
+              - math/banach.qmd
+              - math/hilbert.qmd
+              - math/basis.qmd
+              - math/linear-operator.qmd
+              - math/bounded.qmd
+              - math/adjoint.qmd
+              - math/spectrum.qmd
+              - math/spectral-theorem.qmd
+              - math/projectors.qmd
+              - math/dirac.qmd
+          - section: 摂動法・漸近解析
+            contents:
+              - math/regular.qmd
+              - math/secular.qmd
+              - math/lindstedt.qmd
+              - math/scales.qmd
+              - math/average.qmd
+              - math/layer.qmd
+              - math/wkb.qmd
+              - math/saddle.qmd
           - section: 物理量の扱い
             contents:
+              - math/units.qmd
               - math/dimensions.qmd
+              - math/similarity.qmd
+              - math/uncertainty.qmd
+              - math/propagation.qmd
       - section: 計算物理学
         contents:
           - computational/index.qmd

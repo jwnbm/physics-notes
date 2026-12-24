@@ -1,6 +1,6 @@
 ---
 title: 初期値問題と線形化
-subtitle: 物理数学　微分方程式
+subtitle: 物理数学　常微分方程式
 ---
 
 **同じ場所に同じ速度で置いた物体は、必ず同じ未来をたどるか。**
@@ -42,5 +42,5 @@ $\dot x=-3x$ で二つの解の差は時間1の間に何倍になるか。
 :::
 
 ::: {.reading-links}
-[定数係数の2階線形微分方程式](linear-ode.qmd)　／　[物理数学の目次](index.qmd)　／　[周期係数とフロケ理論](floquet.qmd)
+[常微分方程式の分類と解](ode-types.qmd)　／　[物理数学の目次](index.qmd)　／　[変数分離法](separation.qmd)
 :::

@@ -1,0 +1,54 @@
+---
+title: 球面調和関数
+subtitle: 物理数学　特殊関数
+---
+
+**球面の上で、球全体に一定な成分と方向による偏りを分けるにはどうすればよいか。**
+
+## 球面調和関数と角度積分
+
+極角 $\theta$、方位角 $\phi$、面積要素 $d\Omega=\sin\theta\,d\theta\,d\phi$ を使う。$0\le m\le\ell$ で、[位相を含む陪関数](associated.qmd)を用いて**球面調和関数**を
+
+$$
+Y_\ell^m=
+\sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell-m)!}{(\ell+m)!}}\,
+P_\ell^m(\cos\theta)e^{im\phi}
+$$
+
+と定める。$m>0$ では $Y_\ell^{-m}=(-1)^m\overline{Y_\ell^m}$。$\phi$ で積分すると $m$ が異なる項は消え、等しい項は $2\pi$ 倍になる。残りの積分で $x=\cos\theta$ と置いて陪関数の二乗ノルムを使えば
+
+$$
+\int_{S^2}\overline{Y_\ell^m}Y_j^k\,d\Omega
+=\delta_{\ell j}\delta_{mk}.
+$$
+
+従って球面分布 $f$ の各成分は $\int\overline{Y_\ell^m}f\,d\Omega$ で抽出できる。
+
+## 角運動量と節
+
+方位角を微分すると $-i\partial_\phi Y_\ell^m=mY_\ell^m$。また角度方程式から $-\Delta_{S^2}Y_\ell^m=\ell(\ell+1)Y_\ell^m$。量子力学で $L_z=-i\hbar\partial_\phi,\ L^2=-\hbar^2\Delta_{S^2}$ と表すと、二つの測定値は $m\hbar$ と $\ell(\ell+1)\hbar^2$。固定された $\ell$ に対し $2\ell+1$ 通りの $m$ がある。
+
+$Y_0^0=1/\sqrt{4\pi}$ は一様、$Y_1^0=\sqrt{3/(4\pi)}\cos\theta$ は赤道を境に符号が変わる。球の外側で消える調和関数を作るときは、各成分に $r^{-\ell-1}$ が掛かるので高次の構造ほど遠くでは見えにくい。
+
+## 操作実験　緯度と角度分布
+
+<div class="analytical-demo" data-analytical="spherical" role="group" aria-label="緯度と角度分布"></div>
+
+<script src="../special-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+$\ell=4$、$m\ge0$ とし、陪関数の漸化式で $|Y_\ell^m|^2$ を計算する。横軸は $\theta/\pi$。方位角の因子は絶対値1なので消える。緯度帯に入る確率を求めるときは高さに $2\pi\sin\theta\,d\theta$ を掛ける。
+
+## 理解を確かめる
+
+$Y_1^0$ の分布で北半球に入る確率を求めよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$(3/4\pi)2\pi\int_0^{\pi/2}\cos^2\theta\sin\theta\,d\theta=1/2$。振幅の符号は南北で逆だが二乗は同じで、全体で1になる。
+:::
+
+::: {.reading-links}
+[ルジャンドル陪関数](associated.qmd)　／　[物理数学の目次](index.qmd)　／　[ベッセル関数と円形膜](bessel.qmd)
+:::

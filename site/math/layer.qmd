@@ -1,0 +1,47 @@
+---
+title: 特異摂動と境界層
+subtitle: 物理数学　摂動法・漸近解析
+---
+
+**微分方程式の小さな係数をゼロにした途端、境界条件が一つ余るのはなぜか。**
+
+## 外側で失われる条件
+
+定常的な移流と拡散のつり合いを表す例として
+
+$$
+\varepsilon y''+y'=0,\qquad y(0)=0,\quad y(1)=1
+$$
+
+を考える。$0<\varepsilon\ll1$ で最高階微分を落とすと $y'=0$。定数一つで両端は合わせられない。$y'$ が $e^{-x/\varepsilon}$ に比例するので急変は左端にあり、外側の定数は右端から $y_{\rm out}=1$ と選ぶ。
+
+## 境界層を拡大する
+
+幅 $\delta$ の領域で二項は $\varepsilon/\delta^2$ と $1/\delta$ 程度になる。両者がつり合う $\delta=\varepsilon$ を選び、$X=x/\varepsilon$ とおく。
+
+$$
+Y''+Y'=0,\qquad Y(0)=0,\quad Y(\infty)=1.
+$$
+
+最後の条件は $\varepsilon\ll x\ll1$ で外側と一致させるためである。内側の解は $1-e^{-X}$。外側と内側を足し、共通部分 1 を一度引くと
+
+$$
+y_{\rm comp}=1-e^{-x/\varepsilon},\qquad
+y_{\rm exact}=\frac{1-e^{-x/\varepsilon}}{1-e^{-1/\varepsilon}}.
+$$
+
+全区間での最大誤差は $e^{-1/\varepsilon}$。薄い層では係数の小さい拡散項も無視できない。
+
+## 理解を確かめる
+
+$\varepsilon y''-y'=0$ に変えると層はどちらにできるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$y'$ は $e^{x/\varepsilon}$ に比例する。右端からの距離で $e^{-(1-x)/\varepsilon}$ と書けば、右端の幅 $\varepsilon$ で急変するとわかる。
+:::
+
+::: {.reading-links}
+[平均法](average.qmd)　／　[物理数学の目次](index.qmd)　／　[WKB近似](wkb.qmd)
+:::

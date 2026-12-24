@@ -1,5 +1,6 @@
 ---
 title: ベクトルと成分
+subtitle: 物理数学　線形代数
 ---
 
 ::: {#def-vector}
@@ -124,8 +125,18 @@ $$
 
 [力学で位置・速度・加速度の定義に戻る](../mechanics/kinematics.qmd)
 
-::: {.reading-links}
-[物理数学の目次](index.qmd)　／　[第6章　運動量と力積](../mechanics/momentum.qmd)
+## 理解を確かめる
 
-[例3　放物運動](../mechanics/projectile.qmd)
+固定した直交座標で位置が $\mathbf r(t)=(3t,4t-t^2)$ のとき、$t=2$ での速度と速さを求めよ。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+成分ごとに微分すると $\mathbf v=(3,4-2t)$。$t=2$ で速度は $(3,0)$、速さはその大きさ 3 となる。
+:::
+
+::: {.reading-links}
+[物理数学の目次](index.qmd)　／　[ベクトル空間と線形写像](spaces.qmd)
+
+[第6章　運動量と力積](../mechanics/momentum.qmd)　／　[例3　放物運動](../mechanics/projectile.qmd)
 :::

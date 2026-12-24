@@ -731,6 +731,7 @@
   const helpers = {panel,cached,samples,sea,navy,rust,fmt};
   const scene = scenes[key] ?? window.geometryScenes?.(helpers)[key]
     ?? window.advancedScenes?.(helpers)[key] ?? window.studyScenes?.(helpers)[key]
+    ?? window.specialScenes?.(helpers)[key]
     ?? window.dynamicsScenes?.(helpers)[key];
   const angles = ['intro','virtual-work','constraints'].includes(key);
   const steps = angles ? 360 : key==='torus' ? 1200 : 1000;
