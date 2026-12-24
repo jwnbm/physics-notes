@@ -8,6 +8,23 @@ MATH = SITE / "math"
 
 
 class MathNavigationTests(unittest.TestCase):
+    def test_each_lesson_defines_terms_and_proves_its_results(self):
+        result = re.compile(
+            r"^::: \{#(?:thm|prp|lem)-[\w-]+\}\n## [^\n]+\n\n"
+            r"(?:(?!^:::).)+?^:::\s+::: \{\.proof\}\n"
+            r"(?:(?!^:::).)+?^:::$", re.M | re.S
+        )
+        for page in MATH.glob("*.qmd"):
+            if page.stem == "index":
+                continue
+            with self.subTest(page=page.name):
+                lesson = page.read_text(encoding="utf-8").split("## 理解を確かめる", 1)[0]
+                self.assertRegex(lesson, r"(?m)^::: \{#def-[\w-]+\}\n## [^\n]+\n\n\S")
+                claims = re.findall(r"^::: \{#(?:thm|prp|lem)-", lesson, re.M)
+                self.assertTrue(claims)
+                self.assertEqual(len(result.findall(lesson)), len(claims))
+                self.assertEqual(lesson.count("::: {.proof}"), len(claims))
+
     def test_every_lesson_appears_once_in_the_same_order(self):
         index = (MATH / "index.qmd").read_text(encoding="utf-8")
         entries = re.findall(r"^- \[(.+?)\]\(([\w-]+\.qmd)\)", index, re.M)

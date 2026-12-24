@@ -7,13 +7,27 @@ subtitle: 物理数学　微分幾何学
 
 ## 流れで引き戻して比較する
 
+::: {#def-math-lie-derivative}
+## リー微分
+
 滑らかなベクトル場 $X$ が作る局所的な流れを $\Phi_t$ とする。物理量 $T$ を時刻 $t$ の場所で読み、流れを逆にたどって元の点で比較する変化率が**リー微分**である。
 
 $$
 \mathcal L_XT=\left.\frac{d}{dt}\Phi_t^*T\right|_{t=0}.
 $$
+:::
 
-関数なら $\Phi_t^*f(p)=f(\Phi_t(p))$ なので $\mathcal L_Xf=X[f]$。ベクトル場 $Y$ では $Y(\Phi_t(p))$ を逆の微分写像 $D\Phi_t(p)^{-1}$ で戻す。$\Phi_t(p)=p+tX(p)+O(t^2)$ を局所座標で使うと
+::: {#prp-math-lie-derivative}
+## 関数のリー微分
+
+滑らかな関数では $\mathcal L_Xf=X[f]$。
+:::
+
+::: {.proof}
+$\Phi_t^*f(p)=f(\Phi_t(p))$ を $t=0$ で微分すると、流れの初速度が $X(p)$ なので $df_p(X(p))$ になる。
+:::
+
+ベクトル場 $Y$ では $Y(\Phi_t(p))$ を逆の微分写像 $D\Phi_t(p)^{-1}$ で戻す。$\Phi_t(p)=p+tX(p)+O(t^2)$ を局所座標で使うと
 
 $$
 \mathcal L_XY=DY\,X-DX\,Y=[X,Y].

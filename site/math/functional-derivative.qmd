@@ -7,13 +7,29 @@ subtitle: 物理数学　変分法
 
 ## 汎関数微分の定義
 
+::: {#def-math-functional-derivative}
+## 汎関数微分
+
 第一変分を試験関数 $\eta$ に対する線形な作用として書く。体積要素 $dx$ を決めて
 
 $$
 \delta J[u;\eta]=\int \frac{\delta J}{\delta u(x)}\eta(x)\,dx
 $$
 
-と表せるとき、係数を**汎関数微分**という。普通の関数で表せない場合は超関数として扱う。例えば感度 $w(x)$ の検出器の出力 $J[u]=\int w(x)u(x)\,dx$ なら $\delta J/\delta u(x)=w(x)$。一点の値 $J[u]=u(a)$ を取り出す場合、連続な場への変分は $\eta(a)$ だから汎関数微分は $\delta(x-a)$ となる。
+と表せるとき、係数を**汎関数微分**という。普通の関数で表せない場合は超関数として扱う。
+:::
+
+::: {#prp-math-functional-derivative}
+## 線形汎関数の微分
+
+連続な $w$ に対し $J[u]=\int w(x)u(x)\,dx$ の汎関数微分は $w(x)$ である。
+:::
+
+::: {.proof}
+差 $J[u+\varepsilon\eta]-J[u]$ は $\varepsilon\int w(x)\eta(x)\,dx$ である。$\varepsilon$ で割ると試験関数の係数が $w$ と分かる。
+:::
+
+一点の値 $J[u]=u(a)$ を取り出す場合、連続な場への変分は $\eta(a)$ だから汎関数微分は $\delta(x-a)$ となる。
 
 ## 微分を含むエネルギー
 

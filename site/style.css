@@ -142,6 +142,18 @@ main.content .theorem > :last-child {
   margin-bottom: 0;
 }
 
+main.content .theorem + .proof {
+  margin: 0 0 1.5rem;
+  padding-left: clamp(.8rem, 3vw, 1.25rem);
+  border-left: 3px solid #a9cec8;
+}
+
+main.content .proof-title {
+  color: #05675f;
+  font-weight: 700;
+  font-style: normal;
+}
+
 main.content :is(.principle, .assumptions, .math-step) > h2,
 main.content h2:is(.principle, .assumptions, .math-step) {
   color: var(--section-color);

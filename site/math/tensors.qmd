@@ -5,13 +5,21 @@ subtitle: 物理数学　線形代数
 
 ## 同じ応力を回転した軸から見る
 
-同じ物理量を別の座標で表し直す操作を**座標変換**という。軸を回したときに応力の成分がどう変わるかを追ってみよう。
+::: {#def-math-tensors}
+## 直交座標の変換
 
-古い成分から新しい成分へ $\mathbf n'=Q\mathbf n$ と移す。直交行列なので $Q^{-1}=Q^T$。面力が $\mathbf t=\sigma\mathbf n$ なら
+同じベクトルの旧成分 $v$ と新成分 $v'$ を $v'=Qv$ で結ぶ。$Q^{-1}=Q^T$ のとき直交変換という。
+:::
 
-$$
-\mathbf t'=Q\mathbf t=Q\sigma Q^T\mathbf n',\qquad \sigma'_{ij}=\sum_{k,l}Q_{ik}Q_{jl}\sigma_{kl}.
-$$
+::: {#prp-math-tensors}
+## 二階テンソルの変換則
+
+面の法線 $n$ と面力 $t$ が $t=\sigma n$ を満たすとき、新成分を結ぶ行列は $\sigma'=Q\sigma Q^T$ となる。
+:::
+
+::: {.proof}
+$t'=Qt=Q\sigma Q^Tn'$ が任意の単位法線で成り立つ。各座標方向の法線を順に選べば全列が決まり、$\sigma'_{ij}=\sum_{k,l}Q_{ik}Q_{jl}\sigma_{kl}$ となる。
+:::
 
 これが直交基底における二階テンソルの変換則である。[慣性テンソル](../mechanics/rigid-body.qmd)も同じ形で変換する。添字が二つあっても、両方の軸にこの変換が作用するとは限らないので、まず何を何に写す量か確かめよう。
 

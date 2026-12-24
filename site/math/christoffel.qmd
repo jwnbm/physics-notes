@@ -7,20 +7,30 @@ subtitle: 物理数学　微分幾何学
 
 ## レヴィ・チヴィタ接続
 
-座標基底の接続係数 $\Gamma^k{}_{ij}$ を**クリストッフェル記号**という。ここでは内積の微分が積の微分則を満たす計量整合性 $\nabla g=0$ と、ねじれがない条件 $\Gamma^k{}_{ij}=\Gamma^k{}_{ji}$ を課す。この二条件で一意に決まる接続がレヴィ・チヴィタ接続である。
+::: {#def-math-christoffel}
+## レヴィ・チヴィタ接続
 
+座標基底の接続係数 $\Gamma^k{}_{ij}$ を**クリストッフェル記号**という。ここでは内積の微分が積の微分則を満たす計量整合性 $\nabla g=0$ と、ねじれがない条件 $\Gamma^k{}_{ij}=\Gamma^k{}_{ji}$ を課す。この二条件で一意に決まる接続がレヴィ・チヴィタ接続である。
+:::
+
+::: {#prp-math-christoffel}
+## 接続係数の公式
+
+$$
+\Gamma^k{}_{ij}=\frac12 g^{k\ell}
+(\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij}).
+$$
+:::
+
+::: {.proof}
 基底の内積を微分する。以下、重複する上下の添字は足す。
 
 $$
 \partial_i g_{j\ell}=\Gamma^m{}_{ij}g_{m\ell}+\Gamma^m{}_{i\ell}g_{jm}.
 $$
 
-添字 $i,j$ を入れ替えた式を足し、$\partial_\ell g_{ij}$ の式を引く。対称性で交差項が消え、残るのは $2g_{m\ell}\Gamma^m{}_{ij}$。逆計量を掛けると
-
-$$
-\Gamma^k{}_{ij}=\frac12 g^{k\ell}
-(\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij}).
-$$
+添字 $i,j$ を入れ替えた式を足し、$\partial_\ell g_{ij}$ の式を引く。対称性で交差項が消え、残るのは $2g_{m\ell}\Gamma^m{}_{ij}$。逆計量を掛けると主張の式になる。
+:::
 
 ## 平面の極座標
 

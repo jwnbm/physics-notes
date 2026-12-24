@@ -7,13 +7,23 @@ subtitle: 物理数学　線形代数
 
 ## 固有値ごとに関数を計算する
 
-正規行列の[スペクトル分解](unitary.qmd)を $A=\sum_\lambda\lambda P_\lambda$ と書く。射影の積を使えば $A^k=\sum_\lambda\lambda^kP_\lambda$ だから、多項式に対しては固有値だけに同じ多項式を適用できる。そこで固有値上で定義された関数についても
+::: {#def-math-matrix-functions}
+## 行列関数
 
-$$
-f(A)=\sum_\lambda f(\lambda)P_\lambda
-$$
+正規行列の[スペクトル分解](unitary.qmd)を $A=\sum_\lambda\lambda P_\lambda$ とする。固有値上の関数 $f$ に対し $f(A)=\sum_\lambda f(\lambda)P_\lambda$ と定める。
+:::
 
-と定める。これが正規行列の**行列関数**である。例えば $f(z)=e^z$ なら、べき級数 $\sum_{k=0}^{\infty}A^k/k!$ と一致する。成分ごとに指数を取ると零行列の指数が単位行列にならず、この定義と異なる。
+::: {#prp-math-matrix-functions}
+## 積の保存
+
+固有値上の関数 $f,g$ に対し $f(A)g(A)=(fg)(A)$。
+:::
+
+::: {.proof}
+二つの和を掛ける。異なる固有値の射影の積はゼロで、$P_\lambda^2=P_\lambda$ だから、$\sum_\lambda f(\lambda)g(\lambda)P_\lambda$ が残る。特にべき関数では通常の行列の累乗と一致する。
+:::
+
+例えば $f(z)=e^z$ なら、べき級数 $\sum_{k=0}^{\infty}A^k/k!$ と一致する。成分ごとに指数を取ると零行列の指数が単位行列にならず、この定義と異なる。
 
 ## 正の平方根と対数
 

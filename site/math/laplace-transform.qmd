@@ -7,13 +7,29 @@ subtitle: 物理数学　フーリエ解析・積分変換
 
 ## 片側ラプラス変換と収束域
 
+::: {#def-math-laplace-transform}
+## 片側ラプラス変換
+
 $t\ge0$ の関数に対して**ラプラス変換**を
 
 $$
 F(s)=\mathcal L[f](s)=\int_0^\infty e^{-st}f(t)\,dt
 $$
 
-と定める。$s$ は複素数である。区分的に連続で十分大きい $t$ で $|f(t)|\le Me^{at}$ なら $\operatorname{Re}s>a$ で絶対収束する。例えば $e^{bt}$ の変換は $1/(s-b)$、収束域は $\operatorname{Re}s>\operatorname{Re}b$。式を別の領域へ延長しても元の積分がそこで収束するとは限らない。
+と定める。$s$ は複素数である。
+:::
+
+::: {#prp-math-laplace-transform}
+## 絶対収束を保証する条件
+
+区分的に連続で十分大きい $t$ で $|f(t)|\le Me^{at}$ なら $\operatorname{Re}s>a$ で絶対収束する。
+:::
+
+::: {.proof}
+有限区間では区分的連続性から積分できる。残りの積分は $Me^{-(\operatorname{Re}s-a)t}$ の積分で抑えられ、指数の係数が負なので有限になる。
+:::
+
+例えば $e^{bt}$ の変換は $1/(s-b)$、収束域は $\operatorname{Re}s>\operatorname{Re}b$。式を別の領域へ延長しても元の積分がそこで収束するとは限らない。
 
 十分滑らかで導関数にも同様の増大条件があれば、部分積分の下端から初期値が残る。
 

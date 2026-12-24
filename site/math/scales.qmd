@@ -7,12 +7,26 @@ subtitle: 物理数学　摂動法・漸近解析
 
 ## 速い時刻と遅い時刻
 
-$x''+2\varepsilon x'+x=0$ で $0<\varepsilon\ll1$ とする。$t$ と $T=\varepsilon t$ をいったん独立に扱い、最後に同じ軌道上へ戻す。連鎖律から
+::: {#def-math-scales}
+## 多重尺度法の二つの時刻
+
+$x''+2\varepsilon x'+x=0$ で $0<\varepsilon\ll1$ とする。$t$ と $T=\varepsilon t$ をいったん独立に扱い、最後に同じ軌道上へ戻す。
+:::
+
+::: {#prp-math-scales}
+## 二つの時刻に対する微分則
+
+二階連続微分可能な関数を $T=\varepsilon t$ に沿って微分すると
 
 $$
 \frac{d}{dt}=\partial_t+\varepsilon\partial_T,\quad
 \frac{d^2}{dt^2}=\partial_t^2+2\varepsilon\partial_t\partial_T+\varepsilon^2\partial_T^2.
 $$
+:::
+
+::: {.proof}
+連鎖律と $dT/dt=\varepsilon$ から第一式を得る。これをもう一度適用し、混合偏微分の順序を交換すれば交差項が二つ重なる。
+:::
 
 $x=X_0(t,T)+\varepsilon X_1(t,T)+\cdots$ の最低次では $X_0=A(T)\cos t+B(T)\sin t$ と書ける。
 

@@ -7,6 +7,22 @@ subtitle: 物理数学　変分法
 
 ## 積分拘束と一定の乗数
 
+::: {#def-math-constraints-variation}
+## 積分拘束
+
+許される関数に $\int_a^b y\,dx=A$ という条件を課すことを考える。$A$ は固定した実数である。
+:::
+
+::: {#prp-math-constraints-variation}
+## 許される変分の条件
+
+$y$ が拘束を満たすとき、$y+\varepsilon\eta$ がすべての小さな $\varepsilon$ で拘束を満たすことと $\int_a^b\eta\,dx=0$ は同値である。
+:::
+
+::: {.proof}
+積分の線形性により、拘束量の増分は $\varepsilon\int_a^b\eta\,dx$。任意の小さな実数 $\varepsilon$ でこれがゼロになる条件を読めばよい。
+:::
+
 小さな傾きで張力 $T>0$ 一定とする。$y(0)=y(L)=0$ で
 
 $$

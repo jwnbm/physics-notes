@@ -5,15 +5,28 @@ subtitle: 物理数学　線形代数
 
 **変換を固有方向に分けるとき、ベクトルの長さと角度も保てるのはどんな行列か。**
 
+## 内積を保つ基底変換
+
+::: {#def-math-unitary}
 ## ユニタリ行列と正規行列
 
-複素正方行列 $U$ が $U^\dagger U=I$ を満たすとき**ユニタリ行列**という。$\langle Ux,Uy\rangle=x^\dagger U^\dagger Uy=\langle x,y\rangle$ なので、基底を替えても内積は変わらない。各列の内積を計算すれば列が正規直交基底をなすことと同値である。
+複素正方行列 $U$ が $U^\dagger U=I$ を満たすとき**ユニタリ行列**という。
 
-$A^\dagger A=AA^\dagger$ を満たす行列を**正規行列**という。エルミート行列とユニタリ行列はともに正規である。$A=UDU^\dagger$ で $D$ が対角なら $D^\dagger D=DD^\dagger$ なので $A$ は正規になる。
+$A^\dagger A=AA^\dagger$ を満たす行列を**正規行列**という。
+:::
 
 ## スペクトル定理の証明
 
-逆に、複素数上の有限次元では正規行列を必ずユニタリ対角化できる。これが**スペクトル定理**である。特性多項式に複素根があるので単位固有ベクトル $v$ を一本選べる。$Av=\lambda v$ とし $B=A-\lambda I$ と置く。$B$ も正規だから
+::: {#thm-math-unitary}
+## 正規行列のスペクトル定理
+
+複素正方行列 $A$ が正規であることと、ユニタリ行列 $U$ と対角行列 $D$ を使って $A=UDU^\dagger$ と表せることは同値である。
+:::
+
+::: {.proof}
+$A=UDU^\dagger$ で $D$ が対角なら $D^\dagger D=DD^\dagger$ なので $A$ は正規になる。
+
+逆に $A$ は正規とする。特性多項式に複素根があるので単位固有ベクトル $v$ を一本選べる。$Av=\lambda v$ とし $B=A-\lambda I$ と置く。$B$ も正規だから
 
 $$
 \|B^\dagger v\|^2=v^\dagger BB^\dagger v
@@ -21,6 +34,9 @@ $$
 $$
 
 従って $A^\dagger v=\bar\lambda v$。$v$ に直交する $w$ について $\langle v,Aw\rangle=\langle A^\dagger v,w\rangle=0$ であり、$A^\dagger w$ も同様に直交する。直交補空間に制限しても正規性が保たれるので、次元を一つずつ下げて正規直交固有基底を作れる。
+:::
+
+ユニタリ行列では $\langle Ux,Uy\rangle=x^\dagger U^\dagger Uy=\langle x,y\rangle$。列は正規直交基底をなす。エルミート行列もユニタリ行列も正規行列の例である。
 
 ## 射影演算子と同時対角化
 

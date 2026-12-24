@@ -13,11 +13,27 @@ subtitle: 物理数学　実解析学
 
 ## 単調収束と区間の縮小
 
+::: {#def-math-completeness}
+## 単調非減少列
+
+すべての $n$ で $a_n\le a_{n+1}$ となる数列を単調非減少という。
+:::
+
+::: {#thm-math-completeness}
+## 単調収束定理
+
+上に有界な単調非減少実数列は、その上限 $L$ に収束する。
+:::
+
+::: {.proof}
 単調非減少な数列 $a_n$ が上に有界とし、$L=\sup\{a_n\}$ と置く。任意の $\varepsilon>0$ に対して $L-\varepsilon$ は上界ではないので $a_N>L-\varepsilon$ となる $N$ がある。従って
 
 $$
 L-\varepsilon<a_N\le a_n\le L\qquad(n\ge N).
 $$
+
+$n\ge N$ でこの評価が続くから $|a_n-L|<\varepsilon$。
+:::
 
 これで $a_n\to L$ が示せた。[二分法](../computational/newton.qmd)で得る入れ子の閉区間 $[a_n,b_n]$ の左端は非減少、右端は非増加である。両端は初めの区間に留まり、幅は $(b_0-a_0)2^{-n}$ だから極限が一致する。どの区間も閉じているため、この共通の極限はすべての区間に入る。
 

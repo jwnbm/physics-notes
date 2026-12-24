@@ -7,7 +7,21 @@ subtitle: 物理数学　微分幾何学
 
 ## 曲線の曲率とねじれ
 
-空間曲線 $r(s)$ を弧長 $s$ で表せば接ベクトル $T=r'$ は長さ1。$T\cdot T'=0$ だから向きの変化は接線に垂直である。曲率を $\kappa=\|T'\|$、$\kappa>0$ で主法線 $N=T'/\kappa$、従法線 $B=T\times N$ と取る。$B'$ は $B$ と $T$ の両方に垂直なので $B'=-\tau N$ と書ける。この $\tau$ がねじれ率である。[フレネ標構](../mechanics/kinematics.qmd#frenet)を使うと速さ $v$ の点の加速度は $\dot v T+v^2\kappa N$ となる。
+::: {#def-math-curves}
+## 曲率とねじれ率
+
+空間曲線 $r(s)$ を弧長 $s$ で表せば接ベクトル $T=r'$ は長さ1。$T\cdot T'=0$ だから向きの変化は接線に垂直である。曲率を $\kappa=\|T'\|$、$\kappa>0$ で主法線 $N=T'/\kappa$、従法線 $B=T\times N$ と取る。$B'$ は $B$ と $T$ の両方に垂直なので $B'=-\tau N$ と書ける。この $\tau$ がねじれ率である。
+:::
+
+::: {#prp-math-curves}
+## 加速度の分解
+
+$\kappa>0$ とし、弧長が増す向きに動くとする。[フレネ標構](../mechanics/kinematics.qmd#frenet)を使うと速さ $v$ の点の加速度は $\dot v T+v^2\kappa N$ となる。
+:::
+
+::: {.proof}
+$\dot r=(ds/dt)T=vT$ を微分する。$\dot T=vT'=v\kappa N$ を積の微分則に代入すればよい。
+:::
 
 半径 $R$ の円なら $r=(R\cos(s/R),R\sin(s/R),0)$ なので $\kappa=1/R$、$B$ は一定で $\tau=0$。曲率ゼロの直線ではこの式で主法線を定められない。
 

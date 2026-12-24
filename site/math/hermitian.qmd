@@ -7,6 +7,22 @@ subtitle: 物理数学　線形代数
 
 ## 複素ベクトル空間と内積
 
+::: {#def-math-hermitian}
+## 共役転置
+
+複素行列 $A$ の成分を複素共役にして転置したものを $A^\dagger$ と書く。
+:::
+
+::: {#prp-math-hermitian}
+## 積の共役転置
+
+積が定義できる複素行列に対し $(AB)^\dagger=B^\dagger A^\dagger$。
+:::
+
+::: {.proof}
+左辺の $(i,j)$ 成分は $\overline{\sum_k A_{jk}B_{ki}}=\sum_k\overline{B_{ki}}\,\overline{A_{jk}}$。これは右辺の同じ成分である。
+:::
+
 $\mathbb C^n$ は複素数を係数とするベクトル空間である。複素振幅 $z=(1,i)^T$ の成分をそのまま二乗して足すと $1+i^2=0$ になる。しかし実際の運動 $\operatorname{Re}(ze^{it})=(\cos t,-\sin t)^T$ は単位円を描く。
 
 複素共役を取ってから転置する操作を $z^\dagger=\bar z^T$ と書き、物理でよく使う約束で**複素内積**を定める。

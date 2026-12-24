@@ -7,9 +7,25 @@ subtitle: 物理数学　微分積分学　多変数の微分積分学
 
 ## 等高線と近づき方
 
-温度分布 $T(x,y)$ の値が同じ点を結ぶ曲線 $T(x,y)=c$ を**等高線**という。例えば $T=x^2+4y^2$ の正の等高線は楕円である。原点から距離 $r=\sqrt{x^2+y^2}$ の点では $0\le T\le4r^2$。従って $r<\sqrt{\varepsilon}/2$ とすれば、どの方角でも $T<\varepsilon$ になる。
+::: {#def-math-limits-many}
+## 等高線と極限
+
+温度分布 $T(x,y)$ の値が同じ点を結ぶ曲線 $T(x,y)=c$ を**等高線**という。
 
 一般に $\lim_{q\to p}f(q)=L$ とは、任意の $\varepsilon>0$ に対し $0<\|q-p\|<\delta$ なら $|f(q)-L|<\varepsilon$ となる $\delta>0$ があることをいう。$f(p)=L$ なら連続である。距離だけで誤差を抑えると、進入方向を一つずつ調べずに済む。
+:::
+
+::: {#prp-math-limits-many}
+## 距離による極限の判定
+
+点 $p$ の近くで $|f(q)-L|\le C\|q-p\|^\alpha$ が $C,\alpha>0$ について成り立てば $f(q)\to L$。
+:::
+
+::: {.proof}
+任意の $\varepsilon>0$ に対し $\delta=(\varepsilon/C)^{1/\alpha}$ と選ぶと、$0<\|q-p\|<\delta$ で上界は $\varepsilon$ 未満になる。
+:::
+
+**例**　$T=x^2+4y^2$ の正の等高線は楕円である。原点から距離 $r=\sqrt{x^2+y^2}$ の点では $0\le T\le4r^2$。従って $r<\sqrt{\varepsilon}/2$ とすれば、どの方角でも $T<\varepsilon$ になる。
 
 温度 $T=x^2+4y^2$ を一定に保つには、原点のまわりをどう歩けばよいか。
 

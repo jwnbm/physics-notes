@@ -7,9 +7,16 @@ subtitle: 物理数学　確率論・統計学
 
 ## 大数の法則と誤差の上限
 
-独立で同じ分布に従う $X_1,\ldots,X_n$ の平均を $\bar X_n=n^{-1}\sum X_j$ とする。各変数の期待値を $\mu$、有限な分散を $\sigma^2$ とすると $E[\bar X_n]=\mu$、$\operatorname{Var}\bar X_n=\sigma^2/n$。独立性で交差項が消えるためである。
+::: {#def-math-limit-laws}
+## 標本平均
 
-$|\bar X_n-\mu|\ge\varepsilon$ の事象上では偏差の二乗が $\varepsilon^2$ 以上だから
+独立で同じ分布に従う $X_1,\ldots,X_n$ の平均を $\bar X_n=n^{-1}\sum X_j$ とする。
+:::
+
+::: {#thm-math-limit-laws}
+## 大数の弱法則（有限分散の場合）
+
+共通の平均を $\mu$、分散を $\sigma^2<\infty$ とすると、任意の $\varepsilon>0$ に対して
 
 $$
 P(|\bar X_n-\mu|\ge\varepsilon)
@@ -17,7 +24,12 @@ P(|\bar X_n-\mu|\ge\varepsilon)
 =\frac{\sigma^2}{n\varepsilon^2}.
 $$
 
-このチェビシェフの不等式から、固定した誤差を超える確率がゼロに近づく。これが有限分散の場合の**大数の弱法則**である。
+従って標本平均は $\mu$ に確率収束する。
+:::
+
+::: {.proof}
+各変数の期待値を $\mu$、有限な分散を $\sigma^2$ とすると $E[\bar X_n]=\mu$、$\operatorname{Var}\bar X_n=\sigma^2/n$。独立性で交差項が消えるためである。$|\bar X_n-\mu|\ge\varepsilon$ の事象上では偏差の二乗が $\varepsilon^2$ 以上だから、事象の確率に $\varepsilon^2$ を掛けた値は偏差の二乗平均以下である。このチェビシェフの不等式に標本平均の分散を代入すると上界はゼロに収束する。
+:::
 
 ## 中心極限定理が予測する分布
 

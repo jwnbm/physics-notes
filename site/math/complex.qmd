@@ -5,11 +5,25 @@ subtitle: 物理数学　複素関数論
 
 **実際の変位が実数なのに、なぜ複素数で振動を解けるか。**
 
-$i^2=-1$ と置く。指数関数の級数を偶数次と奇数次に分けると
+::: {#def-math-complex}
+## 複素指数関数
+
+$z\in\mathbb C$ に対し $e^z=\sum_{n=0}^\infty z^n/n!$ と定義する。
+:::
+
+::: {#thm-math-complex}
+## オイラーの公式
+
+実数 $\theta$ に対し $e^{i\theta}=\cos\theta+i\sin\theta$。
+:::
+
+::: {.proof}
+級数は比の判定法で絶対収束する。$i^2=-1$ と置く。指数関数の級数を偶数次と奇数次に分けると
 
 $$
 e^{i\theta}=\sum_{k=0}^\infty\frac{(-1)^k\theta^{2k}}{(2k)!}+i\sum_{k=0}^\infty\frac{(-1)^k\theta^{2k+1}}{(2k+1)!}=\cos\theta+i\sin\theta.
 $$
+:::
 
 従って複素数 $z=x+iy$ は $r e^{i\theta}$ と書ける。$r=\sqrt{x^2+y^2}$、$\theta=\operatorname{atan2}(y,x)$。積では大きさを掛け、偏角を足す。ゼロでは偏角を定められない。
 

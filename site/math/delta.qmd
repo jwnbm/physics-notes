@@ -7,15 +7,27 @@ subtitle: 物理数学　フーリエ解析・積分変換
 
 ## 面積を保つ近似列と超関数
 
-滑らかで有界な区間の外ではゼロになる試験関数 $\varphi$ に対して、面積1の細い矩形を作用させる。
+::: {#def-math-delta}
+## デルタ関数の作用
+
+滑らかでコンパクトな台を持つ試験関数 $\varphi$ に対し $\langle\delta_a,\varphi\rangle=\varphi(a)$ と定める。これがデルタ関数の定義である。試験関数上の連続線形汎関数をここでは**超関数**と呼ぶ。$\delta_a$ は通常の関数の点ごとの極限としては扱えない。
+:::
+
+::: {#prp-math-delta}
+## 矩形によるデルタ関数の近似
+
+$\varepsilon\downarrow0$ のとき、任意の試験関数について次式が成立する。
 
 $$
 \delta_\varepsilon(t)=\frac{\mathbf1_{[-\varepsilon,\varepsilon]}(t)}{2\varepsilon},
 \qquad
 \int\delta_\varepsilon(t-a)\varphi(t)\,dt\to\varphi(a).
 $$
+:::
 
-積分と $\varphi(a)$ の差は $|t-a|\le\varepsilon$ における $|\varphi(t)-\varphi(a)|$ の最大値以下である。この極限を試験関数に対する作用として定めたものが**ディラックのデルタ関数** $\delta_a$ である。試験関数上の連続線形汎関数をここでは**超関数**と呼ぶ。$\delta_a$ は通常の関数の点ごとの極限としては扱えない。
+::: {.proof}
+矩形の面積は1なので 積分と $\varphi(a)$ の差は $|t-a|\le\varepsilon$ における $|\varphi(t)-\varphi(a)|$ の最大値以下である。 この上界は $\varphi$ の連続性からゼロに近づく。
+:::
 
 $\varepsilon$ を4分の1にしても同じ力積を与えるには、高さをどう変えるか。
 

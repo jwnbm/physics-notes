@@ -7,13 +7,27 @@ subtitle: 物理数学　確率論・統計学
 
 ## 正規分布と標準化
 
+::: {#def-math-normal}
+## 正規分布
+
 平均 $\mu$、標準偏差 $\sigma>0$ の**正規分布** $N(\mu,\sigma^2)$ の確率密度は
 
 $$
 p(x)=\frac1{\sqrt{2\pi}\sigma}\exp\left[-\frac{(x-\mu)^2}{2\sigma^2}\right].
 $$
+:::
 
-$z=(x-\mu)/\sigma$ に替えると $p(x)dx=e^{-z^2/2}dz/\sqrt{2\pi}$。[ガウス積分](moments.qmd#gaussian)が規格化を与え、奇関数の積分から $E[Z]=0$。$p_Z'=-zp_Z$ を使って部分積分すれば $E[Z^2]=1$ となる。従って $\mu,\sigma$ は確かに平均と標準偏差になる。区間 $\mu\pm\sigma$ に入る確率は $\operatorname{erf}(1/\sqrt2)\simeq0.683$ である。
+::: {#prp-math-normal}
+## 正規分布の平均と分散
+
+この密度は規格化され、平均 $\mu$、分散 $\sigma^2$ をもつ。
+:::
+
+::: {.proof}
+$z=(x-\mu)/\sigma$ に替えると $p(x)dx=e^{-z^2/2}dz/\sqrt{2\pi}$。[ガウス積分](moments.qmd#gaussian)が規格化を与え、奇関数の積分から $E[Z]=0$。$p_Z'=-zp_Z$ を使って部分積分すれば $E[Z^2]=1$ となる。従って $\mu,\sigma$ は確かに平均と標準偏差になる。
+:::
+
+区間 $\mu\pm\sigma$ に入る確率は $\operatorname{erf}(1/\sqrt2)\simeq0.683$ である。
 
 平均を固定して標準偏差を半分にすると、中心の高さはどうなるか。
 

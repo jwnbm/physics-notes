@@ -7,12 +7,26 @@ subtitle: 物理数学　微分積分学　ベクトル解析
 
 ## 曲面の媒介変数表示と面積要素
 
+::: {#def-math-surface}
+## 曲面の面積要素
+
 二つの媒介変数で曲面上の点を $\mathbf r(u,v)$ と書く。片方だけを動かして得る接ベクトル $\mathbf r_u,\mathbf r_v$ が独立なら二本は接平面を張る。小長方形の像を接平面上の平行四辺形で近似すると、その面積と単位法線は
 
 $$
 dS=\|\mathbf r_u\times\mathbf r_v\|\,du\,dv,\qquad
 \mathbf n=\frac{\mathbf r_u\times\mathbf r_v}{\|\mathbf r_u\times\mathbf r_v\|}.
 $$
+:::
+
+::: {#prp-math-surface}
+## 媒介変数を交換したときの向き
+
+二つの変数の順を取り替えると、有向面積要素は反転し、面積は変わらない。
+:::
+
+::: {.proof}
+外積の反対称性から $\mathbf r_v\times\mathbf r_u=-\mathbf r_u\times\mathbf r_v$。長さを取れば負号は消える。
+:::
 
 曲面を重複なく覆い、面密度 $\sigma$ を面積要素に掛けて足す**面積分** $\int_S\sigma\,dS$ は薄い膜の質量になる。媒介変数の順序を交換すると法線は反転するが、質量は変わらない。
 

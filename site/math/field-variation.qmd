@@ -7,18 +7,32 @@ subtitle: 物理数学　変分法
 
 ## 多変数関数の変分
 
-滑らかな境界をもつ領域 $\Omega$ で、場 $u(x)$ に依存する汎関数を $J[u]=\int_\Omega F(x,u,\nabla u)dV$ とする。$u+\varepsilon\eta$ を入れ、勾配の引数についての偏微分を並べたベクトルを $P=\partial F/\partial(\nabla u)$ とすると
+::: {#def-math-field-variation}
+## 場の汎関数と勾配に対する偏微分
 
-$$
-\delta J=\int_\Omega(F_u\eta+P\cdot\nabla\eta)\,dV.
-$$
+滑らかな境界をもつ領域 $\Omega$ で、場 $u(x)$ に依存する汎関数を $J[u]=\int_\Omega F(x,u,\nabla u)dV$ とする。 $P=\partial F/\partial(\nabla u)$ と置く。
+:::
 
-$\nabla\cdot(\eta P)=P\cdot\nabla\eta+\eta\nabla\cdot P$ と発散定理を使うと
+::: {#prp-math-field-variation}
+## 境界を含む第一変分
+
+$F$ と場が十分滑らかなとき、外向き単位法線を $n$ とすると
 
 $$
 \delta J=\int_\Omega(F_u-\nabla\cdot P)\eta\,dV
 +\int_{\partial\Omega}\eta P\cdot n\,dS.
 $$
+:::
+
+::: {.proof}
+$u+\varepsilon\eta$ を代入して $\varepsilon=0$ で微分すると
+
+$$
+\delta J=\int_\Omega(F_u\eta+P\cdot\nabla\eta)\,dV.
+$$
+
+$\nabla\cdot(\eta P)=P\cdot\nabla\eta+\eta\nabla\cdot P$ と発散定理を使うと、体積積分と境界積分に分かれる。
+:::
 
 内部で自由に選んだ変分から $F_u-\nabla\cdot P=0$ が従う。境界で $u$ を指定する部分では $\eta=0$。自由な部分では境界に別の寄与がなければ $P\cdot n=0$ が自然境界条件となる。
 

@@ -7,11 +7,27 @@ subtitle: 物理数学　関数解析
 
 ## 正規直交系とベッセルの不等式
 
-ヒルベルト空間で $\langle e_i,e_j\rangle=\delta_{ij}$ とする。成分 $c_j=\langle e_j,u\rangle$ と部分和 $S_N=\sum_{j=1}^N c_je_j$ を作る。残差 $u-S_N$ は各 $e_j$（$j\le N$）と直交するので
+::: {#def-math-basis}
+## 正規直交系と部分和
+
+ヒルベルト空間で $\langle e_i,e_j\rangle=\delta_{ij}$ とする。成分 $c_j=\langle e_j,u\rangle$ と部分和 $S_N=\sum_{j=1}^N c_je_j$ を作る。
+:::
+
+::: {#thm-math-basis}
+## ベッセルの不等式
+
+任意の $N$ で $\sum_{j=1}^N|c_j|^2\le\|u\|^2$ が成り立つ。
+:::
+
+::: {.proof}
+$\langle e_j,S_N\rangle=c_j$ より残差 $u-S_N$ は各 $e_j$（$j\le N$）と直交するので、ピタゴラスの定理から
 
 $$
 \|u-S_N\|^2=\|u\|^2-\sum_{j=1}^N|c_j|^2.
 $$
+
+左辺の非負性から従う。
+:::
 
 右辺の和は単調に増えても $\|u\|^2$ 以下である。このベッセルの不等式から $\|S_M-S_N\|^2=\sum_{N<j\le M}|c_j|^2\to0$ となり、空間の完備性により $S_N$ はある $S$ に収束する。
 

@@ -7,11 +7,25 @@ subtitle: 物理数学　微分積分学　多変数の微分積分学
 
 ## 接線方向の変化を消す {#lagrange}
 
-条件 $g(q)=0$ のもとで $U(q)$ の極値を探す。拘束面上の曲線 $q(t)$ に沿って $\nabla g\cdot\dot q=0$。極値なら $\nabla U\cdot\dot q=0$ も成り立つ。$\nabla g\ne0$ なら陰関数定理から接空間は $\nabla g$ に垂直な空間全体であり、そのすべてに垂直な $\nabla U$ は $\nabla g$ の定数倍である。
+::: {#def-math-multipliers}
+## 正則な拘束点
+
+$g(q)=0$ かつ $\nabla g(q)\ne0$ を満たす点をこの拘束の正則点という。
+:::
+
+::: {#thm-math-multipliers}
+## ラグランジュの未定乗数法
+
+$U,g$ は連続微分可能とする。拘束 $g(q)=0$ のもとで正則点に極値があれば、ある実数 $\lambda$ について
 
 $$
 \nabla U=\lambda\nabla g,\qquad g=0.
 $$
+:::
+
+::: {.proof}
+拘束面上の曲線 $q(t)$ に沿って $\nabla g\cdot\dot q=0$。極値なら $\nabla U\cdot\dot q=0$ も成り立つ。$\nabla g\ne0$ なら陰関数定理から接空間は $\nabla g$ に垂直な空間全体であり、そのすべてに垂直な $\nabla U$ は $\nabla g$ の定数倍である。
+:::
 
 未知数 $\lambda$ を追加するこの方法が**ラグランジュの未定乗数法**である。$\mathcal L=U-\lambda g$ と書けば、$q$ と $\lambda$ のすべての偏導関数をゼロにする条件に等しい。
 

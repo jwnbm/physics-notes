@@ -7,11 +7,25 @@ subtitle: 物理数学　摂動法・漸近解析
 
 ## 短い波長を取り出す
 
-$\varepsilon^2 y''+q(x)y=0$ で $q>0$ とする。$y=A(x)e^{iS(x)/\varepsilon}$ を代入して指数を除くと
+::: {#def-math-wkb}
+## 位相と振幅
+
+$\varepsilon^2 y''+q(x)y=0$ で $q>0$ とする。$y=A(x)e^{iS(x)/\varepsilon}$ と書き、$A$ を振幅、$S/\varepsilon$ を位相とする。
+:::
+
+::: {#prp-math-wkb}
+## 振幅と位相の方程式
+
+二階微分可能な $A,S$ に対して元の方程式は次と同値である。
 
 $$
 (q-S'^2)A+i\varepsilon(2S'A'+S''A)+\varepsilon^2 A''=0.
 $$
+:::
+
+::: {.proof}
+$y'=(A'+iS'A/\varepsilon)e^{iS/\varepsilon}$ をさらに積の微分則で微分し、元の式に代入する。ゼロにならない指数因子で割ればよい。
+:::
 
 最低次で $S'=\pm\sqrt q$、次で $(A^2S')'=0$ となる。したがって進行方向ごとの解は
 

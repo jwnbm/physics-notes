@@ -7,6 +7,9 @@ subtitle: 物理数学　関数解析
 
 ## ブラ・ケット記法と内積
 
+::: {#def-math-dirac}
+## ブラとケット
+
 ヒルベルト空間のベクトル $\psi$ をケット $|\psi\rangle$、それに対応する線形汎関数 $v\mapsto\langle\psi,v\rangle$ をブラ $\langle\psi|$ と書く。これが**ブラ・ケット記法**である。有限次元の正規直交基底でケットが列ならブラはその共役転置である。
 
 $$
@@ -15,6 +18,17 @@ $$
 $$
 
 順序を逆にした外積 $|\psi\rangle\langle\phi|$ はベクトル $|v\rangle$ を $|\psi\rangle\langle\phi|v\rangle$ に写す作用素で、内積のような数ではない。
+:::
+
+::: {#prp-math-dirac}
+## 外積による射影
+
+$\|\psi\|=1$ なら $P=|\psi\rangle\langle\psi|$ は $\psi$ の張る直線への直交射影である。
+:::
+
+::: {.proof}
+$P^2=|\psi\rangle\langle\psi|\psi\rangle\langle\psi|=P$ で、$P^\dagger=P$。像は $\psi$ の定数倍で、$P|\psi\rangle=|\psi\rangle$ だからこの直線に一致する。
+:::
 
 ## 完全性関係と行列要素
 

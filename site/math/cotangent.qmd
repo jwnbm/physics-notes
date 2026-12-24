@@ -7,6 +7,9 @@ subtitle: 物理数学　微分幾何学
 
 ## 接空間の基底
 
+::: {#def-math-cotangent}
+## 関数に作用する接ベクトル
+
 多様体上の点 $p$ を通る曲線 $q(t)$ に沿って滑らかな関数 $f$ を測る。$q(0)=p$ として、速度が関数に作用する仕方は
 
 $$
@@ -14,7 +17,18 @@ v[f]=\left.\frac{d}{dt}f(q(t))\right|_0
 =\sum_i \dot q^i(0)\,\partial_i f(p).
 $$
 
-この意味で接ベクトルは $v=\sum_i v^i\partial_i$ と書ける。$\partial_i=\partial/\partial q^i$ が**接空間** $T_pM$ の座標基底である。$v[fg]=v[f]g(p)+f(p)v[g]$ という積の微分則も満たす。
+この意味で接ベクトルは $v=\sum_i v^i\partial_i$ と書ける。$\partial_i=\partial/\partial q^i$ が**接空間** $T_pM$ の座標基底である。
+:::
+
+::: {#prp-math-cotangent}
+## 接ベクトルの積の微分則
+
+滑らかな関数 $f,g$ に対して $v[fg]=v[f]g(p)+f(p)v[g]$。
+:::
+
+::: {.proof}
+$f(q(t))g(q(t))$ に一変数の積の微分則を適用し、$t=0$ と置く。
+:::
 
 ## 余接空間とペアリング
 

@@ -7,11 +7,25 @@ subtitle: 物理数学　物理量の扱い
 
 ## 一次近似で不確かさを伝える
 
-測定量を並べたベクトル $x$ の共分散行列を $C$ とする。$y=f(x)$ の微小変化は $\delta y\simeq\nabla f^{\mathsf T}\delta x$ なので、その二乗の平均から
+::: {#def-math-propagation}
+## 共分散行列
+
+平均からの偏差を $\delta x$ とし、$C=E[\delta x\,\delta x^{\mathsf T}]$ を共分散行列という。
+:::
+
+::: {#prp-math-propagation}
+## 一次近似による不確かさの伝播
+
+平均点で微分可能な $y=f(x)$ を線形近似すると、出力の分散は
 
 $$
 u_y^2\simeq(\nabla f)^{\mathsf T} C\,\nabla f.
 $$
+:::
+
+::: {.proof}
+平均点での勾配を $g$ とする。一次の項 $g^{\mathsf T}\delta x$ は平均ゼロで、その二乗平均は $E[g^{\mathsf T}\delta x\,\delta x^{\mathsf T}g]=g^{\mathsf T}Cg$ である。
+:::
 
 例えば $k=F/x$ では
 

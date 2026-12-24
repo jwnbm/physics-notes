@@ -17,7 +17,17 @@ $$
 $$
 :::
 
-成分を微分すれば $\dot{\mathbf e}_r=\dot\theta\,\mathbf e_\theta$、$\dot{\mathbf e}_\theta=-\dot\theta\,\mathbf e_r$ である。$\mathbf r=r\mathbf e_r$ に積の微分を二度使う。
+::: {#prp-math-polar}
+## 極座標の基底の時間変化
+
+$\dot{\mathbf e}_r=\dot\theta\,\mathbf e_\theta$、$\dot{\mathbf e}_\theta=-\dot\theta\,\mathbf e_r$ が成り立つ。
+:::
+
+::: {.proof}
+余弦と正弦を時間で微分するとそれぞれ $-\dot\theta\sin\theta$ と $\dot\theta\cos\theta$ になる。これを各基底の二成分に代入する。
+:::
+
+$\mathbf r=r\mathbf e_r$ に積の微分を二度使う。
 
 $$
 \begin{aligned}

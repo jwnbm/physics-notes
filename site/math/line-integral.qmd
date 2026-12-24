@@ -17,6 +17,16 @@ $$
 $$
 :::
 
+::: {#prp-math-line-integral}
+## 内積の対称性
+
+実ベクトルに対して $\mathbf a\cdot\mathbf b=\mathbf b\cdot\mathbf a$。
+:::
+
+::: {.proof}
+各成分で $a_i b_i=b_i a_i$ が成り立つので、成分の積を足した結果も一致する。
+:::
+
 二つのベクトルがともにゼロでなければ、なす角 $\theta$ を用いて $\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$ と書ける。特に $\mathbf e$ が単位ベクトルなら、$\mathbf a\cdot\mathbf e$ は $\mathbf e$ 方向の符号付き成分である。
 
 ![ベクトルの先端から単位ベクトルの方向に下ろした垂線の足を読む。この例では足が始点の右にあり、内積は正である。](../figures/projection.svg){.lecture-figure fig-alt="右向きの単位ベクトル e に斜めのベクトル a を射影し、始点から垂線の足までの長さを示す。"}

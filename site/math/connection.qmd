@@ -7,12 +7,26 @@ subtitle: 物理数学　微分幾何学
 
 ## 基底の変化を含める
 
-平面極座標の単位基底を $e_r=(\cos\phi,\sin\phi),\ e_\phi=(-\sin\phi,\cos\phi)$ とする。$V=V_r e_r+V_\phi e_\phi$ を角度で微分すれば
+::: {#def-math-connection}
+## 極座標の単位基底
+
+平面極座標の単位基底を $e_r=(\cos\phi,\sin\phi),\ e_\phi=(-\sin\phi,\cos\phi)$ とする。
+:::
+
+::: {#prp-math-connection}
+## 基底の変化を含む微分
+
+$V=V_r e_r+V_\phi e_\phi$ を角度で微分すれば
 
 $$
 \partial_\phi V=(\partial_\phi V_r-V_\phi)e_r+
 (\partial_\phi V_\phi+V_r)e_\phi.
 $$
+:::
+
+::: {.proof}
+成分から $\partial_\phi e_r=e_\phi$、$\partial_\phi e_\phi=-e_r$。積の微分で生じる基底の微分にこの二式を代入し、同じ基底の係数をまとめる。
+:::
 
 係数が一定でも基底自身の微分が残る。[極座標の加速度](polar.qmd)に速度の積が現れる原因である。曲面では異なる点の接空間が異なるため、そもそもベクトルを比較する規則を定める必要がある。
 

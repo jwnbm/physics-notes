@@ -7,7 +7,21 @@ subtitle: 物理数学　微分幾何学
 
 ## リッチテンソルとスカラー曲率
 
+::: {#def-math-ricci}
+## リッチテンソルとスカラー曲率
+
 [リーマン曲率テンソル](riemann.qmd)の符号と添字の順序を引き継ぐ。$X\mapsto R(X,Y)Z$ の跡を取ったものを**リッチテンソル**といい、さらに逆計量で縮約したものを**スカラー曲率**という。繰り返し添字は足す。
+:::
+
+::: {#prp-math-ricci}
+## リッチテンソルの基底独立性
+
+固定した $Y,Z$ に対し $\operatorname{Ric}(Y,Z)$ は跡を計算する基底によらない。
+:::
+
+::: {.proof}
+$X\mapsto R(X,Y)Z$ の行列を $A$ とすると基底変換後の跡は $\operatorname{tr}(S^{-1}AS)=\operatorname{tr}(ASS^{-1})=\operatorname{tr}A$ である。
+:::
 
 $$
 \operatorname{Ric}_{kj}=R^i{}_{kij},\qquad

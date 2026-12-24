@@ -13,13 +13,29 @@ $$
 (\omega^2-\Omega^2)C=a.
 $$
 
+::: {#def-math-particular}
+## 共振
+
+ここでは外力の角振動数 $\Omega$ が固有角振動数 $\omega$ に一致する場合を共振という。
+:::
+
+::: {#prp-math-particular}
+## 共振時の初期値解
+
+$\Omega=\omega$ かつ初期変位と初速度がゼロなら $y_p=at\sin(\omega t)/(2\omega)$。
+:::
+
+::: {.proof}
 $\Omega=\omega,\ a\ne0$ ではどんな $C$ も使えない。試した関数が既に同次解だからだ。そこで $t$ を掛けると
 
 $$
 \left(\frac{d^2}{dt^2}+\omega^2\right)t\sin\omega t=2\omega\cos\omega t.
 $$
 
-従って $y_p=at\sin(\omega t)/(2\omega)$。これは初期変位、初速度がともにゼロで、時間に比例して包絡線が広がる。[強制振動](../mechanics/forced.qmd)で減衰を無視した共振の例である。
+右辺に合わせて $a/(2\omega)$ 倍する。$t=0$ で関数も一階微分もゼロになり、初期値解の一意性から結論を得る。
+:::
+
+これは初期変位、初速度がともにゼロで、時間に比例して包絡線が広がる。[強制振動](../mechanics/forced.qmd)で減衰を無視した共振の例である。
 
 $a=\omega=1$ で外力と固有振動の周期を一致させると、振幅はどう変化するか。
 

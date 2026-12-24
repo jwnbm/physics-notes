@@ -7,13 +7,27 @@ subtitle: 物理数学　群論・表現論
 
 ## テンソル積と全角運動量
 
+::: {#def-math-coupling}
+## 全角運動量
+
 二つのスピンの状態空間をテンソル積で表す。$J_z$ の固有値 $\pm\hbar/2$ の状態を $\uparrow,\downarrow$ と書くと、積の基底は $\uparrow\uparrow,\uparrow\downarrow,\downarrow\uparrow,\downarrow\downarrow$ の四つ。全角運動量は各成分について
 
 $$
 J_i=J_i^{(1)}\otimes I+I\otimes J_i^{(2)}
 $$
 
-である。異なる因子に作用する成分は交換するので、この和も角運動量の交換関係を満たす。$J_z$ の固有値 $\hbar M$ では $M=m_1+m_2$ が成り立つ。
+である。
+:::
+
+::: {#prp-math-coupling}
+## 交換関係と磁気量子数
+
+全角運動量も角運動量の交換関係を満たす。$J_z$ の固有値 $\hbar M$ では $M=m_1+m_2$ が成り立つ。
+:::
+
+::: {.proof}
+$[J_x,J_y]$ を展開すると、異なる因子は可換なので交差項が消え、残る和は $i\hbar J_z$ となる。他の成分も巡回置換で従う。積状態に $J_z$ を作用させれば二項の固有値が加算される。
+:::
 
 ## 昇降演算子で三重項を作る
 

@@ -7,6 +7,9 @@ subtitle: 物理数学　群論・表現論
 
 ## パウリ行列とスピノル
 
+::: {#def-math-spinors}
+## スピノルとパウリ行列
+
 $SU(2)$ の基本表現で変換される複素二成分の列をここでは**スピノル**と呼ぶ。三つのパウリ行列を
 
 $$
@@ -15,7 +18,20 @@ $$
 \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 $$
 
-と置く。二乗はどれも $I$、$\sigma_x\sigma_y=i\sigma_z$ で逆順は負になる。他も巡回させれば
+と置く。
+:::
+
+::: {#prp-math-spinors}
+## パウリ行列の積
+
+二乗はどれも $I$、$\sigma_x\sigma_y=i\sigma_z$ で逆順は負になる。
+:::
+
+::: {.proof}
+直接掛けると各二乗の対角成分は $1$、非対角成分は $0$。また $\sigma_x\sigma_y=\operatorname{diag}(i,-i)$ で、逆順は $\operatorname{diag}(-i,i)$ となる。
+:::
+
+他の成分も巡回させれば
 
 $$
 (a\cdot\sigma)(b\cdot\sigma)
