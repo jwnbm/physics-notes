@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" width="420" height="280" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
 <title>極座標で同じ角度を動く</title>
 <path d="M55 238 L355.0 238.0" stroke="#516d7b" stroke-width="1.5" fill="none"/>
-<path d="M55 238 L267.13203435596427 25.867965644035735" stroke="#516d7b" stroke-width="1.5" fill="none"/>
+<path d="M55 238 L267.13 25.87" stroke="#516d7b" stroke-width="1.5" fill="none"/>
 <path d="M167 238 A112 112 0 0 0 134.20 158.80" stroke="#006f67" stroke-width="5" fill="none"/>
 <text x="167" y="264" fill="#006f67" text-anchor="middle">r</text>
 <path d="M279 238 A224 224 0 0 0 213.39 79.61" stroke="#ae4619" stroke-width="5" fill="none"/>

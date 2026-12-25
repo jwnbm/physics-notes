@@ -318,7 +318,7 @@ def geometry():
 
     f = Figure(280, "極座標で同じ角度を動く")
     for t in [0, pi/4]:
-        f.line(55, 238, 55+300*cos(t), 238-300*sin(t), AXIS)
+        f.line(55, 238, round(55+300*cos(t), 2), round(238-300*sin(t), 2), AXIS)
     for r, color, label in [(112, TEAL, "r"), (224, RUST, "2r")]:
         end = r/sqrt(2)
         f.path(f"M{55+r} 238 A{r} {r} 0 0 0 {55+end:.2f} {238-end:.2f}", color, 5)
