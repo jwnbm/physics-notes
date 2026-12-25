@@ -6,9 +6,15 @@
 
 物理の基本法則から具体的な現象を導く日本語の講義ノートです。力学は基礎力学、力学の数学的構造、個別の物理系、力学の発展に分かれ、全12編132章です。[学習マップ](site/mechanics/map.qmd)で前提を調べ、[七つの題材](site/mechanics/themes.qmd)から同じ現象を異なる理論で読み比べられます。
 
-[19件の運動の例](site/mechanics/examples.qmd)と[数理実験集](site/mechanics/experiments.qmd)では式の予測を確認できます。[物理数学](site/math/index.qmd)は16分野185項目、[計算物理学](site/computational/index.qmd)は全13章です。
+[19件の運動の例](site/mechanics/examples/index.qmd)と[数理実験集](site/mechanics/experiments.qmd)では式の予測を確認できます。[物理数学](site/math/index.qmd)は16分野185項目、[計算物理学](site/computational/index.qmd)は全13章です。
 
-[振り子と不変トーラス](site/integrable/pendula.qmd)では、位相円筒やトーラス上の軌跡で振り子の運動を追います。[対称性と保存則](site/analytical/noether.qmd)では、回転するポテンシャルを例にネーターの定理を確かめます。
+[振り子と不変トーラス](site/mechanics/integrable/pendula.qmd)では、位相円筒やトーラス上の軌跡で振り子の運動を追います。[対称性と保存則](site/mechanics/analytical/noether.qmd)では、回転するポテンシャルを例にネーターの定理を確かめます。
+
+## 教材の構成
+
+[ホーム](site/index.qmd)から[学習マップ](site/map.qmd)、[分野横断テーマ](site/topics/index.qmd)、[数理実験室](site/experiments/index.qmd)を選べます。力学は[分野の入口](site/mechanics/index.qmd)から各編へ進みます。共通の[用語集](site/glossary/index.qmd)、[研究案内](site/research/index.qmd)、[文献案内](site/references/index.qmd)もあります。
+
+原稿は `site/分野/編/章.qmd`、図と実験は各分野の figures と labs、共通の表示処理は site/assets にあります。電磁気学と量子力学の編成案は [執筆用のひな形](templates/fields/) に置いています。
 
 ## 初回起動
 
@@ -46,7 +52,7 @@ $env:APPDATA = Join-Path $PWD '.cache\quarto-roaming'
 
 本文の等速円運動、仕事と力の向き、割線と接線、力積と運動量、力のモーメント、回転するおもりの図は、再生ボタンとスライダーで操作できます。スライダーを選んで矢印キーを押すと、角度や時間間隔を少しずつ変えられます。
 
-第8章の円板の衝突では、接触角と反発係数を変え、「直前」「直後」で運動量の矢印と成分表を比較できます。計算は `models/collision.py`、表示は `templates/collision.html.in` にあります。
+第8章の円板の衝突では、接触角と反発係数を変え、「直前」「直後」で運動量の矢印と成分表を比較できます。計算は `models/mechanics/collision.py`、表示は `templates/mechanics/collision.html.in` にあります。
 
 再生または時刻のスライダーで、物体の位置と時間グラフが連動します。第5章のエネルギー図と運動の例1〜6では「数値を表示」で各時刻の値を確認できます。例7では各グラフの下に数値を常時表示します。
 
@@ -61,23 +67,23 @@ $env:APPDATA = Join-Path $PWD '.cache\quarto-roaming'
 - 強制振動の共振曲線では、γ = ω₀/√2 の前後と境界上で最大値の位置を比較できます。グラフ上の位置を指定するかスライダーを動かすと、同じ ω/ω₀ での Aω₀/F₀ を3種類の k/ω₀ について読み取れます。
 - 第5章のエネルギー図では、抵抗係数を切り替えて、ばねの位置エネルギーと運動エネルギーの和が時間とともにどう変わるかを比較できます。
 
-`site/labs/` 内の各 HTML はブラウザで直接開くとオフラインで動作します。記事に埋め込む実験も同じファイルです。本文の全文検索には HTTP での表示（Quarto プレビューなど）を使います。既定の数式表示では MathJax を CDN から読み込むため、本文の数式を初回から整形表示するにはネット接続が必要です。
+`site/mechanics/labs/` 内の各 HTML はブラウザで直接開くとオフラインで動作します。記事に埋め込む実験も同じファイルです。本文の全文検索には HTTP での表示（Quarto プレビューなど）を使います。既定の数式表示では MathJax を CDN から読み込むため、本文の数式を初回から整形表示するにはネット接続が必要です。
 
 ## 再生成と検算
 
 例10〜19では、画面上部で初期条件などを選び、再生または「1/4 進む」で表示期間の一部を観察します。物理的な経過時間は画面の時計に表示します。例16・17は視点を90°ずつ変更できます。
 
-計算は `models/advanced.py`、共通画面は `templates/experiment.html.in`、各例の描画は `templates/scenes/`、三次元からの投影は `templates/axes.js` にあります。各条件で時間を360等分し、大振幅の振り子と自由回転には各区間をさらに6分割した4次のルンゲ・クッタ法を使います。生成物にデータと描画処理が含まれるため、単独の HTML でも操作できます。
+計算は `models/mechanics/advanced.py`、共通画面は `templates/mechanics/experiment.html.in`、各例の描画は `templates/mechanics/scenes/`、三次元からの投影は `templates/mechanics/axes.js` にあります。各条件で時間を360等分し、大振幅の振り子と自由回転には各区間をさらに6分割した4次のルンゲ・クッタ法を使います。生成物にデータと描画処理が含まれるため、単独の HTML でも操作できます。
 
-第14章の実験では、例9と同じ `models/rotation.py` の軌道データを使い、`templates/runge-lenz.html.in` で各時刻の離心率ベクトルを計算します。軌道の回転と離心率を変更し、ベクトルの差と速度空間の円を比較できます。
+第14章の実験では、例9と同じ `models/mechanics/rotation.py` の軌道データを使い、`templates/mechanics/runge-lenz.html.in` で各時刻の離心率ベクトルを計算します。軌道の回転と離心率を変更し、ベクトルの差と速度空間の円を比較できます。
 
-第12章の連成振動は `models/oscillation.py` の `coupled_modes` と `templates/coupled.html.in` で生成します。初めの変位と中央のばね定数を選び、二つの質点の変位と基準座標を同じ時刻で比較できます。再生操作には例8・9と同じテンプレートを使います。
+第12章の連成振動は `models/mechanics/oscillation.py` の `coupled_modes` と `templates/mechanics/coupled.html.in` で生成します。初めの変位と中央のばね定数を選び、二つの質点の変位と基準座標を同じ時刻で比較できます。再生操作には例8・9と同じテンプレートを使います。
 
-例8と例9の運動は `models/rotation.py`、画面は `templates/rolling.html.in` と `templates/central-force.html.in`、共通の再生操作は `templates/rotation-controls.html.in` にあります。例9では1周期を720等分し、各時刻の位置と速度を求めます。
+例8と例9の運動は `models/mechanics/rotation.py`、画面は `templates/mechanics/rolling.html.in` と `templates/mechanics/central-force.html.in`、共通の再生操作は `templates/mechanics/rotation-controls.html.in` にあります。例9では1周期を720等分し、各時刻の位置と速度を求めます。
 
-- 本文の静止図とグラフは `python build_figures.py` で `site/figures/` に再生成します。物理数学のグラフと図解は `math_figures.py` と `build_figures.py` に、共通の SVG 描画処理は `figure_svg.py` にあります。本文中で操作できる力学の図は `site/diagrams.js` にあります。
-- 物理計算は `models/fall.py` と `models/oscillation.py`、運動の再生画面は `templates/fall.html.in`、共振曲線は `templates/resonance.html.in`、エネルギー図は `templates/energy.html.in` にあります。棒グラフと数値表示の切り替えは `templates/energy-bar.html.in` にまとめています。
-- モデルや画面を変更したら、`python build_lab.py` で実験 HTML を再生成します。例1〜6では解析解を 0.01 秒刻みで計算し、自由落下と放物運動では着地の瞬間も含めます。例7では `build_lab.py` の `two_body_spring` と `templates/two-body.html.in` で1周期を200等分して2周期分を描きます。生成元と生成物を一緒に管理します。
+- 本文の静止図とグラフは `python build_figures.py` で `site/<分野>/figures/` に再生成します。物理数学のグラフと図解は [生成処理](generators/figures/math.py) に、共通の SVG 描画処理は [共通モジュール](generators/figures/common.py) にあります。本文中で操作できる力学の図は `site/assets/js/diagrams.js` にあります。
+- 物理計算は `models/mechanics/fall.py` と `models/mechanics/oscillation.py`、運動の再生画面は `templates/mechanics/fall.html.in`、共振曲線は `templates/mechanics/resonance.html.in`、エネルギー図は `templates/mechanics/energy.html.in` にあります。棒グラフと数値表示の切り替えは `templates/mechanics/energy-bar.html.in` にまとめています。
+- モデルや画面を変更したら、`python build_lab.py` で実験 HTML を再生成します。例1〜6では解析解を 0.01 秒刻みで計算し、自由落下と放物運動では着地の瞬間も含めます。例7では `generators/labs/mechanics.py` の `two_body_spring` と `templates/mechanics/two-body.html.in` で1周期を200等分して2周期分を描きます。生成元と生成物を一緒に管理します。
 - `python -m unittest discover -s tests -v` で、着地条件、終端速度、運動方程式、振動の初期条件と記事の数値を検証します。
 - `quarto render site` の出力は `site/_site/` です。プレビューでも、条件の変更、時刻指定、別タブ、検索、数式と式参照を PC 幅とスマートフォン幅で確認します。
 
@@ -88,10 +94,12 @@ $env:APPDATA = Join-Path $PWD '.cache\quarto-roaming'
 定義の識別子は `#def-term` を `#def-velocity` のように内容に合わせて変更します。Quarto が記事ごとに「定義 1」から番号を付けます。同じ記事からは `@def-velocity`、同じフォルダーの別記事からは `[速度の定義](kinematics.qmd#def-velocity)` で参照できます。
 
 1. `templates/topic.qmd` をコピーし、対象分野のフォルダーに未使用のファイル名で保存します。法則と基本量の定義から始め、物理的な原理、モデルの仮定、数学的な扱いを区別して書き、導いた式を応用例に適用します。一般的な数学の解説は `site/math/` に置きます。
-2. `site/_quarto.yml` の `website.sidebar.contents` に記事のパスを追加します。トップからも案内する場合は `site/index.qmd` に記事へのリンクを追加します。
+2. [目録](catalog/) に編・章を登録し、`python build_navigation.py` で目次、章末リンク、サイドバーを更新します。生成範囲と分野追加の手順は[執筆ガイド](docs/authoring.md)を参照してください。
 3. `quarto preview site` を実行し、サイドバーから開けること、式ラベルと本文中の参照が一致すること、図表が狭い画面で読めることを確認します。
 
 ## 公開前の確認
+
+目次の更新漏れは `python build_navigation.py --check`、操作実験は Node.js 24 で `node --test tests/*/*.test.cjs` を実行して検査します。ビルド後に `python generators/check_output.py` で本文のリンクと旧URLの転送を検査できます。Quarto のビルド時に [旧URLの対応表](catalog/redirects.json) から転送ページが生成されます。
 
 - リポジトリの公開範囲とライセンスを決めます。公開リポジトリでは、サイト外の追跡ファイルや過去の Git 履歴も閲覧できます。現在の追跡対象と履歴を確認し、個人メモや認証情報が含まれていないことを確かめます。`private/`、仮想環境、キャッシュ、Quarto のビルド出力は Git の対象外です。
 - テスト、再生成、ビルドを順に実行し、`site/_site/` にトップページ、記事、検索データ、実験 HTML がそろっていることを確認します。記事内の相対リンクはリポジトリ名を含むサブパスからも開ける構成です。

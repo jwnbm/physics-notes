@@ -1,0 +1,58 @@
+---
+title: リー群とリー代数
+subtitle: 物理数学　群論・表現論
+---
+
+**回転を無限小に分けたとき、操作の順序の違いはどこに残るか。**
+
+::: {#def-math-lie}
+## リー群とリー代数
+
+積と逆元が滑らかな多様体でもある群をリー群という。単位元での接空間に交換子を入れたものがリー代数である。
+:::
+
+::: {#prp-math-lie}
+## 直交群のリー代数
+
+直交群の単位元での接空間は実反対称行列の全体である。
+:::
+
+::: {.proof}
+行列群では $R(t)=I+tA+O(t^2)$ と置く。$R^TR=I$ の一次項から $A^T=-A$。逆に反対称行列から $R(t)=e^{tA}$ を作れば $(e^{tA})^Te^{tA}=I$ となる。実際、$e^{-tA}e^{tA}=I$ であり、この曲線 $e^{tA}$ の初速度は $A$ である。
+:::
+
+## 交換子の測り方
+
+$$
+e^{tA}e^{tB}e^{-tA}e^{-tB}=I+t^2(AB-BA)+O(t^3).
+$$
+
+各因子を二次まで展開すると一次項と $A^2,B^2$ が消える。残る $[A,B]=AB-BA$ は双線形で反対称、三重積を展開すると $[A,[B,C]]$ の巡回和はゼロである。
+
+$A_u x=u\times x$ と置くと三重積の公式から $[A_u,A_v]x=(u\times v)\times x$。従って $[A_x,A_y]=A_z$ が三軸の回転を結ぶ。これは[角運動量のポアソン括弧](../../mechanics/analytical/brackets.qmd)と同じ構造である。
+
+## ベクトル場の場合
+
+$X=X^i\partial_i$ と $Y=Y^i\partial_i$ の交換子を関数に作用させると二階微分が消え、$[X,Y]^i=X^j\partial_jY^i-Y^j\partial_jX^i$ となる。[車輪の横滑り拘束](../../mechanics/analytical/constraints.qmd#nonholonomic)で使う。
+
+## 理解を確かめる
+
+$X=\partial_x,\ Y=x\partial_y$ なら交換子は？
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$X(Yf)=f_y+xf_{xy}$、$Y(Xf)=xf_{yx}$ なので $[X,Y]=\partial_y$。
+:::
+
+**力学で使う**　[ポアソン括弧と無限小変換](../../mechanics/analytical/brackets.qmd)　／　[オイラー・ポアンカレ方程式](../../mechanics/geometric/euler.qmd)　／　[リー・ポアソン方程式](../../mechanics/geometric/poisson.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[指標と直交関係](characters.qmd)　／　[指数写像と交換関係](generators.qmd)
+
+<!-- /neighbors -->
+:::

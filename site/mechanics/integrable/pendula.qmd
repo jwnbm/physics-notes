@@ -1,0 +1,134 @@
+---
+title: 振り子と不変トーラス
+subtitle: 第Ⅵ編　可積分系　第3章
+---
+
+::: {.chapter-guide}
+**前提**　振り子と角変数
+
+**到達目標**　位相円筒を組み合わせ、周期軌道と準周期軌道を区別する
+
+[数学の補足　位相・周期格子と閉曲線](../../math/topology/topology.qmd)　／　[発展　セパラトリクスを時刻の関数として解く](#homoclinic)
+:::
+
+**振り子を一つ増やすと、円がなぜトーラスになるのか。**
+
+棒の長さと質量、重力加速度を1に規格化する。鉛直下向きからの角度 $\theta$ と正準運動量 $p$ は
+
+$$
+H=\tfrac12p^2+1-\cos\theta,\qquad \dot\theta=p,\quad\dot p=-\sin\theta
+$$
+
+に従う。$\theta=-\pi$ と $\pi$ は同じ姿勢である。平面の位相図で左右の端を貼り合わせた円筒 $S^1\times\mathbb R$ が状態全体の場所になる。
+
+## 実験　円筒の継ぎ目を越える {#cylinder}
+
+最下点を $p=\sqrt{2E}$ で出発する。エネルギーを $1.9,2,2.1$ の順に変えよう。平面で右端から左端へ移る点が円筒では連続して進む。向きを変えて裏側も確かめられる。
+
+<div class="analytical-demo" data-analytical="cylinder" role="group" aria-label="振り子と不変トーラスの実験"></div>
+
+| $E$ | 平面の図 | 円筒上の形 |
+|---|---|---|
+| $0$ | 原点 | 安定平衡点 |
+| $0<E<2$ | 二つの折り返し点を往復 | 一点に縮められる閉曲線 |
+| $2$ | 頂点で枝が接する | 不安定平衡点とそこへ漸近する二本の軌道 |
+| $E>2$ | 上下に離れた二本の枝 | 互いに反対に巻く二つの円 |
+
+各正則な閉軌道は一次元トーラス $\mathbb T^1$ である。回転の枝は円筒上で連続的に一点に縮められない。$E=2$ のセパラトリクスでは $p=2\cos(\theta/2)$（上側）だから、$\theta\to\pi$ で $dt=d\theta/p\simeq d\theta/(\pi-\theta)$。頂点までの時間が対数的に発散する。有限時間で頂点を通り抜けることはない。
+
+## 周期とエネルギー
+
+[完全楕円積分](../../math/special-functions/elliptic.qmd)を $K$ とする。往復では $k=\sin(\theta_{\max}/2)=\sqrt{E/2}$ と置く。回転では一周の時間を積分し、$u=\theta/2$ に替える。
+
+$$
+\begin{aligned}T_{\rm lib}&=4K(\sqrt{E/2}),\\T_{\rm rot}&=\int_0^{2\pi}\frac{d\theta}{\sqrt{2E-4\sin^2(\theta/2)}}\\&=\frac4{\sqrt{2E}}K(\sqrt{2/E}).\end{aligned}
+$$
+
+$E\to0$ の往復周期は $2\pi$ に近づく。一方、十分高いエネルギーでは回転周期は $2\pi/\sqrt{2E}$ に近づく。両側の周期は異なる運動を一回と数えている。
+
+<div class="analytical-demo" data-analytical="period" role="group" aria-label="エネルギーによる周期の変化"></div>
+
+周期のグラフで $E=2$ に合わせよう。右図では上端に近づくにつれて $p$ がゼロに近づく。円筒とこの図の初期条件はそれぞれ独立に設定できる。臨界値では厳密解 $p=2/\cosh t$ を、他の値では四次ルンゲ・クッタ法を使った。
+
+## 実験　二つの振り子を一つの点で表す {#torus}
+
+結合のない二つの振り子で $H=H_1+H_2$ とする。どちらも往復運動なら、各エネルギーを固定して残るのは二つの円の直積
+
+$$
+\{H_1=E_1,\ H_2=E_2\}\simeq S^1\times S^1=\mathbb T^2
+$$
+
+である。四次元位相空間のこの部分を、三次元のドーナツ形に写して眺めよう。長い周方向が $\varphi_1$、管の断面方向が $\varphi_2$。正方形の図では左右、上下がそれぞれ同じ場所を表す。
+
+<div class="analytical-demo" data-analytical="torus" role="group" aria-label="振り子と不変トーラスの実験"></div>
+
+両振り子の振幅を同じ $60^\circ$ とした。周期は $4\sqrt{\ell/g}\,K(1/2)$ だから、長さを $\ell_2/\ell_1=1/w^2$ と選べば、**小角近似なし**に振動数比 $w=\omega_2/\omega_1$ が実現する。図で一様に進む位相 $\varphi_i=2\pi t/T_i$ と、実際に折り返す棒の角度 $\theta_i$ を区別しよう。
+
+$w=3/2$ なら第1振り子が2周期進むと元の組に戻る。$w=\sqrt2$ や黄金比なら軌道は閉じず、無限時間でトーラス上に稠密になる。どの場合も二つのエネルギーは一定である。有限の描画だけで無理数性を判定することはできない。
+
+[UCSD の講義資料 Hamiltonian Mechanics](https://courses.physics.ucsd.edu/2016/Winter/physics200b/LECTURES/CH01_HAMILTON.pdf#page=20)も参照。
+
+## 頂上の近くで周期が長くなる理由
+
+無次元時間でエネルギーを $E=\dot\theta^2/2+1-\cos\theta$ とする。回転側から $E=2+\delta$ とし、$x=\theta-\pi$ が小さい間だけ余弦を二次まで展開する。
+
+$$
+\dot x^2\simeq 2\delta+x^2,\qquad \Delta t\simeq\int_{-a}^{a}\frac{dx}{\sqrt{x^2+2\delta}}=2\operatorname{arsinh}\frac{a}{\sqrt{2\delta}}.
+$$
+
+固定した小区間でも $\delta\to0^+$ で通過時間は $-\log\delta$ に定数を加えた形で増える。円筒上で頂上に近づいた点がなかなか継ぎ目を越えないのはこのためである。
+
+## セパラトリクスを時刻の関数として解く {#homoclinic}
+
+$\theta(0)=0,\ p(0)=2$ の枝で $u=\theta/2$ と置けば $\dot u=\cos u$。$-\pi/2<u<\pi/2$ で
+
+$$
+t=\int_0^u\frac{dv}{\cos v}=\log(\sec u+\tan u)=\log\tan\left(\frac\pi4+\frac{\theta}4\right).
+$$
+
+指数を取って角度を解き、時刻で微分すると
+
+$$
+\theta(t)=4\arctan(e^t)-\pi,\qquad p(t)=\frac{4e^t}{1+e^{2t}}=\frac2{\cosh t}.
+$$
+
+$t\to-\infty$ で $(-\pi,0)$ から出て、$t\to+\infty$ で $(\pi,0)$ へ入る。平面図では別の端でも、円筒では同じ鞍点である。同じ点の不安定多様体と安定多様体をつなぐこの軌道をホモクリニック軌道という。時刻を反転し運動量の符号を変えれば下側の枝が得られる。
+
+**数値で確認**　$t=4$ では $p\simeq0.0732$、$t=8$ では約 $0.00134$。上の円筒の実験で $E=2$ を選び、$E=2.1$ での通過と比べよう。外力があるとこの枝の一致はどうなるだろうか。[メルニコフ法](../nonlinear/chaos.qmd#melnikov)に進む。
+
+::: {.callout-note collapse="true"}
+## 自習　頂点まで届く初速
+
+最下点から $p_0=1.8,2,2.2$ で出発する。実際に頂点を通過するのはどれか。
+
+**解き方**　$E=p_0^2/2$ は $1.62,2,2.42$。有限時間で通過するのは最後だけである。
+
+**条件を変えると**　ちょうど2では頂点との角度差が指数的に縮む。時間刻みの粗い計算では通過したように見えることがある。
+
+**[さらに確かめる](#cylinder)**　臨界値の上下で円筒の継ぎ目を観察する。
+:::
+
+## 理解を確かめる
+
+振動数比が $1:1$ なら不変トーラス自体が一次元になるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+二つのエネルギーを固定した集合は二次元のまま。特定の初期位相差を選んだ一本の軌道が閉じた一次元の円になる。
+:::
+
+
+
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅵ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第2章　リウヴィル可積分性](integrability.qmd)　／　[第4章　作用・角変数と断熱不変量](adiabatic.qmd)
+
+<!-- /neighbors -->
+:::

@@ -1,0 +1,24 @@
+---
+title: 確率論・統計学
+---
+
+<!-- chapters -->
+
+観測のばらつきを確率で表し、限られた測定から未知量を推定する。粒子のランダムな運動と拡散を結び付ける。
+
+- [確率の公理と条件付き確率](probability.qmd)
+- [確率変数と確率分布](random-variable.qmd)
+- [期待値・分散・共分散](expectation.qmd)
+- [二項分布とポアソン分布](counts.qmd)　[図解]{.math-visual-tag}
+- [正規分布と多変量正規分布](normal.qmd)　[図解]{.math-visual-tag}
+- [母関数と特性関数](generating.qmd)
+- [大数の法則と中心極限定理](limit-laws.qmd)
+- [推定と最尤法](likelihood.qmd)　[図解]{.math-visual-tag}
+- [ベイズの定理とベイズ推定](bayes.qmd)
+- [ランダムウォーク](random-walk.qmd)　[操作実験]{.math-visual-tag}
+- [マルコフ過程](markov.qmd)　[図解]{.math-visual-tag}
+- [ブラウン運動と確率微分方程式](brownian.qmd)
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

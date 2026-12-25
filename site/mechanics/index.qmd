@@ -1,88 +1,90 @@
 ---
-title: ニュートン力学の目次
-subtitle: 第Ⅰ編　全18章
-toc-depth: 2
+title: 力学
 ---
 
-力から運動を予測し、保存則で結果を読み直す。質点の運動から始めて、振動、軌道、剛体、波へと進む。
+力がわかれば、どこまで先の運動を予測できるだろうか。まず位置と速度を測り、運動方程式でその変化を追う。次に保存則を使って、運動できる範囲を調べる。
 
-::: {.book-start}
-[第1章から読む](basics.qmd) [実験から読む](#experiments) [導出をたどる](#derivations) [学習マップ](../mechanics/map.qmd)
-:::
+ベクトルと微分に慣れていれば[第Ⅰ編の最初の章](newtonian/basics.qmd)へ。必要な計算は[物理数学](../math/index.qmd)で確認できる。
 
-## 第1部　運動の記述と運動法則
+## 編を選ぶ
 
-::: {.chapter-list}
-[第1章　力学の基本概念](basics.qmd) ボールの大きさや回転を無視してよいのはいつか。
+[学習マップで道順を選ぶ](map.qmd)　／　[一つの現象を多角的に読む](themes.qmd)　／　[数理実験集](experiments.qmd)
 
-[第2章　運動学](kinematics.qmd) 速さが変わらない円運動にも加速度があるのはなぜか。
+<!-- volumes -->
 
-[第3章　ニュートンの運動法則](newton.qmd) 二人が押し合うとき、力と加速度はどう違うか。
+### 基礎力学
 
-[第4章　運動方程式と初期条件](equation.qmd) 力の図と初期条件から、どこまで運動を予測できるか。
+[第Ⅰ編　ニュートン力学](newtonian/index.qmd) 全18章。力から運動を予測し、保存則で結果を読み直す。
 
-:::
+[第Ⅱ編　振動・波動](waves/index.qmd) 全17章。一つのばねから始め、二つの振動数の重ね合わせ、波束の伝播、孤立波までを追う。
 
-## 第2部　仕事と保存則
+[第Ⅲ編　解析力学](analytical/index.qmd) 全20章。振り子の棒の力を消す工夫から始めて、対称性、位相空間、弦の波までをたどる。
 
-::: {.chapter-list}
-[第5章　仕事とエネルギー](energy.qmd) 通った道によらず速さが決まるのはいつか。
+### 力学の数学的構造
 
-[第6章　運動量と力積](momentum.qmd) 衝突の短い時間に、力は運動量をどれだけ変えるか。
+[第Ⅳ編　力学系と安定性](dynamical-systems/index.qmd) 全5章。一つの状態を点で描き、点の進む向き、軌道の安定性、集団の時間発展を順に読む。
 
-[第7章　質点系と重心運動](particles.qmd) ばねでつないだ二物体の重心はどう動くか。
+[第Ⅴ編　対称性と幾何学的力学](geometric/index.qmd) 全13章。振り子の速度と運動量が別の変換則に従う理由から、回転対称性を使って自由度を減らす方法へ進む。
 
-[第8章　衝突と散乱の基礎](collisions.qmd) 斜めに衝突する二物体の運動量はどう配分されるか。
+[第Ⅵ編　可積分系](integrable/index.qmd) 全11章。独立で両立する保存量を数え、規則的な運動が周期軌道や不変トーラスに乗る条件を調べる。
 
-[第9章　角運動量と力のモーメント](rotation.qmd) 同じ力でもドアの開きやすさが変わるのはなぜか。
+[第Ⅶ編　非線形力学とカオス](nonlinear/index.qmd) 全8章。振幅が変わると周期も変わる。
 
-:::
+### 個別の物理系
 
-## 第3部　振動と中心力
+[第Ⅷ編　多体問題と天体力学](celestial/index.qmd) 全7章。多体運動の座標を選び、重力による潮汐や軌道変更を調べる。
 
-::: {.chapter-list}
-[第10章　単振動と微小振動](oscillations.qmd) 振り子とばねの運動が似ているのはなぜか。
+[第Ⅸ編　連続体力学](continuum/index.qmd) 全17章。一つの粒子を追う記述から、場所ごとの密度・速度・応力を使う記述へ進む。
 
-[第11章　減衰振動と強制振動](driven.qmd) どの振動数で揺らすと振幅が最大になるか。
+[第Ⅹ編　非滑らかな力学と拘束系](nonsmooth/index.qmd) 全5章。離陸、衝突、滑りの瞬間を見つけ、どの運動方程式や拘束条件をいつ使うか決める。
 
-[第12章　連成振動](coupled.qmd) 二つの質点の間をエネルギーはどう移動するか。
+### 力学の発展
 
-[第13章　中心力と二体問題](central-motion.qmd) 二つの天体の距離が変化できる範囲はどう決まるか。
+[第Ⅺ編　確率力学と統計力学への接続](stochastic/index.qmd) 全5章。一つの軌道から集団の分布へ視点を移し、揺らぎの大きさと拡散係数を測る。
 
-[第14章　万有引力とケプラー問題](gravitation.qmd) 楕円の向きを記憶するベクトルは何か。
+[第Ⅻ編　力学の逆問題とデータ駆動科学](inverse/index.qmd) 全6章。観測した軌道や保存量から出発し、力や作用をどこまで絞れるか、別の初期条件で確かめる。
 
-:::
+<!-- /volumes -->
 
-## 第4部　座標系・剛体・連続体
+### [運動の例](examples/index.qmd)
 
-::: {.chapter-list}
-[第15章　非慣性系と回転座標系](frames.qmd) 回転する円盤から見ると、直進する物体はどう見えるか。
+全19例。条件を一つずつ変え、アニメーションとグラフを見比べます。
 
-[第16章　剛体の平面運動](planar.qmd) 輪と円板を斜面で転がすとどちらが先に着くか。
+[自由落下を試す](examples/free-fall.qmd)
 
-[第17章　剛体の三次元運動](rigid-body.qmd) 中間の慣性主軸のまわりで回転が不安定になるのはなぜか。
+### 条件を変えて試す
 
-[第18章　連続体と波動](waves.qmd) ばねと質点を細かく並べると、どのように波が現れるか。
+- [振動数が変化しても保存する量](integrable/adiabatic.qmd#ermakov)
+- [ソリトンが衝突したあとの位置](integrable/toda.qmd#soliton)
+- [支点を揺らして倒立を安定させる](nonlinear/nonlinear.qmd#kapitza)
+- [古在・リドフ機構による離心率と傾きの交換](celestial/three-body.qmd#kozai)
 
-:::
+### 一つの問いを追う
 
-## 実験から読む {#experiments}
+#### 同じ振り子をどう記述する？
 
-- [円運動の速度と加速度](kinematics.qmd#def-circular-motion)
-- [平面衝突と運動量のベクトル和](collisions.qmd#sec-plane-collision)
-- [二つの質点の連成振動](coupled.qmd#sec-coupled-lab)
-- [楕円軌道と速度空間の円](gravitation.qmd#sec-orbit-lab)
-- [運動の例を全19例から選ぶ](examples.qmd)
+[振幅と周期](newtonian/oscillations.qmd)を調べたら、[仮想仕事](analytical/virtual-work.qmd)と[作用原理](analytical/action.qmd)の二通りで棒の力を消す方法を比べます。[単振り子の位相軌道](analytical/lagrange.qmd#pendulum-lab)から[二つの振り子の不変トーラス](integrable/pendula.qmd#torus)へ進みましょう。
 
-## 導出をたどる {#derivations}
+#### 衝突で、どの矢印が変わらない？
 
-- [フレネ標構と曲率半径](kinematics.qmd#frenet)
-- [滑りと転倒の境界](planar.qmd#statics)
-- [打撃の中心と摩擦のある衝突](planar.qmd#percussion)
-- [重力場とポアソン方程式](gravitation.qmd#poisson)
+[平面上の衝突](newtonian/collisions.qmd#sec-plane-collision)で、一方の運動量の矢印の先に、もう一方の矢印の始点を合わせてみましょう。次に[ばねでつながれた2物体](examples/two-body.qmd)で、力を及ぼし合っている間も重心の速度が変わらないことを確かめます。
 
-[エネルギー図](energy.qmd#energy-diagram)から[中心力の有効ポテンシャル](central-motion.qmd)へ進み、[ルンゲ＝レンツベクトルの保存](gravitation.qmd#sec-runge-lenz)が軌道の向きまで決める理由を調べる。
+#### 惑星の軌道の向きは何で決まる？
 
-::: {.reading-links}
-[ホーム](../index.qmd)　／　[運動の例](../mechanics/examples.qmd)　／　[物理数学](../math/index.qmd)　／　[計算物理学](../computational/index.qmd)　／　[第Ⅱ編　振動・波動へ](../waves/index.qmd)
-:::
+[中心力と面積速度](examples/central-force.qmd)から出発し、逆二乗の引力で保存する[ルンゲ＝レンツベクトル](newtonian/gravitation.qmd#sec-runge-lenz)を導きます。[軌道の実験](newtonian/gravitation.qmd#sec-orbit-lab)で矢印と近点の向きを比べましょう。
+
+#### 二つの振動から、どうやって波が生まれる？
+
+[連成振動の実験](newtonian/coupled.qmd#sec-coupled-lab)で二つの質点が同じ向きに動く場合と逆向きに動く場合を比べます。[質点の数を増やす](examples/chain.qmd)と、隣へ伝わる変位を[波動方程式](newtonian/waves.qmd)で表す道筋が見えてきます。
+
+## 実験と導出
+
+[ニュートン力学の実験](newtonian/index.qmd#experiments){#experiments}　／　[ニュートン力学の導出](newtonian/index.qmd#derivations){#derivations}
+
+## 他分野とのつながり
+
+[単振動](../topics/oscillator.qmd)を例に、回路や量子力学でも同じ式が現れる理由を考える。[計算物理学](../computational/index.qmd)では数値解の誤差を調べる。
+
+## 研究案内と参考文献
+
+[最近の研究を読む](../research/index.qmd)　／　[文献の探し方](../references/index.qmd)

@@ -1,0 +1,95 @@
+---
+title: ハミルトン＝ヤコビ理論
+subtitle: 第Ⅲ編　解析力学　第17章
+---
+
+::: {.chapter-guide}
+**前提**　母関数と偏微分
+
+**到達目標**　主関数の変数分離から軌道の族を得る
+
+[数学の補足　初期条件と境界条件](../../math/pde/pde.qmd)　／　[発展　分離定数と対称性](../integrable/separation.qmd)
+:::
+
+**軌道を一本ずつ積分せずに、運動を一つの関数にまとめられるか。**
+
+作用を座標と時刻の関数として求め、その偏微分から運動量や軌道を取り出す方法が**ハミルトン＝ヤコビ理論**である。
+
+[正準変換](canonical.qmd)で新しいハミルトニアンをゼロにできれば、新しい座標と運動量はすべて定数になる。元の運動の時間依存性は変換自身が担う。
+
+## 作用を母関数にする {.math-step}
+
+母関数を $S(q,\alpha,t)$、新運動量を定数 $\alpha$ と書く。$p=\partial_q S$ と $K=0$ より
+
+$$
+H(q,\partial_q S,t)+\partial_t S=0.
+$$
+
+これがハミルトン＝ヤコビ方程式である。自由度の数だけ独立なパラメータを含み、混合微分行列が可逆な完全解が得られれば、新座標 $\beta=\partial_\alpha S$ を一定として $q(t)$ を復元できる。
+
+自由粒子なら $S=\alpha q-\alpha^2t/(2m)$ が解になる。$p=\alpha$、$\beta=q-\alpha t/m$ だから、$\alpha$ は運動量、$\beta$ は初期位置を表す。
+
+## 時間と位置を分ける
+
+時間に陽に依存しない一自由度の系では $S=W(q,E)-Et$ とおく。特性関数 $W$ は $H(q,W')=E$ を満たす。$H=p^2/(2m)+U(q)$ なら
+
+$$
+W=\pm\int^q\sqrt{2m(E-U(x))}\,dx.
+$$
+
+$\partial_E W-t$ が一定であることは、$dt=dq/\dot q$ を積分した結果と一致する。折り返し点の前後では運動量の符号に合わせて枝を選ぶ。
+
+## 完全積分から二次元の運動を戻す
+
+自由度と同数のパラメータを含み、座標とパラメータについての混合二階微分行列が正則なハミルトン＝ヤコビ方程式の解を**完全積分**という。
+
+自由粒子を平面に拡張し、$S=ax+by-(a^2+b^2)t/(2m)$ と置く。$S_x=a,\ S_y=b$ を代入すると運動エネルギーと $S_t$ が打ち消し合う。$(x,y)$ と $(a,b)$ の混合微分行列は単位行列なので、二つの定数を独立に使える。
+
+$$
+\beta_x=\partial_a S=x-at/m,\qquad
+\beta_y=\partial_b S=y-bt/m.
+$$
+
+したがって初期位置は $(\beta_x,\beta_y)$、運動量は $(a,b)$。周期運動に移るときは、[一周分の積分](angles.qmd)を新しい運動量に選ぶと見通しがよくなる。
+
+## この章の要点
+
+主関数の座標微分から運動量を、独立なパラメータによる微分から軌道を特定する定数を得る。
+
+::: {.callout-note collapse="true"}
+## 自習　軌道の復元
+
+$m=2,\ a=4,\ \beta_x=1$ で $t=3$ の位置は？
+
+**解き方**　$x=\beta_x+at/m=7$。
+:::
+
+## 理解を確かめる
+
+特性関数の積分で二つの符号が現れるのはなぜか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+同じ位置とエネルギーに対して正負二つの運動量があり得るからである。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第16章　正準変換](canonical.qmd)　／　[第18章　作用・角変数](angles.qmd)
+
+<!-- /neighbors -->
+:::
+
+<script>
+{
+  const sections = {
+    "lab-jacobi": "angles.html"
+};
+  const id = location.hash.slice(1);
+  if (Object.hasOwn(sections, id)) location.replace(sections[id] + location.search + location.hash);
+}
+</script>

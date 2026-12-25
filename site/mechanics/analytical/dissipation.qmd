@@ -1,0 +1,108 @@
+---
+title: 散逸系の解析力学
+subtitle: 第Ⅲ編　解析力学　第9章
+---
+
+::: {.chapter-guide}
+**前提**　減衰振動と作用
+
+**到達目標**　散逸力を含む運動のエネルギー収支を調べる
+
+[数学の補足　1階線形方程式と積分因子](../../math/ode/integrating-factor.qmd)　／　[研究　接触ハミルトン力学と散逸系の対称性](#contact)
+:::
+
+[減衰振動](../newtonian/driven.qmd)を一般化座標で書こう。抵抗を外力として扱う方法と、時間を含む作用を使う方法を比べる。
+
+摩擦などで力学的エネルギーが熱などへ移る系を**散逸系**という。解析力学でこの効果を扱うには、速度に依存する抵抗力が各一般化座標の式にどう入るかを調べる。
+
+## レイリーの散逸関数
+
+速度に比例する抵抗 $Q_i=-\sum_j b_{ij}\dot q_j$ で $b$ を対称な半正定値行列とする。$\mathcal D=\dot q^Tb\dot q/2$ と置けば $Q_i=-\partial\mathcal D/\partial\dot q_i$。これをオイラー＝ラグランジュ方程式の右辺に加える。時間依存のない系で $\dot E=\sum_i Q_i\dot q_i=-2\mathcal D$。単振動に適用すると $m\ddot x+b\dot x+kx=0$ になる。
+
+## 支点の摩擦を角度で表す
+
+振り子の支点に抵抗トルク $-c\dot\theta$ がかかるとき $\mathcal D=c\dot\theta^2/2$。$L=m\ell^2\dot\theta^2/2+mg\ell\cos\theta$ から
+
+$$
+m\ell^2\ddot\theta+mg\ell\sin\theta=-c\dot\theta.
+$$
+
+両辺に $\dot\theta$ を掛けると $\dot E=-c\dot\theta^2$。角速度が負でもエネルギーは増えない。
+
+## 時間を含むラグランジアン
+
+ばねの例で $\lambda=b/m$ とし、$L=e^{\lambda t}(m\dot x^2-kx^2)/2$ を試す。
+
+$$
+\frac{d}{dt}(e^{\lambda t}m\dot x)+e^{\lambda t}kx
+=e^{\lambda t}(m\ddot x+b\dot x+kx)=0.
+$$
+
+この場合の正準運動量は $p=e^{\lambda t}m\dot x$ であり、力学的運動量と区別する。係数の意味は[ヤコビの最終乗式](../inverse/last-multiplier.qmd)の重み付き面積からも読める。
+
+## 研究の最前線　接触ハミルトン力学と散逸系の対称性 {#contact}
+
+**摩擦があっても、対称性から一定の量を作れるか。**
+
+[正準方程式](hamilton.qmd)を学んでから戻ってもよい。ここで使う**接触ハミルトン力学**では、座標 $q$ と運動量 $p=m\dot q$ に作用の次元をもつ変数 $S$ を加え、ハミルトニアンの $S$ 依存性を通じて減衰を表す。$\lambda=b/m$ とし、接触ハミルトニアンを
+
+$$
+\mathcal H=\frac{p^2}{2m}+\frac{kq^2}{2}+\lambda S
+$$
+
+と置く。[接触形式の規約](../../math/differential-geometry/symplectic.qmd#contact-form)を $\eta=dS-p\,dq$ とすると、運動方程式は
+
+$$
+\begin{aligned}\dot q&=\mathcal H_p=p/m,\\ \dot p&=-\mathcal H_q-p\mathcal H_S=-kq-\lambda p,\\ \dot S&=p\mathcal H_p-\mathcal H.\end{aligned}
+$$
+
+最初の二式から $m\ddot q+b\dot q+kq=0$ を得る。最後の式に代入すれば $\dot S=m\dot q^2/2-kq^2/2-\lambda S$。このように作用自身がその増加率に入るのがヘルグロッツの変分原理の特徴である。
+
+### 何が減衰し、何が一定か
+
+力学的エネルギーは $\dot E=-b\dot q^2$ に従う。一方、連鎖律で
+
+$$
+\dot{\mathcal H}=\mathcal H_q\mathcal H_p+\mathcal H_p(-\mathcal H_q-p\lambda)+\lambda(p\mathcal H_p-\mathcal H)=-\lambda\mathcal H.
+$$
+
+したがって $e^{\lambda t}\mathcal H$ は一定になる。さらに $k=0$ なら位置の並進対称性があり、$\dot p=-\lambda p$ なので $e^{\lambda t}p$ も一定。同じ率で減る二量の比 $p/\mathcal H$ は分母がゼロでない区間で時間に依存しない保存量になる。
+
+**研究との接点**　Gaset らの §4.2 はこのような散逸量と対称性を扱う。Leok、Sardón、Zhao は作用変数を複数もつ $q$-contact 系でネーター型定理と変分原理を構成した。ここでの $q$-contact の文字は接触形式の個数を表す。上の振動子は一つだけを使う基礎例である。
+
+### この節の参考文献
+
+- [文献 2](../../research/index.qmd#refpaper-gaset)　Jordi Gaset, Xavier Gràcia, Miguel C. Muñoz-Lecanda, Xavier Rivas, Narciso Román-Roy（2020）　[掲載論文](https://doi.org/10.1142/S0219887820500905)　[arXiv:1907.02947v3](https://arxiv.org/abs/1907.02947v3)
+- [文献 3](../../research/index.qmd#refpaper-herg)　Melvin Leok, Cristina Sardón, Xuefeng Zhao（2026）　[掲載論文](https://doi.org/10.1088/1751-8121/aea463)　[arXiv:2604.06488v1](https://arxiv.org/abs/2604.06488v1)
+
+## この章の要点
+
+速度に比例する抵抗による単位時間の損失は、二次のレイリー散逸関数の2倍になる。
+
+::: {.callout-note collapse="true"}
+## 自習　散逸率
+
+$b=3\,\mathrm{kg/s}$、速さが毎秒 2 m のときの損失率は？
+
+**解き方**　$2\mathcal D=b\dot x^2=12\,\mathrm W$。
+:::
+
+## 理解を確かめる
+
+時間を含む作用を使うとき、さらに同じ抵抗を右辺に入れるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+すでに微分から抵抗項が出ているため、追加すれば二重に数えてしまう。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第8章　対称性とネーターの定理](noether.qmd)　／　[第10章　微小振動と基準振動](modes.qmd)
+
+<!-- /neighbors -->
+:::

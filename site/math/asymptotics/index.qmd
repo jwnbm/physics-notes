@@ -1,0 +1,20 @@
+---
+title: 摂動法・漸近解析
+---
+
+<!-- chapters -->
+
+弱い非線形性、薄い境界層、波の短い波長を手がかりに、近似が成立する範囲を調べる。
+
+- [正則摂動法](regular.qmd)
+- [永年項と近似の破綻](secular.qmd)　[図解]{.math-visual-tag}
+- [リンステット・ポアンカレ法](lindstedt.qmd)
+- [多重尺度法](scales.qmd)　[図解]{.math-visual-tag}
+- [平均法](average.qmd)　[図解]{.math-visual-tag}
+- [特異摂動と境界層](layer.qmd)　[操作実験]{.math-visual-tag}
+- [WKB近似](wkb.qmd)　[図解]{.math-visual-tag}
+- [ラプラス法・鞍点法・停留位相法](saddle.qmd)
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

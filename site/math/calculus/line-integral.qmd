@@ -1,0 +1,178 @@
+---
+title: 線積分と保存力
+subtitle: 物理数学　微分積分学
+---
+
+曲線に沿って力がする仕事を求めるには、各点で力の接線成分を取り出し、経路の始点から終点まで積み重ねる。前者に内積、後者に線積分を用いる。
+
+## 内積と方向成分 {#dot-product}
+
+::: {#def-dot-product}
+## 内積
+
+直交座標系で二つの[ベクトル](../linear-algebra/vectors.qmd#def-vector)の**内積**を、対応する成分の積の和として定義する。
+
+$$
+\mathbf a\cdot\mathbf b=a_xb_x+a_yb_y+a_zb_z.
+$$
+:::
+
+::: {#prp-math-line-integral}
+## 内積の対称性
+
+実ベクトルに対して $\mathbf a\cdot\mathbf b=\mathbf b\cdot\mathbf a$。
+:::
+
+::: {.proof}
+各成分で $a_i b_i=b_i a_i$ が成り立つので、成分の積を足した結果も一致する。
+:::
+
+二つのベクトルがともにゼロでなければ、なす角 $\theta$ を用いて $\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$ と書ける。特に $\mathbf e$ が単位ベクトルなら、$\mathbf a\cdot\mathbf e$ は $\mathbf e$ 方向の符号付き成分である。
+
+![ベクトルの先端から単位ベクトルの方向に下ろした垂線の足を読む。この例では足が始点の右にあり、内積は正である。](../figures/projection.svg){.lecture-figure fig-alt="右向きの単位ベクトル e に斜めのベクトル a を射影し、始点から垂線の足までの長さを示す。"}
+
+速度のように時間に依存するベクトルに対しては、各成分に積の微分法則を適用できる。
+
+$$
+\frac{d}{dt}(\mathbf a\cdot\mathbf b)
+=\dot{\mathbf a}\cdot\mathbf b+\mathbf a\cdot\dot{\mathbf b}.
+$$
+
+$\mathbf a=\mathbf b=\mathbf v$ と置くと、運動エネルギーの導出に現れる関係
+
+$$
+\frac{d}{dt}|\mathbf v|^2=2\mathbf v\cdot\dot{\mathbf v}
+$$
+
+が得られる。
+
+## 弧長とスカラー場の線積分 {#arc-length}
+
+媒介変数表示 $\mathbf r(t)$ が区分的に滑らかで $a\le t\le b$ とする。短い弧を弦で近似すると $\|\Delta\mathbf r\|\simeq\|\mathbf r'(t)\|\Delta t$。折れ線の長さの極限が**弧長**であり、長さの要素は $ds=\|\mathbf r'(t)\|dt$ となる。
+
+線密度 $\lambda$ の針金の全質量はスカラー場の線積分
+
+$$
+M=\int_C\lambda\,ds=\int_a^b\lambda(\mathbf r(t))\|\mathbf r'(t)\|\,dt
+$$
+
+である。例えばらせん $\mathbf r(t)=(R\cos t,R\sin t,bt)$ の一巻きでは $\|\mathbf r'\|=\sqrt{R^2+b^2}$ なので長さは $2\pi\sqrt{R^2+b^2}$。$b=0$ で円周に戻る。たどる向きを逆にしても質量は変わらない。次に扱う仕事では変位の向きも必要になる。
+
+## 経路に沿った積分
+
+::: {#def-vector-field}
+## ベクトル場
+
+空間の各点 $\mathbf r$ に一つのベクトル $\mathbf F(\mathbf r)$ を対応させる関数を**ベクトル場**という。
+:::
+
+点 A から点 B へ向かう曲線 $C$ を、媒介変数 $u$ を使って $\mathbf r(u)$、$a\leq u\leq b$ と表す。曲線を細かく分け、各区間の変位 $\Delta\mathbf r_i$ と、その区間の始点での場の値 $\mathbf F_i$ との内積を足す。
+
+::: {#def-line-integral}
+## ベクトル場の線積分
+
+区分的に滑らかな曲線 $C$ と連続なベクトル場 $\mathbf F$ を考える。媒介変数の分割の最大幅 $\delta$ をゼロに近づけたとき、次の和の極限を $C$ に沿う $\mathbf F$ の**線積分**という。
+
+$$
+\int_C\mathbf F\cdot d\mathbf r
+=\lim_{\delta\to0}\sum_i\mathbf F_i\cdot\Delta\mathbf r_i.
+$$
+:::
+
+$d\mathbf r=\mathbf r'(u)\,du$ を使えば、一変数の[定積分](calculus.qmd#def-integral)に帰着する。
+
+$$
+\int_C\mathbf F\cdot d\mathbf r
+=\int_a^b\mathbf F(\mathbf r(u))\cdot\mathbf r'(u)\,du.
+$$
+
+位置だけで決まる場では、曲線の向きを保ったまま媒介変数を取り替えても積分値は変わらない。抵抗力のように速度にも依存する力の仕事を求める場合は、実際にその曲線をたどる時間経過も必要になる。
+
+### 同じ二点を結ぶ二つの経路 {#two-paths}
+
+平面上の場 $\mathbf F(x,y)=(y,0)$ を考える。$(0,0)$ から $(1,1)$ までの線積分は $\int_C y\,dx$ である。
+
+![灰色の矢印は各点での場を表し、上に行くほど長くなる。折れ線の水平区間では場がゼロで、鉛直区間では場と変位が直交する。](../figures/paths.svg){.lecture-figure fig-alt="原点から (1, 1) へ直線で進む経路と、(1, 0) を経由する経路。場は右向きで高さに比例する。"}
+
+- **直線 $y=x$ に沿う場合**　積分は $\int_0^1 x\,dx=1/2$ となる。
+- **$(1,0)$ を経由する折れ線の場合**　最初の区間では $y=0$、次の区間では $dx=0$ となるため、積分は全体でゼロである。
+
+同じ始点と終点でも積分値が異なる。この場を力とみなすと、仕事は経路に依存する。
+
+## 勾配と端点の値 {#gradient}
+
+::: {#def-gradient}
+## 偏微分係数と勾配
+
+各点に一つの実数を対応させる微分可能な関数 $U(x,y,z)$ を考える。$y,z$ を固定して $x$ だけを変えたときの微分係数を、$x$ に関する**偏微分係数** $\partial U/\partial x$ という。各軸に沿った偏微分係数を成分にもつベクトルを $U$ の**勾配**という。
+
+$$
+\nabla U=\left(
+\frac{\partial U}{\partial x},
+\frac{\partial U}{\partial y},
+\frac{\partial U}{\partial z}
+\right).
+$$
+:::
+
+![平面上で $U=(x^2+y^2)/2$ とすると、値が等しい点は円を描く。点 P で勾配は等高線に垂直で、値が最も急に増える外向きになる。](../figures/gradient.svg){.lecture-figure fig-alt="同心円の等高線上の点 P で、勾配は外側を、負の勾配は原点の方向を向く。"}
+
+曲線 $\mathbf r(u)$ に沿った $U$ の変化率は、合成関数の微分法則から
+
+$$
+\frac{d}{du}U(\mathbf r(u))=\nabla U\cdot\mathbf r'(u)
+$$
+
+となる。両辺を積分すると、
+
+$$
+\int_C\nabla U\cdot d\mathbf r=U(B)-U(A).
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　経路の端点だけが残る理由
+
+$\mathbf r(a)=A$、$\mathbf r(b)=B$ とする。$x,y,z$ がすべて $u$ の関数であることを使う。
+
+$$
+\begin{aligned}
+\nabla U\cdot\mathbf r'&=U_x x'+U_y y'+U_z z'\\
+&=\frac{d}{du}U(\mathbf r(u)),\\
+\int_a^b\frac{d}{du}U(\mathbf r(u))\,du&=[U(\mathbf r(u))]_a^b.
+\end{aligned}
+$$
+
+積分後に上端の値から下端の値を引く。力が $-\nabla U$ なら全体に負号が掛かる。
+:::
+
+したがって $\mathbf F=-\nabla U$ と表せる場の線積分は $U(A)-U(B)$ であり、途中の経路に依存しない。力学では、これが[保存力と位置エネルギー](../../mechanics/newtonian/energy.qmd)の関係にあたる。
+
+## 保存力と閉曲線での検査
+
+連続な力の場について、領域内の任意の二点を区分的に滑らかな経路で結べるとする。二つの経路の片方を逆向きにたどってつなぐと、閉曲線に沿う仕事は二つの仕事の差になる。従って経路独立性と、すべての閉曲線で仕事がゼロになることは同値である。
+
+この条件が成り立てば、基準点 $O$ を定め $U(P)=-\int_O^P\mathbf F\cdot d\mathbf r$ と置ける。開領域内で終点を $x$ 方向へ $h$ だけずらすと、増分は最後の短い線分での仕事に負号を付けたもの。$h$ で割って極限を取れば $U_x=-F_x$、他の成分も同様で $\mathbf F=-\nabla U$ になる。この性質をもつ力を**保存力**という。
+
+## 理解を確かめる
+
+$\mathbf F=(-ky,-kx)$ が保存力か調べ、$(0,0)$ から $(a,b)$ までの仕事を求めよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$U_x=ky$ から $U=kxy+C(y)$。$U_y=kx$ を満たすには $C'(y)=0$ でよい。従って保存力で、仕事は $-kab$。先に $x$ 軸上を進み、次に鉛直に進んでも $0+\int_0^b(-ka)dy=-kab$ となる。
+:::
+
+**力学で使う**　[仕事とエネルギー](../../mechanics/newtonian/energy.qmd)　／　[ベルヌーイの定理](../../mechanics/continuum/bernoulli.qmd)
+
+::: {.reading-links}
+[第5章　仕事とエネルギー](../../mechanics/newtonian/energy.qmd)　／　[例18　最速降下曲線](../../mechanics/examples/brachistochrone.qmd)
+
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[スカラー場とベクトル場](fields.qmd)　／　[面積分と流束](surface.qmd)
+
+<!-- /neighbors -->
+:::

@@ -1,0 +1,19 @@
+---
+title: 変分法
+---
+
+<!-- chapters -->
+
+道や場の形を少し変えたときの変化を計算し、停留条件と最小条件を区別する。
+
+- [汎関数と第一変分](functional.qmd)　[操作実験]{.math-visual-tag}
+- [オイラー・ラグランジュ方程式と最速降下曲線](variation.qmd)　[図解]{.math-visual-tag}
+- [変分の基本補題と自然境界条件](endpoints.qmd)
+- [拘束条件付き変分問題](constraints-variation.qmd)
+- [第二変分と極小条件](second-variation.qmd)　[図解]{.math-visual-tag}
+- [多変数関数と場の変分](field-variation.qmd)
+- [汎関数微分と応答](functional-derivative.qmd)
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

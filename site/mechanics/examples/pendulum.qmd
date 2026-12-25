@@ -1,0 +1,60 @@
+---
+title: 大振幅の単振り子
+subtitle: 運動の例 11
+---
+
+長さの等しい振り子を小さく揺らしたときと大きく揺らしたとき、どちらが先に戻るだろうか。角度を近似した式と元の式を同じ初期条件で比べる。
+
+軽い糸の先に質点をつるした模型が**単振り子**である。ここでいう**大振幅**とは、振れ角をラジアンで測っても $\sin\theta$ を $\theta$ で置き換えた際の誤差が無視できない範囲を指す。
+
+## モデルの仮定 {.assumptions}
+
+長さ $\ell=1\,\mathrm m$ の軽い棒の先の質点を、角度 $\theta_0$ で静かに放す。支点の摩擦と空気抵抗を無視する。[第10章](../newtonian/oscillations.qmd#eq-pendulum-period)から、二つの式は
+
+$$
+\ddot\theta=-\frac g\ell\sin\theta,
+\qquad \ddot\theta_{\rm lin}=-\frac g\ell\theta_{\rm lin}.
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　角度を小さくすると周期がどう決まるか
+
+角度をラジアンで測り、$\sin\theta=\theta-\theta^3/6+\cdots$ の一次だけを残す。
+
+$$
+\begin{aligned}
+\ddot\theta_{\rm lin}+\frac g\ell\theta_{\rm lin}&=0,\\
+\omega_0^2&=\frac g\ell,\qquad T_0=\frac{2\pi}{\omega_0}=2\pi\sqrt{\frac{\ell}{g}}.
+\end{aligned}
+$$
+
+三次の項の大きさを一次の項と比べると $\theta^2/6$ である。これは復元力の近似の目安であり、周期の相対誤差とは異なる。
+:::
+
+初速度はともにゼロである。右の式ではラジアンで測った角度を使い、$\theta_{\rm lin}=\theta_0\cos(\sqrt{g/\ell}\,t)$ となる。
+
+## 振れ角による位相のずれ
+
+::: {.advanced-experiment}
+<iframe class="advanced-lab" src="../labs/pendulum.html" title="大振幅の単振り子のアニメーションと時間グラフ"></iframe>
+:::
+
+[実験を別タブで開く](../labs/pendulum.html){target="_blank" rel="noopener"}
+
+表示時間は小角近似の4周期分である。青は元の方程式を4次のルンゲ・クッタ法で数値積分した結果、緑は小角近似である。青の周期は最初に角度がゼロを通る時刻を補間し、4倍して求めた。
+
+| 初期角 | 元の式の周期 | 小角近似 |
+|:---|---:|---:|
+| $5^\circ$ | 約 $2.007\,\mathrm s$ | 約 $2.006\,\mathrm s$ |
+| $60^\circ$ | 約 $2.153\,\mathrm s$ | 約 $2.006\,\mathrm s$ |
+| $90^\circ$ | 約 $2.368\,\mathrm s$ | 約 $2.006\,\mathrm s$ |
+
+最初に $5^\circ$ を選び、次に $90^\circ$ で「1/4 進む」を押す。緑が初期位置に戻っても、青はまだ戻っていない。抵抗による振幅の減少と混同しないように、山の高さと山の間隔を別々に見よう。
+
+周期のずれを[楕円積分](../../math/special-functions/elliptic.qmd)でも求められる。一方、[サイクロイド振り子](../../math/variations/variation.qmd)では軌道の形を変えることで等時性を実現できる。
+
+::: {.reading-links}
+[第10章　単振動と微小振動](../newtonian/oscillations.qmd)
+
+[運動の例一覧](index.qmd)　／　[例19　多数のばねと質点](chain.qmd)
+:::

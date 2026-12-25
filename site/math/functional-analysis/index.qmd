@@ -1,0 +1,22 @@
+---
+title: 関数解析
+---
+
+<!-- chapters -->
+
+波形を無限次元のベクトルとして扱い、作用素の定義域が固有値や時間発展に与える影響を調べる。
+
+- [ノルム空間とバナッハ空間](banach.qmd)
+- [ヒルベルト空間](hilbert.qmd)
+- [正規直交基底と完全性](basis.qmd)　[操作実験]{.math-visual-tag}
+- [線形作用素と定義域](linear-operator.qmd)
+- [有界作用素と非有界作用素](bounded.qmd)　[図解]{.math-visual-tag}
+- [随伴作用素と自己共役性](adjoint.qmd)
+- [固有値とスペクトル](spectrum.qmd)
+- [スペクトル定理と関数計算](spectral-theorem.qmd)
+- [射影作用素と測定](projectors.qmd)　[図解]{.math-visual-tag}
+- [ブラ・ケット記法](dirac.qmd)
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

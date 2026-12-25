@@ -1,735 +1,791 @@
 project:
   type: website
   output-dir: _site
+  post-render:
+    - python ../generators/redirects.py
   resources:
-    - labs/*.html
-    - diagrams.js
-    - foucault.js
-    - analytical-labs.js
-    - phase-labs.js
-    - mechanics-labs.js
-    - advanced-labs.js
-    - geometry-labs.js
-    - study-labs.js
-    - special-labs.js
-    - math-labs.js
-    - dynamics-labs.js
+    - assets/js/*.js
+    - assets/images/*.svg
+    - mechanics/labs/*.html
+    - mechanics/labs/*.js
+    - math/labs/*.js
 
 lang: ja
 
 website:
   title: 物理ノート
   search:
-    location: sidebar
-    type: textbox
+    location: navbar
+    type: overlay
+  navbar:
+    left:
+      - text: 分野
+        menu:
+          - text: 力学
+            href: mechanics/index.qmd
+          - text: 学習マップ
+            href: map.qmd
+          - text: 分野横断テーマ
+            href: topics/index.qmd
+      - text: 物理数学
+        href: math/index.qmd
+      - text: 計算物理学
+        href: computational/index.qmd
+      - text: 数理実験室
+        href: experiments/index.qmd
+      - text: 資料
+        menu:
+          - glossary/index.qmd
+          - research/index.qmd
+          - references/index.qmd
   sidebar:
-    style: docked
-    collapse-level: 1
-    contents:
-      - text: ホーム
-        href: index.qmd
-      - section: 力学
-        contents:
-          - text: 力学の学習マップ
-            href: mechanics/map.qmd
-          - text: 一つの現象を多角的に読む
-            href: mechanics/themes.qmd
-          - text: 数理実験集
-            href: mechanics/experiments.qmd
-          - section: 第Ⅰ編　ニュートン力学
-            contents:
-              - text: "目次と学び方"
-                href: mechanics/index.qmd
-              - section: "第1部　運動の記述と運動法則"
-                contents:
-                  - text: "1. 力学の基本概念"
-                    href: mechanics/basics.qmd
-                  - text: "2. 運動学"
-                    href: mechanics/kinematics.qmd
-                  - text: "3. ニュートンの運動法則"
-                    href: mechanics/newton.qmd
-                  - text: "4. 運動方程式と初期条件"
-                    href: mechanics/equation.qmd
-              - section: "第2部　仕事と保存則"
-                contents:
-                  - text: "5. 仕事とエネルギー"
-                    href: mechanics/energy.qmd
-                  - text: "6. 運動量と力積"
-                    href: mechanics/momentum.qmd
-                  - text: "7. 質点系と重心運動"
-                    href: mechanics/particles.qmd
-                  - text: "8. 衝突と散乱の基礎"
-                    href: mechanics/collisions.qmd
-                  - text: "9. 角運動量と力のモーメント"
-                    href: mechanics/rotation.qmd
-              - section: "第3部　振動と中心力"
-                contents:
-                  - text: "10. 単振動と微小振動"
-                    href: mechanics/oscillations.qmd
-                  - text: "11. 減衰振動と強制振動"
-                    href: mechanics/driven.qmd
-                  - text: "12. 連成振動"
-                    href: mechanics/coupled.qmd
-                  - text: "13. 中心力と二体問題"
-                    href: mechanics/central-motion.qmd
-                  - text: "14. 万有引力とケプラー問題"
-                    href: mechanics/gravitation.qmd
-              - section: "第4部　座標系・剛体・連続体"
-                contents:
-                  - text: "15. 非慣性系と回転座標系"
-                    href: mechanics/frames.qmd
-                  - text: "16. 剛体の平面運動"
-                    href: mechanics/planar.qmd
-                  - text: "17. 剛体の三次元運動"
-                    href: mechanics/rigid-body.qmd
-                  - text: "18. 連続体と波動"
-                    href: mechanics/waves.qmd
-          - section: 第Ⅱ編　振動・波動
-            contents:
-              - text: "目次と学び方"
-                href: waves/index.qmd
-              - section: "第1部　一つの振動子と外力"
-                contents:
-                  - text: "1. 単振動と位相"
-                    href: waves/spring.qmd
-                  - text: "2. 減衰振動と減衰時間"
-                    href: waves/decay.qmd
-                  - text: "3. 強制振動と共振"
-                    href: waves/drive.qmd
-                  - text: "4. 複素振幅と周波数応答"
-                    href: waves/response.qmd
-                  - text: "5. グリーン関数と応答理論"
-                    href: waves/impulse.qmd
-              - section: "第2部　多数の振動子から連続体へ"
-                contents:
-                  - text: "6. 連成振動とうなり"
-                    href: waves/beats.qmd
-                  - text: "7. 基準振動と固有値問題"
-                    href: waves/modes.qmd
-                  - text: "8. 多自由度振動と格子"
-                    href: waves/chain.qmd
-                  - text: "9. 離散系から連続系へ"
-                    href: waves/limit.qmd
-              - section: "第3部　波の伝播と境界"
-                contents:
-                  - text: "10. 波動方程式と初期値"
-                    href: waves/wave.qmd
-                  - text: "11. 分散関係と群速度"
-                    href: waves/dispersion.qmd
-                  - text: "12. 波束の移動と広がり"
-                    href: waves/packet.qmd
-                  - text: "13. 反射・透過・干渉"
-                    href: waves/boundary.qmd
-                  - text: "14. 定在波と固有振動"
-                    href: waves/standing.qmd
-              - section: "第4部　非線形性と時間変調"
-                contents:
-                  - text: "15. 非線形振動と振幅依存性"
-                    href: waves/duffing.qmd
-                  - text: "16. パラメトリック共振"
-                    href: waves/pump.qmd
-                  - text: "17. 孤立波とソリトン"
-                    href: waves/solitary.qmd
-          - section: 第Ⅲ編　解析力学
-            contents:
-              - text: "目次と学び方"
-                href: analytical/index.qmd
-              - section: "第1部　ニュートン力学から解析力学へ"
-                contents:
-                  - text: "1. 解析力学への導入"
-                    href: analytical/intro.qmd
-                  - text: "2. 拘束と仮想仕事"
-                    href: analytical/virtual-work.qmd
-                  - text: "3. ダランベールの原理"
-                    href: analytical/dalembert.qmd
-              - section: "第2部　作用原理とラグランジュ力学"
-                contents:
-                  - text: "4. 変分法と作用原理"
-                    href: analytical/action.qmd
-                  - text: "5. ラグランジュ力学"
-                    href: analytical/lagrange.qmd
-                  - text: "6. ラグランジュ力学の応用"
-                    href: analytical/applications.qmd
-                  - text: "7. 拘束系と未定乗数法"
-                    href: analytical/constraints.qmd
-                  - text: "8. 対称性とネーターの定理"
-                    href: analytical/noether.qmd
-                  - text: "9. 散逸系の解析力学"
-                    href: analytical/dissipation.qmd
-              - section: "第3部　ラグランジュ力学による運動の解析"
-                contents:
-                  - text: "10. 微小振動と基準振動"
-                    href: analytical/modes.qmd
-                  - text: "11. 中心力問題と自由度の削減"
-                    href: analytical/central.qmd
-                  - text: "12. 剛体の解析力学"
-                    href: analytical/top.qmd
-              - section: "第4部　ハミルトン力学"
-                contents:
-                  - text: "13. ハミルトンの正準方程式"
-                    href: analytical/hamilton.qmd
-                  - text: "14. 位相空間とリウヴィルの定理"
-                    href: analytical/phase.qmd
-                  - text: "15. ポアソン括弧と無限小変換"
-                    href: analytical/brackets.qmd
-                  - text: "16. 正準変換"
-                    href: analytical/canonical.qmd
-                  - text: "17. ハミルトン＝ヤコビ理論"
-                    href: analytical/jacobi.qmd
-                  - text: "18. 作用・角変数"
-                    href: analytical/angles.qmd
-              - section: "第5部　解析力学の拡張"
-                contents:
-                  - text: "19. 拘束系のハミルトン力学"
-                    href: analytical/dirac.qmd
-                  - text: "20. 連続体と場の解析力学"
-                    href: analytical/fields.qmd
-          - section: 第Ⅳ編　力学系と安定性
-            contents:
-              - text: "目次と学び方"
-                href: systems/index.qmd
-              - section: "第1部　状態と軌道"
-                contents:
-                  - text: "1. 状態空間とベクトル場"
-                    href: systems/state.qmd
-                  - text: "2. 固定点と線形安定性"
-                    href: nonlinear/stability.qmd
-                  - text: "3. 周期軌道と不変集合"
-                    href: systems/cycles.qmd
-              - section: "第2部　点群と密度"
-                contents:
-                  - text: "4. 保存系と散逸系の位相図"
-                    href: systems/dissipative.qmd
-                  - text: "5. 分布の時間発展と回帰"
-                    href: nonlinear/flow.qmd
-          - section: 第Ⅴ編　対称性と幾何学的力学
-            contents:
-              - text: "目次と学び方"
-                href: geometry/index.qmd
-              - section: "第1部　配置・速度・運動量"
-                contents:
-                  - text: "1. 配置空間と多様体"
-                    href: geometry/configuration.qmd
-                  - text: "2. 接束と余接束"
-                    href: geometry/bundles.qmd
-                  - text: "3. ラグランジアンとルジャンドル変換"
-                    href: geometry/legendre.qmd
-              - section: "第2部　二形式と時間発展"
-                contents:
-                  - text: "4. シンプレクティック多様体"
-                    href: geometry/form.qmd
-                  - text: "5. ハミルトンベクトル場"
-                    href: geometry/hamiltonian.qmd
-              - section: "第3部　対称性と保存量"
-                contents:
-                  - text: "6. リー群とリー代数"
-                    href: geometry/rotations.qmd
-                  - text: "7. 群作用と対称性"
-                    href: geometry/action.qmd
-                  - text: "8. 運動量写像"
-                    href: geometry/momentum.qmd
-                  - text: "9. 対称性と保存則の具体例"
-                    href: integrable/symmetries.qmd
-              - section: "第4部　簡約と姿勢の変化"
-                contents:
-                  - text: "10. シンプレクティック簡約"
-                    href: geometry/reduction.qmd
-                  - text: "11. オイラー・ポアンカレ方程式"
-                    href: geometry/euler.qmd
-                  - text: "12. リー・ポアソン方程式"
-                    href: geometry/poisson.qmd
-                  - text: "13. 幾何学的位相とホロノミー"
-                    href: geometry/holonomy.qmd
-          - section: 第Ⅵ編　可積分系
-            contents:
-              - text: "目次と学び方"
-                href: integrable/index.qmd
-              - section: "第1部　第一積分と不変トーラス"
-                contents:
-                  - text: "1. 第一積分と保存量の独立性"
-                    href: integrable/independence.qmd
-                  - text: "2. リウヴィル可積分性"
-                    href: analytical/integrability.qmd
-                  - text: "3. 振り子と不変トーラス"
-                    href: integrable/pendula.qmd
-              - section: "第2部　作用・角変数と変数分離"
-                contents:
-                  - text: "4. 作用・角変数と断熱不変量"
-                    href: integrable/adiabatic.qmd
-                  - text: "5. ハミルトン＝ヤコビ方程式と変数分離"
-                    href: integrable/separation.qmd
-              - section: "第3部　隠れた対称性と閉軌道"
-                contents:
-                  - text: "6. ケプラー問題の隠れた対称性"
-                    href: integrable/kepler.qmd
-                  - text: "7. 等方調和振動子とフラドキンテンソル"
-                    href: integrable/fradkin.qmd
-                  - text: "8. ベルトランの定理と超可積分系"
-                    href: integrable/bertrand.qmd
-              - section: "第4部　可積分系の具体例"
-                contents:
-                  - text: "9. 球面振り子とモノドロミー"
-                    href: integrable/spherical.qmd
-                  - text: "10. 剛体の自由回転と可積分性"
-                    href: integrable/euler.qmd
-                  - text: "11. ラックス対と戸田格子"
-                    href: integrable/toda.qmd
-          - section: 第Ⅶ編　非線形力学とカオス
-            contents:
-              - text: "目次と学び方"
-                href: nonlinear/index.qmd
-              - section: "第1部　振動と断面"
-                contents:
-                  - text: "1. 非線形振動"
-                    href: nonlinear/nonlinear.qmd
-                  - text: "2. ポアンカレ断面"
-                    href: nonlinear/section.qmd
-              - section: "第2部　摂動論と共鳴"
-                contents:
-                  - text: "3. 摂動論と共鳴"
-                    href: nonlinear/resonance.qmd
-                  - text: "4. KAM定理と不変トーラス"
-                    href: nonlinear/kam.qmd
-              - section: "第3部　カオスを観察する"
-                contents:
-                  - text: "5. 分岐とカオス"
-                    href: nonlinear/chaos.qmd
-                  - text: "6. リアプノフ指数"
-                    href: nonlinear/lyapunov.qmd
-                  - text: "7. エノン＝ハイレス系"
-                    href: nonlinear/henon.qmd
-                  - text: "8. 標準写像"
-                    href: nonlinear/standard.qmd
-          - section: 第Ⅷ編　多体問題と天体力学
-            contents:
-              - text: "目次と学び方"
-                href: advanced/index.qmd
-              - section: "第1部　多体系と時間平均"
-                contents:
-                  - text: "1. 多体系と重心運動"
-                    href: advanced/many.qmd
-                  - text: "2. ビリアル定理"
-                    href: advanced/virial.qmd
-              - section: "第2部　天体と散乱"
-                contents:
-                  - text: "3. 三体問題とラグランジュ点"
-                    href: advanced/three-body.qmd
-                  - text: "4. 潮汐力と軌道共鳴"
-                    href: advanced/tides.qmd
-                  - text: "5. 軌道遷移と重力アシスト"
-                    href: advanced/transfer.qmd
-                  - text: "6. 中心力による散乱"
-                    href: advanced/scattering.qmd
-                  - text: "7. 摂動と近点移動"
-                    href: advanced/perturb.qmd
-          - section: 第Ⅸ編　連続体力学
-            contents:
-              - text: "目次と学び方"
-                href: continuum/index.qmd
-              - section: "第1部　連続体の一般論"
-                contents:
-                  - text: "1. 連続体モデルと物質点"
-                    href: continuum/model.qmd
-                  - text: "2. 物質表示と空間表示"
-                    href: continuum/coordinates.qmd
-                  - text: "3. 物質微分と輸送定理"
-                    href: continuum/transport.qmd
-                  - text: "4. 質量保存と連続の式"
-                    href: continuum/continuity.qmd
-                  - text: "5. 応力テンソルと運動量保存"
-                    href: continuum/stress.qmd
-                  - text: "6. 連続体のエネルギー保存"
-                    href: continuum/energy.qmd
-              - section: "第2部　弾性体力学"
-                contents:
-                  - text: "7. 変形とひずみ"
-                    href: continuum/strain.qmd
-                  - text: "8. フックの法則と弾性定数"
-                    href: continuum/elasticity.qmd
-                  - text: "9. 弾性波と縦波・横波"
-                    href: continuum/elastic-waves.qmd
-                  - text: "10. はりの曲げと座屈"
-                    href: continuum/beam.qmd
-              - section: "第3部　流体力学"
-                contents:
-                  - text: "11. 静止流体と圧力"
-                    href: continuum/pressure.qmd
-                  - text: "12. 完全流体とオイラー方程式"
-                    href: continuum/euler.qmd
-                  - text: "13. ベルヌーイの定理"
-                    href: continuum/bernoulli.qmd
-                  - text: "14. 渦度と循環"
-                    href: continuum/vorticity.qmd
-                  - text: "15. ナビエ・ストークス方程式"
-                    href: continuum/navier-stokes.qmd
-                  - text: "16. レイノルズ数と相似則"
-                    href: continuum/reynolds.qmd
-                  - text: "17. 流体の安定性と乱流への導入"
-                    href: continuum/turbulence.qmd
-          - section: 第Ⅹ編　非滑らかな力学と拘束系
-            contents:
-              - text: "目次と学び方"
-                href: contact/index.qmd
-              - section: "第1部　接触と衝突"
-                contents:
-                  - text: "1. 片側拘束と離陸"
-                    href: contact/unilateral.qmd
-                  - text: "2. 衝突写像とゼノ現象"
-                    href: contact/impact.qmd
-              - section: "第2部　摩擦と速度拘束"
-                contents:
-                  - text: "3. 静止摩擦とスティックスリップ"
-                    href: contact/friction.qmd
-                  - text: "4. 滑りから転がりへの移行"
-                    href: contact/rolling.qmd
-                  - text: "5. 速度拘束と許される経路"
-                    href: contact/velocity.qmd
-          - section: 第Ⅺ編　確率力学と統計力学への接続
-            contents:
-              - text: "目次と学び方"
-                href: statistical/index.qmd
-              - section: "第1部　集団の記述と観測"
-                contents:
-                  - text: "1. 集団と等重率の原理"
-                    href: statistical/ensemble.qmd
-                  - text: "2. 粗視化と不可逆性"
-                    href: statistical/entropy.qmd
-              - section: "第2部　揺らぎと散逸"
-                contents:
-                  - text: "3. ランダムウォークとブラウン運動"
-                    href: statistical/diffusion.qmd
-                  - text: "4. ランジュバン方程式と揺動散逸"
-                    href: statistical/langevin.qmd
-                  - text: "5. 速度相関と拡散係数"
-                    href: statistical/correlation.qmd
-          - section: 第Ⅻ編　力学の逆問題とデータ駆動科学
-            contents:
-              - text: "目次と学び方"
-                href: inverse/index.qmd
-              - section: "第1部　観測から力へ"
-                contents:
-                  - text: "1. 軌道から力を復元する"
-                    href: inverse/force.qmd
-                  - text: "2. 周期からポテンシャルを推定する"
-                    href: inverse/period.qmd
-              - section: "第2部　保存量と作用の復元"
-                contents:
-                  - text: "3. 逆ネーターの定理"
-                    href: analytical/inverse-noether.qmd
-                  - text: "4. ヤコビの最終乗式"
-                    href: analytical/last-multiplier.qmd
-                  - text: "5. 保存量の探索法"
-                    href: integrable/search.qmd
-              - section: "第3部　観測データによる検証"
-                contents:
-                  - text: "6. 観測データと運動方程式の同定"
-                    href: inverse/data.qmd
-          - section: 運動の例
-            contents:
-              - text: テーマ別一覧
-                href: mechanics/examples.qmd
-              - text: "例1　重力だけを受ける運動"
-                href: mechanics/free-fall.qmd
-              - text: "例2　空気抵抗を受ける落下運動"
-                href: mechanics/drag.qmd
-              - text: "例3　放物運動"
-                href: mechanics/projectile.qmd
-              - text: "例4　単振動"
-                href: mechanics/harmonic.qmd
-              - text: "例5　減衰振動"
-                href: mechanics/damped.qmd
-              - text: "例6　強制振動"
-                href: mechanics/forced.qmd
-              - text: "例7　ばねでつながれた2物体"
-                href: mechanics/two-body.qmd
-              - text: "例8　斜面を転がる剛体"
-                href: mechanics/rolling.qmd
-              - text: "例9　中心力を受ける質点の運動"
-                href: mechanics/central-force.qmd
-              - text: "例10　等速円運動と単振動"
-                href: mechanics/projection.qmd
-              - text: "例11　大振幅の単振り子"
-                href: mechanics/pendulum.qmd
-              - text: "例12　地球を貫くトンネル"
-                href: mechanics/tunnel.qmd
-              - text: "例13　回転円盤上のボール"
-                href: mechanics/turntable.qmd
-              - text: "例14　エレベーターと体重計"
-                href: mechanics/elevator.qmd
-              - text: "例15　物理振り子"
-                href: mechanics/physical-pendulum.qmd
-              - text: "例16　コマの歳差運動"
-                href: mechanics/precession.qmd
-              - text: "例17　中間軸のまわりの回転"
-                href: mechanics/intermediate-axis.qmd
-              - text: "例18　最速降下曲線"
-                href: mechanics/brachistochrone.qmd
-              - text: "例19　多数のばねと質点"
-                href: mechanics/chain.qmd
-      - section: 物理数学
-        contents:
-          - math/index.qmd
-          - section: 線形代数
-            contents:
-              - math/vectors.qmd
-              - math/spaces.qmd
-              - math/matrix.qmd
-              - math/systems.qmd
-              - math/projection.qmd
-              - math/eigen.qmd
-              - math/polynomial.qmd
-              - math/jordan.qmd
-              - math/quadratic.qmd
-              - math/hermitian.qmd
-              - math/unitary.qmd
-              - math/factorizations.qmd
-              - math/matrix-functions.qmd
-              - math/tensors.qmd
-          - section: 微分積分学
-            contents:
-              - section: 1変数の微分積分学
-                contents:
-                  - math/limits.qmd
-                  - math/calculus.qmd
-                  - math/elementary.qmd
-                  - math/mean-value.qmd
-                  - math/taylor.qmd
-                  - math/integral.qmd
-                  - math/techniques.qmd
-                  - math/improper.qmd
-                  - math/parameters.qmd
-              - section: 多変数の微分積分学
-                contents:
-                  - math/limits-many.qmd
-                  - math/derivatives.qmd
-                  - math/partial.qmd
-                  - math/jacobian.qmd
-                  - math/implicit.qmd
-                  - math/extrema.qmd
-                  - math/multipliers.qmd
-              - section: 重積分と変数変換
-                contents:
-                  - math/multiple.qmd
-                  - math/coordinates.qmd
-                  - math/moments.qmd
-              - section: ベクトル解析
-                contents:
-                  - math/fields.qmd
-                  - math/line-integral.qmd
-                  - math/surface.qmd
-                  - math/operators.qmd
-                  - math/vector-fields.qmd
-          - section: 実解析学
-            contents:
-              - math/completeness.qmd
-              - math/series.qmd
-              - math/absolute.qmd
-              - math/function-series.qmd
-              - math/uniform.qmd
-              - math/power-series.qmd
-              - math/termwise.qmd
-              - math/measure.qmd
-              - math/convergence.qmd
-          - section: 複素関数論
-            contents:
-              - math/complex-plane.qmd
-              - math/complex.qmd
-              - math/branches.qmd
-              - math/holomorphic.qmd
-              - math/harmonic-functions.qmd
-              - math/contour.qmd
-              - math/cauchy-theorem.qmd
-              - math/cauchy-formula.qmd
-              - math/laurent.qmd
-              - math/singularities.qmd
-              - math/residues.qmd
-              - math/conformal.qmd
-          - section: フーリエ解析・積分変換
-            contents:
-              - math/orthogonality.qmd
-              - math/real-fourier.qmd
-              - math/fourier.qmd
-              - math/gibbs.qmd
-              - math/transform.qmd
-              - math/parseval.qmd
-              - math/spectra.qmd
-              - math/delta.qmd
-              - math/laplace-transform.qmd
-              - math/response.qmd
-          - section: 特殊関数
-            contents:
-              - math/gamma.qmd
-              - math/beta.qmd
-              - math/erf.qmd
-              - math/legendre.qmd
-              - math/associated.qmd
-              - math/spherical.qmd
-              - math/bessel.qmd
-              - math/modified-bessel.qmd
-              - math/hermite.qmd
-              - math/laguerre.qmd
-              - math/hypergeometric.qmd
-              - math/elliptic.qmd
-          - section: 変分法
-            contents:
-              - math/functional.qmd
-              - math/variation.qmd
-              - math/endpoints.qmd
-              - math/constraints-variation.qmd
-              - math/second-variation.qmd
-              - math/field-variation.qmd
-              - math/functional-derivative.qmd
-          - section: 常微分方程式
-            contents:
-              - math/ode-types.qmd
-              - math/ode.qmd
-              - math/separation.qmd
-              - math/integrating-factor.qmd
-              - math/substitutions.qmd
-              - math/exact-ode.qmd
-              - math/linear-theory.qmd
-              - math/wronskian.qmd
-              - math/linear-ode.qmd
-              - math/particular.qmd
-              - math/euler-ode.qmd
-              - math/frobenius.qmd
-              - math/fundamental.qmd
-              - math/exponential.qmd
-              - math/phase-plane.qmd
-              - math/floquet.qmd
-          - section: 偏微分方程式
-            contents:
-              - math/pde-types.qmd
-              - math/pde.qmd
-              - math/characteristics.qmd
-              - math/separate-pde.qmd
-              - math/sturm.qmd
-              - math/wave-equation.qmd
-              - math/heat.qmd
-              - math/laplace-equation.qmd
-              - math/poisson-equation.qmd
-              - math/helmholtz.qmd
-              - math/green-boundary.qmd
-              - math/separate-curved.qmd
-          - section: 幾何学・位相数学
-            contents:
-              - math/euclidean.qmd
-              - math/polar.qmd
-              - math/conics.qmd
-              - math/metric-spaces.qmd
-              - math/connected.qmd
-              - math/topology.qmd
-              - math/homotopy.qmd
-              - math/homology.qmd
-          - section: 微分幾何学
-            contents:
-              - math/curves.qmd
-              - math/manifold.qmd
-              - math/cotangent.qmd
-              - math/tensor-fields.qmd
-              - math/metric.qmd
-              - math/connection.qmd
-              - math/christoffel.qmd
-              - math/geodesic.qmd
-              - math/riemann.qmd
-              - math/ricci.qmd
-              - math/forms.qmd
-              - math/stokes.qmd
-              - math/lie-derivative.qmd
-              - math/symplectic.qmd
-          - section: 群論・表現論
-            contents:
-              - math/groups.qmd
-              - math/homomorphism.qmd
-              - math/actions.qmd
-              - math/representation.qmd
-              - math/irreducible.qmd
-              - math/characters.qmd
-              - math/lie.qmd
-              - math/generators.qmd
-              - math/rotations.qmd
-              - math/unitary-groups.qmd
-              - math/spinors.qmd
-              - math/coupling.qmd
-          - section: 確率論・統計学
-            contents:
-              - math/probability.qmd
-              - math/random-variable.qmd
-              - math/expectation.qmd
-              - math/counts.qmd
-              - math/normal.qmd
-              - math/generating.qmd
-              - math/limit-laws.qmd
-              - math/likelihood.qmd
-              - math/bayes.qmd
-              - math/random-walk.qmd
-              - math/markov.qmd
-              - math/brownian.qmd
-          - section: 関数解析
-            contents:
-              - math/banach.qmd
-              - math/hilbert.qmd
-              - math/basis.qmd
-              - math/linear-operator.qmd
-              - math/bounded.qmd
-              - math/adjoint.qmd
-              - math/spectrum.qmd
-              - math/spectral-theorem.qmd
-              - math/projectors.qmd
-              - math/dirac.qmd
-          - section: 摂動法・漸近解析
-            contents:
-              - math/regular.qmd
-              - math/secular.qmd
-              - math/lindstedt.qmd
-              - math/scales.qmd
-              - math/average.qmd
-              - math/layer.qmd
-              - math/wkb.qmd
-              - math/saddle.qmd
-          - section: 物理量の扱い
-            contents:
-              - math/units.qmd
-              - math/dimensions.qmd
-              - math/similarity.qmd
-              - math/uncertainty.qmd
-              - math/propagation.qmd
-      - section: 計算物理学
-        contents:
-          - computational/index.qmd
-          - text: "1. ニュートン法と二分法"
-            href: computational/newton.qmd
-          - text: "2. 関数の数値積分"
-            href: computational/quadrature.qmd
-          - text: "3. オイラー法と数値安定性"
-            href: computational/euler.qmd
-          - text: "4. ルンゲ・クッタ法と適応刻み幅"
-            href: computational/runge-kutta.qmd
-          - text: "5. シンプレクティック積分法"
-            href: computational/symplectic.qmd
-          - text: "6. 数値解の誤差と検証"
-            href: computational/errors.qmd
-          - text: "7. 変分積分法と離散ネーターの定理"
-            href: computational/variational.qmd
-          - text: "8. 拘束付き積分とSHAKE・RATTLE法"
-            href: computational/rattle.qmd
-          - text: "9. リアプノフ指数とQR分解"
-            href: computational/spectrum.qmd
-          - text: "10. 周期軌道のシューティング法と分岐追跡"
-            href: computational/shooting.qmd
-          - text: "11. 離散フーリエ変換とFFT"
-            href: computational/fft.qmd
-          - text: "12. 有限差分法と安定条件"
-            href: computational/differences.qmd
-          - text: "13. 有限要素法と弱形式"
-            href: computational/fem.qmd
-      - text: 研究案内と参考文献
-        href: research.qmd
+    - id: mechanics
+      title: 力学
+      style: docked
+      collapse-level: 1
+      contents:
+        - mechanics/index.qmd
+        - mechanics/map.qmd
+        - mechanics/themes.qmd
+        - mechanics/experiments.qmd
+        - section: 第Ⅰ編　ニュートン力学
+          href: mechanics/newtonian/index.qmd
+          contents:
+            - section: 運動の記述と運動法則
+              contents:
+                - text: "1. 力学の基本概念"
+                  href: mechanics/newtonian/basics.qmd
+                - text: "2. 運動学"
+                  href: mechanics/newtonian/kinematics.qmd
+                - text: "3. ニュートンの運動法則"
+                  href: mechanics/newtonian/newton.qmd
+                - text: "4. 運動方程式と初期条件"
+                  href: mechanics/newtonian/equation.qmd
+            - section: 仕事と保存則
+              contents:
+                - text: "5. 仕事とエネルギー"
+                  href: mechanics/newtonian/energy.qmd
+                - text: "6. 運動量と力積"
+                  href: mechanics/newtonian/momentum.qmd
+                - text: "7. 質点系と重心運動"
+                  href: mechanics/newtonian/particles.qmd
+                - text: "8. 衝突と散乱の基礎"
+                  href: mechanics/newtonian/collisions.qmd
+                - text: "9. 角運動量と力のモーメント"
+                  href: mechanics/newtonian/rotation.qmd
+            - section: 振動と中心力
+              contents:
+                - text: "10. 単振動と微小振動"
+                  href: mechanics/newtonian/oscillations.qmd
+                - text: "11. 減衰振動と強制振動"
+                  href: mechanics/newtonian/driven.qmd
+                - text: "12. 連成振動"
+                  href: mechanics/newtonian/coupled.qmd
+                - text: "13. 中心力と二体問題"
+                  href: mechanics/newtonian/central-motion.qmd
+                - text: "14. 万有引力とケプラー問題"
+                  href: mechanics/newtonian/gravitation.qmd
+            - section: 座標系・剛体・連続体
+              contents:
+                - text: "15. 非慣性系と回転座標系"
+                  href: mechanics/newtonian/frames.qmd
+                - text: "16. 剛体の平面運動"
+                  href: mechanics/newtonian/planar.qmd
+                - text: "17. 剛体の三次元運動"
+                  href: mechanics/newtonian/rigid-body.qmd
+                - text: "18. 連続体と波動"
+                  href: mechanics/newtonian/waves.qmd
+        - section: 第Ⅱ編　振動・波動
+          href: mechanics/waves/index.qmd
+          contents:
+            - section: 一つの振動子と外力
+              contents:
+                - text: "1. 単振動と位相"
+                  href: mechanics/waves/spring.qmd
+                - text: "2. 減衰振動と減衰時間"
+                  href: mechanics/waves/decay.qmd
+                - text: "3. 強制振動と共振"
+                  href: mechanics/waves/drive.qmd
+                - text: "4. 複素振幅と周波数応答"
+                  href: mechanics/waves/response.qmd
+                - text: "5. グリーン関数と応答理論"
+                  href: mechanics/waves/impulse.qmd
+            - section: 多数の振動子から連続体へ
+              contents:
+                - text: "6. 連成振動とうなり"
+                  href: mechanics/waves/beats.qmd
+                - text: "7. 基準振動と固有値問題"
+                  href: mechanics/waves/modes.qmd
+                - text: "8. 多自由度振動と格子"
+                  href: mechanics/waves/chain.qmd
+                - text: "9. 離散系から連続系へ"
+                  href: mechanics/waves/limit.qmd
+            - section: 波の伝播と境界
+              contents:
+                - text: "10. 波動方程式と初期値"
+                  href: mechanics/waves/wave.qmd
+                - text: "11. 分散関係と群速度"
+                  href: mechanics/waves/dispersion.qmd
+                - text: "12. 波束の移動と広がり"
+                  href: mechanics/waves/packet.qmd
+                - text: "13. 反射・透過・干渉"
+                  href: mechanics/waves/boundary.qmd
+                - text: "14. 定在波と固有振動"
+                  href: mechanics/waves/standing.qmd
+            - section: 非線形性と時間変調
+              contents:
+                - text: "15. 非線形振動と振幅依存性"
+                  href: mechanics/waves/duffing.qmd
+                - text: "16. パラメトリック共振"
+                  href: mechanics/waves/pump.qmd
+                - text: "17. 孤立波とソリトン"
+                  href: mechanics/waves/solitary.qmd
+        - section: 第Ⅲ編　解析力学
+          href: mechanics/analytical/index.qmd
+          contents:
+            - section: ニュートン力学から解析力学へ
+              contents:
+                - text: "1. 解析力学への導入"
+                  href: mechanics/analytical/intro.qmd
+                - text: "2. 拘束と仮想仕事"
+                  href: mechanics/analytical/virtual-work.qmd
+                - text: "3. ダランベールの原理"
+                  href: mechanics/analytical/dalembert.qmd
+            - section: 作用原理とラグランジュ力学
+              contents:
+                - text: "4. 変分法と作用原理"
+                  href: mechanics/analytical/action.qmd
+                - text: "5. ラグランジュ力学"
+                  href: mechanics/analytical/lagrange.qmd
+                - text: "6. ラグランジュ力学の応用"
+                  href: mechanics/analytical/applications.qmd
+                - text: "7. 拘束系と未定乗数法"
+                  href: mechanics/analytical/constraints.qmd
+                - text: "8. 対称性とネーターの定理"
+                  href: mechanics/analytical/noether.qmd
+                - text: "9. 散逸系の解析力学"
+                  href: mechanics/analytical/dissipation.qmd
+            - section: ラグランジュ力学による運動の解析
+              contents:
+                - text: "10. 微小振動と基準振動"
+                  href: mechanics/analytical/modes.qmd
+                - text: "11. 中心力問題と自由度の削減"
+                  href: mechanics/analytical/central.qmd
+                - text: "12. 剛体の解析力学"
+                  href: mechanics/analytical/top.qmd
+            - section: ハミルトン力学
+              contents:
+                - text: "13. ハミルトンの正準方程式"
+                  href: mechanics/analytical/hamilton.qmd
+                - text: "14. 位相空間とリウヴィルの定理"
+                  href: mechanics/analytical/phase.qmd
+                - text: "15. ポアソン括弧と無限小変換"
+                  href: mechanics/analytical/brackets.qmd
+                - text: "16. 正準変換"
+                  href: mechanics/analytical/canonical.qmd
+                - text: "17. ハミルトン＝ヤコビ理論"
+                  href: mechanics/analytical/jacobi.qmd
+                - text: "18. 作用・角変数"
+                  href: mechanics/analytical/angles.qmd
+            - section: 解析力学の拡張
+              contents:
+                - text: "19. 拘束系のハミルトン力学"
+                  href: mechanics/analytical/dirac.qmd
+                - text: "20. 連続体と場の解析力学"
+                  href: mechanics/analytical/fields.qmd
+        - section: 第Ⅳ編　力学系と安定性
+          href: mechanics/dynamical-systems/index.qmd
+          contents:
+            - section: 状態と軌道
+              contents:
+                - text: "1. 状態空間とベクトル場"
+                  href: mechanics/dynamical-systems/state.qmd
+                - text: "2. 固定点と線形安定性"
+                  href: mechanics/dynamical-systems/stability.qmd
+                - text: "3. 周期軌道と不変集合"
+                  href: mechanics/dynamical-systems/cycles.qmd
+            - section: 点群と密度
+              contents:
+                - text: "4. 保存系と散逸系の位相図"
+                  href: mechanics/dynamical-systems/dissipative.qmd
+                - text: "5. 分布の時間発展と回帰"
+                  href: mechanics/dynamical-systems/flow.qmd
+        - section: 第Ⅴ編　対称性と幾何学的力学
+          href: mechanics/geometric/index.qmd
+          contents:
+            - section: 配置・速度・運動量
+              contents:
+                - text: "1. 配置空間と多様体"
+                  href: mechanics/geometric/configuration.qmd
+                - text: "2. 接束と余接束"
+                  href: mechanics/geometric/bundles.qmd
+                - text: "3. ラグランジアンとルジャンドル変換"
+                  href: mechanics/geometric/legendre.qmd
+            - section: 二形式と時間発展
+              contents:
+                - text: "4. シンプレクティック多様体"
+                  href: mechanics/geometric/form.qmd
+                - text: "5. ハミルトンベクトル場"
+                  href: mechanics/geometric/hamiltonian.qmd
+            - section: 対称性と保存量
+              contents:
+                - text: "6. リー群とリー代数"
+                  href: mechanics/geometric/rotations.qmd
+                - text: "7. 群作用と対称性"
+                  href: mechanics/geometric/action.qmd
+                - text: "8. 運動量写像"
+                  href: mechanics/geometric/momentum.qmd
+                - text: "9. 対称性と保存則の具体例"
+                  href: mechanics/geometric/symmetries.qmd
+            - section: 簡約と姿勢の変化
+              contents:
+                - text: "10. シンプレクティック簡約"
+                  href: mechanics/geometric/reduction.qmd
+                - text: "11. オイラー・ポアンカレ方程式"
+                  href: mechanics/geometric/euler.qmd
+                - text: "12. リー・ポアソン方程式"
+                  href: mechanics/geometric/poisson.qmd
+                - text: "13. 幾何学的位相とホロノミー"
+                  href: mechanics/geometric/holonomy.qmd
+        - section: 第Ⅵ編　可積分系
+          href: mechanics/integrable/index.qmd
+          contents:
+            - section: 第一積分と不変トーラス
+              contents:
+                - text: "1. 第一積分と保存量の独立性"
+                  href: mechanics/integrable/independence.qmd
+                - text: "2. リウヴィル可積分性"
+                  href: mechanics/integrable/integrability.qmd
+                - text: "3. 振り子と不変トーラス"
+                  href: mechanics/integrable/pendula.qmd
+            - section: 作用・角変数と変数分離
+              contents:
+                - text: "4. 作用・角変数と断熱不変量"
+                  href: mechanics/integrable/adiabatic.qmd
+                - text: "5. ハミルトン＝ヤコビ方程式と変数分離"
+                  href: mechanics/integrable/separation.qmd
+            - section: 隠れた対称性と閉軌道
+              contents:
+                - text: "6. ケプラー問題の隠れた対称性"
+                  href: mechanics/integrable/kepler.qmd
+                - text: "7. 等方調和振動子とフラドキンテンソル"
+                  href: mechanics/integrable/fradkin.qmd
+                - text: "8. ベルトランの定理と超可積分系"
+                  href: mechanics/integrable/bertrand.qmd
+            - section: 可積分系の具体例
+              contents:
+                - text: "9. 球面振り子とモノドロミー"
+                  href: mechanics/integrable/spherical.qmd
+                - text: "10. 剛体の自由回転と可積分性"
+                  href: mechanics/integrable/euler.qmd
+                - text: "11. ラックス対と戸田格子"
+                  href: mechanics/integrable/toda.qmd
+        - section: 第Ⅶ編　非線形力学とカオス
+          href: mechanics/nonlinear/index.qmd
+          contents:
+            - section: 振動と断面
+              contents:
+                - text: "1. 非線形振動"
+                  href: mechanics/nonlinear/nonlinear.qmd
+                - text: "2. ポアンカレ断面"
+                  href: mechanics/nonlinear/section.qmd
+            - section: 摂動論と共鳴
+              contents:
+                - text: "3. 摂動論と共鳴"
+                  href: mechanics/nonlinear/resonance.qmd
+                - text: "4. KAM定理と不変トーラス"
+                  href: mechanics/nonlinear/kam.qmd
+            - section: カオスを観察する
+              contents:
+                - text: "5. 分岐とカオス"
+                  href: mechanics/nonlinear/chaos.qmd
+                - text: "6. リアプノフ指数"
+                  href: mechanics/nonlinear/lyapunov.qmd
+                - text: "7. エノン＝ハイレス系"
+                  href: mechanics/nonlinear/henon.qmd
+                - text: "8. 標準写像"
+                  href: mechanics/nonlinear/standard.qmd
+        - section: 第Ⅷ編　多体問題と天体力学
+          href: mechanics/celestial/index.qmd
+          contents:
+            - section: 多体系と時間平均
+              contents:
+                - text: "1. 多体系と重心運動"
+                  href: mechanics/celestial/many.qmd
+                - text: "2. ビリアル定理"
+                  href: mechanics/celestial/virial.qmd
+            - section: 天体と散乱
+              contents:
+                - text: "3. 三体問題とラグランジュ点"
+                  href: mechanics/celestial/three-body.qmd
+                - text: "4. 潮汐力と軌道共鳴"
+                  href: mechanics/celestial/tides.qmd
+                - text: "5. 軌道遷移と重力アシスト"
+                  href: mechanics/celestial/transfer.qmd
+                - text: "6. 中心力による散乱"
+                  href: mechanics/celestial/scattering.qmd
+                - text: "7. 摂動と近点移動"
+                  href: mechanics/celestial/perturb.qmd
+        - section: 第Ⅸ編　連続体力学
+          href: mechanics/continuum/index.qmd
+          contents:
+            - section: 連続体の一般論
+              contents:
+                - text: "1. 連続体モデルと物質点"
+                  href: mechanics/continuum/model.qmd
+                - text: "2. 物質表示と空間表示"
+                  href: mechanics/continuum/coordinates.qmd
+                - text: "3. 物質微分と輸送定理"
+                  href: mechanics/continuum/transport.qmd
+                - text: "4. 質量保存と連続の式"
+                  href: mechanics/continuum/continuity.qmd
+                - text: "5. 応力テンソルと運動量保存"
+                  href: mechanics/continuum/stress.qmd
+                - text: "6. 連続体のエネルギー保存"
+                  href: mechanics/continuum/energy.qmd
+            - section: 弾性体力学
+              contents:
+                - text: "7. 変形とひずみ"
+                  href: mechanics/continuum/strain.qmd
+                - text: "8. フックの法則と弾性定数"
+                  href: mechanics/continuum/elasticity.qmd
+                - text: "9. 弾性波と縦波・横波"
+                  href: mechanics/continuum/elastic-waves.qmd
+                - text: "10. はりの曲げと座屈"
+                  href: mechanics/continuum/beam.qmd
+            - section: 流体力学
+              contents:
+                - text: "11. 静止流体と圧力"
+                  href: mechanics/continuum/pressure.qmd
+                - text: "12. 完全流体とオイラー方程式"
+                  href: mechanics/continuum/euler.qmd
+                - text: "13. ベルヌーイの定理"
+                  href: mechanics/continuum/bernoulli.qmd
+                - text: "14. 渦度と循環"
+                  href: mechanics/continuum/vorticity.qmd
+                - text: "15. ナビエ・ストークス方程式"
+                  href: mechanics/continuum/navier-stokes.qmd
+                - text: "16. レイノルズ数と相似則"
+                  href: mechanics/continuum/reynolds.qmd
+                - text: "17. 流体の安定性と乱流への導入"
+                  href: mechanics/continuum/turbulence.qmd
+        - section: 第Ⅹ編　非滑らかな力学と拘束系
+          href: mechanics/nonsmooth/index.qmd
+          contents:
+            - section: 接触と衝突
+              contents:
+                - text: "1. 片側拘束と離陸"
+                  href: mechanics/nonsmooth/unilateral.qmd
+                - text: "2. 衝突写像とゼノ現象"
+                  href: mechanics/nonsmooth/impact.qmd
+            - section: 摩擦と速度拘束
+              contents:
+                - text: "3. 静止摩擦とスティックスリップ"
+                  href: mechanics/nonsmooth/friction.qmd
+                - text: "4. 滑りから転がりへの移行"
+                  href: mechanics/nonsmooth/rolling.qmd
+                - text: "5. 速度拘束と許される経路"
+                  href: mechanics/nonsmooth/velocity.qmd
+        - section: 第Ⅺ編　確率力学と統計力学への接続
+          href: mechanics/stochastic/index.qmd
+          contents:
+            - section: 集団の記述と観測
+              contents:
+                - text: "1. 集団と等重率の原理"
+                  href: mechanics/stochastic/ensemble.qmd
+                - text: "2. 粗視化と不可逆性"
+                  href: mechanics/stochastic/entropy.qmd
+            - section: 揺らぎと散逸
+              contents:
+                - text: "3. ランダムウォークとブラウン運動"
+                  href: mechanics/stochastic/diffusion.qmd
+                - text: "4. ランジュバン方程式と揺動散逸"
+                  href: mechanics/stochastic/langevin.qmd
+                - text: "5. 速度相関と拡散係数"
+                  href: mechanics/stochastic/correlation.qmd
+        - section: 第Ⅻ編　力学の逆問題とデータ駆動科学
+          href: mechanics/inverse/index.qmd
+          contents:
+            - section: 観測から力へ
+              contents:
+                - text: "1. 軌道から力を復元する"
+                  href: mechanics/inverse/force.qmd
+                - text: "2. 周期からポテンシャルを推定する"
+                  href: mechanics/inverse/period.qmd
+            - section: 保存量と作用の復元
+              contents:
+                - text: "3. 逆ネーターの定理"
+                  href: mechanics/inverse/inverse-noether.qmd
+                - text: "4. ヤコビの最終乗式"
+                  href: mechanics/inverse/last-multiplier.qmd
+                - text: "5. 保存量の探索法"
+                  href: mechanics/inverse/search.qmd
+            - section: 観測データによる検証
+              contents:
+                - text: "6. 観測データと運動方程式の同定"
+                  href: mechanics/inverse/data.qmd
+        - section: 運動の例
+          href: mechanics/examples/index.qmd
+          contents:
+            - text: 例1　重力だけを受ける運動
+              href: mechanics/examples/free-fall.qmd
+            - text: 例2　空気抵抗を受ける落下運動
+              href: mechanics/examples/drag.qmd
+            - text: 例3　放物運動
+              href: mechanics/examples/projectile.qmd
+            - text: 例18　最速降下曲線
+              href: mechanics/examples/brachistochrone.qmd
+            - text: 例4　単振動
+              href: mechanics/examples/harmonic.qmd
+            - text: 例5　減衰振動
+              href: mechanics/examples/damped.qmd
+            - text: 例6　強制振動
+              href: mechanics/examples/forced.qmd
+            - text: 例10　等速円運動と単振動
+              href: mechanics/examples/projection.qmd
+            - text: 例11　大振幅の単振り子
+              href: mechanics/examples/pendulum.qmd
+            - text: 例19　多数のばねと質点
+              href: mechanics/examples/chain.qmd
+            - text: 例7　ばねでつながれた2物体
+              href: mechanics/examples/two-body.qmd
+            - text: 例8　斜面を転がる剛体
+              href: mechanics/examples/rolling.qmd
+            - text: 例9　中心力を受ける質点の運動
+              href: mechanics/examples/central-force.qmd
+            - text: 例12　地球を貫くトンネル
+              href: mechanics/examples/tunnel.qmd
+            - text: 例13　回転円盤上のボール
+              href: mechanics/examples/turntable.qmd
+            - text: 例14　エレベーターと体重計
+              href: mechanics/examples/elevator.qmd
+            - text: 例15　物理振り子
+              href: mechanics/examples/physical-pendulum.qmd
+            - text: 例16　コマの歳差運動
+              href: mechanics/examples/precession.qmd
+            - text: 例17　中間軸のまわりの回転
+              href: mechanics/examples/intermediate-axis.qmd
+    - id: math
+      title: 物理数学
+      style: docked
+      collapse-level: 1
+      contents:
+        - math/index.qmd
+        - section: 線形代数
+          href: math/linear-algebra/index.qmd
+          contents:
+            - math/linear-algebra/vectors.qmd
+            - math/linear-algebra/spaces.qmd
+            - math/linear-algebra/matrix.qmd
+            - math/linear-algebra/systems.qmd
+            - math/linear-algebra/projection.qmd
+            - math/linear-algebra/eigen.qmd
+            - math/linear-algebra/polynomial.qmd
+            - math/linear-algebra/jordan.qmd
+            - math/linear-algebra/quadratic.qmd
+            - math/linear-algebra/hermitian.qmd
+            - math/linear-algebra/unitary.qmd
+            - math/linear-algebra/factorizations.qmd
+            - math/linear-algebra/matrix-functions.qmd
+            - math/linear-algebra/tensors.qmd
+        - section: 微分積分学
+          href: math/calculus/index.qmd
+          contents:
+            - math/calculus/limits.qmd
+            - math/calculus/calculus.qmd
+            - math/calculus/elementary.qmd
+            - math/calculus/mean-value.qmd
+            - math/calculus/taylor.qmd
+            - math/calculus/integral.qmd
+            - math/calculus/techniques.qmd
+            - math/calculus/improper.qmd
+            - math/calculus/parameters.qmd
+            - math/calculus/limits-many.qmd
+            - math/calculus/derivatives.qmd
+            - math/calculus/partial.qmd
+            - math/calculus/jacobian.qmd
+            - math/calculus/implicit.qmd
+            - math/calculus/extrema.qmd
+            - math/calculus/multipliers.qmd
+            - math/calculus/multiple.qmd
+            - math/calculus/coordinates.qmd
+            - math/calculus/moments.qmd
+            - math/calculus/fields.qmd
+            - math/calculus/line-integral.qmd
+            - math/calculus/surface.qmd
+            - math/calculus/operators.qmd
+            - math/calculus/vector-fields.qmd
+        - section: 実解析学
+          href: math/real-analysis/index.qmd
+          contents:
+            - math/real-analysis/completeness.qmd
+            - math/real-analysis/series.qmd
+            - math/real-analysis/absolute.qmd
+            - math/real-analysis/function-series.qmd
+            - math/real-analysis/uniform.qmd
+            - math/real-analysis/power-series.qmd
+            - math/real-analysis/termwise.qmd
+            - math/real-analysis/measure.qmd
+            - math/real-analysis/convergence.qmd
+        - section: 複素関数論
+          href: math/complex-analysis/index.qmd
+          contents:
+            - math/complex-analysis/complex-plane.qmd
+            - math/complex-analysis/complex.qmd
+            - math/complex-analysis/branches.qmd
+            - math/complex-analysis/holomorphic.qmd
+            - math/complex-analysis/harmonic-functions.qmd
+            - math/complex-analysis/contour.qmd
+            - math/complex-analysis/cauchy-theorem.qmd
+            - math/complex-analysis/cauchy-formula.qmd
+            - math/complex-analysis/laurent.qmd
+            - math/complex-analysis/singularities.qmd
+            - math/complex-analysis/residues.qmd
+            - math/complex-analysis/conformal.qmd
+        - section: フーリエ解析・積分変換
+          href: math/transforms/index.qmd
+          contents:
+            - math/transforms/orthogonality.qmd
+            - math/transforms/real-fourier.qmd
+            - math/transforms/fourier.qmd
+            - math/transforms/gibbs.qmd
+            - math/transforms/transform.qmd
+            - math/transforms/parseval.qmd
+            - math/transforms/spectra.qmd
+            - math/transforms/delta.qmd
+            - math/transforms/laplace-transform.qmd
+            - math/transforms/response.qmd
+        - section: 特殊関数
+          href: math/special-functions/index.qmd
+          contents:
+            - math/special-functions/gamma.qmd
+            - math/special-functions/beta.qmd
+            - math/special-functions/erf.qmd
+            - math/special-functions/legendre.qmd
+            - math/special-functions/associated.qmd
+            - math/special-functions/spherical.qmd
+            - math/special-functions/bessel.qmd
+            - math/special-functions/modified-bessel.qmd
+            - math/special-functions/hermite.qmd
+            - math/special-functions/laguerre.qmd
+            - math/special-functions/hypergeometric.qmd
+            - math/special-functions/elliptic.qmd
+        - section: 変分法
+          href: math/variations/index.qmd
+          contents:
+            - math/variations/functional.qmd
+            - math/variations/variation.qmd
+            - math/variations/endpoints.qmd
+            - math/variations/constraints-variation.qmd
+            - math/variations/second-variation.qmd
+            - math/variations/field-variation.qmd
+            - math/variations/functional-derivative.qmd
+        - section: 常微分方程式
+          href: math/ode/index.qmd
+          contents:
+            - math/ode/ode-types.qmd
+            - math/ode/ode.qmd
+            - math/ode/separation.qmd
+            - math/ode/integrating-factor.qmd
+            - math/ode/substitutions.qmd
+            - math/ode/exact-ode.qmd
+            - math/ode/linear-theory.qmd
+            - math/ode/wronskian.qmd
+            - math/ode/linear-ode.qmd
+            - math/ode/particular.qmd
+            - math/ode/euler-ode.qmd
+            - math/ode/frobenius.qmd
+            - math/ode/fundamental.qmd
+            - math/ode/exponential.qmd
+            - math/ode/phase-plane.qmd
+            - math/ode/floquet.qmd
+        - section: 偏微分方程式
+          href: math/pde/index.qmd
+          contents:
+            - math/pde/pde-types.qmd
+            - math/pde/pde.qmd
+            - math/pde/characteristics.qmd
+            - math/pde/separate-pde.qmd
+            - math/pde/sturm.qmd
+            - math/pde/wave-equation.qmd
+            - math/pde/heat.qmd
+            - math/pde/laplace-equation.qmd
+            - math/pde/poisson-equation.qmd
+            - math/pde/helmholtz.qmd
+            - math/pde/green-boundary.qmd
+            - math/pde/separate-curved.qmd
+        - section: 幾何学・位相数学
+          href: math/topology/index.qmd
+          contents:
+            - math/topology/euclidean.qmd
+            - math/topology/polar.qmd
+            - math/topology/conics.qmd
+            - math/topology/metric-spaces.qmd
+            - math/topology/connected.qmd
+            - math/topology/topology.qmd
+            - math/topology/homotopy.qmd
+            - math/topology/homology.qmd
+        - section: 微分幾何学
+          href: math/differential-geometry/index.qmd
+          contents:
+            - math/differential-geometry/curves.qmd
+            - math/differential-geometry/manifold.qmd
+            - math/differential-geometry/cotangent.qmd
+            - math/differential-geometry/tensor-fields.qmd
+            - math/differential-geometry/metric.qmd
+            - math/differential-geometry/connection.qmd
+            - math/differential-geometry/christoffel.qmd
+            - math/differential-geometry/geodesic.qmd
+            - math/differential-geometry/riemann.qmd
+            - math/differential-geometry/ricci.qmd
+            - math/differential-geometry/forms.qmd
+            - math/differential-geometry/stokes.qmd
+            - math/differential-geometry/lie-derivative.qmd
+            - math/differential-geometry/symplectic.qmd
+        - section: 群論・表現論
+          href: math/groups/index.qmd
+          contents:
+            - math/groups/groups.qmd
+            - math/groups/homomorphism.qmd
+            - math/groups/actions.qmd
+            - math/groups/representation.qmd
+            - math/groups/irreducible.qmd
+            - math/groups/characters.qmd
+            - math/groups/lie.qmd
+            - math/groups/generators.qmd
+            - math/groups/rotations.qmd
+            - math/groups/unitary-groups.qmd
+            - math/groups/spinors.qmd
+            - math/groups/coupling.qmd
+        - section: 確率論・統計学
+          href: math/probability/index.qmd
+          contents:
+            - math/probability/probability.qmd
+            - math/probability/random-variable.qmd
+            - math/probability/expectation.qmd
+            - math/probability/counts.qmd
+            - math/probability/normal.qmd
+            - math/probability/generating.qmd
+            - math/probability/limit-laws.qmd
+            - math/probability/likelihood.qmd
+            - math/probability/bayes.qmd
+            - math/probability/random-walk.qmd
+            - math/probability/markov.qmd
+            - math/probability/brownian.qmd
+        - section: 関数解析
+          href: math/functional-analysis/index.qmd
+          contents:
+            - math/functional-analysis/banach.qmd
+            - math/functional-analysis/hilbert.qmd
+            - math/functional-analysis/basis.qmd
+            - math/functional-analysis/linear-operator.qmd
+            - math/functional-analysis/bounded.qmd
+            - math/functional-analysis/adjoint.qmd
+            - math/functional-analysis/spectrum.qmd
+            - math/functional-analysis/spectral-theorem.qmd
+            - math/functional-analysis/projectors.qmd
+            - math/functional-analysis/dirac.qmd
+        - section: 摂動法・漸近解析
+          href: math/asymptotics/index.qmd
+          contents:
+            - math/asymptotics/regular.qmd
+            - math/asymptotics/secular.qmd
+            - math/asymptotics/lindstedt.qmd
+            - math/asymptotics/scales.qmd
+            - math/asymptotics/average.qmd
+            - math/asymptotics/layer.qmd
+            - math/asymptotics/wkb.qmd
+            - math/asymptotics/saddle.qmd
+        - section: 物理量の扱い
+          href: math/quantities/index.qmd
+          contents:
+            - math/quantities/units.qmd
+            - math/quantities/dimensions.qmd
+            - math/quantities/similarity.qmd
+            - math/quantities/uncertainty.qmd
+            - math/quantities/propagation.qmd
+    - id: computational
+      title: 計算物理学
+      style: docked
+      collapse-level: 1
+      contents:
+        - computational/index.qmd
+        - section: 根と面積を求める
+          href: computational/roots-and-integrals/index.qmd
+          contents:
+            - text: "1. ニュートン法と二分法"
+              href: computational/roots-and-integrals/newton.qmd
+            - text: "2. 関数の数値積分"
+              href: computational/roots-and-integrals/quadrature.qmd
+        - section: 運動を一歩ずつ追う
+          href: computational/time-integration/index.qmd
+          contents:
+            - text: "3. オイラー法と数値安定性"
+              href: computational/time-integration/euler.qmd
+            - text: "4. ルンゲ・クッタ法と適応刻み幅"
+              href: computational/time-integration/runge-kutta.qmd
+            - text: "5. シンプレクティック積分法"
+              href: computational/time-integration/symplectic.qmd
+        - section: 結果を検証する
+          href: computational/verification/index.qmd
+          contents:
+            - text: "6. 数値解の誤差と検証"
+              href: computational/verification/errors.qmd
+        - section: 構造と拘束を保つ
+          href: computational/structure/index.qmd
+          contents:
+            - text: "7. 変分積分法と離散ネーターの定理"
+              href: computational/structure/variational.qmd
+            - text: "8. 拘束付き積分とSHAKE・RATTLE法"
+              href: computational/structure/rattle.qmd
+        - section: 軌道と時系列を調べる
+          href: computational/trajectories/index.qmd
+          contents:
+            - text: "9. リアプノフ指数とQR分解"
+              href: computational/trajectories/spectrum.qmd
+            - text: "10. 周期軌道のシューティング法と分岐追跡"
+              href: computational/trajectories/shooting.qmd
+            - text: "11. 離散フーリエ変換とFFT"
+              href: computational/trajectories/fft.qmd
+        - section: 場を格子と要素に分ける
+          href: computational/fields/index.qmd
+          contents:
+            - text: "12. 有限差分法と安定条件"
+              href: computational/fields/differences.qmd
+            - text: "13. 有限要素法と弱形式"
+              href: computational/fields/fem.qmd
+    - id: guide
+      title: 物理ノート
+      style: docked
+      collapse-level: 1
+      contents:
+        - index.qmd
+        - map.qmd
+        - section: 分野横断テーマ
+          href: topics/index.qmd
+          contents:
+            - topics/conservation-laws.qmd
+            - topics/eigenvalue-problems.qmd
+            - topics/entropy.qmd
+            - topics/gauge-symmetry.qmd
+            - topics/geometry.qmd
+            - topics/greens-functions.qmd
+            - topics/oscillator.qmd
+            - topics/perturbation.qmd
+            - topics/phase-space.qmd
+            - topics/scattering.qmd
+            - topics/symmetry.qmd
+            - topics/variational-principle.qmd
+            - topics/waves.qmd
+        - experiments/index.qmd
+        - glossary/index.qmd
+        - research/index.qmd
+        - references/index.qmd
 
 format:
   html:
     theme: cosmo
-    css: style.css
+    css: [assets/css/style.css, assets/css/experiments.css]
     html-math-method: mathjax
     toc: true
     toc-title: このページの目次

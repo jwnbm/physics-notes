@@ -1,0 +1,83 @@
+---
+title: 熱伝導方程式と熱核
+subtitle: 物理数学　偏微分方程式
+---
+
+**棒の一点に熱を加えると、温度分布の幅は時間に比例して広がるだろうか。**
+
+## 熱伝導方程式
+
+::: {#def-math-heat}
+## 熱伝導方程式
+
+断面積一定の棒で側面からの放熱を無視する。温度を $u$、単位体積の熱容量を $C$、熱伝導率を $\lambda$ とする。熱流束 $j=-\lambda u_x$ と保存則 $Cu_t=-j_x$ から物性値一定なら
+
+$$
+u_t=\kappa u_{xx},\qquad \kappa=\lambda/C>0.
+$$
+
+これが**熱伝導方程式**で、拡散係数の次元は長さの二乗を時間で割ったものになる。
+:::
+
+::: {#prp-math-heat}
+## 温度の山での変化率
+
+$\kappa>0$ とする。滑らかな解の内部の空間的極大点では $u_t\le0$ となる。
+:::
+
+::: {.proof}
+時刻を固定すると極大点で $u_{xx}\le0$。従って $u_t=\kappa u_{xx}\le0$ であり、二階微分が負なら温度は下がる。
+:::
+
+## フーリエ変換から熱核を得る
+
+無限直線で空間変数 $x$ を波数 $k$ に変換すると $\partial_t\widehat u=-\kappa k^2\widehat u$。初期温度 $f$ に対して $\widehat u(k,t)=e^{-\kappa k^2t}\widehat f(k)$ である。大きい波数から先に減衰する。[ガウス関数の変換](../transforms/transform.qmd)を逆に使うと
+
+$$
+G(x,t)=\frac{1}{\sqrt{4\pi\kappa t}}
+\exp\left(-\frac{x^2}{4\kappa t}\right),\qquad t>0.
+$$
+
+この**熱核**は初期分布が単位デルタのときの基本解であり、一般の初期分布には $u(x,t)=\int_{\mathbb R}G(x-y,t)f(y)\,dy$ と重ね合わせる。
+
+## 保存される量と広がり
+
+$G$ の積分は1だから、可積分な初期分布では $\int u\,dx$ は保存される。$xG=-2\kappa t\,G_x$ を使い部分積分すると
+
+$$
+\int_{\mathbb R}x^2G\,dx=-2\kappa t\int_{\mathbb R}xG_x\,dx=2\kappa t.
+$$
+
+広がりの尺度は $\sqrt{2\kappa t}$。一方、高さは $t^{-1/2}$ に比例する。$t>0$ で熱核はどれだけ遠くでも正である。有限速度で情報が届く[波動方程式](wave-equation.qmd)との違いは拡散モデルの性質である。有限の棒では端での条件を満たすように解を修正する必要がある。
+
+## 操作実験　広がる熱核 {#lab-heatSpread}
+
+原点に単位量の熱を集中させた。中心の高さが下がるとき、橙の2点の間隔はどう変わるか。
+
+<div class="analytical-demo" data-analytical="heatSpread" role="group" aria-label="広がる熱核"></div>
+
+<script src="../labs/math-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+破線は $t=0.1$ の熱核、橙は中心から標準偏差だけ離れた点。厳密解の分散は $2\kappa t$ で、$\kappa=0.5$ なら時刻1で1となる。表示範囲外も含めた面積は常に1である。
+
+## 理解を確かめる
+
+初期温度 $u=A\cos(kx)$ の振幅が半分になる時間を求めよう。波長を2倍にしたらどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$k\ne0$ なら $e^{-\kappa k^2 t}=1/2$ から $t=\log2/(\kappa k^2)$。波長が2倍なら波数は半分なので時間は4倍。$k=0$ は一様で減衰しない。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[波動方程式とダランベールの解](wave-equation.qmd)　／　[ラプラス方程式と最大値原理](laplace-equation.qmd)
+
+<!-- /neighbors -->
+:::

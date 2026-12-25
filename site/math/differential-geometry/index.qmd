@@ -1,0 +1,26 @@
+---
+title: 微分幾何学
+---
+
+<!-- chapters -->
+
+曲がった面で長さや向きを比較し、測地線と曲率を計算する。微分形式で保存則を表す。
+
+- [曲線と曲面の微分幾何学](curves.qmd)　[図解]{.math-visual-tag}
+- [多様体・接空間と正則値](manifold.qmd)　[操作実験]{.math-visual-tag}
+- [接空間と余接空間](cotangent.qmd)
+- [テンソル場と座標変換](tensor-fields.qmd)
+- [計量テンソルと線素](metric.qmd)　[図解]{.math-visual-tag}
+- [接続と共変微分](connection.qmd)
+- [クリストッフェル記号](christoffel.qmd)
+- [平行移動と測地線](geodesic.qmd)　[操作実験]{.math-visual-tag}
+- [リーマン曲率テンソル](riemann.qmd)
+- [リッチテンソルとスカラー曲率](ricci.qmd)
+- [微分形式と外微分](forms.qmd)
+- [一般化されたストークスの定理](stokes.qmd)
+- [リー微分と流れ](lie-derivative.qmd)
+- [シンプレクティック幾何学](symplectic.qmd)　[図解]{.math-visual-tag}
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

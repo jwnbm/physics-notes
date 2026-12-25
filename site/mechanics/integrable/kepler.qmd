@@ -1,0 +1,171 @@
+---
+title: ケプラー問題の隠れた対称性
+subtitle: 第Ⅵ編　可積分系　第6章
+---
+
+::: {.chapter-guide}
+**前提**　中心力とポアソン括弧
+
+**到達目標**　保存ベクトルから軌道の向きと対称性を読み取る
+
+[数学の補足　円錐曲線と軌道](../../math/topology/conics.qmd)　／　[研究　ケプラー問題の速度円と球面の大円](#hodograph)
+:::
+
+**近点を指すベクトルをどう発見できるか。**
+
+逆二乗引力の下で相対運動を求める**ケプラー問題**では、空間の回転対称性から分かる角運動量のほかに、近点の方向も保存される。位置と運動量を一緒に変換して初めて見えてくる、この保存量に対応する対称性を**隠れた対称性**という。
+
+角運動量 $\mathbf L$ が一定でも、軌道面内の向きは決まらない。面内のベクトル $\mathbf p\times\mathbf L$ に、動径方向の補正 $g(r)\hat{\mathbf r}$ を加えてみる。
+
+## 力の形も同時に求める
+
+$\dot{\mathbf p}=F_r(r)\hat{\mathbf r}$ とする。$\hat{\mathbf r}\times\mathbf L=-mr^2\dot{\hat{\mathbf r}}$ を使えば、
+
+$$
+\frac{d}{dt}(\mathbf p\times\mathbf L+g\hat{\mathbf r})=g'\dot r\,\hat{\mathbf r}+(g-mr^2 F_r)\dot{\hat{\mathbf r}}.
+$$
+
+すべての初期条件でゼロになるには、互いに直交する二方向の係数が消える必要がある。従って $g'=0$ かつ $g=mr^2F_r$。引力なら $g=-m\alpha$ と書けて $F_r=-\alpha/r^2$ になる。特定の形の候補から逆二乗則まで選び出せた。
+
+## エネルギーを固定した変換
+
+[第Ⅲ編第15章](../analytical/brackets.qmd#lenz-bracket)の括弧によると、負エネルギーで $\mathbf D=\mathbf A/\sqrt{-2mH}$ は $\{D_i,D_j\}=\epsilon_{ijk}L_k$ を満たす。$\mathbf A$ が $x$ 方向、$\mathbf L$ が $z$ 方向の状態で、生成子を $D_y$ とすると
+
+$$
+\frac{dL_z}{ds}=-D_x,\qquad \frac{dD_x}{ds}=L_z.
+$$
+
+パラメータ $s$ に関して円を描く。$L_z^2+D_x^2$ は一定だが離心率は変わる。これは軌道上の時刻を進める操作とは違い、同じ長半径をもつ別の楕円を選ぶ操作である。[実験](../analytical/brackets.qmd#lab-brackets)で確かめよう。
+
+## 楕円の離心率を保存量だけで読む
+
+$U=-\alpha/r$ とし $\mathbf A=\mathbf p\times\mathbf L-m\alpha\hat{\mathbf r}$ と定義する。$\mathbf p\perp\mathbf L$ と $\hat{\mathbf r}\cdot(\mathbf p\times\mathbf L)=L^2/r$ より
+
+$$
+A^2=L^2(p^2-2m\alpha/r)+m^2\alpha^2=2mEL^2+m^2\alpha^2.
+$$
+
+$E<0$ を固定して $e=A/(m\alpha)$ とすれば $e^2=1-L^2/L_{\rm circ}^2$、$L_{\rm circ}^2=m\alpha^2/(-2E)$。同じ長半径で角運動量が円軌道の半分なら、離心率は $\sqrt3/2$ になる。
+
+## 動径作用を積分して楕円の閉じ方を求める {#radial-action}
+
+近点から遠点まで進み、再び近点に戻る一周期について、動径運動量を半径で積分して $2\pi$ で割った量が**動径作用**である。
+
+$E<0,\ L>0$ とし、$a=-\alpha/(2E),\ L^2=m\alpha a(1-e^2)$ を使う。遠点で運動量の符号も積分方向も逆転するので
+
+$$
+J_r=\frac1\pi\int_{a(1-e)}^{a(1+e)}\sqrt{2mE+\frac{2m\alpha}{r}-\frac{L^2}{r^2}}\,dr.
+$$
+
+$r=a(1-e\cos u)$ と置くと、根号の中は $(m\alpha/a)e^2\sin^2u/(1-e\cos u)^2$。$dr=ae\sin u\,du$ を掛けて
+
+$$
+J_r=\frac{\sqrt{m\alpha a}}\pi\int_0^\pi\left(1+e\cos u-\frac{1-e^2}{1-e\cos u}\right)du.
+$$
+
+$t=\tan(u/2)$ とすれば最後の分母の逆数の積分は $\int_0^\infty 2\,dt/[(1-e)+(1+e)t^2]=\pi/\sqrt{1-e^2}$。従って
+
+$$
+J_r=\sqrt{m\alpha a}(1-\sqrt{1-e^2})=\frac{m\alpha}{\sqrt{-2mE}}-L,\qquad H=-\frac{m\alpha^2}{2(J_r+L)^2}.
+$$
+
+角方向の作用は $L$ である。両偏微分は同じ $m\alpha^2/(J_r+L)^3$ となり、半径が一往復する間に角方向も一周する。ここで等速なのは正準角であり、実際の方位角速度 $L/(mr^2)$ は一定ではない。円の極限では $J_r=0$ となり近点方向を決められない。
+
+## 成分計算から三つのリー代数へ
+
+以下の $\{L_i,F\}$ は生成子を左に置いた作用である。[第Ⅲ編の規約](../analytical/brackets.qmd)で状態を正に回すときの変化は $\{F,L_i\}=-\{L_i,F\}$。同じ回転の計算でも、括弧の順序で符号が変わる。
+
+$L_i=\epsilon_{iab}r_ap_b$ と基本括弧から $\{L_i,r_j\}=-\epsilon_{iaj}r_a=\epsilon_{ijk}r_k$、$\{L_i,p_j\}=\epsilon_{ijb}p_b$。例えば $L_z$ の作用は $(x,y)\mapsto(y,-x)$ で、運動量の成分も同じように変わる。積の規則から
+
+$$
+\{L_z,L_x\}=\{L_z,yp_z-zp_y\}=-xp_z+zp_x=L_y.
+$$
+
+巡回置換と反対称性で $\{L_i,L_j\}=\epsilon_{ijk}L_k$。$b=p^2-m\alpha/r,\ s=\mathbf r\cdot\mathbf p$ は回転不変なので $A_j=br_j-sp_j$ から $\{L_i,A_j\}=\epsilon_{ijk}A_k$ も従う。
+
+残る括弧では $D_{ij}=r_ip_j-r_jp_i$ と置く。$\{b,s\}=m\alpha/r-2p^2$ を用いて、同種の積と交差項を分ける。
+
+$$
+\begin{aligned}\{br_i,br_j\}&=-2bD_{ij},\qquad\{sp_i,sp_j\}=0,\\ -\{br_i,sp_j\}-\{sp_i,br_j\}&=-(b+\{b,s\})D_{ij}=p^2D_{ij}.\end{aligned}
+$$
+
+従って $\{A_i,A_j\}=(-p^2+2m\alpha/r)D_{ij}=-2mH\epsilon_{ijk}L_k$。括弧を計算してからエネルギーを固定する。$E\ne0$ では $\mathbf D=\mathbf A/\sqrt{2m|E|}$ と規格化する。
+
+| 軌道 | 追加の生成子同士の括弧 | リー代数 |
+|---|---|---|
+| 楕円 | $+\epsilon_{ijk}L_k$ | $\mathfrak{so}(4)$ |
+| 放物線 | 規格化せず $\{A_i,A_j\}=0$ | $\mathfrak{iso}(3)$ |
+| 双曲線 | $-\epsilon_{ijk}L_k$ | $\mathfrak{so}(3,1)$ |
+
+負エネルギーでは[二組の回転](../analytical/brackets.qmd#lenz-bracket)に分かれる。ゼロでは三つの可換な生成子が並進と同じ代数をなす。正では符号が反転しローレンツ代数と同型になる。ここで分類したのは保存量が軌道の族に及ぼす変換であり、粒子が相対論的に運動するという主張ではない。
+
+## 研究の最前線　ケプラー問題の速度円と球面の大円 {#hodograph}
+
+**離心率の違う楕円を同じ球面上の大円として表せるか。**
+
+[速度空間の円](../newtonian/gravitation.qmd#sec-orbit-lab)をもう一度使う。$E<0$、$L>0$ とし、近点方向を $x$ 軸、運動方向を反時計回りに取る。真近点角を $f$、規格化した速度を $\mathbf u=\mathbf v/\sqrt{-2E/m}$ と書く。$\mathbf A=\mathbf p\times\mathbf L-m\alpha\hat{\mathbf r}$ と $e^2=1+2EL^2/(m\alpha^2)$ より
+
+$$
+\mathbf u=\frac{(-\sin f,\ e+\cos f)}{\sqrt{1-e^2}},\qquad c=\frac{e}{\sqrt{1-e^2}}.
+$$
+
+従って $u_x^2+(u_y-c)^2=1+c^2$。円の中心は動くが、展開すると $|\mathbf u|^2-1=2cu_y$ となる。
+
+### 逆ステレオ投影で平面を見つける
+
+単位球の北極から赤道面の点 $(u_x,u_y,0)$ へ直線を引き、球面とのもう一つの交点を取る。平面の点をこの交点に送る操作が**逆ステレオ投影**である。
+
+$$
+(X,Y,Z)=\frac{(2u_x,\,2u_y,\,|\mathbf u|^2-1)}{1+|\mathbf u|^2}.
+$$
+
+分子の関係から **$Z=cY$**。原点を通る平面と単位球との交線なので、どの離心率でも大円になる。
+
+<div class="analytical-demo" data-analytical="hodograph" role="group" aria-label="ケプラー問題の速度円と球面の大円"></div>
+
+左の青点は速度円の中心。右の青い破線が赤道で、緑の大円は斜めから見るため楕円状に見える。$e=0$ から $0.6$ へ動かし、傾きが変わっても $Z-cY=0$ が保たれることを確かめよう。再生は真近点角を等間隔に進めている。物理時間に沿う等速運動を示すものではない。
+
+**研究との接点**　Marle が解説するモーザーの正則化では、空間運動の負エネルギーのホドグラフが三次元球面上の大円に対応する。ここでは軌道面を固定して二次元球面を描いた。Moreno Díaz と Sancho de Salas は、位置と速度の双対性と一般化したヤコビの定理を使い、定曲率の計量のキリングベクトル場から角運動量とルンゲ＝レンツベクトルをネーター量として導く。円を写す計算は、その幾何学を目で確かめる一段階である。
+
+### この節の参考文献
+
+- [文献 5](../../research/index.qmd#refpaper-marle)　Charles-Michel Marle（2012）　[掲載論文](https://doi.org/10.3934/jgm.2012.4.181)　[arXiv:1011.5731v2](https://arxiv.org/abs/1011.5731v2)
+- [文献 6](../../research/index.qmd#refpaper-kepler)　Alejandro Moreno Díaz, Juan B. Sancho de Salas（2026）　[arXiv:2611.04791v1](https://arxiv.org/abs/2611.04791v1)
+
+::: {.callout-note collapse="true"}
+## 自習　固定エネルギーで作用を分ける
+
+$m=\alpha=1,\ E=-1/2,\ L=0.8$ とする。$J_r$ と離心率は？
+
+**解き方**　$J_r+L=1$ より $J_r=0.2$。$e^2=1-L^2=0.36$ なので $e=0.6$。
+
+**条件を変えると**　同じ $E$ で $L=1$ にすると $J_r=0$。動径の振れがなくなる。
+
+**[さらに確かめる](../analytical/brackets.qmd#lab-brackets)**　離心率を0.6と0に設定し、保存ベクトルの長さを比べる。
+:::
+
+## 理解を確かめる
+
+保存する $\mathbf A$ がゼロのとき、どの点が近点か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+非衝突の円軌道なので距離は一定で、特別な近点はない。
+:::
+
+::: {.reading-links}
+<script src="../../assets/js/study-labs.js" defer></script>
+
+<script src="../../assets/js/plot.js" defer></script>
+
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+<!-- neighbors -->
+
+[第Ⅵ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第5章　ハミルトン＝ヤコビ方程式と変数分離](separation.qmd)　／　[第7章　等方調和振動子とフラドキンテンソル](fradkin.qmd)
+
+<!-- /neighbors -->
+:::

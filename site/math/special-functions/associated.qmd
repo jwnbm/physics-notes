@@ -1,0 +1,86 @@
+---
+title: ルジャンドル陪関数
+subtitle: 物理数学　特殊関数
+---
+
+**方位角の方向にも波があると、極の近くで振幅はどう変わるか。**
+
+## ルジャンドル陪関数の定義
+
+::: {#def-math-associated}
+## ルジャンドル陪関数
+
+整数 $0\le m\le\ell$、$-1\le x\le1$ で、ここでは位相 $(-1)^m$ を含めて
+
+$$
+P_\ell^m(x)=(-1)^m(1-x^2)^{m/2}
+\frac{d^m}{dx^m}P_\ell(x)
+$$
+
+と定める。これが第1種の**ルジャンドル陪関数**である。$m$ は位数を表す。
+:::
+
+::: {#prp-math-associated}
+## 両極での消失
+
+$m>0$ のとき $P_\ell^m(1)=P_\ell^m(-1)=0$。
+:::
+
+::: {.proof}
+多項式の微分は両端で有限であり、因子 $(1-x^2)^{m/2}$ がゼロになる。$P_2^1=-3x\sqrt{1-x^2},\ P_2^2=3(1-x^2)$ だから、元の多項式と違って平方根が残ることもある。$x=\cos\theta$ とすれば極の近くでは $\sin^m\theta$ に比例して小さくなり、$m>0$ で方位角が一意でない極でも値がゼロに決まる。
+:::
+
+## 角度方程式への代入
+
+$P_\ell$ の方程式を $m$ 回微分し、$v=d^mP_\ell/dx^m$ と置く。
+
+$$
+(1-x^2)v''-2(m+1)xv'
++[\ell(\ell+1)-m(m+1)]v=0.
+$$
+
+$y=(-1)^m(1-x^2)^{m/2}v$ に直すと
+
+$$
+[(1-x^2)y']'+
+\left[\ell(\ell+1)-\frac{m^2}{1-x^2}\right]y=0.
+$$
+
+[球座標での分離](../pde/separate-curved.qmd)で得た式と一致する。$m$ を固定したとき異なる $\ell$ の解は直交する。規格化には
+
+$$
+\int_{-1}^1(P_\ell^m)^2dx=
+\frac{2}{2\ell+1}\frac{(\ell+m)!}{(\ell-m)!}
+$$
+
+を使う。実際、$P_\ell^{m+1}=-\sqrt{1-x^2}\,(P_\ell^m)'-mxP_\ell^m/\sqrt{1-x^2}$ を二乗積分し、交差項を部分積分して上の微分方程式を使うと、二乗ノルムは $(\ell-m)(\ell+m+1)$ 倍になる。$m=0$ から積を取ればこの式が出る。
+
+## 操作実験　位数と極付近の波形
+
+<div class="analytical-demo" data-analytical="associated" role="group" aria-label="位数と極付近の波形"></div>
+
+<script src="../labs/special-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+$\ell=5$ に固定し $\sqrt{(\ell-m)!/(\ell+m)!}\,P_\ell^m$ を表示する。$P_m^m=(-1)^m(2m-1)!!(1-x^2)^{m/2}$（$m=0$ では1、二重階乗は正の奇数の積）と初期値 $P_{m-1}^m=0$ から $(j-m+1)P_{j+1}^m=(2j+1)xP_j^m-(j+m)P_{j-1}^m$ を使う。開区間の零点は微分のたびに一つ減り $\ell-m$ 個になる。
+
+## 理解を確かめる
+
+$P_1^1$ の二乗積分を直接求めて規格化の式と比べよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$P_1=x$ より $P_1^1=-\sqrt{1-x^2}$。積分は $[x-x^3/3]_{-1}^1=4/3$ で、公式の $(2/3)(2!/0!)$ と一致する。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[ルジャンドル多項式](legendre.qmd)　／　[球面調和関数](spherical.qmd)
+
+<!-- /neighbors -->
+:::

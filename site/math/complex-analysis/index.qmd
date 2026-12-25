@@ -1,0 +1,24 @@
+---
+title: 複素関数論
+---
+
+<!-- chapters -->
+
+振動の位相を複素数で扱い、特異点の情報から実積分や二次元の場を求める。
+
+- [複素数と複素平面](complex-plane.qmd)　[図解]{.math-visual-tag}
+- [複素指数関数と振動](complex.qmd)　[図解]{.math-visual-tag}
+- [複素初等関数と対数の枝](branches.qmd)　[図解]{.math-visual-tag}
+- [正則関数と複素微分](holomorphic.qmd)
+- [調和関数と共役調和関数](harmonic-functions.qmd)
+- [複素線積分](contour.qmd)　[図解]{.math-visual-tag}
+- [コーシーの積分定理](cauchy-theorem.qmd)
+- [コーシーの積分公式](cauchy-formula.qmd)
+- [テイラー展開とローラン展開](laurent.qmd)　[図解]{.math-visual-tag}
+- [孤立特異点の分類](singularities.qmd)
+- [留数定理と実積分](residues.qmd)　[図解]{.math-visual-tag}
+- [等角写像と複素ポテンシャル](conformal.qmd)　[操作実験]{.math-visual-tag}
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

@@ -1,0 +1,86 @@
+---
+title: 汎関数と第一変分
+subtitle: 物理数学　変分法
+---
+
+**二点間の道を少し曲げたとき、距離は曲げた量に比例して増えるのか、それとも二乗に比例するのか。**
+
+## 汎関数の入力は関数
+
+::: {#def-math-functional}
+## 汎関数と第一変分
+
+関数 $y$ を受け取り一つの数を返す規則を**汎関数**という。例えば $y(0)=y(L)=0$ を満たす滑らかな曲線に、弧長
+
+$$
+J[y]=\int_0^L\sqrt{1+y'^2}\,dx
+$$
+
+を対応させる。候補の道を $y_\varepsilon=y+\varepsilon\eta$ と変える。端点を固定するので $\eta(0)=\eta(L)=0$ とする。$\eta$ は形、実数 $\varepsilon$ は変更の大きさを表す。$\varepsilon$ の関数として測った傾き
+
+$$
+\delta J[y;\eta]=
+\left.\frac{d}{d\varepsilon}J[y+\varepsilon\eta]\right|_{\varepsilon=0}
+$$
+
+を**第一変分**という。許されるすべての $\eta$ でこれがゼロなら停留する。
+:::
+
+::: {#prp-math-functional}
+## 局所極値の必要条件
+
+両符号の微小変分が許され、第一変分が存在するとき、局所極値を与える関数では第一変分はゼロである。
+:::
+
+::: {.proof}
+方向 $\eta$ を固定する。実関数 $\varepsilon\mapsto J[y+\varepsilon\eta]$ は原点で極値を取るので、そこでの微分係数はゼロである。
+:::
+
+## 直線からのずれ
+
+積分内で微分すると $\delta J=\int_0^L y'\eta'/\sqrt{1+y'^2}\,dx$。直線 $y=0$ では確かにゼロとなる。この場合、平方根をもう一段展開できる。$\eta'$ が有界なら
+
+$$
+J[\varepsilon\eta]-L=
+\frac{\varepsilon^2}{2}\int_0^L(\eta')^2dx+O(\varepsilon^4).
+$$
+
+$\eta=\sin(\pi x/L)$ なら増分の主項は $\pi^2\varepsilon^2/(4L)$。小さい振幅を半分にすると距離の増加は約4分の1になる。どんな曲線でも $\sqrt{1+y'^2}\ge1$ なので、この問題では大域的に最短であることも直接分かる。
+
+## 経路と時刻を分ける
+
+[作用原理](../../mechanics/analytical/action.qmd)では $q(t)$ の候補を変えると、同じ時刻での速度も $\dot q+\varepsilon\dot\eta$ に変わる。位置と速度の寄与を別々に計算してから、同じ $\eta$ に対する係数をまとめることが方程式の導出につながる。
+
+## 操作実験　道の長さと振幅の二乗 {#lab-pathLength}
+
+$L=1$ として $y=\varepsilon\sin(n\pi x)$ の振幅を負から正へ動かす。直線の近くで長さはどの程度変わるか。
+
+<div class="analytical-demo" data-analytical="pathLength" role="group" aria-label="道の長さと振幅の二乗"></div>
+
+<script src="../labs/math-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+緑は弧長積分を半波あたり80等分の中点則で計算した増分、青は $(n\pi\varepsilon)^2/4$。$n=2$ で振幅を0.05から0.1にすると、二次近似の増分は約0.025から約0.099になる。
+
+## 理解を確かめる
+
+水平な道を $n$ 個の半波からなる $\eta=\sin(n\pi x/L)$ に変えた。増分の二次の係数はどう変わるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\eta'=(n\pi/L)\cos(n\pi x/L)$ で二乗積分は $n^2\pi^2/(2L)$。従って係数は第1モードの $n^2$ 倍である。近似には $|\varepsilon|n\pi/L\ll1$ が必要になる。
+:::
+
+**力学で使う**　[変分法と作用原理](../../mechanics/analytical/action.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[オイラー・ラグランジュ方程式と最速降下曲線](variation.qmd)
+
+<!-- /neighbors -->
+:::

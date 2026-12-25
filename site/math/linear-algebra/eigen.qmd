@@ -1,0 +1,150 @@
+---
+title: 固有値と固有ベクトル・対角化
+subtitle: 物理数学　線形代数
+---
+
+**連成した二つの振動を一つずつ取り出すには、どの方向に動かすとよいか。**
+
+## 方向を保つベクトル
+
+::: {#def-math-eigen}
+## 固有値と固有ベクトル
+
+正方行列 $A$ に対し、$A v=\lambda v$ を満たすゼロでない列 $v$ を固有ベクトル、倍率 $\lambda$ を固有値という。
+:::
+
+::: {#prp-math-eigen}
+## 固有値の判定
+
+$\lambda$ が $A$ の固有値であることと $\det(A-\lambda I)=0$ は同値である。
+:::
+
+::: {.proof}
+固有ベクトルの条件は $(A-\lambda I)v=0$ に非零解があることに等しい。これは列が一次従属、すなわち行列式がゼロであることと同値である。
+:::
+
+**例　連成振動の二つのモード**
+
+$$
+A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix},\quad\det(A-\lambda I)=(2-\lambda)^2-1=(1-\lambda)(3-\lambda).
+$$
+
+$\lambda=1$ で $v_1=v_2$、3で $v_1=-v_2$。長さを1にそろえて列に並べると
+
+$$
+Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad Q^TQ=I,\qquad Q^TAQ=\operatorname{diag}(1,3).
+$$
+
+$\ddot x=-Ax$ に $x=Qy$ を代入して左から $Q^T$ を掛ければ、二つの角振動数は $1,\sqrt3$ になる。固有値はこの例では角振動数の二乗である。
+
+## 対角化できる条件 {#diagonalization}
+
+::: {#thm-math-eigen-next}
+## 対角化の必要十分条件
+
+$n$ 次正方行列 $A$ に対し、可逆な $P$ で $P^{-1}AP$ を対角行列 $D$ にできることを対角化可能という。その必要十分条件は一次独立な固有ベクトルを $n$ 本選べることである。
+:::
+
+::: {.proof}
+$P$ の列を $p_i$、$D$ の対角成分を $\lambda_i$ とすると
+
+$$
+P^{-1}AP=D
+\iff AP=PD
+\iff Ap_i=\lambda_i p_i\quad(1\le i\le n).
+$$
+
+従って対角化できる必要十分条件は、線形独立な固有ベクトルを $n$ 本選べることだ。
+:::
+
+$x=Py$ と書けば $y$ は固有ベクトルを基底にした成分で、$Ax=P(Dy)$ は各成分を別々に伸縮する。例えば冒頭の振動を $x(0)=(a,0)^T$ から静かに放すと、$y(0)=Q^Tx(0)=(a,a)^T/\sqrt2$。各成分の振動を元に戻すと
+
+$$
+\begin{aligned}
+x_1(t)&=\tfrac a2(\cos t+\cos(\sqrt3\,t)),\\
+x_2(t)&=\tfrac a2(\cos t-\cos(\sqrt3\,t)).
+\end{aligned}
+$$
+
+$t=0$ で変位と速度が初期条件に戻り、$\ddot x_2(0)=a$ も元の第2式と一致する。
+
+### 重根のときは核の次元を数える {#multiplicity}
+
+**特性多項式** $\chi_A(z)=\det(zI-A)$ の根 $\lambda$ の重複度を代数的重複度、固有空間 $E_\lambda=\ker(A-\lambda I)$ の次元を幾何学的重複度という。[掃き出し](systems.qmd#rank-test)から
+
+$$
+\dim E_\lambda=n-\operatorname{rank}(A-\lambda I).
+$$
+
+異なる固有値の固有空間から取った $w_i$ が $\sum_i w_i=0$ を満たすとする。両辺に $\prod_{j\ne i}(A-\lambda_j I)$ を作用させると $i$ 番目だけが残り、$\prod_{j\ne i}(\lambda_i-\lambda_j)w_i=0$。係数は非零だから各 $w_i=0$ である。従って各空間の基底を合わせてよく、次元の和が $n$ なら対角化できる。特に相異なる根が $n$ 個あれば十分である。
+
+$$
+B=2I_2,\qquad C=\begin{pmatrix}2&1\\0&2\end{pmatrix}.
+$$
+
+どちらも特性多項式は $(z-2)^2$。ところが $B-2I$ は階数0、$C-2I$ は階数1である。$B$ はすでに対角行列だが、$C$ の固有ベクトルはすべて $(1,0)^T$ に平行なので対角化できない。
+
+扱う数の範囲にも注意しよう。平面を90度回す行列の特性多項式は $z^2+1$ で、実数上では固有方向がなく、複素数上では根が $\pm i$ に分かれるので対角化できる。
+
+## 実対称行列の直交対角化 {#spectral-theorem}
+
+::: {#thm-symmetric-spectrum}
+## 実対称行列のスペクトル定理
+
+実対称行列 $A=A^T$ には必ず正規直交基底をなす固有ベクトルがある。これを実対称行列の**スペクトル定理**という。列を並べた直交行列 $Q$ は $Q^{-1}=Q^T$ を満たすので、冒頭のように転置だけで逆変換できる。
+:::
+
+::: {.proof}
+
+単位球面はコンパクトなので、連続関数 $x^TAx$ が最大になる単位ベクトル $u$ がある。$u$ に直交する任意の単位ベクトル $w$ に対し、$x=u\cos t+w\sin t$ は球面上にある。最大点で微分すると
+
+$$
+0=\left.\frac{d}{dt}(x^TAx)\right|_{t=0}=2w^TAu.
+$$
+
+従って $Au$ は $u$ に平行である。さらに $u^TAw=(Au)^Tw=0$ なので、$u$ に直交する空間は $A$ で保たれる。その空間に制限した行列も正規直交基底で対称だから、次元を一つずつ下げて同じ議論を繰り返せる。
+:::
+
+## 質量が異なるとき
+
+[基準振動](../../mechanics/analytical/modes.qmd)では $K v_i=\omega_i^2 M v_i$。実対称な $K,M$ なら
+
+$$
+v_j^TKv_i=\omega_i^2v_j^TMv_i=(Kv_j)^Tv_i=\omega_j^2 v_j^TMv_i.
+$$
+
+従って異なる固有値なら $v_j^TMv_i=0$。$M$ が[正定値](quadratic.qmd)ならこれを内積に使える。重複する固有値ではその空間内で直交する基底を選び直す。
+
+## 操作実験　固有方向を探す {#lab-eigenAxes}
+
+単位円上の点に $\operatorname{diag}(1,\lambda)$ を作用させる。右図で灰色の元の矢印と橙色の像が同じ直線に乗るのはどこか。
+
+<div class="analytical-demo" data-analytical="eigenAxes" role="group" aria-label="固有方向を探す"></div>
+
+<script src="../labs/math-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+$\lambda=0.5$ では座標軸上で重なる。負にすると縦軸で向きが反転する。$\lambda=1$ ではどの方向も固有方向になる。
+
+## 理解を確かめる
+
+$A$ の対角成分の和と行列式は固有値とどう対応するか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+特性多項式は $\lambda^2-4\lambda+3$。跡は和 $1+3$、行列式は積 $1\cdot3$ になる。
+:::
+
+**力学で使う**　[連成振動](../../mechanics/newtonian/coupled.qmd)　／　[連成振動とうなり](../../mechanics/waves/beats.qmd)　／　[はりの曲げと座屈](../../mechanics/continuum/beam.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[内積空間と直交化](projection.qmd)　／　[ケーリー・ハミルトンの定理と最小多項式](polynomial.qmd)
+
+<!-- /neighbors -->
+:::

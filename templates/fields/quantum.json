@@ -1,0 +1,90 @@
+{
+  "id": "quantum",
+  "title": "量子力学",
+  "volumes": [
+    {
+      "id": "foundations",
+      "title": "量子論の基礎",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "wave-mechanics",
+      "title": "波動力学",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "operators",
+      "title": "状態と演算子",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "one-dimensional",
+      "title": "一次元の運動",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "oscillator",
+      "title": "調和振動子",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "angular-momentum",
+      "title": "角運動量",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "hydrogen",
+      "title": "水素原子",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "spin",
+      "title": "スピン",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "approximation",
+      "title": "近似法",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "scattering",
+      "title": "散乱",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "identical-particles",
+      "title": "同種粒子",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "entanglement",
+      "title": "量子もつれ",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "open-systems",
+      "title": "開放量子系",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "relativistic",
+      "title": "相対論的量子力学",
+      "summary": "",
+      "chapters": []
+    }
+  ]
+}

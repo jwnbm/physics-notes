@@ -1,0 +1,78 @@
+---
+title: 非線形力学とカオスの目次
+subtitle: 第Ⅶ編　全8章
+toc-depth: 2
+---
+
+振幅が変わると周期も変わる。断面上の規則的な点列が崩れる過程を追い、予測の限界を調べる。
+
+::: {.book-start}
+[第1章から読む](nonlinear.qmd) [実験から読む](#experiments) [導出をたどる](#derivations) [学習マップ](../map.qmd)
+:::
+
+<!-- chapters -->
+
+## 第1部　振動と断面
+
+::: {.chapter-list}
+[第1章　非線形振動](nonlinear.qmd) 振幅を大きくすると振動数はどう変わるか。
+
+[第2章　ポアンカレ断面](section.qmd) 四次元の運動を一枚の図にどう描くか。
+
+:::
+
+## 第2部　摂動論と共鳴
+
+::: {.chapter-list}
+[第3章　摂動論と共鳴](resonance.qmd) 小さな力の効果が長く積み重なる条件は何か。
+
+[第4章　KAM定理と不変トーラス](kam.qmd) 小さな相互作用を加えると、どのトーラスが残るか。
+
+:::
+
+## 第3部　カオスを観察する
+
+::: {.chapter-list}
+[第5章　分岐とカオス](chaos.qmd) 解が一意でも予測が難しくなるのはなぜか。
+
+[第6章　リアプノフ指数](lyapunov.qmd) 初期値の誤差はどれくらい速く増えるか。
+
+[第7章　エノン＝ハイレス系](henon.qmd) エネルギーを上げると断面の島はどう変わるか。
+
+[第8章　標準写像](standard.qmd) 面積を保ちながら点の間隔は広がるか。
+
+:::
+
+<!-- /chapters -->
+
+## 研究の最前線
+
+::: {.chapter-list}
+[セパラトリクス通過と共鳴捕獲](resonance.qmd#crossing) 回転していた振り子が往復を始め、逆向きに抜け出すことはあるか。
+
+[可積分性の破れとリアプノフスペクトル](lyapunov.qmd#near-integrable) 最大指数が小さいとき、他の方向の不安定性も一様に弱いのか。
+:::
+
+[全9題と参考文献](../../research/index.qmd)
+
+## 実験から読む {#experiments}
+
+- [カピッツァの振り子を倒立させる](nonlinear.qmd#kapitza)
+- [結合を強めて二つの振動子を同期させる](nonlinear.qmd#sync)
+- [整数の範囲と共鳴網](kam.qmd#network)
+
+- [エルゴード性と混合性を点群で比べる](../dynamical-systems/flow.qmd#mixing)
+- [メルニコフ関数がゼロを横切る条件](chaos.qmd#melnikov)
+- [微小球の変形](lyapunov.qmd#spectrum)、[ボックス次元](lyapunov.qmd#box-counting)、[自己相関と周波数解析](lyapunov.qmd#frequency)
+
+- [位相のずれが蓄積を止めるまで](resonance.qmd#lab-detuning)
+- [整数格子で小分母を探す](kam.qmd#lab-divisors)
+- [周期倍化と初期値の差](chaos.qmd#lab-bifurcation)
+
+## 導出をたどる {#derivations}
+
+[振り子のセパラトリクス](../integrable/pendula.qmd#homoclinic)を解析的に解き、[共鳴正規形](resonance.qmd#normal-form)に現れる振り子と比べる。[連分数と共鳴の重なり](kam.qmd#continued-fractions)から多自由度系の拡散に進む。
+
+::: {.reading-links}
+[ホーム](../../index.qmd)　／　[運動の例](../examples/index.qmd)　／　[物理数学](../../math/index.qmd)　／　[計算物理学](../../computational/index.qmd)　／　[第Ⅷ編　多体問題と天体力学へ](../celestial/index.qmd)
+:::

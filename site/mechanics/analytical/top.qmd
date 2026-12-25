@@ -1,0 +1,75 @@
+---
+title: 剛体の解析力学
+subtitle: 第Ⅲ編　解析力学　第12章
+---
+
+::: {.chapter-guide}
+**前提**　慣性主軸と角速度
+
+**到達目標**　剛体の姿勢を座標で表し、保存量で運動を絞る
+
+[数学の補足　三次元回転群 SO(3)](../../math/groups/rotations.qmd)　／　[発展　回転行列から角速度を読む](../geometric/rotations.qmd)
+:::
+
+[コマの歳差運動](../examples/precession.qmd)で軸の傾きがほとんど一定に見える条件を探そう。固定点のある対称コマでは、二つの循環座標から傾きだけの方程式を作れる。
+
+剛体の姿勢を角度で指定し、その角度に共役な運動量から保存量を読み取るのが、ここで使う**剛体の解析力学**の方法である。
+
+## 回転を三つの角度に分ける
+
+対称軸と鉛直上向きの角を $\theta$、鉛直まわりの歳差角を $\phi$、軸まわりの自転角を $\psi$ とする。固定点から軸に沿って距離 $a$ に重心がある。[剛体の角速度](../newtonian/rigid-body.qmd)の軸方向成分は $\dot\psi+\dot\phi\cos\theta$。固定点まわりの横と軸方向の慣性モーメントを $I,I_3$ とすると
+
+$$
+L=\tfrac12 I(\dot\theta^2+\dot\phi^2\sin^2\theta)
++\tfrac12 I_3(\dot\psi+\dot\phi\cos\theta)^2-mga\cos\theta.
+$$
+
+## 二つの角運動量から章動を読む
+
+$\psi,\phi$ は循環座標だから
+
+$$
+s=p_\psi=I_3(\dot\psi+\dot\phi\cos\theta),\qquad
+j=p_\phi=I\dot\phi\sin^2\theta+s\cos\theta
+$$
+
+は一定。$0<\theta<\pi$ では $\dot\phi=(j-s\cos\theta)/(I\sin^2\theta)$。これをエネルギーへ戻すと
+
+$$
+E-\frac{s^2}{2I_3}=\frac I2\dot\theta^2+
+\underbrace{mga\cos\theta+\frac{(j-s\cos\theta)^2}{2I\sin^2\theta}}_{U_{\rm eff}(\theta)}.
+$$
+
+水平線と有効ポテンシャルが交わる二つの単純根の間を傾きが往復する。これが章動である。極小点に静かに置けば傾きが一定のまま歳差する。極では角度の選び方自体が特異になるので、分母だけから発散を判断できない。
+
+## この章の要点
+
+対称コマでは鉛直方向と対称軸方向の角運動量が一定になり、傾きの運動を一次元に帰着できる。
+
+::: {.callout-note collapse="true"}
+## 自習　水平な軸
+
+$\theta=\pi/2,\ j=6,\ I=2$ を SI 単位で与える。歳差角速度は？
+
+**解き方**　$\cos\theta=0$ より $j/I=3\,\mathrm{rad/s}$。
+:::
+
+## 理解を確かめる
+
+重力のモーメントがあるのに鉛直角運動量が保存するのはなぜか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+重力は鉛直なので、そのモーメントの鉛直成分はゼロ。固定点で受ける力もその点まわりのモーメントを持たない。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第11章　中心力問題と自由度の削減](central.qmd)　／　[第13章　ハミルトンの正準方程式](hamilton.qmd)
+
+<!-- /neighbors -->
+:::

@@ -1,0 +1,64 @@
+---
+title: 微分形式と外微分
+subtitle: 物理数学　微分幾何学
+---
+
+**接線に沿う積分と面を貫く積分を同じ言葉で表す。**
+
+## 一形式と二形式
+
+::: {#def-math-forms}
+## 一形式と面積形式
+
+接ベクトル $v$ を数に写す線形関数が余接ベクトル。その滑らかな場が一形式で、$\alpha=P\,dx+Q\,dy$ なら $\alpha(v)=Pv_x+Qv_y$。曲線上で $v=\dot r$ を代入し時間積分すれば線積分になる。平面の面積形式を次で定める。
+
+$$
+(dx\wedge dy)(u,v)=u_xv_y-u_yv_x.
+$$
+:::
+
+::: {#prp-math-forms}
+## 向きの反転
+
+面積形式は引数を交換すると符号が反転する。
+:::
+
+::: {.proof}
+交換後は $v_xu_y-v_yu_x=-(u_xv_y-u_yv_x)$ となる。
+:::
+
+外積 $\wedge$ はここでは微分形式の積で、同じ一形式を二度掛けるとゼロになる。上式は有向面積を測る二形式であり、三次元ベクトルの外積とは出力の種類が異なる。
+
+## 微分と境界
+
+関数の外微分は $df=f_xdx+f_ydy$。一形式では
+
+$$
+d\alpha=dP\wedge dx+dQ\wedge dy=(Q_x-P_y)\,dx\wedge dy.
+$$
+
+混合微分が交換できれば $d(df)=0$。$d\alpha=0$ を閉形式、$\alpha=df$ を完全形式という。完全なら閉じているが、穴があると逆は大域的には成立しない。
+
+ストークスの定理 $\int_{\partial S}\alpha=\int_Sd\alpha$ を二つの輪が囲む細い帯に使うと、閉形式の積分値は両輪で等しい。特に位相空間の $\alpha=p\,dq$ は $d\alpha=-dq\wedge dp$ なので、反時計回りの単位円では積分値は $-\pi$。通常の調和振動子は時計回りで、作用は正になる。
+
+## 理解を確かめる
+
+$\alpha=x\,dy-y\,dx$ の単位円上での反時計回りの積分は？
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$d\alpha=2dx\wedge dy$ なので $2\pi$。角度を直接代入しても同じ値になる。
+:::
+
+**力学で使う**　[位相空間とリウヴィルの定理](../../mechanics/analytical/phase.qmd)　／　[シンプレクティック多様体](../../mechanics/geometric/form.qmd)　／　[速度拘束と許される経路](../../mechanics/nonsmooth/velocity.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[リッチテンソルとスカラー曲率](ricci.qmd)　／　[一般化されたストークスの定理](stokes.qmd)
+
+<!-- /neighbors -->
+:::

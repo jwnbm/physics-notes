@@ -1,0 +1,74 @@
+---
+title: 誤差関数と拡散
+subtitle: 物理数学　特殊関数
+---
+
+**一端を突然温めた棒の中で、温度差が半分に達する位置はどの速さで進むか。**
+
+## 誤差関数と補誤差関数
+
+::: {#def-math-erf}
+## 誤差関数と補誤差関数
+
+ガウス関数を原点から積分して
+
+$$
+\operatorname{erf}z=\frac2{\sqrt\pi}\int_0^z e^{-u^2}du,\qquad
+\operatorname{erfc}z=1-\operatorname{erf}z
+$$
+
+と定める。前者を**誤差関数**、後者を補誤差関数という。
+:::
+
+::: {#prp-math-erf}
+## 単調性と零点
+
+実軸上の誤差関数は奇関数で狭義単調増加し、唯一の零点は原点である。
+:::
+
+::: {.proof}
+被積分関数が偶関数なので積分の上端を反転すると符号が変わる。微積分の基本定理から導関数は $2e^{-z^2}/\sqrt\pi>0$。従って原点以外ではゼロにならず、ガウス積分から両端の極限は $\pm1$ である。
+:::
+
+指数関数を項別積分すれば
+
+$$
+\operatorname{erf}z=\frac2{\sqrt\pi}\sum_{j=0}^\infty
+\frac{(-1)^j z^{2j+1}}{j!(2j+1)}.
+$$
+
+正の大きな $z$ では $\int_z^\infty e^{-u^2}du$ に $e^{-u^2}=-(e^{-u^2})'/(2u)$ を使って部分積分すると、$\operatorname{erfc}z\sim e^{-z^2}/(\sqrt\pi z)$。1に近い二数の引き算を避けて小さな裾の大きさを見積もれる。
+
+## 半無限の棒の拡散
+
+$x>0$ で $u_t=\kappa u_{xx}$、初期値0、端で $u(0,t)=1$、遠方で0とする。$z=x/(2\sqrt{\kappa t})$ とし $u=F(z)$ と置くと $F''+2zF'=0$。従って $F'=Ce^{-z^2}$。両端の条件を入れると $F=\operatorname{erfc}z$。一定の温度比では $z$ が一定なので、到達位置は $\sqrt t$ に比例する。
+
+## 操作実験　同じ温度比の位置を追う
+
+<div class="analytical-demo" data-analytical="errorCurve" role="group" aria-label="同じ温度比の位置を追う"></div>
+
+<script src="../labs/special-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+$\kappa=1$ の無次元量で $u=\operatorname{erfc}(x/(2\sqrt t))$ を示す。定義積分を160等分の複合シンプソン則で計算した。時刻を4倍にし、温度比が0.5になる位置の比を読もう。
+
+## 理解を確かめる
+
+標準正規密度 $e^{-x^2/2}/\sqrt{2\pi}$ を $-a$ から $a$ まで積分した確率を求めよう（$a>0$）。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+左右対称なので0から $a$ までの2倍。$u=x/\sqrt2$ に替えると $\operatorname{erf}(a/\sqrt2)$ になる。$a\to\infty$ で1に戻る。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[ベータ関数と定積分](beta.qmd)　／　[ルジャンドル多項式](legendre.qmd)
+
+<!-- /neighbors -->
+:::

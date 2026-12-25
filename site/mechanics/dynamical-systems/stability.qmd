@@ -1,0 +1,112 @@
+---
+title: 固定点と線形安定性
+subtitle: 第Ⅳ編　力学系と安定性　第2章
+---
+
+::: {.chapter-guide}
+**前提**　固定点と行列の固有値
+
+**到達目標**　線形化で固定点を分類し、判定できない条件を見分ける
+
+[数学の補足　相平面と平衡点の安定性](../../math/ode/phase-plane.qmd)　／　[発展　リアプノフの直接法と吸引領域](#direct)
+:::
+
+**振り子の上端と下端では何が違うか。**
+
+$f(z_*)=0$ とし $z=z_*+\eta$ と置けば $\dot\eta=Df(z_*)\eta+O(|\eta|^2)$。一次では行列の固有値が変化率を決める。
+
+二次元では[相平面の分類](../../math/ode/phase-plane.qmd)を使い、線形化行列の跡と行列式から軌道が巻き込むか離れるかを調べられる。
+
+## 振り子の二つの固定点
+
+$\dot\theta=p,\ \dot p=-\sin\theta$ を線形化すると
+
+$$
+Df=\begin{pmatrix}0&1\\-\cos\theta_*&0\end{pmatrix},\qquad \lambda^2=-\cos\theta_*.
+$$
+
+下端では $\lambda=\pm i$。純虚数だけでは一般の非線形安定性は決められないが、ここではエネルギーの厳密な極小を囲む等高線が近くの運動を閉じ込める。上端では $\lambda=\pm1$ で、ずれが増える向きと減る向きが一つずつある。
+
+## 一回ずつ観察する場合
+
+面積保存写像の固定点では線形化行列 $A$ の行列式が1なので $\lambda^2-(\operatorname{tr}A)\lambda+1=0$。$|\operatorname{tr}A|<2$ なら楕円型、$>2$ なら双曲型となる。[標準写像](../nonlinear/standard.qmd)で使う。
+
+## 線形化で判定がつかない場合
+
+$\ddot x=-x^3$ と $\ddot x=x^3$ は原点でどちらも線形化すると $\ddot x=0$ になる。速度を $v$ とすればそれぞれの保存量は
+
+$$
+E_+=v^2/2+x^4/4,\qquad E_-=v^2/2-x^4/4.
+$$
+
+前者は $|x|\le(4E_+)^{1/4}$ かつ $|v|\le\sqrt{2E_+}$ なので、小さな初期値は原点の近くにとどまる。後者では $x(0)=a>0,\ v(0)=0$ から $\ddot x\ge a^3$ が続くため、いくら小さい $a$ でも近傍を出る。
+
+## 跡と行列式で連続時間の固定点を分類する
+
+[変分方程式](../../math/ode/ode.qmd)を $\dot z=Az$ とし、$\tau=\operatorname{tr}A,\ D=\det A$ と置く。$\lambda^2-\tau\lambda+D=0$ だから
+
+$$
+\lambda_\pm=\frac{\tau\pm\sqrt{\tau^2-4D}}2.
+$$
+
+$D<0$ なら異符号の実根なので鞍点。$D>0$ では積が正で、$\tau^2>4D$ なら結節点、$\tau^2<4D$ なら渦状点である。どちらも $\tau<0$ で吸引し、$\tau>0$ で反発する。$\tau=0,D>0$ は線形系の中心。$D=0$ や重根の境界ではゼロ固有値や固有ベクトルの本数に注意する。
+
+<div class="analytical-demo" data-analytical="stability" role="group" aria-label="数式とグラフの比較実験"></div>
+
+<script src="../../assets/js/study-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+左は $\tau,D$ 平面。放物線 $D=\tau^2/4$ を境に実根と複素根が入れ替わる。右は $\ddot x=\tau\dot x-Dx$ の位相面で、線は異なる初期値の軌跡である。再生は同じ系の時刻を進める。係数の選択を変え、時間の向きに沿って原点から離れるか近づくかを見よう。
+
+連続時間で安定性を決めるのは固有値の実部、離散写像では絶対値である。時間 $T$ だけ進めると倍率が $e^{\lambda T}$ になることから両者はつながる。
+
+## リアプノフの直接法と吸引領域 {#direct}
+
+平衡点の近くに初期状態を取れば、その後も指定した近傍にとどまるとき安定という。さらに十分近い状態が平衡点に収束すれば漸近安定。距離が $C e^{-\alpha t}\|x(0)-x_*\|$ 以下に抑えられるなら指数安定である。これは二軌道の伸び率を測る[リアプノフ指数](../nonlinear/lyapunov.qmd)と区別しよう。
+
+### 振り子が最下点に戻ることを示す
+
+$\ddot\theta+\gamma\dot\theta+\omega_0^2\sin\theta=0$ に対し、下向きを原点に取って
+
+$$
+V=\tfrac12\dot\theta^2+\omega_0^2(1-\cos\theta),\qquad \dot V=-\gamma\dot\theta^2.
+$$
+
+$V$ は原点の近くで正定値。$\gamma=0$ なら小さな等高線にとどまるが、原点に吸い込まれない。$\gamma>0$ であっても、折り返し点で $\dot V=0$ なので、減少率の符号だけから収束を即断しない。
+
+$0<c<2\omega_0^2$ で $V\le c$ の原点を含む連結成分はコンパクトで、時間が進んでもそこから出ない。ラサールの不変性原理によれば極限は $\dot V=0$ の集合内の最大不変集合に含まれる。速度ゼロを保つには $\sin\theta=0$ も必要で、この範囲にあるのは下向きだけ。従ってこの部分は吸引領域に含まれる。これで吸引領域全体の境界を決めたわけではない。
+
+参考　Russ Tedrake, MIT [Underactuated Robotics, Lyapunov Analysis](https://underactuated.mit.edu/lyapunov.html)。
+
+::: {.callout-note collapse="true"}
+## 自習　跡だけで分かる範囲
+
+行列式1、跡3の実二次行列の固有値を求めよう。
+
+**解き方**　$\lambda^2-3\lambda+1=0$ より $(3\pm\sqrt5)/2$。一方が1より大きく、他方はその逆数。
+
+**条件を変えると**　跡2では恒等行列とせん断で長時間の振る舞いが違う。重根なら固有ベクトルも調べる。
+
+**[さらに確かめる](flow.qmd#mixing)**　猫写像で伸長と収縮が同時に起こるかを確かめる。
+:::
+
+## 理解を確かめる
+
+跡が2なら必ず安定か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+単位行列とせん断行列はともに跡2だが、後者の反復では変位が線形に増えうる。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅳ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第1章　状態空間とベクトル場](state.qmd)　／　[第3章　周期軌道と不変集合](cycles.qmd)
+
+<!-- /neighbors -->
+:::

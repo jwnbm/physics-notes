@@ -1,0 +1,85 @@
+---
+title: ルジャンドル多項式
+subtitle: 物理数学　特殊関数
+---
+
+**軸上にある点源からの距離の逆数を、観測方向の角度ごとに整理するにはどうすればよいか。**
+
+## 母関数と多重極展開
+
+原点から $z$ 軸上に距離 $a$ だけずれた点源を、距離 $r>a$、極角 $\theta$ の点から見る。余弦定理から逆距離は
+
+$$
+\frac{1}{\sqrt{r^2-2ra\cos\theta+a^2}}
+=\frac1r\sum_{\ell=0}^\infty P_\ell(\cos\theta)(a/r)^\ell.
+$$
+
+::: {#def-math-legendre}
+## ルジャンドル多項式
+
+ここで $(1-2xt+t^2)^{-1/2}=\sum_{\ell\ge0}P_\ell(x)t^\ell$（$|t|<1,\ |x|\le1$）の係数を**ルジャンドル多項式**と定めた。
+:::
+
+::: {#prp-math-legendre}
+## 端点での値
+
+非負整数 $\ell$ に対して $P_\ell(1)=1,\ P_\ell(-1)=(-1)^\ell$。
+:::
+
+::: {.proof}
+$x=\pm1$ で母関数は $1/(1\mp t)$ となる。等比級数に展開して $t^\ell$ の係数を比較する。
+:::
+
+$t=a/r$ が小さい遠方では、単極、双極、四重極の寄与が順に $1/r,1/r^2,1/r^3$ の速さで減少する。
+
+## 漸化式と微分方程式
+
+母関数を $G$ とすると $(1-2xt+t^2)G_t=(x-t)G$。係数を比べて
+
+$$
+(\ell+1)P_{\ell+1}=(2\ell+1)xP_\ell-\ell P_{\ell-1}.
+$$
+
+$P_0=1,\ P_1=x$ から $P_2=(3x^2-1)/2$。$x=1$ で $G=1/(1-t)$ だから $P_\ell(1)=1$。また $G(-x,t)=G(x,-t)$ より偶奇性が次数で決まる。
+
+$G$ を微分すると $\partial_x[(1-x^2)G_x]+\partial_t(t^2G_t)=0$。係数を取ると
+
+$$
+\frac{d}{dx}[(1-x^2)P_\ell']+\ell(\ell+1)P_\ell=0.
+$$
+
+これは[球座標の角度方程式](../pde/separate-curved.qmd)で方位角に依存しない場合である。
+
+## 直交性と規格化
+
+異なる次数の方程式を相手の多項式に掛けて引き、$[-1,1]$ で積分する。境界項は $1-x^2$ で消えるので異なる次数は直交する。$N_\ell=\int_{-1}^1P_\ell^2dx$ とし、$\int xP_\ell P_{\ell-1}dx$ を漸化式で両側から計算すると $\ell N_{\ell-1}/(2\ell+1)=\ell N_\ell/(2\ell-1)$。$N_0=2$ より $N_\ell=2/(2\ell+1)$ を得る。
+
+## 操作実験　次数と零点
+
+<div class="analytical-demo" data-analytical="legendre" role="group" aria-label="次数と零点"></div>
+
+<script src="../labs/special-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+三項漸化式で計算した。開区間 $(-1,1)$ の零点は $\ell$ 個ある。もし符号の変わる点が $\ell$ 個未満なら、それらを根にもつ低次多項式を掛けると積が一定符号になり、低次多項式との直交性に反する。
+
+## 理解を確かめる
+
+同じ強さの点源を $z=\pm a$ に置くと、遠方展開のどの項が消えるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+もう一方の源では $x=\cos\theta$ が $-x$ になる。$P_\ell(-x)=(-1)^\ell P_\ell(x)$ なので奇数次が消え、単極に続く最初の補正は四重極である。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[誤差関数と拡散](erf.qmd)　／　[ルジャンドル陪関数](associated.qmd)
+
+<!-- /neighbors -->
+:::

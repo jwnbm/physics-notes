@@ -1,0 +1,42 @@
+---
+title: 運動量写像
+subtitle: 第Ⅴ編　対称性と幾何学的力学　第8章
+---
+
+::: {.chapter-guide}
+**前提**　群作用と正準運動量
+
+**到達目標**　対称性の生成方向から対応する保存量を作る
+
+[数学の補足　指数写像と交換関係](../../math/groups/generators.qmd)　／　[応用](#application)
+:::
+
+**並進の運動量と回転の角運動量を同じ式で書けるか。**
+
+配置の無限小変位 $\xi_Q(q)$ と共役運動量 $p$ を組み合わせ、$\langle J(q,p),\xi\rangle=p\cdot\xi_Q(q)$ と定める。配置の群作用を余接束へ持ち上げたときの運動量写像である。生成方向 $\xi$ を入れると一つの数が返る。
+
+並進なら $\xi_Q=a$ で $J_a=p\cdot a$。回転なら $\xi_Q=a\times q$ だから $J_a=p\cdot(a\times q)=a\cdot(q\times p)$。軸を変えると角運動量の各成分を取り出せる。
+
+## 対称性の生成方向から対応する保存量を作る {#application}
+
+$J_a$ が生成する変換に対して $H$ が不変なら $\{H,J_a\}=0$。反対称性から $\dot J_a=\{J_a,H\}=0$ となる。[ネーターの定理](../analytical/noether.qmd#general-noether)の境界項がない場合に対応する。
+
+## 理解を確かめる
+
+一様重力 $U=mgz$ で保存する並進運動量は何か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+水平移動で $U$ は変わらないため $p_x,p_y$ が保存する。鉛直方向では $\dot p_z=-mg$ である。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅴ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第7章　群作用と対称性](action.qmd)　／　[第9章　対称性と保存則の具体例](symmetries.qmd)
+
+<!-- /neighbors -->
+:::

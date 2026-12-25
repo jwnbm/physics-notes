@@ -1,0 +1,19 @@
+---
+title: 学習マップ
+---
+
+何を予測したいかで出発点を選ぼう。矢印はおすすめの順序を表す。
+
+## 物体の動きを予測したい
+
+[ベクトルと成分](math/linear-algebra/vectors.qmd) → [運動学](mechanics/newtonian/kinematics.qmd) → [運動方程式](mechanics/newtonian/equation.qmd) → [放物運動](mechanics/examples/projectile.qmd)
+
+## 実験の波形を読みたい
+
+[単振動と位相](mechanics/waves/spring.qmd) → [フーリエ級数](math/transforms/real-fourier.qmd) → [測定列のFFT](computational/trajectories/fft.qmd)
+
+## 理論のつながりを調べたい
+
+[作用原理](topics/variational-principle.qmd) → [対称性](topics/symmetry.qmd) → [保存則](topics/conservation-laws.qmd)
+
+体系的に進むなら[力学の学習マップ](mechanics/map.qmd)、[物理数学](math/index.qmd)、[計算物理学](computational/index.qmd)へ。

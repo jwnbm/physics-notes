@@ -1,0 +1,95 @@
+---
+title: 発散・回転・ラプラシアン
+subtitle: 物理数学　微分積分学
+---
+
+**水が広がる流れと、全体が回る流れは、近くの流速の差からどう区別できるか。**
+
+## 発散と回転の局所的な意味
+
+::: {#def-math-operators}
+## 発散
+
+滑らかなベクトル場 $\mathbf F=(P,Q,R)$ を考える。点を中心とする小立方体の外向き流束を体積で割り、一辺をゼロに近づけた極限を**発散**という。
+:::
+
+::: {#prp-math-operators}
+## 発散の成分表示
+
+連続微分可能な場では次式が成立する。
+
+$$
+\operatorname{div}\mathbf F=\nabla\cdot\mathbf F=P_x+Q_y+R_z.
+$$
+:::
+
+::: {.proof}
+例えば一辺 $h$ の箱の左右の寄与は一次までの展開から $P_x h^3+o(h^3)$ となる。同様に残る二組の面から $Q_y h^3$ と $R_z h^3$ が一次近似の寄与として現れる。足して $h^3$ で割り極限を取れば式を得る。
+:::
+
+流速の発散の単位は時間の逆数である。
+
+単位法線 $\mathbf n$ をもつ小正方形の縁を右ねじの向きに一周し、循環を面積で割った極限を $\mathbf n$ 成分とするベクトルが**回転**である。$xy$ 面の上下の辺から $-P_y$、左右から $Q_x$ が出る。添字を巡回させれば
+
+$$
+\operatorname{rot}\mathbf F=\nabla\times\mathbf F
+=(R_y-Q_z,P_z-R_x,Q_x-P_y).
+$$
+
+$\mathbf v=a(x,y,0)$ は発散 $2a$、回転ゼロ。$\mathbf v=\omega(-y,x,0)$ は発散ゼロ、回転 $(0,0,2\omega)$。後者は[渦度](../../mechanics/continuum/vorticity.qmd)が剛体回転の角速度の2倍になる例である。
+
+## ラプラシアンと微分の恒等式
+
+スカラー場の勾配の発散を**ラプラシアン**という。
+
+$$
+\Delta f=\nabla^2f=\nabla\cdot(\nabla f)=f_{xx}+f_{yy}+f_{zz}.
+$$
+
+例えば熱が高温側から低温側へ流れ、熱流束が $\mathbf j=-k\nabla T$（$k$ は正の定数）なら正味の流入の体積密度は $-\nabla\cdot\mathbf j=k\Delta T$ である。
+
+二階偏導関数が連続なら $\nabla\times\nabla f=0$、$\nabla\cdot(\nabla\times\mathbf F)=0$。例えば前者の第3成分は $\partial_x\partial_y f-\partial_y\partial_x f$。後者も展開すると六項が二つずつ打ち消し合う。積の微分を各成分に使えば $\nabla\cdot(f\mathbf F)=\nabla f\cdot\mathbf F+f\nabla\cdot\mathbf F$ となる。
+
+## 直交曲線座標での表示 {#scale-factors}
+
+右手系の直交座標 $q_i$ の各方向で実際の長さが $h_i\,dq_i$ となるとき、$h_i=\|\partial_{q_i}\mathbf r\|$ を尺度因子という。$F_i$ は単位基底に沿う成分、$H=h_1h_2h_3$ とする。$i$ 方向の微小面積に付く係数は $H/h_i$ なので、流束の差を体積で割ると
+
+$$
+(\nabla f)_i=\frac{\partial_{q_i}f}{h_i},\qquad
+\nabla\cdot\mathbf F=\frac1H\sum_i\partial_{q_i}\left(\frac H{h_i}F_i\right).
+$$
+
+同様に面の縁の長さを掛けた成分の差から、$(i,j,k)$ が $(1,2,3)$ の巡回置換のとき
+
+$$
+(\nabla\times\mathbf F)_i
+=\frac{\partial_{q_j}(h_kF_k)-\partial_{q_k}(h_jF_j)}{h_jh_k}.
+$$
+
+円柱座標 $(r,\phi,z)$ の尺度因子は $(1,r,1)$、球座標 $(r,\theta,\phi)$ では $(1,r,r\sin\theta)$。球対称な $f(r)$ の勾配は動径成分 $f'$ だけをもつ。発散の式に代入すると $r>0$ で
+
+$$
+\Delta f=\frac1{r^2}\frac{d}{dr}(r^2 f')=f''+\frac2r f'.
+$$
+
+## 理解を確かめる
+
+$f=1/r$ のラプラシアンと、半径 $R$ の球を貫く $\nabla f$ の外向き流束を求めよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$r>0$ で $r^2f'=-1$ は定数なので $\Delta f=0$。球面では $4\pi R^2 f'(R)=-4\pi$。原点を除いた球殻なら内面の外向き法線は中心を向き、寄与 $4\pi$ が加わって合計ゼロになる。
+:::
+
+**力学で使う**　[保存系と散逸系の位相図](../../mechanics/dynamical-systems/dissipative.qmd)　／　[質量保存と連続の式](../../mechanics/continuum/continuity.qmd)　／　[完全流体とオイラー方程式](../../mechanics/continuum/euler.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[面積分と流束](surface.qmd)　／　[ベクトル解析の積分定理](vector-fields.qmd)
+
+<!-- /neighbors -->
+:::

@@ -1,0 +1,206 @@
+---
+title: 運動量と力積
+subtitle: 第Ⅰ編　ニュートン力学　第6章
+---
+
+::: {.chapter-guide}
+**前提**　運動方程式と時間積分
+
+**到達目標**　力積から運動量の変化を求め、質量の出入りを数える
+
+[数学の補足　定積分と微積分の基本定理](../../math/calculus/integral.qmd)　／　[発展　質量の変わる系　ロケットと雨を受ける台車](#rocket)
+:::
+
+走ってきた台車 A が、静止している台車 B にぶつかる。A はその場で止まるだろうか。それとも、後ろにはね返るだろうか。
+
+さらに、平面上で二つの円板を斜めに衝突させてみよう。初めは横向きにしか動いていなかったのに、衝突後に上下に分かれて進んでも、全運動量は保存されるのだろうか。[円板の衝突を再生する](collisions.qmd#sec-plane-collision)と、二つの矢印の和を確かめられる。
+
+[第5章](energy.qmd)で扱った運動エネルギーは、速さが同じなら右向きでも左向きでも同じ値をとる。衝突で運動の向きがどう変わるかを追うために、今度は運動方程式を時間について積分する。
+
+## 物理的な原理　運動量と力積 {.principle}
+
+::: {#def-momentum}
+## 運動量
+
+質量 $m$ の質点が速度 $\mathbf v$ で運動しているとき、その**運動量**を
+
+$$
+\mathbf p=m\mathbf v
+$$
+
+と定義する。運動量は速度と同じ向きをもつベクトルで、単位は $\mathrm{kg\,m/s}$ である。
+:::
+
+一つの慣性系で、質量が一定の質点を考える。[運動方程式](equation.qmd)の左辺を運動量で書き直すと、
+
+$$
+\frac{d\mathbf p}{dt}
+=m\frac{d\mathbf v}{dt}
+=\mathbf F_{\rm net}
+$$
+
+となる。合力は運動量の時間変化率に等しい。
+
+::: {#def-impulse}
+## 力積
+
+時刻 $t_1$ から $t_2$ までに力 $\mathbf F$ が質点に与える**力積**を
+
+$$
+\mathbf J=\int_{t_1}^{t_2}\mathbf F(t)\,dt
+$$
+
+と定義する。単位は $\mathrm{N\,s}$ で、$1\,\mathrm{N\,s}=1\,\mathrm{kg\,m/s}$ である。
+:::
+
+運動方程式の両辺を同じ時間区間で積分すると、**合力の力積は運動量の変化に等しい**。
+
+$$
+\mathbf p(t_2)-\mathbf p(t_1)
+=\int_{t_1}^{t_2}\mathbf F_{\rm net}(t)\,dt.
+$$ {#eq-impulse}
+
+### 力のグラフから衝突後の速度を読む
+
+右向きを正とする。静止していた質量 $2\,\mathrm{kg}$ の台車 B が、A から次のような水平力を受けたとする。ほかの水平力は無視する。
+
+![力が働く時間は 20 ms である。三角形の面積と、破線の高さをもつ長方形の面積は等しい。](../figures/impulse.svg){.lecture-figure fig-alt="力はゼロから10ミリ秒で400ニュートンに達し、20ミリ秒でゼロに戻る。平均の力は200ニュートン。"}
+
+力の成分を時間について積分した値は、グラフと時間軸の間の[符号付き面積](../../math/calculus/calculus.qmd)である。$20\,\mathrm{ms}=0.020\,\mathrm s$ なので、三角形の面積から
+
+$$
+J_B=\frac12\times 0.020\,\mathrm s\times 400\,\mathrm N
+=4\,\mathrm{N\,s}
+$$
+
+を得る。@eq-impulse より、B の速度は $J_B/m_B=2\,\mathrm{m/s}$ になる。平均の力は $4\,\mathrm{N\,s}/(0.020\,\mathrm s)=200\,\mathrm N$ である。同じ力積を倍の時間で与えると、速度の変化は同じで、平均の力は半分になる。
+
+## モデルの仮定　どこまでを系に含めるか {.assumptions}
+
+::: {#def-particle-system}
+## 質点系、内力と外力
+
+いくつかの質点をひとまとまりにして考えたものを**質点系**という。系に含まれる質点どうしが及ぼし合う力を**内力**、系の外の物体が系内の質点に及ぼす力を**外力**という。
+:::
+
+台車 B だけを系に選ぶと、A が B を押す力は外力である。A と B の両方を系に含めると、同じ力は内力になる。重力とレールからの垂直抗力は、どちらの選び方でも外力である。
+
+![破線で囲んだ部分を系に選ぶ。系内の物体が受ける水平方向の接触力だけを描いた。](../figures/system-boundary.svg){.lecture-figure fig-alt="上では B が A から受ける力は外力。下では A と B が及ぼし合う二つの力がともに内力になる。"}
+
+以下では系を構成する質点を途中で入れ替えず、それぞれの質量を一定とする。台車の例では水平なレールに沿う並進運動だけを扱い、車輪の回転は無視する。摩擦があっても、衝突中に摩擦が与える力積が台車どうしの力積に比べて十分小さければ、その間の水平運動への影響を無視できる。
+
+## 数学的な扱い　運動量保存則 {.math-step}
+
+::: {#def-total-momentum}
+## 全運動量
+
+$N$ 個の質点からなる系の**全運動量**は、各質点の運動量のベクトル和である。
+
+$$
+\mathbf P=\sum_{i=1}^N m_i\mathbf v_i.
+$$
+:::
+
+まず二つの質点 A、B を考える。B が A に及ぼす力を $\mathbf F_{A\leftarrow B}$ と書き、各質点に働く外力の合力に添字 $\mathrm{ext}$ をつける。
+
+$$
+\begin{aligned}
+\frac{d\mathbf p_A}{dt}
+&=\mathbf F_{A,\mathrm{ext}}+\mathbf F_{A\leftarrow B},\\
+\frac{d\mathbf p_B}{dt}
+&=\mathbf F_{B,\mathrm{ext}}+\mathbf F_{B\leftarrow A}.
+\end{aligned}
+$$
+
+[作用・反作用の法則](newton.qmd)より、$\mathbf F_{A\leftarrow B}=-\mathbf F_{B\leftarrow A}$ である。二つの力は別々の質点に働くので、個々の運動方程式には残る。二式を足すと初めて内力の項が消える。
+
+質点が三つ以上あっても、各対について内力が打ち消し合う。系全体に働く外力の合力を $\mathbf F_{\rm ext}$ とすると、
+
+$$
+\frac{d\mathbf P}{dt}=\mathbf F_{\rm ext},
+\qquad
+\Delta\mathbf P=\int_{t_1}^{t_2}\mathbf F_{\rm ext}\,dt.
+$$ {#eq-total-impulse}
+
+**外力の合力がゼロなら、系の全運動量は一定に保たれる。** これを運動量保存則という。外力の合力が途中でゼロでなくても、その力積がゼロなら区間の両端で全運動量は等しい。
+
+この関係は[成分ごと](../../math/linear-algebra/vectors.qmd)に使える。例えば、空中を飛ぶ物体が二つに分かれたとき、空気抵抗を無視すれば、重力が働いていても全運動量の水平成分は保存される。鉛直成分は重力の力積だけ変わる。
+
+### 接触している間の運動量を追う
+
+A の初めの運動量を $+3\,\mathrm{kg\,m/s}$、B を静止状態とする。先ほどの三角形のグラフで、接触の始まりから時刻 $t$ までの面積を $J_B(t)$ とする。その時点までに A が受けた力積は $-J_B(t)$ である。
+
+<div data-diagram="impulse"></div>
+<script src="../../assets/js/diagrams.js" defer></script>
+
+再生して、力が最大になる $10\,\mathrm{ms}$ で止めてみよう。色の付いた面積は三角形の半分で、A と B の運動量はそれぞれ $+1$ と $+2\,\mathrm{kg\,m/s}$ である。その後も力が正の間は B の運動量が増え続ける。A の棒がゼロを越えて左に伸びても、合計の棒の長さは変わらない。
+
+## 質量の変わる系　ロケットと雨を受ける台車 {#rocket}
+
+進行方向を正とし、ロケットの質量を $m$、速度を $v$、機体から見て後ろ向きの排気の速さを $u>0$ とする。短時間 $dt$ に機体の質量は $dm<0$ だけ変わり、質量 $-dm$ の気体が出る。排気まで含む同じ物質を追えば
+
+$$
+mv+F_{\rm ext}dt=(m+dm)(v+dv)+(-dm)(v-u).
+$$
+
+$vdm$ が消え、二次の微小量 $dm\,dv$ を除くと $m\dot v=F_{\rm ext}-u\dot m$。推力は $-u\dot m$ である。外力なし、一定の排気速度で積分するとツィオルコフスキーの式を得る。
+
+$$
+v_f-v_0=-u\int_{m_0}^{m_f}\frac{dm}{m}=u\log\frac{m_0}{m_f}.
+$$
+
+半分の質量まで燃やすと増速は $u\log 2$。鉛直上昇で一定の重力だけを加えれば燃焼時間 $\tau$ に対しさらに $-g\tau$ が付く。
+
+一方、水平に動く台車に鉛直の雨がたまり、外から水平力が働かなければ、入ってくる水の水平運動量はゼロ。$mv=(m+dm)(v+dv)$ より $m\dot v=-v\dot m$。質量が倍になれば速度は半分になる。物質とともに境界を出入りする運動量を先に調べるのが要点である。
+
+## この章の要点
+
+系の境界を決めてから、外力の力積を全運動量の変化と比べる。質量が出入りする場合には運び込まれる運動量も数える。
+
+::: {.callout-note collapse="true"}
+## 自習　力積の符号
+
+質量 2 kg の物体の速度が毎秒 3 m から毎秒 −1 m に変わる。力積は？
+
+**解き方**　$2(-1-3)=-8\,\mathrm{N\,s}$。
+:::
+
+## 理解を確かめる
+
+衝突時間が半分になると、同じ力積を与える平均の力はどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+力積を時間で割るので、平均の力は同じ向きで大きさが2倍になる。
+:::
+
+::: {.reading-links}
+[例7　ばねでつながれた2物体](../examples/two-body.qmd)　／　[ベクトルと成分](../../math/linear-algebra/vectors.qmd)
+
+<!-- neighbors -->
+
+[第Ⅰ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第5章　仕事とエネルギー](energy.qmd)　／　[第7章　質点系と重心運動](particles.qmd)
+
+<!-- /neighbors -->
+:::
+
+<script>
+{
+  const sections = {
+    "def-center-of-mass": "particles.html",
+    "def-collision-types": "collisions.html",
+    "def-restitution": "collisions.html",
+    "eq-center-velocity": "particles.html",
+    "eq-collision-loss": "collisions.html",
+    "eq-collision-momentum": "collisions.html",
+    "eq-collision-velocities": "collisions.html",
+    "eq-restitution": "collisions.html",
+    "sec-plane-collision": "collisions.html"
+};
+  const id = location.hash.slice(1);
+  if (Object.hasOwn(sections, id)) location.replace(sections[id] + location.search + location.hash);
+}
+</script>

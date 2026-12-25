@@ -1,0 +1,90 @@
+---
+title: スカラー場とベクトル場
+subtitle: 物理数学　微分積分学
+---
+
+**地図の等高線を見て、同じ距離を歩いて最も高度が上がる方向を選べるだろうか。**
+
+## 点ごとに数と矢印を割り当てる
+
+各点に温度や圧力のような一つの数を割り当てる関数を**スカラー場**、流速や力のようなベクトルを割り当てる関数を**ベクトル場**という。時間にも依存する場合、以下の空間微分では時刻を固定する。
+
+直交デカルト座標で微分演算子を並べた $\nabla=(\partial_x,\partial_y,\partial_z)$ を**ナブラ**と読む。スカラー場 $T$ に作用させて得るベクトル場
+
+$$
+\operatorname{grad}T=\nabla T=(T_x,T_y,T_z)
+$$
+
+を**勾配**という。温度がケルビン、座標がメートルなら勾配の単位は $\mathrm{K/m}$ である。
+
+## 最も速く増す方向と等位面
+
+::: {#def-math-fields}
+## 方向微分
+
+$T$ の単位ベクトル $u$ に沿う方向微分を $D_uT(p)=\left.\frac{d}{ds}T(p+su)\right|_{s=0}$ とする。
+:::
+
+::: {#prp-math-fields}
+## 勾配の方向と最大変化率
+
+全微分可能な $T$ の方向微分の最大値は $\|\nabla T\|$ である。
+:::
+
+::: {.proof}
+全微分可能な場で単位ベクトル $u$ に沿う方向微分は、連鎖律から
+
+$$
+D_u T=\left.\frac{d}{ds}T(p+su)\right|_{s=0}
+=\nabla T(p)\cdot u.
+$$
+
+勾配が非零なら、なす角を $\alpha$ として右辺は $\|\nabla T\|\cos\alpha$。従って最大値は $\|\nabla T\|$ で、勾配の方向で達成する。勾配がゼロなら一次の変化はどの方向でもゼロで、[二次以上の項](extrema.qmd)が必要になる。
+:::
+
+$T=c$ で定まる面を**等位面**という。面上の曲線 $\mathbf r(s)$ では $0=dT/ds=\nabla T\cdot\mathbf r'$ なので、非零の勾配は面の法線になる。平面上の等高線でも同じ議論ができる。
+
+## 球対称な場と力
+
+$r=\sqrt{x^2+y^2+z^2}>0$ で $r_x=x/r$。他の成分も同様だから $\nabla r=\mathbf r/r$ となる。[万有引力](../../mechanics/newtonian/gravitation.qmd)の位置エネルギー $U=-GMm/r$ から
+
+$$
+\mathbf F=-\nabla U=-\frac{dU}{dr}\frac{\mathbf r}{r}
+=-\frac{GMm}{r^3}\mathbf r.
+$$
+
+力の大きさは $GMm/r^2$ で、等位面である球面に垂直に中心へ向かう。原点にはこの式を適用できない。
+
+## 操作実験　矢印に沿って粒子を流す {#lab-fieldFlow}
+
+速度場 $\mathbf v=(ax-y,x+ay)$ を固定して粒子を放す。$a$ の符号を変えると渦の巻き方と半径はどう変わるか。
+
+<div class="analytical-demo" data-analytical="fieldFlow" role="group" aria-label="矢印に沿って粒子を流す"></div>
+
+<script src="../labs/math-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+灰色の矢印は速度の0.15倍。初期位置 $(0.55,0)$ からの厳密解は $0.55e^{at}(\cos t,\sin t)$。$a=0$ で円、正で外向き、負で内向きになる。破線はこの先の軌道を示す。
+
+## 理解を確かめる
+
+$T=x^2+2y^2$ の点 $(2,1)$ で最急上昇方向と等高線の接線方向を一つずつ求めよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+勾配は $(2x,4y)=(4,4)$。正規化すれば $(1,1)/\sqrt2$、これと直交する $(1,-1)/\sqrt2$ が接線方向である。方向微分は順に $4\sqrt2,0$ となる。
+:::
+
+**力学で使う**　[静止流体と圧力](../../mechanics/continuum/pressure.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[重積分の応用](moments.qmd)　／　[線積分と保存力](line-integral.qmd)
+
+<!-- /neighbors -->
+:::

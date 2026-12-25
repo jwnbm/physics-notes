@@ -1,0 +1,83 @@
+---
+title: リーマン曲率テンソル
+subtitle: 物理数学　微分幾何学
+---
+
+**平面の極座標と球面ではどちらも接続係数が現れる。座標に依存せず曲がりを区別するには何を計算するか。**
+
+## 共変微分の交換と曲率
+
+::: {#def-math-riemann}
+## リーマン曲率テンソル
+
+ベクトルを異なる順序で運ぶ効果を比べる。ここでは符号を
+
+$$
+R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z
+$$
+
+と定める。$[X,Y]f=X(Yf)-Y(Xf)$ はベクトル場の交換子である。積の微分則を使うと $X,Y,Z$ のどれに関数を掛けても、その関数の微分を含む項が相殺する。このため各点のベクトルだけで値が決まる。これが**リーマン曲率テンソル**である。
+:::
+
+::: {#prp-math-riemann}
+## 曲率の反対称性
+
+$R(Y,X)Z=-R(X,Y)Z$ が成り立つ。
+:::
+
+::: {.proof}
+定義の初めの二項は入れ替わり、最後の項も $[Y,X]=-[X,Y]$ により符号が反転する。
+:::
+
+座標基底は互いに交換する。$R(\partial_i,\partial_j)\partial_k=R^\ell{}_{kij}\partial_\ell$ と定め、反復添字を足すと
+
+$$
+\begin{aligned}
+R^\ell{}_{kij}
+={}&\partial_i\Gamma^\ell{}_{jk}-\partial_j\Gamma^\ell{}_{ik}\\
+&+\Gamma^\ell{}_{im}\Gamma^m{}_{jk}
+-\Gamma^\ell{}_{jm}\Gamma^m{}_{ik}.
+\end{aligned}
+$$
+
+## 球面のガウス曲率
+
+[球面の接続係数](christoffel.qmd)を代入する。$i=\theta,j=k=\phi,\ell=\theta$ とすると
+
+$$
+\begin{aligned}
+R^\theta{}_{\phi\theta\phi}
+&=\partial_\theta(-\sin\theta\cos\theta)
+-(-\sin\theta\cos\theta)\cot\theta\\
+&=\sin^2\theta.
+\end{aligned}
+$$
+
+半径を $a$ と書く。二方向 $X,Y$ が張る平面の断面曲率は
+
+$$
+K=\frac{g(R(X,Y)Y,X)}
+{g(X,X)g(Y,Y)-g(X,Y)^2}.
+$$
+
+$X=\partial_\theta,\ Y=\partial_\phi$ なら分子は $a^2\sin^2\theta$、分母は $a^4\sin^2\theta$ なので $K=1/a^2$。二次元ではこれがガウス曲率である。[曲面の外からの計算](curves.qmd)と一致し、計量だけで求められた。
+
+## 理解を確かめる
+
+平面の極座標で $R^r{}_{\phi r\phi}$ を計算しよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\Gamma^r{}_{\phi\phi}=-r,\ \Gamma^\phi{}_{r\phi}=1/r$ から $\partial_r(-r)-(-r)(1/r)=-1+1=0$。座標基底の変化があっても平面の曲率はゼロである。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[平行移動と測地線](geodesic.qmd)　／　[リッチテンソルとスカラー曲率](ricci.qmd)
+
+<!-- /neighbors -->
+:::

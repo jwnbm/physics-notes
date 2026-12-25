@@ -1,0 +1,70 @@
+---
+title: 変分の基本補題と自然境界条件
+subtitle: 物理数学　変分法
+---
+
+**積分した結果がゼロなら、いつ被積分関数までゼロになるか。**
+
+## 変分法の基本補題
+
+::: {#def-math-endpoints}
+## 試験関数
+
+ここでは開区間の内部にコンパクトな台を持つ滑らかな実関数を試験関数と呼ぶ。
+:::
+
+::: {#lem-math-endpoints}
+## 変分法の基本補題
+
+連続な $g$ がすべての試験関数 $\eta$ に対して $\int g\eta\,dt=0$ を満たすなら、区間内で $g=0$。
+:::
+
+::: {.proof}
+ある点で $g>0$ なら連続性から周囲の小区間でも正である。そこだけで正の山になる $\eta$ を選ぶと積分が正になって矛盾する。負の場合も同様だから $g=0$ である。
+:::
+
+**注意**　定数関数だけで積分しても、正負の相殺を見落とす。
+
+## 端点を動かす
+
+$S=\int_a^b L(q,\dot q,t)\,dt$ とし $q_\epsilon=q+\epsilon\eta$ の固定時刻での変化を $\eta$ とする。経路族の混合微分が連続なら $\partial_\epsilon\dot q_\epsilon=d(\partial_\epsilon q_\epsilon)/dt$。区間がコンパクトで被積分関数とそのパラメータ微分が連続なら積分内で微分できる。$p=L_{\dot q}$ として部分積分すると
+
+$$
+\delta S=\int_a^b(L_q-\dot p)\eta\,dt+[p\eta]_a^b.
+$$
+
+基本補題からまず内部の方程式が決まる。終時刻を固定し終位置だけ自由にすれば $p(b)=0$ が自然境界条件。終時刻も動くときは積分区間の変化 $L\delta b$ を足し、全変位 $\delta q_b=\eta(b)+\dot q(b)\delta b$ を用いる。端点項は $p\,\delta q_b-H\,\delta b$ になる。
+
+## 共役点を探す
+
+停留経路を少しずつ変えた解の族で、線形化した変位が始点と再びある点でゼロになれば後者は共役点である。単振動の変位は $\ddot\eta+\omega^2\eta=0$ を満たすので、始点を0にすると非自明な $\eta=A\sin\omega t$ の最初の再会は $\pi/\omega$。[第二変分](../../mechanics/analytical/action.qmd#second-variation)の符号が変わる境界に一致する。
+
+## 第二変分からヤコビ方程式へ {#jacobi-variation}
+
+一自由度で両端を固定し、停留経路に沿って $P=L_{\dot q\dot q},\ B=L_{q\dot q},\ C=L_{qq}$ とする。第二変分の交差項は $2B\eta\dot\eta=B(d/dt)\eta^2$ だから、部分積分により
+
+$$
+\delta^2 S=\int [P\dot\eta^2+(C-\dot B)\eta^2]dt.
+$$
+
+この二次形式を $\eta$ について停留させると、線形方程式 $d(P\dot\eta)/dt-(C-\dot B)\eta=0$ を得る。これがヤコビ方程式である。$L=m\dot q^2/2-U(q)$ なら $m\ddot\eta+U''(q(t))\eta=0$。単振動の例は係数が一定になる場合である。
+
+## 理解を確かめる
+
+終点が曲線 $q_b=g(b)$ 上を動くときの端点条件は？
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\delta q_b=g'(b)\delta b$ を代入し、任意の $\delta b$ に対し $p g'-H=0$ を得る。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[オイラー・ラグランジュ方程式と最速降下曲線](variation.qmd)　／　[拘束条件付き変分問題](constraints-variation.qmd)
+
+<!-- /neighbors -->
+:::

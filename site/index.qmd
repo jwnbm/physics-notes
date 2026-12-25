@@ -7,94 +7,33 @@ toc: false
 
 執筆にはCodexの力を借りている。
 
-## 力学
-
-[学習マップで道順を選ぶ](mechanics/map.qmd)　／　[一つの現象を多角的に読む](mechanics/themes.qmd)　／　[数理実験集](mechanics/experiments.qmd)
-
-### 基礎力学
-
-::: {.chapter-list}
-[第Ⅰ編　ニュートン力学](mechanics/index.qmd) 全18章。力から運動を予測し、保存則で結果を読み直す。
-
-[第Ⅱ編　振動・波動](waves/index.qmd) 全17章。一つのばねから始め、二つの振動数の重ね合わせ、波束の伝播、孤立波までを追う。
-
-[第Ⅲ編　解析力学](analytical/index.qmd) 全20章。振り子の棒の力を消す工夫から始めて、対称性、位相空間、弦の波までをたどる。
-
+::: {.book-start}
+[学習マップ](map.qmd) [分野横断テーマ](topics/index.qmd) [数理実験室](experiments/index.qmd) [用語集](glossary/index.qmd)
 :::
 
-### 力学の数学的構造
+## 基礎物理学
 
-::: {.chapter-list}
-[第Ⅳ編　力学系と安定性](systems/index.qmd) 全5章。一つの状態を点で描き、点の進む向き、軌道の安定性、集団の時間発展を順に読む。
+[力学](mechanics/index.qmd)　落下する物体から惑星の軌道まで、運動の変化を力と保存則から調べる。[初めての人はここから](mechanics/newtonian/basics.qmd)。
 
-[第Ⅴ編　対称性と幾何学的力学](geometry/index.qmd) 全13章。振り子の速度と運動量が別の変換則に従う理由から、回転対称性を使って自由度を減らす方法へ進む。
+今後扱う分野は電磁気学、熱力学、統計力学、量子力学、相対論。
 
-[第Ⅵ編　可積分系](integrable/index.qmd) 全11章。独立で両立する保存量を数え、規則的な運動が周期軌道や不変トーラスに乗る条件を調べる。
+## 応用分野
 
-[第Ⅶ編　非線形力学とカオス](nonlinear/index.qmd) 全8章。振幅が変わると周期も変わる。
+光学、物性物理学、原子核・素粒子物理学、宇宙物理学を予定している。天体の運動は[多体問題と天体力学](mechanics/celestial/index.qmd)から読める。
 
-:::
+## 物理を調べる方法
 
-### 個別の物理系
+実験物理学は今後の予定。現在は式の導出と数値計算を次の二つにまとめている。
 
-::: {.chapter-list}
-[第Ⅷ編　多体問題と天体力学](advanced/index.qmd) 全7章。多体運動の座標を選び、重力による潮汐や軌道変更を調べる。
-
-[第Ⅸ編　連続体力学](continuum/index.qmd) 全17章。一つの粒子を追う記述から、場所ごとの密度・速度・応力を使う記述へ進む。
-
-[第Ⅹ編　非滑らかな力学と拘束系](contact/index.qmd) 全5章。離陸、衝突、滑りの瞬間を見つけ、どの運動方程式や拘束条件をいつ使うか決める。
-
-:::
-
-### 力学の発展
-
-::: {.chapter-list}
-[第Ⅺ編　確率力学と統計力学への接続](statistical/index.qmd) 全5章。一つの軌道から集団の分布へ視点を移し、揺らぎの大きさと拡散係数を測る。
-
-[第Ⅻ編　力学の逆問題とデータ駆動科学](inverse/index.qmd) 全6章。観測した軌道や保存量から出発し、力や作用をどこまで絞れるか、別の初期条件で確かめる。
-
-:::
-
-### [運動の例](mechanics/examples.qmd)
-
-全19例。条件を一つずつ変え、アニメーションとグラフを見比べます。
-
-[自由落下を試す](mechanics/free-fall.qmd)
-
-### 条件を変えて試す
-
-- [振動数が変化しても保存する量](integrable/adiabatic.qmd#ermakov)
-- [ソリトンが衝突したあとの位置](integrable/toda.qmd#soliton)
-- [支点を揺らして倒立を安定させる](nonlinear/nonlinear.qmd#kapitza)
-- [古在・リドフ機構による離心率と傾きの交換](advanced/three-body.qmd#kozai)
-
-### 一つの問いを追う
-
-#### 同じ振り子をどう記述する？
-
-[振幅と周期](mechanics/oscillations.qmd)を調べたら、[仮想仕事](analytical/virtual-work.qmd)と[作用原理](analytical/action.qmd)の二通りで棒の力を消す方法を比べます。[単振り子の位相軌道](analytical/lagrange.qmd#pendulum-lab)から[二つの振り子の不変トーラス](integrable/pendula.qmd#torus)へ進みましょう。
-
-#### 衝突で、どの矢印が変わらない？
-
-[平面上の衝突](mechanics/collisions.qmd#sec-plane-collision)で、一方の運動量の矢印の先に、もう一方の矢印の始点を合わせてみましょう。次に[ばねでつながれた2物体](mechanics/two-body.qmd)で、力を及ぼし合っている間も重心の速度が変わらないことを確かめます。
-
-#### 惑星の軌道の向きは何で決まる？
-
-[中心力と面積速度](mechanics/central-force.qmd)から出発し、逆二乗の引力で保存する[ルンゲ＝レンツベクトル](mechanics/gravitation.qmd#sec-runge-lenz)を導きます。[軌道の実験](mechanics/gravitation.qmd#sec-orbit-lab)で矢印と近点の向きを比べましょう。
-
-#### 二つの振動から、どうやって波が生まれる？
-
-[連成振動の実験](mechanics/coupled.qmd#sec-coupled-lab)で二つの質点が同じ向きに動く場合と逆向きに動く場合を比べます。[質点の数を増やす](mechanics/chain.qmd)と、隣へ伝わる変位を[波動方程式](mechanics/waves.qmd)で表す道筋が見えてきます。
-
-## [物理数学](math/index.qmd)
+### [物理数学](math/index.qmd)
 
 16分野185項目。式の途中で迷ったら、必要な計算方法を調べて元の問題に戻れます。
 
-[ベクトルの基本を読む](math/vectors.qmd)
+[ベクトルの基本を読む](math/linear-algebra/vectors.qmd)
 
-## [計算物理学](computational/index.qmd)
+### [計算物理学](computational/index.qmd)
 
-全13章。[ニュートン法](computational/newton.qmd)で天体の位置を求め、[ルンゲ・クッタ法](computational/runge-kutta.qmd)と[シンプレクティック積分法](computational/symplectic.qmd)で軌道を追い、誤差を検証します。
+全13章。[ニュートン法](computational/roots-and-integrals/newton.qmd)で天体の位置を求め、[ルンゲ・クッタ法](computational/time-integration/runge-kutta.qmd)と[シンプレクティック積分法](computational/time-integration/symplectic.qmd)で軌道を追い、誤差を検証します。
 
 ::: {.callout-note collapse="true"}
 ## 今後調べたい問い
@@ -109,6 +48,8 @@ toc: false
 
 :::
 
-## [力学の研究案内と参考文献](research.qmd)
+## [力学の研究案内と参考文献](research/index.qmd)
 
-2025〜2026年の研究を9つの問いから読みます。[ケプラー問題の大円](integrable/kepler.qmd#hodograph)、[FPUT再帰](integrable/toda.qmd#fput)、[共鳴捕獲](nonlinear/resonance.qmd#crossing)では、条件を変えて動きを確かめられます。
+2025〜2026年の研究を9つの問いから読みます。[ケプラー問題の大円](mechanics/integrable/kepler.qmd#hodograph)、[FPUT再帰](mechanics/integrable/toda.qmd#fput)、[共鳴捕獲](mechanics/nonlinear/resonance.qmd#crossing)では、条件を変えて動きを確かめられます。
+
+[参考文献の読み方](references/index.qmd)

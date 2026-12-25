@@ -1,0 +1,149 @@
+---
+title: 摂動論と共鳴
+subtitle: 第Ⅶ編　非線形力学とカオス　第3章
+---
+
+::: {.chapter-guide}
+**前提**　周期運動と摂動展開
+
+**到達目標**　共鳴によって近似が破綻する時間を見積もる
+
+[数学の補足　永年項と近似の破綻](../../math/asymptotics/secular.qmd)　／　[研究　セパラトリクス通過と共鳴捕獲](#crossing)
+:::
+
+**小さな力の効果が長く積み重なる条件は何か。**
+
+解きやすい系を出発点にして、小さな相互作用などの効果を順に計算する方法を**摂動論**という。
+
+$H=H_0(J)+\epsilon V(J,\varphi)$ で $V=A\cos(k\cdot\varphi)$ とする。無摂動の角度 $\varphi=\varphi_0+\omega t$ を使い、$\dot J=-\epsilon V_\varphi$ を積分する。
+
+## 小分母
+
+摂動の振動成分を時間積分すると、振動数の整数結合が分母に現れる。共鳴の近くでこれがゼロに近づき、補正を大きくするのが**小分母**の問題である。
+
+$$
+\Delta J\simeq\epsilon A k\frac{\cos\psi_0-\cos(\psi_0+\nu t)}{\nu},\quad \nu=k\cdot\omega,\quad\psi_0=k\cdot\varphi_0.
+$$
+
+$\nu\ne0$ なら分子は有界だが、$\nu$ が小さいと長時間の補正は大きくなりうる。$\nu=0$ の極限では $\epsilon Ak t\sin\psi_0$ が残る。これは長時間にわたり無摂動解の代入が正しいという意味ではない。
+
+## 正準摂動論の第一歩
+
+正準変換を使い、ハミルトニアンから角度に依存する項を摂動の次数ごとに取り除いたり整理したりする方法を**正準摂動論**という。
+
+母関数 $F_2=\varphi\cdot J'+\epsilon S_1$ を使うと、変換後の一次項は $V+\omega\cdot\partial_\varphi S_1$。$\nu\ne0$ なら $S_1=-A\sin(k\cdot\varphi)/\nu$ で消える。共鳴項は別に残して、遅い角度 $\psi$ の運動を調べる。共鳴近くで二次まで展開した模型 $aI^2/2-\epsilon b\cos\psi$ は振り子になる。
+
+## 実験　位相のずれが蓄積を止めるまで {#lab-detuning}
+
+$\psi_0=\pi/2$ とし、$\Delta J=\epsilon A k I(t)$ と書く。左の緑の曲線の符号付き面積が右の橙の曲線になる。
+
+$$
+I(t)=\int_0^t\cos(\nu s)\,ds=\begin{cases}\sin(\nu t)/\nu&(\nu\ne0),\\ t&(\nu=0).\end{cases}
+$$
+
+<div class="analytical-demo" data-analytical="detuning" role="group" aria-label="実験　位相のずれが蓄積を止めるまで"></div>
+<script src="../labs/advanced-labs.js" defer></script>
+<script src="../../assets/js/study-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+$\nu=0.2$ で最初の極大は $t=\pi/(2\nu)\simeq7.85$、高さは5。離調を半分にすると、極大までの時間も高さも2倍になる。$\nu=0$ の直線は一次近似がいずれ破綻する目印である。
+
+## 共鳴島の幅
+
+$a,b,\epsilon>0$ として先の振り子模型を使う。鞍点 $(\psi,I)=(\pi,0)$ のエネルギーは $\epsilon b$。同じエネルギーで $\psi=0$ を横切るとき
+
+$$
+\frac a2 I^2-\epsilon b=\epsilon b\quad\Longrightarrow\quad |I|=2\sqrt{\epsilon b/a}.
+$$
+
+従って島の全幅は $4\sqrt{\epsilon b/a}$。摂動を4倍にすると幅は2倍になる。
+
+## 二次の正準摂動と共鳴正規形 {#normal-form}
+
+一次で消した項の効果はどこへ行くか。ここではリー変換 $L_S f=\{f,S\}$ を使う。母関数の向きにより前節と符号が変わり得るので、変換を $K=\exp(\epsilon L_S)H$ と固定する。
+
+$$
+K=H_0+\epsilon(V+\{H_0,S\})+\epsilon^2\left(\{V,S\}+\tfrac12\{\{H_0,S\},S\}\right)+O(\epsilon^3).
+$$
+
+平均ゼロの非共鳴項に対して $\{H_0,S\}=-V$ とすれば二次には $\{V,S\}/2$ が残る。例として $H_0=J^2/2,\ V=\cos\varphi,\ J\ne0$ なら $S=\sin\varphi/J$ でよい。
+
+$$
+\{V,S\}=\frac{\sin^2\varphi}{J^2}=\frac{1-\cos2\varphi}{2J^2}.
+$$
+
+二倍角の項をさらに $\epsilon^2$ 次の変換で除くと $K=J^2/2+\epsilon^2/(4J^2)+O(\epsilon^3)$。微分すれば振動数のずれは $-\epsilon^2/(2J^3)$。$J=0$ に近づくと展開は使えない。
+
+### 消さずに残す角度を選ぶ
+
+二自由度で $\psi=3\varphi_1-2\varphi_2,\ \chi=-\varphi_1+\varphi_2$ と置く。係数行列の行列式は1なので角度の周期が保たれる。$J\cdot d\varphi=I\,d\psi+P\,d\chi$ より $J_1=3I-P,\ J_2=-2I+P$。速い $\chi$ で平均し、$3\omega_1-2\omega_2=0$ となる $I_*$ で展開する。
+
+$$
+K\simeq K_*+\tfrac12 a(I-I_*)^2+\epsilon V_{\rm res}(\psi),\qquad a=(3,-2)H_0''(3,-2)^T.
+$$
+
+共鳴の一次微分がゼロなので二次項が先頭になる。$V_{\rm res}=-b\cos\psi$ とすれば前節の島の幅が得られる。
+
+## 研究の最前線　セパラトリクス通過と共鳴捕獲 {#crossing}
+
+**回転していた振り子が往復を始め、逆向きに抜け出すことはあるか。**
+
+共鳴正規形を簡単にして、角度 $q$ とその共役運動量 $p$ を使う。無次元のハミルトニアンと、ゆっくり増減する係数を
+
+$$
+H=\frac{p^2}{2}-\lambda(t)\cos q,\qquad\lambda(t)=0.1+1.9\sin^2(\pi t/120)
+$$
+
+と置く。時刻を固定すると鞍点 $(\pi,0)$ のエネルギーは $\lambda$。したがって $-\pi\le q\le\pi$ でのセパラトリクスと内側の面積は
+
+$$
+p_\pm=\pm2\sqrt{\lambda}\cos(q/2),\qquad \int_{-\pi}^{\pi}(p_+-p_-)\,dq=16\sqrt{\lambda}.
+$$
+
+面積が増えれば新たな軌道を取り込める。境界に近づくと一周の時間が発散し、[断熱不変量](../integrable/adiabatic.qmd)の議論で必要な、一周期中に係数がほぼ変わらないという条件が崩れる。
+
+<div class="analytical-demo" data-analytical="crossing" role="group" aria-label="セパラトリクス通過と共鳴捕獲"></div>
+
+初期運動量は $1.45$。左図の青線は各瞬間の境界、橙点が現在の状態、緑点は直近の履歴である。右図は $\Delta=H-\lambda$。負ならその瞬間に係数を固定した系の振動域、正なら回転域にある。左右端は同じ角度を表す。
+
+初期角を $0^\circ$ と $90^\circ$ にして、時刻120の $p$ の符号を比べよう。前者は負、後者は正になる。途中で $\dot\Delta=-\dot\lambda(1+\cos q)$ だから、同じ変化率でも通過時の角度が効く。計算は時刻の両端で力を評価する[速度ベルレ法](../../computational/time-integration/symplectic.qmd)で、刻みは0.025である。
+
+**研究との接点**　Neishtadt らは駆動振動数を緩やかに下げる非線形振り子で、共鳴への捕獲と脱出を解析した。上の実験は共鳴島の面積変化を取り出したモデルで、論文の捕獲確率は計算していない。Batygin と Morbidelli が扱う[惑星の共鳴捕獲](../celestial/tides.qmd#migration)では軌道移動の速さも重要になる。
+
+### この節の参考文献
+
+- [文献 10](../../research/index.qmd#refpaper-capture)　A. I. Neishtadt, A. A. Vasiliev, A. V. Artemyev（2013）　[掲載論文](https://doi.org/10.1134/S1560354713060087)　[arXiv:1309.6501v1](https://arxiv.org/abs/1309.6501v1)
+- [文献 11](../../research/index.qmd#refpaper-apj)　Konstantin Batygin, Alessandro Morbidelli（2026）　[掲載論文](https://doi.org/10.3847/1538-4357/ae57a9)　[arXiv:2603.27093v1](https://arxiv.org/abs/2603.27093v1)
+
+::: {.callout-note collapse="true"}
+## 自習　共鳴島の全幅
+
+$a=2,\ b=1,\ \epsilon=0.02$ とする。中心から境界までの最大距離は？
+
+**解き方**　$\tfrac12aI^2=2\epsilon b$ より半幅0.2、全幅0.4である。
+
+**条件を変えると**　摂動をゼロにすれば幅はゼロ。厳密共鳴での一次近似の発散とは意味が違う。
+
+**[さらに確かめる](#lab-detuning)**　離調をゼロに近づけ、無摂動解を使う近似の限界を考える。
+:::
+
+## 理解を確かめる
+
+二周と三周で戻る比 $\omega_2/\omega_1=3/2$ の共鳴ベクトルは何か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$k=(3,-2)$ なら $3\omega_1-2\omega_2=0$。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅶ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第2章　ポアンカレ断面](section.qmd)　／　[第4章　KAM定理と不変トーラス](kam.qmd)
+
+<!-- /neighbors -->
+:::

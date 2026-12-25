@@ -22,7 +22,14 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: "1.8.27"
-      - name: 力学のモデルを検証
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: 目録と生成済みの目次を照合
+        run: python build_navigation.py --check
+      - name: 操作実験を検証
+        run: node --test tests/*/*.test.cjs
+      - name: モデルと章間リンクを検証
         run: python -m unittest discover -s tests -v
       - name: 実験を生成
         run: python build_lab.py
@@ -30,6 +37,8 @@ jobs:
         run: python build_figures.py
       - name: サイトをビルド
         run: quarto render site
+      - name: 本文のリンクと旧URLの転送を検証
+        run: python generators/check_output.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site/_site/

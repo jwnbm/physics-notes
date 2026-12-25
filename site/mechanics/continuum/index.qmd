@@ -1,0 +1,82 @@
+---
+title: 連続体力学の目次
+subtitle: 第Ⅸ編　全17章
+toc-depth: 2
+---
+
+一つの粒子を追う記述から、場所ごとの密度・速度・応力を使う記述へ進む。固体と流体が共有する保存則を導き、材料の応答を表す式を変えて二つの運動を比べよう。
+
+::: {.book-start}
+[第1章から読む](model.qmd) [実験から読む](#experiments) [導出をたどる](#derivations) [学習マップ](../map.qmd)
+:::
+
+<!-- chapters -->
+
+## 第1部　連続体の一般論
+
+::: {.chapter-list}
+[第1章　連続体モデルと物質点](model.qmd) 水一滴をどこまで細かく分けてよいか。
+
+[第2章　物質表示と空間表示](coordinates.qmd) 流れる水に付けた印と、橋の下の流速計は何を測るか。
+
+[第3章　物質微分と輸送定理](transport.qmd) 定常な流れでも粒子が加速するのはなぜか。
+
+[第4章　質量保存と連続の式](continuity.qmd) 管が細くなると、なぜ水の速さが増すか。
+
+[第5章　応力テンソルと運動量保存](stress.qmd) 切り口を傾けると、そこに働く力はどう変わるか。
+
+[第6章　連続体のエネルギー保存](energy.qmd) 摩擦で失われた運動エネルギーはどこへ行くか。
+
+:::
+
+## 第2部　弾性体力学
+
+::: {.chapter-list}
+[第7章　変形とひずみ](strain.qmd) 小さな回転と、形の変化をどう区別するか。
+
+[第8章　フックの法則と弾性定数](elasticity.qmd) 棒を引くと細くなる効果をどう測るか。
+
+[第9章　弾性波と縦波・横波](elastic-waves.qmd) 同じ固体の中を二種類の波が別の速さで進むのはなぜか。
+
+[第10章　はりの曲げと座屈](beam.qmd) 細長い棒を圧縮すると、いつ直線形が不安定になるか。
+
+:::
+
+## 第3部　流体力学
+
+::: {.chapter-list}
+[第11章　静止流体と圧力](pressure.qmd) 壁の向きによらず、深いところほど圧力が大きいのはなぜか。
+
+[第12章　完全流体とオイラー方程式](euler.qmd) 曲がる流線の内側と外側のどちらが高圧か。
+
+[第13章　ベルヌーイの定理](bernoulli.qmd) 管の細い部分の圧力を流速から求められるか。
+
+[第14章　渦度と循環](vorticity.qmd) 円を描いて流れる水は、どこでも自転しているか。
+
+[第15章　ナビエ・ストークス方程式](navier-stokes.qmd) 管の壁に近い流体ほど遅いのはなぜか。
+
+[第16章　レイノルズ数と相似則](reynolds.qmd) 小さな模型で実物と同じ流れを作るには何を合わせるか。
+
+[第17章　流体の安定性と乱流への導入](turbulence.qmd) 平均流速だけで運動量の輸送を予測できるか。
+
+:::
+
+<!-- /chapters -->
+
+## 実験から読む {#experiments}
+
+- [伸びる棒を追う観測者と固定した観測者](coordinates.qmd)
+- [縦波と横波の到着時刻を比べる](elastic-waves.qmd)
+- [粘度を変えて平行平板間の速度分布を調べる](navier-stokes.qmd)
+
+## 導出をたどる {#derivations}
+
+[物質微分](transport.qmd)から[質量保存](continuity.qmd)へ進み、[運動量保存](stress.qmd)に[弾性体](elasticity.qmd)と[粘性流体](navier-stokes.qmd)の応答をそれぞれ代入する。数学の準備は[テンソル](../../math/linear-algebra/tensors.qmd)と[偏微分方程式](../../math/pde/pde.qmd)を参照。
+
+## 参考資料
+
+MIT OpenCourseWare, [Applications of Continuum Mechanics to Earth, Atmospheric, and Planetary Sciences（2006年春学期）](https://ocw.mit.edu/courses/12-005-applications-of-continuum-mechanics-to-earth-atmospheric-and-planetary-sciences-spring-2006/pages/lecture-notes/)。変形、応力、保存則を地球物理の問題に適用する講義ノートである。
+
+::: {.reading-links}
+[ホーム](../../index.qmd)　／　[運動の例](../examples/index.qmd)　／　[物理数学](../../math/index.qmd)　／　[計算物理学](../../computational/index.qmd)　／　[第Ⅹ編　非滑らかな力学と拘束系へ](../nonsmooth/index.qmd)
+:::

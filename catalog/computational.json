@@ -1,0 +1,107 @@
+{
+  "id": "computational",
+  "title": "計算物理学",
+  "volumes": [
+    {
+      "id": "roots-and-integrals",
+      "title": "根と面積を求める",
+      "chapters": [
+        {
+          "id": "newton",
+          "title": "ニュートン法と二分法",
+          "question": "時刻から天体の位置を逆算する。"
+        },
+        {
+          "id": "quadrature",
+          "title": "関数の数値積分",
+          "question": "速度の測定値から変位を求める。"
+        }
+      ]
+    },
+    {
+      "id": "time-integration",
+      "title": "運動を一歩ずつ追う",
+      "chapters": [
+        {
+          "id": "euler",
+          "title": "オイラー法と数値安定性",
+          "question": "減衰や増幅が計算法から生じる場合を調べる。"
+        },
+        {
+          "id": "runge-kutta",
+          "title": "ルンゲ・クッタ法と適応刻み幅",
+          "question": "外力の変化に合わせて傾きと刻みを更新する。"
+        },
+        {
+          "id": "symplectic",
+          "title": "シンプレクティック積分法",
+          "question": "位相面積、時間反転、長時間の位相誤差を比べる。"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "結果を検証する",
+      "chapters": [
+        {
+          "id": "errors",
+          "title": "数値解の誤差と検証",
+          "question": "一歩の誤差が長時間でどれだけ増えるかを見積もる。"
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "構造と拘束を保つ",
+      "chapters": [
+        {
+          "id": "variational",
+          "title": "変分積分法と離散ネーターの定理",
+          "question": "時間を刻んでも対称性から保存量を取り出せるか。"
+        },
+        {
+          "id": "rattle",
+          "title": "拘束付き積分とSHAKE・RATTLE法",
+          "question": "振り子の長さと、速度が円に接する条件をどう保つか。"
+        }
+      ]
+    },
+    {
+      "id": "trajectories",
+      "title": "軌道と時系列を調べる",
+      "chapters": [
+        {
+          "id": "spectrum",
+          "title": "リアプノフ指数とQR分解",
+          "question": "丸め誤差で全方向が最大伸長方向にそろうのをどう防ぐか。"
+        },
+        {
+          "id": "shooting",
+          "title": "周期軌道のシューティング法と分岐追跡",
+          "question": "出発点に戻る初期値をどう探すか。"
+        },
+        {
+          "id": "fft",
+          "title": "離散フーリエ変換とFFT",
+          "question": "短い時系列から読める振動数の間隔はどれほどか。"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "title": "場を格子と要素に分ける",
+      "chapters": [
+        {
+          "id": "differences",
+          "title": "有限差分法と安定条件",
+          "question": "空間だけを細かくしたのに解が発散するのはなぜか。"
+        },
+        {
+          "id": "fem",
+          "title": "有限要素法と弱形式",
+          "question": "断面積が変わる棒の伸びをどう組み立てて求めるか。"
+        }
+      ]
+    }
+  ]
+}

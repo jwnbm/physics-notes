@@ -1,0 +1,214 @@
+---
+title: ポアソン括弧と無限小変換
+subtitle: 第Ⅲ編　解析力学　第15章
+---
+
+::: {.chapter-guide}
+**前提**　正準方程式と偏微分
+
+**到達目標**　括弧を用いて時間発展と対称変換を計算する
+
+[数学の補足　リー群とリー代数](../../math/groups/lie.qmd)　／　[発展　ヤコビ恒等式で二階微分が消える仕組み](#jacobi-proof)
+:::
+
+**軌道の向きが保存することを、位相空間の式からどう読めるか。**
+
+小さなパラメータに比例する一次の変化だけに注目した変換を**無限小変換**という。位相空間の関数 $G$ が生成する変換では、量 $F$ の変化をポアソン括弧で $\delta F=\varepsilon\{F,G\}$ と書ける。
+
+物理量 $F(q,p,t)$ を運動に沿って微分すると、正準方程式の二つの項が対になって現れる。この組を独立した演算として取り出そう。
+
+## 時間発展と生成子 {.principle}
+
+本章の能動変換は生成子を右に置く。後で使う左からの作用 $D_G F=\{G,F\}$ は、反対称性により能動変換の係数 $\{F,G\}$ の負になる。交換子は[リー代数](../../math/groups/lie.qmd)で具体的に計算できる。
+
+$$
+\{F,G\}=\sum_i(F_{q_i}G_{p_i}-F_{p_i}G_{q_i}),
+\qquad \dot F=\{F,H\}+F_t.
+$$
+
+$\{q_i,p_j\}=\delta_{ij}$ である。微小変換 $\delta F=\varepsilon\{F,G\}$ を生む量 $G$ を生成子という。例えば $G=p_x$ なら $\delta x=\varepsilon$、$\delta p_x=0$。$G=L_z=xp_y-yp_x$ では $(\delta x,\delta y)=\varepsilon(-y,x)$ となり、回転を生む。
+
+## ルンゲ＝レンツベクトルの保存 {#lenz-bracket}
+
+ケプラー問題で、軌道が楕円なら近点の方向を指し、大きさが離心率に比例する保存ベクトルが**ルンゲ＝レンツベクトル**である。円軌道ではゼロになる。
+
+[ニュートン力学の記号](../newtonian/gravitation.qmd#sec-runge-lenz)で換算質量を $m=m_{\rm r}$ と略記する。$r>0$ で
+
+$$
+H=\frac{\mathbf p^2}{2m}-\frac{\alpha}{r},\quad
+\mathbf L=\mathbf r\times\mathbf p,\quad
+\mathbf A=\mathbf p\times\mathbf L-m\alpha\hat{\mathbf r}.
+$$
+
+回転対称性から $\{\mathbf L,H\}=0$。$p_r=\hat{\mathbf r}\cdot\mathbf p$ と書くと、括弧の積の法則と三重積により
+
+$$
+\begin{aligned}
+\{\mathbf p\times\mathbf L,H\}
+&=-\frac{\alpha}{r^2}\hat{\mathbf r}\times\mathbf L
+=\frac{\alpha}{r}(\mathbf p-p_r\hat{\mathbf r}),\\
+\{m\alpha\hat{\mathbf r},H\}
+&=\frac{\alpha}{r}(\mathbf p-p_r\hat{\mathbf r}).
+\end{aligned}
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　単位ベクトルの括弧を計算する
+
+$\hat r_i=r_i/r$ は運動量に依存しない。$\partial_{r_j}r=r_j/r$ と $\partial_{p_j}H=p_j/m$ を使う。
+
+$$
+\begin{aligned}
+\partial_{r_j}\hat r_i&=\frac{\delta_{ij}}{r}-\frac{r_i r_j}{r^3},\\
+\{\hat r_i,H\}&=\sum_j\left(\frac{\delta_{ij}}r-\frac{r_i r_j}{r^3}\right)\frac{p_j}{m}\\
+&=\frac{p_i-\hat r_i p_r}{mr}.
+\end{aligned}
+$$
+
+最後に $m\alpha$ を掛ける。一方の外積では $\hat{\mathbf r}\times(\mathbf r\times\mathbf p)=\mathbf r p_r-r\mathbf p$ を使えば同じ式になる。
+:::
+
+差はゼロになる。したがって $\mathbf A$ の各成分が生成する変換も $H$ を保つ。通常の空間回転だけからは見えない対称性である。
+
+## 実験　動く矢印の差と保存量の関係 {#lab-brackets}
+
+[第11章の実験](central.qmd#lab-central)と同じ $m=\alpha=a=1$ を使う。軌道図では原点から $\mathbf A$ を描き、ベクトル図では青の $\hat{\mathbf r}$ の先端から緑の $\mathbf p\times\mathbf L$ の先端へ同じ橙の矢印を描く。
+
+<div class="analytical-demo" data-analytical="brackets" role="group" aria-label="動く矢印の差と保存量の関係"></div>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+再生すると二つの先端が別々の円をたどる。差は常に $\mathbf A=(e,0)$ である。次に離心率を変えよう。エネルギーを固定した異なる軌道の間では $A^2+L^2=1$ を保ったまま二つの大きさが変わる。この操作は保存量の関係を比較するもので、単一の軌道上で離心率が変化するわけではない。
+
+## 束縛軌道で現れる SO(4)
+
+添字 $k$ は和を取り、$\epsilon_{123}=1$ とする。$\mathbf L$ が両ベクトルを回転させるので $\{L_i,L_j\}=\epsilon_{ijk}L_k$、$\{L_i,A_j\}=\epsilon_{ijk}A_k$。残る括弧は $A_i=(p^2-m\alpha/r)r_i-(\mathbf r\cdot\mathbf p)p_i$ を使って計算できる。
+
+$$
+\begin{aligned}
+\partial_{p_j} A_i&=2p_jr_i-r_jp_i-(\mathbf r\cdot\mathbf p)\delta_{ij},\\
+\partial_{r_j} A_i&=(p^2-m\alpha/r)\delta_{ij}
++m\alpha r_ir_j/r^3-p_ip_j.
+\end{aligned}
+$$
+
+括弧に代入すると $i,j$ に対称な項が消え、
+
+$$
+\{A_i,A_j\}=(2m\alpha/r-p^2)(r_i p_j-r_j p_i)
+=-2mH\epsilon_{ijk}L_k.
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　添字を入れ替えて残る項を追う
+
+$B=p^2-m\alpha/r$、$s=\mathbf r\cdot\mathbf p$、$C_{ij}=\sum_k(\partial_{r_k}A_i)(\partial_{p_k}A_j)$ と置く。求める括弧は $C_{ij}-C_{ji}$。$\partial_{r_k}A_i$ の三つの項ごとに、$i,j$ に対して対称な項を省いて積を集める。
+
+$$
+\begin{aligned}
+B\delta_{ik}&\ \longrightarrow\ B(2p_i r_j-r_i p_j),\\
+m\alpha r_i r_k/r^3&\ \longrightarrow\ -(m\alpha/r)r_i p_j,\\
+-p_i p_k&\ \longrightarrow\ -2p^2p_i r_j.
+\end{aligned}
+$$
+
+例えば第2行では $\sum_k r_k^2=r^2$ を使い、$r_i r_j$ を含む項を省いた。差を取ると $r_i p_j-r_j p_i$ の係数は
+
+$$
+\begin{aligned}
+-3B-m\alpha/r+2p^2&=-p^2+2m\alpha/r\\
+&=-2mH.
+\end{aligned}
+$$
+:::
+
+$H<0$ で $\mathbf D=\mathbf A/\sqrt{-2mH}$ とおく。$H$ は両ベクトルと括弧を取るとゼロになるので $\{D_i,D_j\}=\epsilon_{ijk}L_k$。さらに $\mathbf J_\pm=(\mathbf L\pm\mathbf D)/2$ とすると
+
+$$
+\{J_{\pm i},J_{\pm j}\}=\epsilon_{ijk}J_{\pm k},
+\qquad \{J_{+i},J_{-j}\}=0.
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　二組の回転の括弧を展開する
+
+$H<0$ では $\{D_i,D_j\}=\epsilon_{ijk}L_k$。また $\{D_i,L_j\}=-\{L_j,D_i\}=\epsilon_{ijk}D_k$ なので、混合項の符号に注意して展開する。
+
+$$
+\begin{aligned}
+4\{J_{+i},J_{+j}\}&=\epsilon_{ijk}(L_k+D_k+D_k+L_k)\\
+&=4\epsilon_{ijk}J_{+k},\\
+4\{J_{+i},J_{-j}\}&=\epsilon_{ijk}(L_k-D_k+D_k-L_k)=0.
+\end{aligned}
+$$
+
+両方とも負の組では、最初の式の二つの $D_k$ がともに負になる。
+:::
+
+互いに可換な二組の回転の代数は四次元回転群 $\mathrm{SO}(4)$ のリー代数 $\mathfrak{so}(4)$ に対応する。ここで示したのは位相空間での局所的な対称性である。実空間の軌道は依然として平面内にある。
+
+この代数を使って[独立な保存量を数える](../integrable/integrability.qmd#superintegrability)と、ケプラー問題の特別な点が見えてくる。さらに[第Ⅻ編第3章](../inverse/inverse-noether.qmd#hidden)で $A_y$ が生成する変換を求めてみよう。
+
+## ヤコビ恒等式で二階微分が消える仕組み {#jacobi-proof}
+
+$z=(q,p)$ とし、一定の反対称行列 $J$ を使って $\{F,G\}=F_aJ_{ab}G_b$ と書く。添字は偏微分を表し、繰り返す添字を足す。
+
+$$
+\{\{F,G\},H\}=F_{ac}J_{ab}G_bJ_{cd}H_d+F_aJ_{ab}G_{bc}J_{cd}H_d.
+$$
+
+これと二つの巡回置換を足す。$F$ を二度微分する項だけを取り出すと、$u=J\nabla G,\ v=J\nabla H$ として
+
+$$
+\sum_{a,c}F_{ac}(u_av_c-v_au_c)=0.
+$$
+
+$F_{ac}$ が対称で括弧内が反対称だからである。$G,H$ でも同様に消えてヤコビ恒等式が得られる。双線形性・反対称性と合わせて、滑らかな関数はリー代数をなす。
+
+**応用**　$D_F A=\{F,A\}$ とすると $[D_F,D_G]A=D_{\{F,G\}}A$。保存量二つの括弧も保存量であり、対合する量の生成する流れは可換になる。これは[不変トーラスの構成](../integrable/integrability.qmd#period-lattice)の鍵になる。
+
+## この章の要点
+
+時間に陽に依存しない量が保存する条件は、ハミルトニアンとのポアソン括弧が消えることである。
+
+::: {.callout-note collapse="true"}
+## 自習　生成子の順序
+
+$L_z=xp_y-yp_x$ で $\{x,L_z\}$ と $\{L_z,x\}$ を計算しよう。
+
+**解き方**　前者は $\partial L_z/\partial p_x=-y$、後者は $+y$。状態を正の角度だけ回す変化には前者を使う。
+
+**条件を変えると**　$y=0$ の一点では両者がゼロになり、符号の検算には向かない。
+
+**[さらに確かめる](../integrable/kepler.qmd#radial-action)**　ベクトルの括弧の計算で生成子がどちら側にあるかを確認する。
+:::
+
+## 理解を確かめる
+
+六つの成分 $L_i,A_i$ は、エネルギーを固定したとき自由に選べるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\mathbf L\cdot\mathbf A=0$ と $A^2=m^2\alpha^2+2mHL^2$ があるため独立には選べない。円軌道では $\mathbf A=0$ となる。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第14章　位相空間とリウヴィルの定理](phase.qmd)　／　[第16章　正準変換](canonical.qmd)
+
+<!-- /neighbors -->
+:::
+
+<script>
+{
+  const sections = {
+    "dirac": "dirac.html"
+};
+  const id = location.hash.slice(1);
+  if (Object.hasOwn(sections, id)) location.replace(sections[id] + location.search + location.hash);
+}
+</script>

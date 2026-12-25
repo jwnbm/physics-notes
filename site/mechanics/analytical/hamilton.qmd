@@ -1,0 +1,159 @@
+---
+title: ハミルトンの正準方程式
+subtitle: 第Ⅲ編　解析力学　第13章
+---
+
+::: {.chapter-guide}
+**前提**　共役運動量と全微分
+
+**到達目標**　速度を消去して正準方程式を作り、等高線の枝を選ぶ
+
+[数学の補足　全微分と連鎖律](../../math/calculus/partial.qmd)　／　[発展　接線の傾きで速度を指定する](#legendre)
+:::
+
+**位置と運動量が分かれば、次の瞬間の状態をどう決められるか。**
+
+座標とそれに共役な運動量の時間変化を、ハミルトニアンの偏微分で与える一組の一階微分方程式を**ハミルトンの正準方程式**という。その解が位相空間に描く曲線が**位相軌道**である。
+
+単振り子では同じ角度を行きと帰りで二度通る。横軸を $\theta$、縦軸を $p_\theta$ とすれば二つの状態を別の点で表せる。このように座標と正準運動量を組にした空間を**位相空間**と呼ぶ。
+
+## 速度を運動量に置き換える {.math-step}
+
+$p_a=\partial L/\partial\dot q_a$ を速度について解けるとする。解いた速度を用いて
+
+$$
+H(q,p,t)=\sum_a p_a\dot q_a-L(q,\dot q,t)
+$$
+
+を作る。この操作をルジャンドル変換という。全微分を取ると $\sum p_a\,d\dot q_a$ が打ち消し合い、運動方程式を使えば
+
+$$
+\begin{aligned}
+dH&=\sum_a(\dot q_a\,dp_a+p_a\,d\dot q_a)-dL,\\
+dL&=\sum_a(L_{q_a}\,dq_a+L_{\dot q_a}\,d\dot q_a)+L_t\,dt.
+\end{aligned}
+$$
+
+ここで $L_{\dot q_a}=p_a$ を使うと $d\dot q_a$ の係数は $p_a-p_a=0$ になる。残る $L_{q_a}$ を運動方程式で $\dot p_a$ に置き換える。
+
+$$
+dH=\sum_a(\dot q_a\,dp_a-\dot p_a\,dq_a)-L_t\,dt.
+$$
+
+各係数を比べると**正準方程式**が得られる。
+
+$$
+\dot q_a=\frac{\partial H}{\partial p_a},\qquad
+\dot p_a=-\frac{\partial H}{\partial q_a}.
+$$
+
+## 振り子の位相軌道
+
+$I=m\ell^2$ とすると $p_\theta=I\dot\theta$ だから
+
+$$
+H=\frac{p_\theta^2}{2I}+mg\ell(1-\cos\theta),\quad
+\dot\theta=p_\theta/I,\quad \dot p_\theta=-mg\ell\sin\theta.
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　振り子のハミルトニアンを作る
+
+$U=mg\ell(1-\cos\theta)$ と書く。$p_\theta=I\dot\theta$ を解き、積の項と $L$ の両方に $\dot\theta=p_\theta/I$ を入れる。
+
+$$
+\begin{aligned}
+H&=p_\theta\frac{p_\theta}{I}-\left[\frac I2\left(\frac{p_\theta}{I}\right)^2-U\right]\\
+&=\frac{p_\theta^2}{I}-\frac{p_\theta^2}{2I}+U.
+\end{aligned}
+$$
+
+$\theta$ を固定して $p_\theta$ で微分すれば $p_\theta/I$、$p_\theta$ を固定して $\theta$ で微分すれば $mg\ell\sin\theta$。後者には正準方程式の負号を付ける。
+:::
+
+[第5章の実験](lagrange.qmd#pendulum-lab)で初期角を大きくすると、軌道は楕円からずれる。エネルギーが頂点の $2mg\ell$ より低ければ往復し、高ければ回り続ける。境界の軌道を**セパラトリクス**という。頂点そのものに静止する場合を除き、境界上では頂点に近づくのに無限の時間がかかる。
+
+## 実験　振り子の往復が回転に変わる境目 {#lab-pendulum-level}
+
+$I=mg\ell=1$ となる単位で、振り子を最下点 $\theta=0$ から正の向きに押し出す。$p=p_\theta$ とすると初期運動量は $\sqrt{2E}$ である。エネルギーを初期値の $1.5$ から $2$、$2.5$ へ変え、橙の点が $p=0$ の線を横切るか確かめよう。
+
+<div class="analytical-demo" data-analytical="pendulum-level" role="group" aria-label="振り子の往復と回転をエネルギー等高線で比較する"></div>
+<script src="../labs/phase-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+右図の破線は複数のエネルギー等高線、実線は選んだ $H=E$ の等高線である。正準方程式から
+
+$$
+\frac{dH}{dt}=H_\theta\dot\theta+H_p\dot p
+=H_\theta H_p-H_p H_\theta=0
+$$
+
+となるため、位相点は同じ等高線をたどる。$E<2$ では $p$ が正から負へ変わると、おもりも折り返す。$E>2$ では正の枝を進み続ける。横軸の両端 $\theta=\pm\pi$ は同じ姿勢なので、右端から左端へ移る瞬間も運動は連続している。
+
+$E=2$ では $\theta=2\arctan(\sinh t),\ p=2/\cosh t$ という厳密解を使い、頂点へ近づく様子を描いた。ほかの軌道は刻み $0.005$ の4次ルンゲ・クッタ法で求め、表示する $H$ は各時刻の角度と運動量から計算している。[次章](phase.qmd#lab-twist-cloud)では、エネルギーの違う軌道を同時に追う。
+
+## 接線の傾きで速度を指定する {#legendre}
+
+位置と時刻を固定して速度 $v$ に対する $L$ のグラフを見る。傾き $p=L_v$ の接線は横軸の変数を $w$ とすると $L(v)+p(w-v)=pw-H$。従って $H$ は縦軸との切片の符号を反転した量である。厳密に凸で傾き $p$ が実現されるなら $pv-L$ はそこで最大になる。
+
+多自由度では速度を運動量に移す[ヤコビ行列](../../math/calculus/jacobian.qmd)が $L$ の速度に関するヘッセ行列である。
+
+$$
+dp_i=\sum_jL_{\dot q_i\dot q_j}\,d\dot q_j\qquad(q,t\ \text{固定}).
+$$
+
+行列式が非零なら局所的に逆算できる。[正定値](../../math/linear-algebra/quadratic.qmd)なら局所的に凸である。逆算だけなら負の固有値があってもよい。特異な例は[ディラックの拘束理論](dirac.qmd#dirac)へ進もう。
+
+### エネルギーと異なる例
+
+一定速度 $u$ の座標系で自由粒子の位置を $x=Q+ut$ とすると $L=m(\dot Q+u)^2/2$、$P=m(\dot Q+u)$ なので
+
+$$
+H'=P(P/m-u)-P^2/(2m)=P^2/(2m)-uP.
+$$
+
+元の慣性系での運動エネルギー $P^2/(2m)$ とは $-uP$ だけ違う。どちらも保存するが、$Q$ の時間発展を生成するのは $H'$ である。
+
+## この章の要点
+
+速度を正準運動量で解けるとき、ルジャンドル変換によって二階の運動方程式を一階の正準方程式の組に移せる。
+
+::: {.callout-note collapse="true"}
+## 自習　運動量から速度へ
+
+$L=m\dot q^2/2+a\dot q-U(q)$ で $m=2,\ a=3,\ p=7$ なら速度は？
+
+**解き方**　$p=m\dot q+a$ より $\dot q=(7-3)/2=2$。
+:::
+
+## 理解を確かめる
+
+この系のハミルトニアンはどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$H=p\dot q-L=(p-a)^2/(2m)+U(q)$。速度に比例する項は差を取ると消える。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第12章　剛体の解析力学](top.qmd)　／　[第14章　位相空間とリウヴィルの定理](phase.qmd)
+
+<!-- /neighbors -->
+:::
+
+<script>
+{
+  const sections = {
+    "lab-hamilton": "phase.html",
+    "two-form": "phase.html"
+};
+  const id = location.hash.slice(1);
+  if (Object.hasOwn(sections, id)) location.replace(sections[id] + location.search + location.hash);
+}
+</script>

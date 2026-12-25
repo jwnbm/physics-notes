@@ -1,0 +1,12 @@
+---
+title: 用語集
+---
+
+同じ記号でも何を表すかは問題によって変わる。式を読む前に、何を一つの状態と数えるかを確認しよう。
+
+- **位相**　[周期運動](../mechanics/waves/spring.qmd)が一周期のどこまで進んだかを表す角度。
+- **位相空間**　[位置と運動量の組](../topics/phase-space.qmd)などで系の状態を表す空間。
+- **固有値**　[線形変換](../math/linear-algebra/eigen.qmd)で、零でないベクトルが自分自身の何倍になるかを表す数。
+- **作用**　[ラグランジアン](../topics/variational-principle.qmd)を一つの経路に沿って時間積分した量。
+- **初期条件**　[運動方程式](../mechanics/newtonian/equation.qmd)の解を選ぶために、初めの時刻に指定する位置や速度などの値。
+- **保存量**　[運動に沿って一定に保たれる量](../topics/conservation-laws.qmd)。その値は初期条件によって異なりうる。

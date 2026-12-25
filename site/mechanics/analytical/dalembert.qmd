@@ -1,0 +1,94 @@
+---
+title: ダランベールの原理
+subtitle: 第Ⅲ編　解析力学　第3章
+---
+
+::: {.chapter-guide}
+**前提**　仮想仕事と運動方程式
+
+**到達目標**　慣性項を一般化座標に移し、拘束力を消す
+
+[数学の補足　全微分と連鎖律](../../math/calculus/partial.qmd)　／　[発展　一般化力を運動エネルギーの項とまとめる](#potential-force)
+:::
+
+**運動中でも、つり合いと同じように力を投影できるだろうか。**
+
+## ダランベールの原理 {.math-step}
+
+拘束力 $\mathbf R_i$ の仮想仕事の総和がゼロとなる拘束を理想拘束という。静力学のつり合いでは、すべての許される仮想変位に対して $\delta W=0$ となる。運動中は $\mathbf F_i+\mathbf R_i=m_i\mathbf a_i$ を使うと
+
+$$
+\sum_i(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0.
+$$
+
+これがダランベールの原理である。振り子なら $(-mg\ell\sin\theta-m\ell^2\ddot\theta)\delta\theta=0$。任意の $\delta\theta$ で成り立つので、括弧内がゼロになる。
+
+## 加速度を運動エネルギーの微分に置き換える
+
+独立な座標で理想的なホロノミック拘束を解き、$T=\sum_i m_i\mathbf v_i^2/2$ とする。$\mathbf v_i=\sum_j(\partial_{q_j}\mathbf r_i)\dot q_j+\partial_t\mathbf r_i$ なので
+
+$$
+\partial_{\dot q_j}\mathbf v_i=\partial_{q_j}\mathbf r_i,\qquad
+\partial_{q_j}\mathbf v_i=\frac{d}{dt}\partial_{q_j}\mathbf r_i.
+$$
+
+第一式で $T$ を速度微分し、さらに時間微分する。積の第二項は第二式により $\partial_{q_j}T$ になる。
+
+$$
+\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}
+=\sum_i m_i\mathbf a_i\cdot\frac{\partial\mathbf r_i}{\partial q_j}
++\sum_i m_i\mathbf v_i\cdot\frac{\partial\mathbf v_i}{\partial q_j}.
+$$
+
+仮想変位を展開し、独立な $\delta q_j$ の係数をゼロと置けば
+
+$$
+\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j}=Q_j.
+$$
+
+### 一般化力を運動エネルギーの項とまとめる {#potential-force}
+
+一般化力が速度に依存しないポテンシャル $U(q,t)$ から $Q_j=-\partial U/\partial q_j$ と求まる場合を考えよう。右辺を左辺に移すと、
+
+$$
+\begin{aligned}
+0&=\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}
+-\frac{\partial T}{\partial q_j}+\frac{\partial U}{\partial q_j}\\
+&=\frac{d}{dt}\frac{\partial (T-U)}{\partial\dot q_j}
+-\frac{\partial (T-U)}{\partial q_j}.
+\end{aligned}
+$$
+
+位置で微分した二項をまとめると、括弧の外に負号があるため、中は $T-U$ になる。速度で微分する項にも同じ差を入れられるのは、$\partial U/\partial\dot q_j=0$ だからである。このように慣性と力の両方を一つの関数にまとめた $L=T-U$ を**ラグランジアン**という。次章では[作用の変分から同じ式を導き、差をとる理由をばねの運動で確かめる](action.qmd#why-lagrangian)。
+
+## この章の要点
+
+ニュートン方程式を許される方向に投影すると、一般化力と運動エネルギーの微分が結びつく。
+
+::: {.callout-note collapse="true"}
+## 自習　一般化力の次元
+
+水平な長さ 2 m の棒の端を上に 3 N で押す。反時計回りを正とした一般化力は？
+
+**解き方**　端が $2\delta\theta$ 上昇するので $Q_\theta=6\,\mathrm{N\,m}$。
+:::
+
+## 理解を確かめる
+
+加速度に負の質量を掛けた項は新たな相互作用か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+運動方程式の項を左辺に移して力と同じ形で投影したもの。反作用の相手を追加する必要はない。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第2章　拘束と仮想仕事](virtual-work.qmd)　／　[第4章　変分法と作用原理](action.qmd)
+
+<!-- /neighbors -->
+:::

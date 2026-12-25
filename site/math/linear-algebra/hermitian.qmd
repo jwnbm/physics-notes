@@ -1,0 +1,76 @@
+---
+title: 複素ベクトル空間と随伴
+subtitle: 物理数学　線形代数
+---
+
+**二つの成分に位相差がある振動で、振幅の二乗を必ず非負にするにはどう測ればよいか。**
+
+## 複素ベクトル空間と内積
+
+::: {#def-math-hermitian}
+## 共役転置
+
+複素行列 $A$ の成分を複素共役にして転置したものを $A^\dagger$ と書く。
+:::
+
+::: {#prp-math-hermitian}
+## 積の共役転置
+
+積が定義できる複素行列に対し $(AB)^\dagger=B^\dagger A^\dagger$。
+:::
+
+::: {.proof}
+左辺の $(i,j)$ 成分は $\overline{\sum_k A_{jk}B_{ki}}=\sum_k\overline{B_{ki}}\,\overline{A_{jk}}$。これは右辺の同じ成分である。
+:::
+
+$\mathbb C^n$ は複素数を係数とするベクトル空間である。複素振幅 $z=(1,i)^T$ の成分をそのまま二乗して足すと $1+i^2=0$ になる。しかし実際の運動 $\operatorname{Re}(ze^{it})=(\cos t,-\sin t)^T$ は単位円を描く。
+
+複素共役を取ってから転置する操作を $z^\dagger=\bar z^T$ と書き、物理でよく使う約束で**複素内積**を定める。
+
+$$
+\langle u,v\rangle=u^\dagger v=\sum_j\overline{u_j}v_j.
+$$
+
+第1引数の係数は共役になり、第2引数には線形である。$\langle v,u\rangle=\overline{\langle u,v\rangle}$、$\|z\|^2=\sum_j|z_j|^2$。先ほどの例では $\|z\|^2=2$。実部の長さの二乗の一周期平均は各正弦波の平均二乗を足して $\|z\|^2/2=1$ となる。
+
+## 随伴とエルミート行列
+
+$\langle u,Av\rangle=\langle A^\dagger u,v\rangle$ がすべての $u,v$ に対して成り立つとき $A^\dagger$ を**随伴**という。左辺は $u^\dagger Av$ なので標準内積では $A^\dagger=\bar A^T$。積では作用順が逆転し $(AB)^\dagger=B^\dagger A^\dagger$ である。
+
+$H^\dagger=H$ を満たすものが**エルミート行列**である。$Hv=\lambda v,\ v\ne0$ なら
+
+$$
+\lambda\|v\|^2=\langle v,Hv\rangle
+=\langle Hv,v\rangle=\bar\lambda\|v\|^2.
+$$
+
+よって固有値は実数。異なる固有値 $\lambda,\mu$ の固有ベクトル $v,w$ には $\mu\langle v,w\rangle=\lambda\langle v,w\rangle$ が成り立ち、両者は直交する。
+
+## 円偏光の二方向
+
+$$
+H=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad
+v_\pm=\frac1{\sqrt2}\binom{1}{\pm i}.
+$$
+
+掛け算から $Hv_\pm=\pm v_\pm$。$\langle v_+,v_-\rangle=(1+(-i)^2)/2=0$ である。二つのベクトルは逆向きの円運動を表し、等しい重みで重ねると第2成分が消えて直線運動になる。
+
+## 理解を確かめる
+
+正規化した複素振幅 $v$ を $e^{i\phi}v$ に替えると、実数 $\phi$ について $\langle v,Hv\rangle$ は変わるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+第1引数から $e^{-i\phi}$、第2引数から $e^{i\phi}$ が出て相殺する。二成分に共通の位相はこの量に現れない。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[二次形式と正定値性](quadratic.qmd)　／　[正規行列とユニタリ対角化](unitary.qmd)
+
+<!-- /neighbors -->
+:::

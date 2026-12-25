@@ -1,0 +1,66 @@
+---
+title: 弾性波と縦波・横波
+subtitle: 第Ⅸ編　連続体力学　第9章
+---
+
+::: {.chapter-guide}
+**前提**　弾性定数と運動量収支
+
+**到達目標**　縦波と横波の速さを弾性定数から求める
+
+[数学の補足　波動方程式とダランベールの解](../../math/pde/wave-equation.qmd)　／　[発展　波の境界での反射](../waves/boundary.qmd)
+:::
+
+**同じ固体の中を二種類の波が別の速さで進むのはなぜか。**
+
+変形した部分を元へ戻そうとする応力によって、変形が隣へ伝わる波を**弾性波**という。粒子の振動方向が波の進行方向に平行なら**縦波**、垂直なら**横波**である。
+
+## 応力を消去する
+
+均質な等方線形弾性体で体積力を無視する。[応力の発散](stress.qmd)に[構成式](elasticity.qmd)を代入すれば
+
+$$
+\rho\ddot{\mathbf u}=(\lambda+G)\nabla(\nabla\cdot\mathbf u)+G\nabla^2\mathbf u.
+$$
+
+$x$ だけに依存する平面波を考える。$\mathbf u=(u,0,0)$ では両項が残り、$\mathbf u=(0,u,0)$ では発散がゼロなので第二項だけが残る。
+
+$$
+c_P=\sqrt{(K+4G/3)/\rho},\qquad c_S=\sqrt{G/\rho}.
+$$
+
+<div class="analytical-demo" data-analytical="elastic" role="group" aria-label="縦波と横波の伝播"></div>
+
+同じ場所から縦波と横波のガウス形のパルスを右向きに送り出す。横軸は伝播方向の位置。左の高さは縦変位、右は横変位を表す。単位を $G=\rho=1$ に合わせ、体積弾性率だけを変えよう。
+
+## 境界条件で変わる速さ
+
+側面が自由な細長い棒の長波長の縦振動では横に縮む余地がある。応力を $E\partial_xu$ と置くと速さは $\sqrt{E/\rho}$ になる。無限媒質の平面縦波とは側方の変形条件が違う。
+
+<script src="../labs/dynamics-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+## この章の要点
+
+縦波には体積と形の変化が、横波にはせん断だけが関与する。
+
+## 理解を確かめる
+
+$K/G=8/3$ なら縦波が距離10を進む間に横波はどこまで進むか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$c_P/c_S=\sqrt{8/3+4/3}=2$ なので距離5。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅸ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第8章　フックの法則と弾性定数](elasticity.qmd)　／　[第10章　はりの曲げと座屈](beam.qmd)
+
+<!-- /neighbors -->
+:::

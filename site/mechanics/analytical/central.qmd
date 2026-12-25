@@ -1,0 +1,143 @@
+---
+title: 中心力問題と自由度の削減
+subtitle: 第Ⅲ編　解析力学　第11章
+---
+
+::: {.chapter-guide}
+**前提**　循環座標と中心力
+
+**到達目標**　角運動量を固定し動径の運動に帰着する
+
+[数学の補足　多変数のテイラー展開と極値](../../math/calculus/extrema.qmd)　／　[実験　楕円の運動と動径の折り返し点](#lab-central)
+:::
+
+**軌道が中心に近づける限界は何で決まるか。**
+
+力が常に一定の中心を通る直線に沿い、距離だけで強さが決まる場合の運動を求めるのが、ここで扱う**中心力問題**である。角運動量を指定して角速度を消去すれば、距離だけの問題に帰着できる。これがこの章での**自由度の削減**である。
+
+二体の相対運動を考え、換算質量を $m$ と書く。中心力では角運動量の向きが固定されるので、角運動量がゼロでなければ運動は一つの平面に限られる。
+
+## 循環座標を見つける {.principle}
+
+[極座標](../../math/topology/polar.qmd)で速度の二乗を求めると
+
+$$
+L=\frac m2(\dot r^2+r^2\dot\phi^2)-U(r).
+$$
+
+角度 $\phi$ は循環座標なので、$p_\phi=mr^2\dot\phi=J$ は一定である。動径方向の方程式 $m\ddot r=mr\dot\phi^2-U'(r)$ にこれを代入する。
+
+$$
+m\ddot r=-U_{\rm eff}'(r),\qquad
+U_{\rm eff}(r)=U(r)+\frac{J^2}{2mr^2}.
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　角速度を消すときの符号
+
+$J$ は一定なので $\dot\phi=J/(mr^2)$ を動径の式に入れると
+
+$$
+\begin{aligned}
+mr\dot\phi^2&=mr\frac{J^2}{m^2r^4}=\frac{J^2}{mr^3},\\
+-\frac{d}{dr}\frac{J^2}{2mr^2}&=-\frac{J^2}{2m}(-2r^{-3})=\frac{J^2}{mr^3}.
+\end{aligned}
+$$
+
+一方、$L-J\dot\phi$ の角速度を含む部分は $J^2/(2mr^2)-J^2/(mr^2)=-J^2/(2mr^2)$ になる。
+:::
+
+先に $L$ へ $\dot\phi=J/(mr^2)$ を直接代入して変分すると、この項の符号を誤る。固定する運動量に対応して $L-J\dot\phi$ に代入すれば正しい動径の式が得られる。
+
+## ラウス関数で角度を消す
+
+$L$ に角速度を直接代入すると、遠心項の符号が逆になる。$J$ を固定して $R=L-J\dot\phi$ に代入すれば
+
+$$
+R=\tfrac12 m\dot r^2+\frac{J^2}{2mr^2}-U-\frac{J^2}{mr^2}
+=\tfrac12 m\dot r^2-U_{\rm eff}.
+$$
+
+これがこの符号規約でのラウス関数である。$r$ で微分したときに $\dot\phi$ を介して生じる項は $(\partial_{\dot\phi}L-J)\partial_r\dot\phi=0$ となる。[ニュートン力学の導出](../newtonian/central-motion.qmd)とも一致する。
+
+## 近点と遠点を読む {.math-step}
+
+エネルギーは $E=m\dot r^2/2+U_{\rm eff}(r)$。したがって $E\ge U_{\rm eff}$ が許される領域である。逆二乗の引力 $U=-\alpha/r$、$\alpha>0$ なら、極小の位置と値は
+
+$$
+r_c=\frac{J^2}{m\alpha},\qquad
+U_{\rm eff}(r_c)=-\frac{m\alpha^2}{2J^2}.
+$$
+
+極小値では円運動、それより高い負のエネルギーでは二つの交点が近点と遠点になる。$E\ge0$ なら外側の折り返し点はない。
+
+## 実験　楕円の運動と動径の折り返し点 {#lab-central}
+
+$m=\alpha=a=1$ として長半径を固定する。$E=-1/2$ は青い水平線、$J=\sqrt{1-e^2}$ を使った $U_{\rm eff}$ は緑の曲線である。時刻に対応する位置は[ケプラー方程式](../examples/central-force.qmd#eq-orbit-time)を解いて求める。
+
+<div class="analytical-demo" data-analytical="central" role="group" aria-label="楕円の運動と動径の折り返し点"></div>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+橙の縦線の長さは $E-U_{\rm eff}=\dot r^2/2$。近点 $r=1-e$ と遠点 $r=1+e$ でこの長さがゼロになる瞬間にも、軌道上の点は進んでいる。離心率をゼロにして、二つの交点が極小点で重なることも確かめよう。
+
+## 楕円の向きを決めるもの
+
+$u=1/r$ と置くと $\dot r=-(J/m)\,du/d\phi$。動径の式から $d^2u/d\phi^2+u=m\alpha/J^2$ を得る。その解は
+
+$$
+r=\frac{r_c}{1+e\cos(\phi-\phi_0)}.
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　時間微分を角度の微分に変える
+
+プライムを $\phi$ による微分とする。$r=1/u$ と $\dot\phi=Ju^2/m$ から
+
+$$
+\begin{aligned}
+\dot r&=-\frac{u'}{u^2}\dot\phi=-\frac Jm u',\\
+\ddot r&=-\frac Jm u''\dot\phi=-\frac{J^2}{m^2}u^2u''.
+\end{aligned}
+$$
+
+動径の式は $m\ddot r=J^2u^3/m-\alpha u^2$。両辺を $-J^2u^2/m$ で割ると $u''=-u+m\alpha/J^2$ となる。定数解 $1/r_c$ を引いた残りは単振動の式を満たす。
+:::
+
+$E,J$ から $e^2=1+2EJ^2/(m\alpha^2)$ が決まるが、近点の角度 $\phi_0$ は決まらない。[軌道の実験](../newtonian/gravitation.qmd#sec-orbit-lab)で近点を指す矢印が、[第15章](brackets.qmd)の隠れた対称性に対応する。
+
+## この章の要点
+
+循環座標を消すときは共役運動量を固定する。ラウス関数を使えば残りの座標に正しい力が現れる。
+
+::: {.callout-note collapse="true"}
+## 自習　遠点でも加速度はゼロか
+
+$m=\alpha=a=1,\ e=1/2$ で遠点の $\ddot r$ を求めよう。
+
+**解き方**　$L^2=1-e^2=3/4,\ r=3/2$。$\ddot r=L^2/r^3-1/r^2=-2/9$ で、直後に半径が減り始める。
+
+**条件を変えると**　円軌道では $\ddot r=0$ でも位置ベクトルの二階微分はゼロにならない。
+
+**[さらに確かめる](#lab-central)**　離心率0.5と0で半径の時間変化を比べる。
+:::
+
+## 理解を確かめる
+
+動径の折り返し点で、粒子の速さはゼロになるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$J\ne0$ なら接線方向の速さ $|J|/(mr)$ が残る。有効ポテンシャルにはその運動エネルギーも含まれている。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第10章　微小振動と基準振動](modes.qmd)　／　[第12章　剛体の解析力学](top.qmd)
+
+<!-- /neighbors -->
+:::

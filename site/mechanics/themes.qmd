@@ -7,49 +7,49 @@ subtitle: 条件をそろえて七つの運動を比べる
 
 ## 自由粒子　同じ運動にいくつの運動量があるか
 
-外力ゼロ、初速度 $v_0$ を共通にする。[ニュートンの法則](newton.qmd)から $x=x_0+v_0t$ を求め、[二つの作用](../analytical/action.qmd#lab-free-momentum)で同じ位置を予測してみよう。
+外力ゼロ、初速度 $v_0$ を共通にする。[ニュートンの法則](newtonian/newton.qmd)から $x=x_0+v_0t$ を求め、[二つの作用](analytical/action.qmd#lab-free-momentum)で同じ位置を予測してみよう。
 
-四次項を加えても加速度はゼロだが、共役運動量は変わる。[慣性系を変える操作](frames.qmd)を作用に課したときに、二次式が選ばれる理由を[ガリレイ対称性の導出](../analytical/action.qmd#why-lagrangian)で確かめる。
+四次項を加えても加速度はゼロだが、共役運動量は変わる。[慣性系を変える操作](newtonian/frames.qmd)を作用に課したときに、二次式が選ばれる理由を[ガリレイ対称性の導出](analytical/action.qmd#why-lagrangian)で確かめる。
 
 ## 調和振動子　位相面積は何を変えると違ってくるか
 
-$x(0)=1,\ v(0)=0,\ m=\omega=1$ に固定する。[位相円](../waves/spring.qmd)と[全微分を加えた楕円](../analytical/lagrange.qmd#lab-shift-momentum)の面積は等しい。[正準変換](../analytical/canonical.qmd#lab-bend-orbit)で円を曲げても同じである。
+$x(0)=1,\ v(0)=0,\ m=\omega=1$ に固定する。[位相円](waves/spring.qmd)と[全微分を加えた楕円](analytical/lagrange.qmd#lab-shift-momentum)の面積は等しい。[正準変換](analytical/canonical.qmd#lab-bend-orbit)で円を曲げても同じである。
 
-ところが[最終乗式](../analytical/last-multiplier.qmd#lab-weighted-orbit)を変えると、同じ運動でも面積比が $1+\alpha/2$ になる。各場合での時間発展と、二つの記述を比べる操作を区別しよう。
+ところが[最終乗式](inverse/last-multiplier.qmd#lab-weighted-orbit)を変えると、同じ運動でも面積比が $1+\alpha/2$ になる。各場合での時間発展と、二つの記述を比べる操作を区別しよう。
 
 ## 単振り子　折り返しはどこで消えるか {#pendulum}
 
-長さと質量を固定し、最下点を位置エネルギーのゼロとする。まず[小振幅](oscillations.qmd)での周期と[大振幅](pendulum.qmd)での周期を比べる。
+長さと質量を固定し、最下点を位置エネルギーのゼロとする。まず[小振幅](newtonian/oscillations.qmd)での周期と[大振幅](examples/pendulum.qmd)での周期を比べる。
 
 | 見方 | 確認すること |
 |:---|:---|
-| [力と拘束](../analytical/intro.qmd) | 接線方向に式を投影すると張力が消える。 |
-| [仕事とエネルギー](energy.qmd) | 頂点へ届く境目は $E=2mg\ell$ である。 |
-| [ラグランジュ力学](../analytical/lagrange.qmd#pendulum-lab) | 角度だけを使い、棒の長さを初めから固定できる。 |
-| [ハミルトン力学](../analytical/hamilton.qmd#lab-pendulum-level) | $p_\theta$ の符号が変われば折り返す。 |
-| [可積分系](../integrable/pendula.qmd#cylinder) | 周期運動が位相円筒を一周するかを見分ける。 |
-| [非線形力学](../nonlinear/stability.qmd) | 頂点が不安定なため境界上では通過に無限の時間がかかる。 |
-| [幾何学](../geometry/configuration.qmd) | 角度の両端が同じ配置を表す。 |
-| [計算物理学](../computational/symplectic.qmd) | 刻みを半分にして軌道とエネルギーの誤差を比べる。 |
+| [力と拘束](analytical/intro.qmd) | 接線方向に式を投影すると張力が消える。 |
+| [仕事とエネルギー](newtonian/energy.qmd) | 頂点へ届く境目は $E=2mg\ell$ である。 |
+| [ラグランジュ力学](analytical/lagrange.qmd#pendulum-lab) | 角度だけを使い、棒の長さを初めから固定できる。 |
+| [ハミルトン力学](analytical/hamilton.qmd#lab-pendulum-level) | $p_\theta$ の符号が変われば折り返す。 |
+| [可積分系](integrable/pendula.qmd#cylinder) | 周期運動が位相円筒を一周するかを見分ける。 |
+| [非線形力学](dynamical-systems/stability.qmd) | 頂点が不安定なため境界上では通過に無限の時間がかかる。 |
+| [幾何学](geometric/configuration.qmd) | 角度の両端が同じ配置を表す。 |
+| [計算物理学](../computational/time-integration/symplectic.qmd) | 刻みを半分にして軌道とエネルギーの誤差を比べる。 |
 
 境界に近い場合は、積分誤差だけで往復と回転が入れ替わり得る。まず初期エネルギーと頂点との差を測ろう。
 
 ## ケプラー問題　楕円を見れば力が決まるか
 
-[二体の相対運動](central-motion.qmd)から[軌道の形](gravitation.qmd#sec-orbit-lab)を予測し、[保存ベクトル](../integrable/kepler.qmd)で近点を特定する。[逆問題](../inverse/force.qmd)では、同じ楕円に時間と力の中心の情報を加える。何が測れれば引力の強さまで分かるだろうか。
+[二体の相対運動](newtonian/central-motion.qmd)から[軌道の形](newtonian/gravitation.qmd#sec-orbit-lab)を予測し、[保存ベクトル](integrable/kepler.qmd)で近点を特定する。[逆問題](inverse/force.qmd)では、同じ楕円に時間と力の中心の情報を加える。何が測れれば引力の強さまで分かるだろうか。
 
 ## 剛体の自由回転　物体が反転しても何が一定か
 
-[中間軸の実験](intermediate-axis.qmd)から始める。[物体系の方程式](../geometry/euler.qmd)では成分が変化する。空間の角運動量を固定したまま[二つの保存面](../integrable/euler.qmd#nambu)を交差させると、中間軸のすぐ近くで経路が分かれる理由が見えてくる。
+[中間軸の実験](examples/intermediate-axis.qmd)から始める。[物体系の方程式](geometric/euler.qmd)では成分が変化する。空間の角運動量を固定したまま[二つの保存面](integrable/euler.qmd#nambu)を交差させると、中間軸のすぐ近くで経路が分かれる理由が見えてくる。
 
 ## 連成振動　エネルギーが戻るのはいつか
 
-[二つのおもり](coupled.qmd#sec-coupled-lab)で[振動数差](../waves/beats.qmd)からうなりを予測する。[多数のモード](../analytical/modes.qmd)を励起すると、全位相がそろう条件は厳しくなる。[FPUT鎖](../integrable/toda.qmd#fput)で一つのモードのエネルギーが戻ったとき、すべての変位と速度も戻ったかを考えよう。
+[二つのおもり](newtonian/coupled.qmd#sec-coupled-lab)で[振動数差](waves/beats.qmd)からうなりを予測する。[多数のモード](analytical/modes.qmd)を励起すると、全位相がそろう条件は厳しくなる。[FPUT鎖](integrable/toda.qmd#fput)で一つのモードのエネルギーが戻ったとき、すべての変位と速度も戻ったかを考えよう。
 
 ## 弦の振動　離散的な音の高さはどこから来るか
 
-[質点の列](chain.qmd)を[連続極限](../waves/limit.qmd)へ進め、[弦の作用](../analytical/fields.qmd)からも同じ波動方程式を導く。[端の条件](../waves/standing.qmd)を変えると最低音が下がる。連続化しても固有振動数が離散的であり得る理由を[固有値問題](../math/sturm.qmd)で確かめる。
+[質点の列](examples/chain.qmd)を[連続極限](waves/limit.qmd)へ進め、[弦の作用](analytical/fields.qmd)からも同じ波動方程式を導く。[端の条件](waves/standing.qmd)を変えると最低音が下がる。連続化しても固有振動数が離散的であり得る理由を[固有値問題](../math/pde/sturm.qmd)で確かめる。
 
 ::: {.reading-links}
-[力学の学習マップ](map.qmd)　／　[数理実験集](experiments.qmd)　／　[運動の例](examples.qmd)
+[力学の学習マップ](map.qmd)　／　[数理実験集](experiments.qmd)　／　[運動の例](examples/index.qmd)
 :::

@@ -1,0 +1,80 @@
+---
+title: 拘束条件付き変分問題
+subtitle: 物理数学　変分法
+---
+
+**弦の端を固定し、変位の積分を指定したまま弾性エネルギーを最小にすると、どんな曲線になるか。**
+
+## 積分拘束と一定の乗数
+
+::: {#def-math-constraints-variation}
+## 積分拘束
+
+許される関数に $\int_a^b y\,dx=A$ という条件を課すことを考える。$A$ は固定した実数である。
+:::
+
+::: {#prp-math-constraints-variation}
+## 許される変分の条件
+
+$y$ が拘束を満たすとき、$y+\varepsilon\eta$ がすべての小さな $\varepsilon$ で拘束を満たすことと $\int_a^b\eta\,dx=0$ は同値である。
+:::
+
+::: {.proof}
+積分の線形性により、拘束量の増分は $\varepsilon\int_a^b\eta\,dx$。任意の小さな実数 $\varepsilon$ でこれがゼロになる条件を読めばよい。
+:::
+
+小さな傾きで張力 $T>0$ 一定とする。$y(0)=y(L)=0$ で
+
+$$
+J[y]=\frac T2\int_0^L(y')^2dx,\qquad
+C[y]=\int_0^L y\,dx=A
+$$
+
+を考える。許される変分は $\int\eta\,dx=0$ を満たす。従って $\delta J=0$ から直ちに各点で $y''=0$ とは結論できない。
+
+積分が1で端でゼロの関数 $\zeta$ を選ぶ。任意の端点固定の $\eta$ から $\zeta\int\eta\,dx$ を引けば許される変分になる。第一変分の線形性から
+
+$$
+\delta J[y;\eta]=\lambda\int_0^L\eta\,dx,
+\qquad\lambda=\delta J[y;\zeta].
+$$
+
+これが積分拘束に対して定数の未定乗数を使える理由である。$J-\lambda(C-A)$ を変分し部分積分すると $-Ty''=\lambda$ となる。
+
+## 停留曲線と最小値
+
+境界条件を使って積分し、さらに面積の条件を課す。
+
+$$
+y=\frac{\lambda}{2T}x(L-x),\quad
+A=\frac{\lambda L^3}{12T},\quad
+y_*=\frac{6A}{L^3}x(L-x).
+$$
+
+$\lambda$ は単位長さあたりの一様な横荷重と同じ役割をもつ。許されるずれ $h$ に対して $J[y_*+h]-J[y_*]=T\int(h')^2dx/2$。交差項は $\lambda\int h\,dx=0$ であり、等号には $h=0$ が必要だから唯一の最小解である。
+
+## 各点での拘束との違い
+
+全時刻で $g(q(t))=0$ という拘束には、時刻ごとに成立する条件を取り出すため $\int\lambda(t)g(q(t))dt$ と関数の乗数を使う。[棒による拘束](../../mechanics/analytical/constraints.qmd)で乗数が運動とともに変化できるのはこのためである。
+
+## 理解を確かめる
+
+最小エネルギー $J[y_*]$ を $A$ で微分すると何が得られるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$y_*'=6A(L-2x)/L^3$ なので $J[y_*]=6TA^2/L^3$。微分すると $12TA/L^3=\lambda$。乗数は拘束量を少し増やすためのエネルギーの変化率でもある。
+:::
+
+**力学で使う**　[拘束系と未定乗数法](../../mechanics/analytical/constraints.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[変分の基本補題と自然境界条件](endpoints.qmd)　／　[第二変分と極小条件](second-variation.qmd)
+
+<!-- /neighbors -->
+:::

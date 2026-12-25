@@ -1,0 +1,83 @@
+---
+title: ベータ関数と定積分
+subtitle: 物理数学　特殊関数
+---
+
+**両端で異なるべきの重みをもつ積分を、階乗の積に帰着できるか。**
+
+## ベータ関数とガンマ関数の関係
+
+::: {#def-math-beta}
+## ベータ関数
+
+$a,b>0$ で**ベータ関数**を
+
+$$
+B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,dt
+$$
+
+と定める。両端の収束条件が $a,b>0$ であり、内部では正なので積分も正である。
+:::
+
+::: {#prp-math-beta}
+## 引数の対称性
+
+$a,b>0$ なら $B(a,b)=B(b,a)$。
+:::
+
+::: {.proof}
+積分で $u=1-t$ とおく。$dt=-du$ と積分の向きの反転が相殺し、$\int_0^1u^{b-1}(1-u)^{a-1}\,du$ を得る。
+:::
+
+$\Gamma(a)\Gamma(b)$ の二重積分で $x=rt,\ y=r(1-t)$ と置く。第一象限は $r>0,0<t<1$ に対応し、ヤコビアンの絶対値は $r$。従って
+
+$$
+\Gamma(a)\Gamma(b)=
+\int_0^\infty e^{-r}r^{a+b-1}\,dr
+\int_0^1 t^{a-1}(1-t)^{b-1}\,dt.
+$$
+
+よって $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$。ガンマ関数の漸化式で $B(a+1,b)=aB(a,b)/(a+b)$ も得る。
+
+## 角度積分と規格化
+
+$t=\sin^2\theta$ と置くと
+
+$$
+\int_0^{\pi/2}\sin^p\theta\cos^q\theta\,d\theta
+=\tfrac12 B((p+1)/2,(q+1)/2)
+$$
+
+となる（$p,q>-1$）。例えば $p=3,q=0$ なら $2/3$。球の[慣性モーメント](../calculus/moments.qmd#inertia)の角度積分はこの2倍である。
+
+密度 $t^{a-1}(1-t)^{b-1}/B(a,b)$ の平均は積分の比 $B(a+1,b)/B(a,b)=a/(a+b)$。一方、形状の変化を微分で調べると $\partial_a B$ では被積分関数に $\log t$ が掛かる。従って固定した $b$ に対し $B$ は $a$ とともに減少する。
+
+## 操作実験　区間の端に近づく山
+
+<div class="analytical-demo" data-analytical="betaLaw" role="group" aria-label="区間の端に近づく山"></div>
+
+<script src="../labs/special-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+$b=2,\ a=n$ とし、規格化した密度 $n(n+1)x^{n-1}(1-x)$ を描く。$n>1$ の山は微分すると $x=(n-1)/n$ にある。$n$ を増やすと右端に寄り、固定した $0<x<1$ での値はゼロに近づく。
+
+## 理解を確かめる
+
+$a=b=1/2$ で両端の値が発散しても全体は規格化できるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$B(1/2,1/2)=\Gamma(1/2)^2/\Gamma(1)=\pi$。従って $1/(\pi\sqrt{x(1-x)})$ は区間 $(0,1)$ 上で全積分が1の密度である。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[ガンマ関数と階乗](gamma.qmd)　／　[誤差関数と拡散](erf.qmd)
+
+<!-- /neighbors -->
+:::

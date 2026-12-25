@@ -1,0 +1,42 @@
+---
+title: 複素振幅と周波数応答
+subtitle: 第Ⅱ編　振動・波動　第4章
+---
+
+::: {.chapter-guide}
+**前提**　複素指数と強制振動
+
+**到達目標**　複素応答の絶対値と偏角から変位を復元する
+
+[数学の補足　複素指数関数と振動](../../math/complex-analysis/complex.qmd)　／　[応用](#application)
+:::
+
+**低周波と高周波で変位の向きが逆になるのはなぜか。**
+
+実際の力を $\mathrm{Re}(F_0e^{i\omega t})$ と書く。線形方程式では実部を取る操作と微分が交換する。変位を $\mathrm{Re}(Xe^{i\omega t})$ とすると時間微分は $i\omega$ 倍である。
+
+$(-m\omega^2+ib\omega+k)X=F_0$ から変位の応答関数は $\chi=X/F_0=1/(k-m\omega^2+ib\omega)$ となる。振幅は $|F_0\chi|$、実数 $F_0>0$ に対する位相差は $\arg\chi$ である。
+
+## 複素応答の絶対値と偏角から変位を復元する {#application}
+
+低周波では $\chi\simeq1/k$ で、ばねの静的な伸びになる。高周波では $\chi\simeq-1/(m\omega^2)$。加速度が力と同じ向きになるため、変位は力とほぼ逆向きになる。
+
+## 理解を確かめる
+
+$b>0$ のとき $\omega=\sqrt{k/m}$ での応答を求めよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\chi=-i/(b\omega)$。変位は $\sin\omega t$ に比例する。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅱ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第3章　強制振動と共振](drive.qmd)　／　[第5章　グリーン関数と応答理論](impulse.qmd)
+
+<!-- /neighbors -->
+:::

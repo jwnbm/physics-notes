@@ -1,0 +1,84 @@
+{
+  "id": "electromagnetism",
+  "title": "電磁気学",
+  "volumes": [
+    {
+      "id": "electrostatics",
+      "title": "静電場",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "potential",
+      "title": "電位と境界値問題",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "conductors",
+      "title": "導体",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "dielectrics",
+      "title": "誘電体",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "currents",
+      "title": "定常電流",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "magnetostatics",
+      "title": "静磁場",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "induction",
+      "title": "電磁誘導",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "maxwell",
+      "title": "マクスウェル方程式",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "waves",
+      "title": "電磁波",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "radiation",
+      "title": "放射",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "circuits",
+      "title": "電気回路",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "relativistic",
+      "title": "相対論的電磁気学",
+      "summary": "",
+      "chapters": []
+    },
+    {
+      "id": "gauge",
+      "title": "ゲージ対称性",
+      "summary": "",
+      "chapters": []
+    }
+  ]
+}

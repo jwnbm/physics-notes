@@ -1,0 +1,65 @@
+---
+title: ブラ・ケット記法
+subtitle: 物理数学　関数解析
+---
+
+**同じ状態を位置表示とエネルギー表示で書くとき、変わるのはどの部分か。**
+
+## ブラ・ケット記法と内積
+
+::: {#def-math-dirac}
+## ブラとケット
+
+ヒルベルト空間のベクトル $\psi$ をケット $|\psi\rangle$、それに対応する線形汎関数 $v\mapsto\langle\psi,v\rangle$ をブラ $\langle\psi|$ と書く。これが**ブラ・ケット記法**である。有限次元の正規直交基底でケットが列ならブラはその共役転置である。
+
+$$
+\langle\phi|\psi\rangle=\overline{\langle\psi|\phi\rangle},\qquad
+(c|\psi\rangle)^\dagger=\bar c\langle\psi|.
+$$
+
+順序を逆にした外積 $|\psi\rangle\langle\phi|$ はベクトル $|v\rangle$ を $|\psi\rangle\langle\phi|v\rangle$ に写す作用素で、内積のような数ではない。
+:::
+
+::: {#prp-math-dirac}
+## 外積による射影
+
+$\|\psi\|=1$ なら $P=|\psi\rangle\langle\psi|$ は $\psi$ の張る直線への直交射影である。
+:::
+
+::: {.proof}
+$P^2=|\psi\rangle\langle\psi|\psi\rangle\langle\psi|=P$ で、$P^\dagger=P$。像は $\psi$ の定数倍で、$P|\psi\rangle=|\psi\rangle$ だからこの直線に一致する。
+:::
+
+## 完全性関係と行列要素
+
+正規直交基底 $|n\rangle$ があれば $I=\sum_n|n\rangle\langle n|$。無限和は各ベクトルに作用させたノルム収束で読む。状態の成分は $c_n=\langle n|\psi\rangle$、作用素の行列要素は $A_{mn}=\langle m|A|n\rangle$。有界な $A$ では恒等作用素を挟んで
+
+$$
+\langle m|A|\psi\rangle=\sum_n A_{mn}c_n.
+$$
+
+非有界な場合は基底を含む定義域や、無限和と作用の交換を別途確かめる。エネルギー固有基底なら時間発展で $c_n$ は $e^{-iE_nt/\hbar}c_n$ になる。
+
+## 位置表示と連続基底
+
+位置表示では $\psi(x)=\langle x|\psi\rangle$ と書く。$\langle x|x'\rangle=\delta(x-x')$、$I=\int |x\rangle\langle x|dx$ は[デルタ関数](../transforms/delta.qmd)を使った形式的な完全性関係である。$|x\rangle$ 自体は有限ノルムをもつ $L^2$ の元ではない。波動関数が連続な試験関数ならデルタの作用で値を取り出せる。一般の $L^2$ では等式をほとんど至る所で読む。
+
+## 理解を確かめる
+
+$|\psi\rangle=(|0\rangle+i|1\rangle)/\sqrt2$、$|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ とする。基底が正規直交なら $|+\rangle$ 方向を得る確率はいくらか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\langle+|\psi\rangle=(1+i)/2$ だから絶対値の二乗は $1/2$。逆順では $(1-i)/2$ になるが確率は同じである。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[射影作用素と測定](projectors.qmd)
+
+<!-- /neighbors -->
+:::

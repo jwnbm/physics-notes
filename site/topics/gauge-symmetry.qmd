@@ -1,0 +1,17 @@
+---
+title: ゲージ対称性
+---
+
+違う式が同じ運動を記述できるのはなぜか。
+
+ラグランジアンに $dF(q,t)/dt$ を加えると、作用の差は端点だけで決まる。荷電粒子では $\mathbf A\to\mathbf A+\nabla\chi$、$\phi\to\phi-\partial_t\chi$ によってこの形の差が生じる。
+
+## 読む順序
+
+[線積分と保存力](../math/calculus/line-integral.qmd) → [変分法と作用原理](../mechanics/analytical/action.qmd) → [拘束系のハミルトン力学](../mechanics/analytical/dirac.qmd)
+
+## 確かめる問い
+
+相互作用項 $e(\mathbf A\cdot\dot{\mathbf r}-\phi)$ の変化が $e\,d\chi/dt$ になることを連鎖律で確かめよう。
+
+[分野横断テーマに戻る](index.qmd)

@@ -1,0 +1,57 @@
+---
+title: 最速降下曲線
+subtitle: 運動の例 18
+---
+
+同じ出発点と到着点を直線と曲線で結ぶ。道のりが長い方が早く着くことはあるだろうか。
+
+一様な重力の下で静止から出発する質点が、摩擦なしで指定の点まで最短時間で滑り降りる経路を**最速降下曲線**という。
+
+## 時間を決めるのは速さの履歴 {.principle}
+
+質点は静止状態から摩擦なしで滑る。下向きの距離を $y$ とすると[エネルギー保存則](../newtonian/energy.qmd)から $v=\sqrt{2gy}$。終点の速さは落差だけで決まるが、時間は道に沿って $ds/v$ を積分したものである。
+
+[変分法](../../math/variations/variation.qmd)で得たサイクロイドを $x=a(u-\sin u),\ y=a(1-\cos u)$ とする。$0<u<2\pi$ で $ds/du=2a\sin(u/2)$、$v=2\sqrt{ga}\sin(u/2)$ だから、
+
+$$
+t_{\rm curve}=u_f\sqrt{a/g},\qquad
+t_{\rm line}=\sqrt{\frac{2(x_f^2+y_f^2)}{gy_f}}.
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　曲線と直線で時間を計算し分ける
+
+曲線では速さと線素に共通の $\sin(u/2)$ がある。直線では長さを $s_f=\sqrt{x_f^2+y_f^2}$ と置き、斜面に沿う加速度 $gy_f/s_f$ を使う。
+
+$$
+\begin{aligned}
+t_{\rm curve}&=\int_0^{u_f}\frac{2a\sin(u/2)}{2\sqrt{ga}\sin(u/2)}\,du\\
+&=\int_0^{u_f}\sqrt{a/g}\,du,\\
+s_f&=\frac12\frac{gy_f}{s_f}t_{\rm line}^2.
+\end{aligned}
+$$
+
+曲線の始点では約分後の極限を使う。直線では $t_{\rm line}^2=2s_f^2/(gy_f)$ の正の根を取る。
+:::
+
+直線の式は傾きによる一定加速度 $gy_f/\sqrt{x_f^2+y_f^2}$ から得られる。
+
+## 遠回りで時間を縮める
+
+::: {.advanced-experiment}
+<iframe class="advanced-lab" src="../labs/brachistochrone.html" title="最速降下曲線のアニメーションと時間グラフ"></iframe>
+:::
+
+[実験を別タブで開く](../labs/brachistochrone.html){target="_blank" rel="noopener"}
+
+$a=1\,\mathrm m$ とする。上の図の横と縦の縮尺は同じで、下のグラフはそれぞれがその時刻までに下った鉛直距離を示す。到着した点は到着時の値を保持する。
+
+$u_f=\pi$ の設定では、曲線は約 $1.00\,\mathrm s$、直線は約 $1.19\,\mathrm s$ で着く。曲線は出発直後に大きく落ち、早いうちに速さを得る。$u_f=4$ ではいったん終点より低い位置まで下ってから上り返す。それでも直線より早く着く。
+
+この比較で固定したのは両端の位置である。終点の媒介変数を変えると到着点も変わるため、各設定の中で二つの経路を比較しよう。
+
+::: {.reading-links}
+[第5章　仕事とエネルギー](../newtonian/energy.qmd)
+
+[別のテーマを選ぶ](index.qmd)
+:::

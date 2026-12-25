@@ -1,0 +1,26 @@
+---
+title: 線形代数
+---
+
+<!-- chapters -->
+
+力のつり合いから解の自由度を数え、固有方向を見つけて連成振動を分ける。観測値への当てはめや複素振幅の扱いにも進む。
+
+- [ベクトルと成分](vectors.qmd)　[図解]{.math-visual-tag}
+- [ベクトル空間と線形写像](spaces.qmd)
+- [行列・行列式と階数](matrix.qmd)　[操作実験]{.math-visual-tag}
+- [連立一次方程式と解の自由度](systems.qmd)　[図解]{.math-visual-tag}
+- [内積空間と直交化](projection.qmd)　[図解]{.math-visual-tag}
+- [固有値と固有ベクトル・対角化](eigen.qmd)　[操作実験]{.math-visual-tag}
+- [ケーリー・ハミルトンの定理と最小多項式](polynomial.qmd)
+- [ジョルダン標準形と時間発展](jordan.qmd)　[図解]{.math-visual-tag}
+- [二次形式と正定値性](quadratic.qmd)　[図解]{.math-visual-tag}
+- [複素ベクトル空間と随伴](hermitian.qmd)
+- [正規行列とユニタリ対角化](unitary.qmd)
+- [行列の分解と特異値](factorizations.qmd)　[図解]{.math-visual-tag}
+- [行列関数とスペクトル分解](matrix-functions.qmd)
+- [テンソルと座標変換](tensors.qmd)
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

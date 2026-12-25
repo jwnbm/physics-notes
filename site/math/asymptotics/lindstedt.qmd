@@ -1,0 +1,72 @@
+---
+title: リンステット・ポアンカレ法
+subtitle: 物理数学　摂動法・漸近解析
+---
+
+**振動の時計そのものを補正すれば、永年項を避けられるだろうか。**
+
+## 周波数も未知数にする
+
+::: {#def-math-lindstedt}
+## 時間の伸縮と周波数補正
+
+[三次の復元力を持つ振動子](secular.qmd)で $\tau=\omega t$、$\omega=1+\varepsilon\omega_1+\cdots$ とおく。$x(t)=X(\tau)$ とすると
+
+$$
+\omega^2 X''+X+\varepsilon X^3=0.
+$$
+
+ここでプライムは $\tau$ 微分である。
+:::
+
+::: {#prp-math-lindstedt}
+## 周期解の必要条件
+
+$A\ne0$ で一次補正が $2\pi$ 周期なら $\omega_1=3A^2/8$ である。
+:::
+
+::: {.proof}
+$X_0=A\cos\tau$ を使うと一次で
+
+$$
+X_1''+X_1=
+(2A\omega_1-3A^3/4)\cos\tau
+-\frac{A^3}{4}\cos3\tau.
+$$
+
+$2\pi$ 周期の補正を得るには、右辺に $\cos\tau$ を掛けて一周期積分した値がゼロでなければならない。左辺は部分積分でゼロになるからである。右辺では三倍角の項は直交性で消え、$\pi(2A\omega_1-3A^3/4)=0$ が残る。
+:::
+
+## 周期と波形を分ける
+
+初期条件をそろえた近似は
+
+$$
+x(t)\simeq A\cos\tau+
+\frac{\varepsilon A^3}{32}(\cos3\tau-\cos\tau),
+\qquad \tau=(1+3\varepsilon A^2/8)t.
+$$
+
+第三高調波が波形を変え、周波数の補正が周期を短くする。未計算の二次の周波数差は長時間で再び蓄積する。
+
+## 理解を確かめる
+
+小振幅の振り子 $\theta''+\sin\theta=0$ で、初期角 $a$ による周期の補正を求めよ。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\theta=au$ とおくと $u''+u-a^2u^3/6=O(a^4)$。$A=1,\ \varepsilon=-a^2/6$ に相当し、$\omega=1-a^2/16+O(a^4)$。周期は $2\pi(1+a^2/16+O(a^4))$ となり、[楕円積分](../special-functions/elliptic.qmd)からも求められる。
+:::
+
+**力学で使う**　[非線形振動と振幅依存性](../../mechanics/waves/duffing.qmd)　／　[非線形振動](../../mechanics/nonlinear/nonlinear.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[永年項と近似の破綻](secular.qmd)　／　[多重尺度法](scales.qmd)
+
+<!-- /neighbors -->
+:::

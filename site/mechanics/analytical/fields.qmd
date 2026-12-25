@@ -1,0 +1,145 @@
+---
+title: 連続体と場の解析力学
+subtitle: 第Ⅲ編　解析力学　第20章
+---
+
+::: {.chapter-guide}
+**前提**　固定端変分と波動方程式
+
+**到達目標**　弦の作用密度から波動方程式と保存流を導く
+
+[数学の補足　多変数関数と場の変分](../../math/variations/field-variation.qmd)　／　[発展　場のネーター定理と運動量流](#field-momentum)
+:::
+
+**弦のどの点にも運動方程式を与えるには、何を変分すればよいか。**
+
+弦のように物質が連続して分布するモデルを**連続体**と呼ぶ。各位置での変位を一つの場として扱い、その場の作用から運動方程式を導くのが、ここでの**場の解析力学**である。
+
+[多数の質点](../examples/chain.qmd)では各点に座標 $q_j(t)$ を与えた。点の間隔を小さくして、位置 $x$ ごとの横変位を一つの場 $u(x,t)$ で記述しよう。
+
+## 和から積分へ {.assumptions}
+
+長さ $d$、線密度 $\rho$、一定の張力 $F$ をもつ弦を考える。変位の傾きが小さければ、長さ $dx$ の部分の伸びは $(\sqrt{1+u_x^2}-1)dx\simeq u_x^2 dx/2$。よって単位長さあたりのラグランジアンは
+
+$$
+\mathcal L=\frac12\rho u_t^2-\frac12 F u_x^2,\qquad
+S=\int_{t_0}^{t_1}\!\!dt\int_0^d\mathcal L\,dx.
+$$
+
+添字 $t,x$ は偏微分を表す。第一項は運動エネルギー密度、第二項の大きさは弦を伸ばす仕事から得られる。
+
+## 時間と空間で部分積分する {.math-step}
+
+両端を固定し、始めと終わりの形も固定する。$\delta u$ は時空領域の境界でゼロなので
+
+$$
+\begin{aligned}
+\delta S&=\int dt\,dx\,(\rho u_t\partial_t\delta u-Fu_x\partial_x\delta u)\\
+&=\int dt\,dx\,(-\rho u_{tt}+Fu_{xx})\delta u.
+\end{aligned}
+$$
+
+任意の内部変分でゼロになるため $\rho u_{tt}=Fu_{xx}$。波速は $\sqrt{F/\rho}$ となり、[ニュートン力学からの導出](../newtonian/waves.qmd)と一致する。一般の密度では
+
+$$
+\partial_t\frac{\partial\mathcal L}{\partial u_t}
++\partial_x\frac{\partial\mathcal L}{\partial u_x}
+=\frac{\partial\mathcal L}{\partial u}.
+$$
+
+## 場のエネルギー保存
+
+波動方程式に $u_t$ を掛け、積の微分を使うと
+
+$$
+\partial_t\underbrace{\left(\frac12\rho u_t^2+\frac12 Fu_x^2\right)}_{\mathcal E}
++\partial_x\underbrace{(-Fu_tu_x)}_{j}=0.
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　エネルギー流の負号を確かめる
+
+$\rho,F$ を定数として波動方程式に $u_t$ を掛けた後、右辺で積の微分を逆に使う。
+
+$$
+\begin{aligned}
+\rho u_t u_{tt}&=\partial_t(\rho u_t^2/2),\\
+Fu_tu_{xx}&=\partial_x(Fu_tu_x)-Fu_{tx}u_x\\
+&=\partial_x(Fu_tu_x)-\partial_t(Fu_x^2/2).
+\end{aligned}
+$$
+
+時間微分を左辺にまとめ、空間微分も左辺に移すと $\partial_t\mathcal E+\partial_x(-Fu_tu_x)=0$ となる。
+:::
+
+区間 $[a,b]$ で積分すれば、内部エネルギーの増加率は $j(a)-j(b)$ に等しい。時間並進対称性に対応する保存則が、各点での流入と流出を含む形で現れた。
+
+## 実験　定在波でもエネルギーは流れるか {#lab-fields}
+
+$\xi=x/d$、$\phi=n\pi ct/d$ と書き、$u=(A/n)\sin(n\pi\xi)\cos\phi$ を使う。$A$ は十分小さい一定の長さである。$u_t$ と $u_x$ を求めて $j=-Fu_tu_x$ に入れると
+$$
+\frac{j}{Fc(A\pi/d)^2}=\frac14\sin(2n\pi\xi)\sin(2\phi).
+$$
+弦の図は $u/A$、グラフは上式の流れを示す。橙の矢印の向きは正なら右、負なら左である。
+
+<div class="analytical-demo" data-analytical="fields" role="group" aria-label="定在波でもエネルギーは流れるか"></div>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+スライダーを一周期の $1/8$（12.5%）と $3/8$（37.5%）に合わせると、同じ断面で流れの向きが反転する。青い点で示した節では常に流れがゼロで、他の場所でも一周期の平均はゼロになる。
+
+## 場のネーター定理と運動量流 {#field-momentum}
+
+場の作用の連続対称性から、保存量の密度と流れが満たす局所的な保存則を導くのが**場のネーター定理**である。運動量の場合、弦のある点を通って単位時間に運ばれる運動量が**運動量流**にあたる。
+
+弦の変位を $u$、ラグランジアン密度を $\mathcal L=\rho u_t^2/2-Tu_x^2/2$ とする。場の変化 $\delta u$ で密度が $\partial_t B^t+\partial_x B^x$ だけ変わるなら、部分積分と運動方程式から
+
+$$
+\partial_t(\mathcal L_{u_t}\delta u-B^t)+\partial_x(\mathcal L_{u_x}\delta u-B^x)=0.
+$$
+
+一様な弦を右へずらす変換では $\delta u=-u_x$、$B^x=-\mathcal L,\ B^t=0$。従って
+
+$$
+\partial_t(-\rho u_tu_x)+\partial_x\left(\tfrac12\rho u_t^2+\tfrac12T u_x^2\right)=0.
+$$
+
+この運動量は波形の並進に対応する。弦の各点が上下する物理的な横運動量密度は $\rho u_t$ であり、$u$ に定数を足す別の対称性に対応する。有限区間で積分した量が一定になるには両端の流束差がゼロでなければならない。
+
+## この章の要点
+
+場の作用を時間と空間について部分積分すると、各点の運動方程式と境界の寄与が分かれる。
+
+::: {.callout-note collapse="true"}
+## 自習　固定端ではエネルギーが流れるか
+
+張力 $T$ の弦の左端を $u(0,t)=0$ とする。傾きがゼロでなくても流束は消えるか。
+
+**解き方**　境界条件を時間微分すると $u_t(0,t)=0$。従って $j=-T u_tu_x=0$ である。
+
+**条件を変えると**　端を外から動かせば境界を通じて仕事ができる。内部での局所保存と全エネルギーの一定性は別に点検する。
+
+**[さらに確かめる](#lab-fields)**　二次モードで端と中央の節、節の間の流束を比較する。
+:::
+
+## 理解を確かめる
+
+右端の横変位を自由にし、横方向の外力が働かないとき、部分積分の境界項から何が分かるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+右端の $-Fu_x\delta u$ が任意の $\delta u$ で消える必要があるので $u_x(d,t)=0$。固定端では $u_t=0$、自由端では $u_x=0$ となり、どちらも端でエネルギー流がゼロになる。
+:::
+
+[場の変分](../../math/variations/field-variation.qmd)で、時間と空間の部分積分を一つずつ確認できる。
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第19章　拘束系のハミルトン力学](dirac.qmd)　／　[第Ⅳ編　力学系と安定性へ](../dynamical-systems/index.qmd)
+
+<!-- /neighbors -->
+:::

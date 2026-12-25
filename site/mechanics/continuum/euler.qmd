@@ -1,0 +1,60 @@
+---
+title: 完全流体とオイラー方程式
+subtitle: 第Ⅸ編　連続体力学　第12章
+---
+
+::: {.chapter-guide}
+**前提**　物質微分と圧力
+
+**到達目標**　粘性を無視した速度場の方程式を立てる
+
+[数学の補足　発散・回転・ラプラシアン](../../math/calculus/operators.qmd)　／　[発展　循環の時間変化](vorticity.qmd)
+:::
+
+**曲がる流線の内側と外側のどちらが高圧か。**
+
+ここでは粘性を無視できる流体を**完全流体**と呼ぶ。面に働く力が圧力だけになるとき、流体の各部分の加速度を圧力勾配と体積力に結び付ける運動方程式が**オイラー方程式**である。
+
+## 質点の式から場の式へ
+
+粘性を無視すると面力は法線方向だけを向く。[運動量保存](stress.qmd)に $\boldsymbol\sigma=-pI$ を入れ、[物質微分](transport.qmd)を展開する。
+
+$$
+\partial_t\mathbf v+(\mathbf v\cdot\nabla)\mathbf v=-\frac{1}{\rho}\nabla p+\mathbf b.
+$$
+
+密度一定なら連続の式 $\nabla\cdot\mathbf v=0$ も同時に満たす。固定壁で法線速度はゼロだが、接線方向の滑りはこのモデルで許される。
+
+## 一様に回転する水
+
+鉛直軸まわりに角速度 $\Omega$ で回る水の速度は $\Omega r$。慣性系で半径方向の加速度は $-\Omega^2r$ だから
+
+$$
+\partial_rp=\rho\Omega^2r,\quad \partial_zp=-\rho g,\quad p=p_c+\tfrac12\rho\Omega^2r^2-\rho gz.
+$$
+
+圧力が大気圧と等しい自由表面は $z(r)-z(0)=\Omega^2r^2/(2g)$。[回転座標系](../newtonian/frames.qmd)なら同じ式が遠心力とのつり合いから得られる。
+
+## この章の要点
+
+圧力の違いが流体粒子の向心加速度を生む。
+
+## 理解を確かめる
+
+容器の半径を変えずに角速度を2倍にしたとき、水面の高低差は？
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+4倍になる。ここでは定常な剛体回転を仮定し、容器から水へ回転が伝わる過程は含めていない。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅸ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第11章　静止流体と圧力](pressure.qmd)　／　[第13章　ベルヌーイの定理](bernoulli.qmd)
+
+<!-- /neighbors -->
+:::

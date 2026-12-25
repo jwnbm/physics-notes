@@ -1,0 +1,17 @@
+---
+title: 摂動と近似
+---
+
+わずかな振動数のずれが大きな誤差になるのはいつか。
+
+振動数の差 $\Delta\omega$ が小さくても、位相差は $\Delta\omega\,t$ として蓄積する。近似を使う時間の長さまで指定しよう。
+
+## 読む順序
+
+[単振動と微小振動](../mechanics/newtonian/oscillations.qmd) → [永年項と近似の破綻](../math/asymptotics/secular.qmd) → [数値解の誤差と検証](../computational/verification/errors.qmd)
+
+## 確かめる問い
+
+時間刻みを半分にしたときに残る誤差から、物理モデルの近似と数値計算の誤差を区別できるだろうか。
+
+[分野横断テーマに戻る](index.qmd)

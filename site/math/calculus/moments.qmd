@@ -1,0 +1,87 @@
+---
+title: 重積分の応用
+subtitle: 物理数学　微分積分学
+---
+
+**質量と半径が等しい円板、円柱、球を対称軸のまわりに回す。どれが最も加速しやすいだろうか。**
+
+## 質量、重心と慣性モーメント
+
+::: {#def-math-moments}
+## 質量、重心と慣性モーメント
+
+質量要素を板では $dm=\sigma\,dA$、立体では $dm=\rho\,dV$ とする。質点の和を小片の極限に移すと、全質量、[重心](../../mechanics/newtonian/particles.qmd)、$z$ 軸まわりの慣性モーメントは
+
+$$
+M=\int dm,\quad \mathbf r_G=\frac1M\int\mathbf r\,dm,\quad
+I_z=\int(x^2+y^2)\,dm.
+$$
+:::
+
+::: {#prp-math-moments}
+## 重心を原点とした一次モーメント
+
+$M>0$ のとき $\int(\mathbf r-\mathbf r_G)\,dm=0$。
+:::
+
+::: {.proof}
+積分を分けると $M\mathbf r_G-\mathbf r_G\int dm=M\mathbf r_G-M\mathbf r_G=0$。
+:::
+
+例えば $0\le x\le L,\,0\le y\le H$ の板で $\sigma=\sigma_0 x/L$ なら $M=\sigma_0 HL/2$、$\int x\,dm=(\sigma_0 H/L)\int_0^Lx^2dx=\sigma_0 HL^2/3$。従って $x_G=2L/3$ と重い側へ偏る。上下対称なので $y_G=H/2$ である。
+
+## 円板、円柱と球の比較 {#inertia}
+
+半径 $R$ の一様な円板を同心円状に切る。半径 $r$ の細い輪は $dm=2\pi\sigma r\,dr$。質量 $M=\pi\sigma R^2$ を使うと
+
+$$
+I_z=2\pi\sigma\int_0^R r^3dr
+=\frac{\pi\sigma R^4}{2}=\frac12 MR^2.
+$$
+
+高さ $H$ の一様な中実円柱も、軸方向に積分すると $\sigma=\rho H$ の円板と同じ式になる。[剛体の平面運動](../../mechanics/newtonian/planar.qmd)で使う値である。
+
+一様な中実球では球座標の $r$ は中心からの距離なので、軸までの距離は $r\sin\theta$ になる。従って
+
+$$
+I_z=2\pi\rho\int_0^R r^4dr\int_0^\pi\sin^3\theta\,d\theta
+=\frac{8\pi\rho R^5}{15}.
+$$
+
+角度積分は $u=\cos\theta$ で $\int_{-1}^1(1-u^2)du=4/3$。$M=4\pi\rho R^3/3$ より $I_z=2MR^2/5$。同じトルクなら角加速度は $I_z$ に反比例するから、球は円板の $5/4$ 倍の角加速度を得る。
+
+## ガウス積分を平面で計算する {#gaussian}
+
+$a>0$ に対して $I(a)=\int_{-\infty}^\infty e^{-ax^2}\,dx$ を求める。変数名を替えた同じ積分を掛けると、平面上で原点からの距離しか含まない関数が現れる。非負なので積分順序を交換できる。
+
+$$
+\begin{aligned}
+I(a)^2&=\iint_{\mathbb R^2} e^{-a(x^2+y^2)}\,dx\,dy\\
+&=2\pi\int_0^\infty r e^{-ar^2}\,dr\\
+&=\frac{\pi}{a}\int_0^\infty e^{-u}\,du=\frac{\pi}{a}.
+\end{aligned}
+$$
+
+最後は $u=ar^2$。積分は正なので $I(a)=\sqrt{\pi/a}$ である。$x$ が長さなら $a$ は長さの逆二乗で、結果も長さになる。[パラメータ微分](parameters.qmd)により $x^2$ を含む積分も求められる。
+
+## 理解を確かめる
+
+円板の全質量を外周の細い輪に集めると、同じトルクで角加速度はどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+すべての質量要素が軸から距離 $R$ にあるので $I_z=R^2\int dm=MR^2$。円板の2倍となり角加速度は半分になる。
+:::
+
+**力学で使う**　[質点系と重心運動](../../mechanics/newtonian/particles.qmd)　／　[剛体の平面運動](../../mechanics/newtonian/planar.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[重積分の変数変換](coordinates.qmd)　／　[スカラー場とベクトル場](fields.qmd)
+
+<!-- /neighbors -->
+:::

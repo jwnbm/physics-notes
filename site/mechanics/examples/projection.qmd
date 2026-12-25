@@ -1,0 +1,57 @@
+---
+title: 等速円運動と単振動
+subtitle: 運動の例 10
+---
+
+円周上を一定の速さで進む点の影を、横からスクリーンに映す。影は端で止まり、中心を通るときに最も速くなる。ばねの振動と同じ動きになる理由を調べよう。
+
+## 回転から往復運動へ {.math-step}
+
+影のように、平衡点からの変位に比例して逆向きの加速度が生じる往復運動を**単振動**という。
+
+半径 $A$ の円の中心を原点とし、時刻ゼロに右端から反時計回りに動かす。角速度を $\omega>0$ とすると、
+
+$$
+x=A\cos\omega t,\qquad y=A\sin\omega t.
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　射影を二度微分する
+
+等速円運動では $A,\omega$ が一定である。合成関数の微分により、角度を時間で微分するたびに $\omega$ が掛かる。
+
+$$
+\begin{aligned}
+\dot x&=-A\omega\sin\omega t=-\omega y,\\
+\ddot x&=-A\omega^2\cos\omega t=-\omega^2 x.
+\end{aligned}
+$$
+
+横方向だけを見ると、加速度の大きさは原点からの距離に比例し、向きは原点を向く。
+:::
+
+どちらも二回微分すると $\ddot x=-\omega^2 x,\ \ddot y=-\omega^2 y$ になる。円の中心を向く加速度の横成分は、影の変位に比例し、逆向きに働く。[例4](harmonic.qmd)のばねなら $\omega^2=k/m$ に対応する。
+
+## 円と二つの射影
+
+::: {.advanced-experiment}
+<iframe class="advanced-lab" src="../labs/projection.html" title="等速円運動と単振動のアニメーションと時間グラフ"></iframe>
+:::
+
+[実験を別タブで開く](../labs/projection.html){target="_blank" rel="noopener"}
+
+赤茶色の点の真下に青い点、右側に緑の点を描いた。半径は $1\,\mathrm m$ で、グラフは2周期を表示する。
+
+- $t=0$ で $x=A$、$y=0$ である。右端では円周上の点は上向きに進むので、青い影の速度はゼロになる。
+- $\omega=2\,\mathrm{rad/s}$ のとき $t=\pi/4\,\mathrm s$ で $y$ が最大になり、$x$ は左向きに最大の速さで原点を通る。
+- $\omega$ を2倍にすると周期は半分、最大加速度 $A\omega^2$ は4倍になる。横軸の時刻を比べよう。
+
+### 位相と速度
+
+$v_x=-A\omega\sin\omega t=-\omega y$ である。緑の点の位置を読むと、青い点の速度の符号までわかる。なお円周上の点の速さは一定だが、その射影の速さは絶えず変わる。この幾何学的な対応には物理的なばねは必要ない。
+
+::: {.reading-links}
+[第10章　単振動と微小振動](../newtonian/oscillations.qmd)
+
+[運動の例一覧](index.qmd)　／　[例11　大振幅の単振り子](pendulum.qmd)
+:::

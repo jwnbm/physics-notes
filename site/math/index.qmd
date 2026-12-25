@@ -5,307 +5,340 @@ title: 物理数学の目次
 初めて学ぶときは、ベクトルで向きを表し、微分と積分で時間変化を追うところから始めよう。
 
 ::: {.book-start}
-[ベクトルと成分](vectors.qmd) [微分](calculus.qmd) [積分](integral.qmd)
+[ベクトルと成分](linear-algebra/vectors.qmd) [微分](calculus/calculus.qmd) [積分](calculus/integral.qmd)
 :::
 
-**連成振動を解く**　[対角化](eigen.qmd) → [行列指数関数](exponential.qmd) → [弱い非線形性と永年項](secular.qmd)
+**連成振動を解く**　[対角化](linear-algebra/eigen.qmd) → [行列指数関数](ode/exponential.qmd) → [弱い非線形性と永年項](asymptotics/secular.qmd)
 
-**膜の振動を調べる**　[フーリエ級数](real-fourier.qmd) → [変数分離](separate-pde.qmd) → [円形膜とベッセル関数](bessel.qmd)
+**膜の振動を調べる**　[フーリエ級数](transforms/real-fourier.qmd) → [変数分離](pde/separate-pde.qmd) → [円形膜とベッセル関数](special-functions/bessel.qmd)
 
-**回転と対称性を調べる**　[極座標](polar.qmd) → [群作用](actions.qmd) → [三次元回転群](rotations.qmd)
+**回転と対称性を調べる**　[極座標](topology/polar.qmd) → [群作用](groups/actions.qmd) → [三次元回転群](groups/rotations.qmd)
 
-**実験を計画する**　[無次元化](dimensions.qmd) → [相似則](similarity.qmd) → [測定の不確かさ](uncertainty.qmd) → [最小二乗法](propagation.qmd)
+**実験を計画する**　[無次元化](quantities/dimensions.qmd) → [相似則](quantities/similarity.qmd) → [測定の不確かさ](quantities/uncertainty.qmd) → [最小二乗法](quantities/propagation.qmd)
 
-[振動を解く](../analytical/modes.qmd)なら線形代数、[不変トーラスの証明](../analytical/integrability.qmd#period-lattice)を読むなら幾何学と微分幾何学を選ぼう。数値を求めたり誤差を調べたりする手順は[計算物理学](../computational/index.qmd)にまとめた。
+[振動を解く](../mechanics/analytical/modes.qmd)なら線形代数、[不変トーラスの証明](../mechanics/integrable/integrability.qmd#period-lattice)を読むなら幾何学と微分幾何学を選ぼう。数値を求めたり誤差を調べたりする手順は[計算物理学](../computational/index.qmd)にまとめた。
 
-**図と操作実験から学ぶ**　[関数の傾き](elementary.qmd#lab-tanhSlope)・[座標変換](coordinates.qmd#lab-polarGrid)・[ベクトル場](fields.qmd#lab-fieldFlow)・[球面の地図](manifold.qmd#lab-sphereChart)・[微分方程式の解](phase-plane.qmd#lab-dampedOrbit)から始められる。「操作実験」では再生を止め、スライダーで気になる位置に戻れる。
+**図と操作実験から学ぶ**　[関数の傾き](calculus/elementary.qmd#lab-tanhSlope)・[座標変換](calculus/coordinates.qmd#lab-polarGrid)・[ベクトル場](calculus/fields.qmd#lab-fieldFlow)・[球面の地図](differential-geometry/manifold.qmd#lab-sphereChart)・[微分方程式の解](ode/phase-plane.qmd#lab-dampedOrbit)から始められる。「操作実験」では再生を止め、スライダーで気になる位置に戻れる。
 
-**グラフを見比べる**　[二次形式の断面](quadratic.qmd)・[共振の鋭さ](complex.qmd)・[最速降下曲線](variation.qmd)・[二重井戸](connected.qmd)・[測定回数と不確かさ](uncertainty.qmd)では、条件を変えたときの違いを一枚の図で読める。
+**グラフを見比べる**　[二次形式の断面](linear-algebra/quadratic.qmd)・[共振の鋭さ](complex-analysis/complex.qmd)・[最速降下曲線](variations/variation.qmd)・[二重井戸](topology/connected.qmd)・[測定回数と不確かさ](quantities/uncertainty.qmd)では、条件を変えたときの違いを一枚の図で読める。
 
 **定義から証明までの読み方**
 
 青い枠の**定義**で、記号の意味と対象の条件を確認しよう。緑の枠には、そこから導ける結果を**定理**や**命題**として示した。別の結果を導く手がかりになるものは**補題**と呼ぶ。
 
-**証明**を読むときは、仮定をどの行で使ったかを探してみよう。例えば、[対角化](eigen.qmd)では固有ベクトルが一次独立であることをどこで使うだろうか。図や具体例で意味を確かめたら、章末の「理解を確かめる」に取り組もう。
+**証明**を読むときは、仮定をどの行で使ったかを探してみよう。例えば、[対角化](linear-algebra/eigen.qmd)では固有ベクトルが一次独立であることをどこで使うだろうか。図や具体例で意味を確かめたら、章末の「理解を確かめる」に取り組もう。
+
+<!-- volumes -->
 
 ## 線形代数
 
+[この分野の目次](linear-algebra/index.qmd)
+
 力のつり合いから解の自由度を数え、固有方向を見つけて連成振動を分ける。観測値への当てはめや複素振幅の扱いにも進む。
 
-- [ベクトルと成分](vectors.qmd)　[図解]{.math-visual-tag}
-- [ベクトル空間と線形写像](spaces.qmd)
-- [行列・行列式と階数](matrix.qmd)　[操作実験]{.math-visual-tag}
-- [連立一次方程式と解の自由度](systems.qmd)　力のつり合いから何が決まるか。　[図解]{.math-visual-tag}
-- [内積空間と直交化](projection.qmd)　[図解]{.math-visual-tag}
-- [固有値と固有ベクトル・対角化](eigen.qmd)　振動を独立な成分に分けられるか。　[操作実験]{.math-visual-tag}
-- [ケーリー・ハミルトンの定理と最小多項式](polynomial.qmd)　行列の高い累乗をどう減らすか。
-- [ジョルダン標準形と時間発展](jordan.qmd)　固有ベクトルが足りないと何が起こるか。　[図解]{.math-visual-tag}
-- [二次形式と正定値性](quadratic.qmd)　平衡点はどの方向にも谷底か。　[図解]{.math-visual-tag}
-- [複素ベクトル空間と随伴](hermitian.qmd)
-- [正規行列とユニタリ対角化](unitary.qmd)
-- [行列の分解と特異値](factorizations.qmd)　[図解]{.math-visual-tag}
-- [行列関数とスペクトル分解](matrix-functions.qmd)
-- [テンソルと座標変換](tensors.qmd)
+- [ベクトルと成分](linear-algebra/vectors.qmd)　[図解]{.math-visual-tag}
+- [ベクトル空間と線形写像](linear-algebra/spaces.qmd)
+- [行列・行列式と階数](linear-algebra/matrix.qmd)　[操作実験]{.math-visual-tag}
+- [連立一次方程式と解の自由度](linear-algebra/systems.qmd)　[図解]{.math-visual-tag}
+- [内積空間と直交化](linear-algebra/projection.qmd)　[図解]{.math-visual-tag}
+- [固有値と固有ベクトル・対角化](linear-algebra/eigen.qmd)　[操作実験]{.math-visual-tag}
+- [ケーリー・ハミルトンの定理と最小多項式](linear-algebra/polynomial.qmd)
+- [ジョルダン標準形と時間発展](linear-algebra/jordan.qmd)　[図解]{.math-visual-tag}
+- [二次形式と正定値性](linear-algebra/quadratic.qmd)　[図解]{.math-visual-tag}
+- [複素ベクトル空間と随伴](linear-algebra/hermitian.qmd)
+- [正規行列とユニタリ対角化](linear-algebra/unitary.qmd)
+- [行列の分解と特異値](linear-algebra/factorizations.qmd)　[図解]{.math-visual-tag}
+- [行列関数とスペクトル分解](linear-algebra/matrix-functions.qmd)
+- [テンソルと座標変換](linear-algebra/tensors.qmd)
 
 ## 微分積分学
+
+[この分野の目次](calculus/index.qmd)
 
 ### 1変数の微分積分学
 
 速度から位置を復元し、近似や積分が成り立つ条件を確かめる。
 
-- [極限と連続性](limits.qmd)
-- [微分と導関数](calculus.qmd)　[図解]{.math-visual-tag}
-- [初等関数の微分](elementary.qmd)　[操作実験]{.math-visual-tag}
-- [平均値の定理とその応用](mean-value.qmd)　[図解]{.math-visual-tag}
-- [テイラー展開と近似誤差](taylor.qmd)　[操作実験]{.math-visual-tag}
-- [定積分と微積分の基本定理](integral.qmd)　[操作実験]{.math-visual-tag}
-- [積分の計算法](techniques.qmd)
-- [広義積分](improper.qmd)　[図解]{.math-visual-tag}
-- [パラメータを含む積分](parameters.qmd)
-
+- [極限と連続性](calculus/limits.qmd)
+- [微分と導関数](calculus/calculus.qmd)　[図解]{.math-visual-tag}
+- [初等関数の微分](calculus/elementary.qmd)　[操作実験]{.math-visual-tag}
+- [平均値の定理とその応用](calculus/mean-value.qmd)　[図解]{.math-visual-tag}
+- [テイラー展開と近似誤差](calculus/taylor.qmd)　[操作実験]{.math-visual-tag}
+- [定積分と微積分の基本定理](calculus/integral.qmd)　[操作実験]{.math-visual-tag}
+- [積分の計算法](calculus/techniques.qmd)
+- [広義積分](calculus/improper.qmd)　[図解]{.math-visual-tag}
+- [パラメータを含む積分](calculus/parameters.qmd)
 ### 多変数の微分積分学
 
 固定する変数を選び、拘束のある系の平衡点を探す。
 
-- [多変数関数の極限と連続性](limits-many.qmd)　[図解]{.math-visual-tag}
-- [偏微分と高階偏微分](derivatives.qmd)
-- [全微分と連鎖律](partial.qmd)
-- [ヤコビ行列と逆関数定理](jacobian.qmd)　[図解]{.math-visual-tag}
-- [陰関数定理と拘束条件](implicit.qmd)　[図解]{.math-visual-tag}
-- [多変数のテイラー展開と極値](extrema.qmd)　[図解]{.math-visual-tag}
-- [条件付き極値と未定乗数法](multipliers.qmd)　[図解]{.math-visual-tag}
-
+- [多変数関数の極限と連続性](calculus/limits-many.qmd)　[図解]{.math-visual-tag}
+- [偏微分と高階偏微分](calculus/derivatives.qmd)
+- [全微分と連鎖律](calculus/partial.qmd)
+- [ヤコビ行列と逆関数定理](calculus/jacobian.qmd)　[図解]{.math-visual-tag}
+- [陰関数定理と拘束条件](calculus/implicit.qmd)　[図解]{.math-visual-tag}
+- [多変数のテイラー展開と極値](calculus/extrema.qmd)　[図解]{.math-visual-tag}
+- [条件付き極値と未定乗数法](calculus/multipliers.qmd)　[図解]{.math-visual-tag}
 ### 重積分と変数変換
 
 積分する領域と座標を選び、質量や慣性モーメントを求める。
 
-- [二重積分と三重積分](multiple.qmd)　[図解]{.math-visual-tag}
-- [重積分の変数変換](coordinates.qmd)　[操作実験]{.math-visual-tag}
-- [重積分の応用](moments.qmd)
-
+- [二重積分と三重積分](calculus/multiple.qmd)　[図解]{.math-visual-tag}
+- [重積分の変数変換](calculus/coordinates.qmd)　[操作実験]{.math-visual-tag}
+- [重積分の応用](calculus/moments.qmd)
 ### ベクトル解析
 
 力のする仕事、面を横切る流れ、境界を巡る循環を結び付ける。
 
-- [スカラー場とベクトル場](fields.qmd)　[操作実験]{.math-visual-tag}
-- [線積分と保存力](line-integral.qmd)　[図解]{.math-visual-tag}
-- [面積分と流束](surface.qmd)
-- [発散・回転・ラプラシアン](operators.qmd)
-- [ベクトル解析の積分定理](vector-fields.qmd)　[操作実験]{.math-visual-tag}
+- [スカラー場とベクトル場](calculus/fields.qmd)　[操作実験]{.math-visual-tag}
+- [線積分と保存力](calculus/line-integral.qmd)　[図解]{.math-visual-tag}
+- [面積分と流束](calculus/surface.qmd)
+- [発散・回転・ラプラシアン](calculus/operators.qmd)
+- [ベクトル解析の積分定理](calculus/vector-fields.qmd)　[操作実験]{.math-visual-tag}
 
 ## 実解析学
 
+[この分野の目次](real-analysis/index.qmd)
+
 近似の列が何に収束するかを調べ、極限と微分・積分を交換する条件を確かめる。
 
-- [実数の完備性](completeness.qmd)
-- [数列と級数の収束](series.qmd)　[図解]{.math-visual-tag}
-- [絶対収束と条件収束](absolute.qmd)　[図解]{.math-visual-tag}
-- [関数列と関数項級数](function-series.qmd)
-- [各点収束と一様収束](uniform.qmd)　[操作実験]{.math-visual-tag}
-- [べき級数と収束半径](power-series.qmd)　[図解]{.math-visual-tag}
-- [項別微分と項別積分](termwise.qmd)
-- [測度とルベーグ積分](measure.qmd)
-- [収束定理と極限操作の交換](convergence.qmd)　[図解]{.math-visual-tag}
+- [実数の完備性](real-analysis/completeness.qmd)
+- [数列と級数の収束](real-analysis/series.qmd)　[図解]{.math-visual-tag}
+- [絶対収束と条件収束](real-analysis/absolute.qmd)　[図解]{.math-visual-tag}
+- [関数列と関数項級数](real-analysis/function-series.qmd)
+- [各点収束と一様収束](real-analysis/uniform.qmd)　[操作実験]{.math-visual-tag}
+- [べき級数と収束半径](real-analysis/power-series.qmd)　[図解]{.math-visual-tag}
+- [項別微分と項別積分](real-analysis/termwise.qmd)
+- [測度とルベーグ積分](real-analysis/measure.qmd)
+- [収束定理と極限操作の交換](real-analysis/convergence.qmd)　[図解]{.math-visual-tag}
 
 ## 複素関数論
 
+[この分野の目次](complex-analysis/index.qmd)
+
 振動の位相を複素数で扱い、特異点の情報から実積分や二次元の場を求める。
 
-- [複素数と複素平面](complex-plane.qmd)　[図解]{.math-visual-tag}
-- [複素指数関数と振動](complex.qmd)　[図解]{.math-visual-tag}
-- [複素初等関数と対数の枝](branches.qmd)　[図解]{.math-visual-tag}
-- [正則関数と複素微分](holomorphic.qmd)
-- [調和関数と共役調和関数](harmonic-functions.qmd)
-- [複素線積分](contour.qmd)　[図解]{.math-visual-tag}
-- [コーシーの積分定理](cauchy-theorem.qmd)
-- [コーシーの積分公式](cauchy-formula.qmd)
-- [テイラー展開とローラン展開](laurent.qmd)　[図解]{.math-visual-tag}
-- [孤立特異点の分類](singularities.qmd)
-- [留数定理と実積分](residues.qmd)　[図解]{.math-visual-tag}
-- [等角写像と複素ポテンシャル](conformal.qmd)　[操作実験]{.math-visual-tag}
+- [複素数と複素平面](complex-analysis/complex-plane.qmd)　[図解]{.math-visual-tag}
+- [複素指数関数と振動](complex-analysis/complex.qmd)　[図解]{.math-visual-tag}
+- [複素初等関数と対数の枝](complex-analysis/branches.qmd)　[図解]{.math-visual-tag}
+- [正則関数と複素微分](complex-analysis/holomorphic.qmd)
+- [調和関数と共役調和関数](complex-analysis/harmonic-functions.qmd)
+- [複素線積分](complex-analysis/contour.qmd)　[図解]{.math-visual-tag}
+- [コーシーの積分定理](complex-analysis/cauchy-theorem.qmd)
+- [コーシーの積分公式](complex-analysis/cauchy-formula.qmd)
+- [テイラー展開とローラン展開](complex-analysis/laurent.qmd)　[図解]{.math-visual-tag}
+- [孤立特異点の分類](complex-analysis/singularities.qmd)
+- [留数定理と実積分](complex-analysis/residues.qmd)　[図解]{.math-visual-tag}
+- [等角写像と複素ポテンシャル](complex-analysis/conformal.qmd)　[操作実験]{.math-visual-tag}
 
 ## フーリエ解析・積分変換
 
+[この分野の目次](transforms/index.qmd)
+
 音や振動を波の重ね合わせに分け、衝撃を与えたときの応答から任意の外力に対する運動を求める。
 
-- [関数の内積と直交関数系](orthogonality.qmd)　[図解]{.math-visual-tag}
-- [フーリエ級数と対称性](real-fourier.qmd)
-- [複素フーリエ級数と振動数](fourier.qmd)　[操作実験]{.math-visual-tag}
-- [フーリエ級数の収束とギブス現象](gibbs.qmd)　[操作実験]{.math-visual-tag}
-- [フーリエ変換と逆変換](transform.qmd)　[図解]{.math-visual-tag}
-- [パーセバルの等式とプランシュレルの定理](parseval.qmd)
-- [畳み込みと相関関数](spectra.qmd)　[図解]{.math-visual-tag}
-- [ディラックのデルタ関数と超関数](delta.qmd)　[図解]{.math-visual-tag}
-- [ラプラス変換と逆変換](laplace-transform.qmd)
-- [グリーン関数と応答関数](response.qmd)　[図解]{.math-visual-tag}
+- [関数の内積と直交関数系](transforms/orthogonality.qmd)　[図解]{.math-visual-tag}
+- [フーリエ級数と対称性](transforms/real-fourier.qmd)
+- [複素フーリエ級数と振動数](transforms/fourier.qmd)　[操作実験]{.math-visual-tag}
+- [フーリエ級数の収束とギブス現象](transforms/gibbs.qmd)　[操作実験]{.math-visual-tag}
+- [フーリエ変換と逆変換](transforms/transform.qmd)　[図解]{.math-visual-tag}
+- [パーセバルの等式とプランシュレルの定理](transforms/parseval.qmd)
+- [畳み込みと相関関数](transforms/spectra.qmd)　[図解]{.math-visual-tag}
+- [ディラックのデルタ関数と超関数](transforms/delta.qmd)　[図解]{.math-visual-tag}
+- [ラプラス変換と逆変換](transforms/laplace-transform.qmd)
+- [グリーン関数と応答関数](transforms/response.qmd)　[図解]{.math-visual-tag}
 
 ## 特殊関数
 
+[この分野の目次](special-functions/index.qmd)
+
 積分や境界値問題に現れる関数を、定義、漸化式、グラフ、適用例から調べる。
 
-- [ガンマ関数と階乗](gamma.qmd)　[操作実験]{.math-visual-tag}
-- [ベータ関数と定積分](beta.qmd)　[操作実験]{.math-visual-tag}
-- [誤差関数と拡散](erf.qmd)　[操作実験]{.math-visual-tag}
-- [ルジャンドル多項式](legendre.qmd)　[操作実験]{.math-visual-tag}
-- [ルジャンドル陪関数](associated.qmd)　[操作実験]{.math-visual-tag}
-- [球面調和関数](spherical.qmd)　[操作実験]{.math-visual-tag}
-- [ベッセル関数と円形膜](bessel.qmd)　[操作実験]{.math-visual-tag}　[図解]{.math-visual-tag}
-- [変形ベッセル関数](modified-bessel.qmd)　[操作実験]{.math-visual-tag}
-- [エルミート多項式](hermite.qmd)　[操作実験]{.math-visual-tag}
-- [ラゲール多項式](laguerre.qmd)　[操作実験]{.math-visual-tag}
-- [超幾何関数](hypergeometric.qmd)　[操作実験]{.math-visual-tag}
-- [楕円積分と楕円関数](elliptic.qmd)　[操作実験]{.math-visual-tag}
+- [ガンマ関数と階乗](special-functions/gamma.qmd)　[操作実験]{.math-visual-tag}
+- [ベータ関数と定積分](special-functions/beta.qmd)　[操作実験]{.math-visual-tag}
+- [誤差関数と拡散](special-functions/erf.qmd)　[操作実験]{.math-visual-tag}
+- [ルジャンドル多項式](special-functions/legendre.qmd)　[操作実験]{.math-visual-tag}
+- [ルジャンドル陪関数](special-functions/associated.qmd)　[操作実験]{.math-visual-tag}
+- [球面調和関数](special-functions/spherical.qmd)　[操作実験]{.math-visual-tag}
+- [ベッセル関数と円形膜](special-functions/bessel.qmd)　[操作実験]{.math-visual-tag}　[図解]{.math-visual-tag}
+- [変形ベッセル関数](special-functions/modified-bessel.qmd)　[操作実験]{.math-visual-tag}
+- [エルミート多項式](special-functions/hermite.qmd)　[操作実験]{.math-visual-tag}
+- [ラゲール多項式](special-functions/laguerre.qmd)　[操作実験]{.math-visual-tag}
+- [超幾何関数](special-functions/hypergeometric.qmd)　[操作実験]{.math-visual-tag}
+- [楕円積分と楕円関数](special-functions/elliptic.qmd)　[操作実験]{.math-visual-tag}
 
 ## 変分法
 
+[この分野の目次](variations/index.qmd)
+
 道や場の形を少し変えたときの変化を計算し、停留条件と最小条件を区別する。
 
-- [汎関数と第一変分](functional.qmd)　[操作実験]{.math-visual-tag}
-- [オイラー・ラグランジュ方程式と最速降下曲線](variation.qmd)　[図解]{.math-visual-tag}
-- [変分の基本補題と自然境界条件](endpoints.qmd)
-- [拘束条件付き変分問題](constraints-variation.qmd)
-- [第二変分と極小条件](second-variation.qmd)　[図解]{.math-visual-tag}
-- [多変数関数と場の変分](field-variation.qmd)
-- [汎関数微分と応答](functional-derivative.qmd)
+- [汎関数と第一変分](variations/functional.qmd)　[操作実験]{.math-visual-tag}
+- [オイラー・ラグランジュ方程式と最速降下曲線](variations/variation.qmd)　[図解]{.math-visual-tag}
+- [変分の基本補題と自然境界条件](variations/endpoints.qmd)
+- [拘束条件付き変分問題](variations/constraints-variation.qmd)
+- [第二変分と極小条件](variations/second-variation.qmd)　[図解]{.math-visual-tag}
+- [多変数関数と場の変分](variations/field-variation.qmd)
+- [汎関数微分と応答](variations/functional-derivative.qmd)
 
 ## 常微分方程式
 
+[この分野の目次](ode/index.qmd)
+
 力の法則と初期値から時間変化を求める。解の一意性、共振、平衡点や周期軌道の安定性を調べる。
 
-- [常微分方程式の分類と解](ode-types.qmd)
-- [初期値問題と線形化](ode.qmd)　[操作実験]{.math-visual-tag}
-- [変数分離法](separation.qmd)　[図解]{.math-visual-tag}
-- [1階線形方程式と積分因子](integrating-factor.qmd)　[図解]{.math-visual-tag}
-- [同次形・ベルヌーイ型・リッカチ型](substitutions.qmd)
-- [完全微分方程式と積分因子](exact-ode.qmd)
-- [高階線形方程式の解空間](linear-theory.qmd)
-- [ロンスキアンと一次独立性](wronskian.qmd)
-- [定数係数線形微分方程式](linear-ode.qmd)　[図解]{.math-visual-tag}
-- [未定係数法と定数変化法](particular.qmd)　[図解]{.math-visual-tag}
-- [オイラー型微分方程式](euler-ode.qmd)
-- [級数解法とフロベニウス法](frobenius.qmd)
-- [連立線形微分方程式と基本行列](fundamental.qmd)
-- [行列指数関数と時間発展](exponential.qmd)　[図解]{.math-visual-tag}
-- [相平面と平衡点の安定性](phase-plane.qmd)　[操作実験]{.math-visual-tag}
-- [周期係数とフロケ理論](floquet.qmd)
+- [常微分方程式の分類と解](ode/ode-types.qmd)
+- [初期値問題と線形化](ode/ode.qmd)　[操作実験]{.math-visual-tag}
+- [変数分離法](ode/separation.qmd)　[図解]{.math-visual-tag}
+- [1階線形方程式と積分因子](ode/integrating-factor.qmd)　[図解]{.math-visual-tag}
+- [同次形・ベルヌーイ型・リッカチ型](ode/substitutions.qmd)
+- [完全微分方程式と積分因子](ode/exact-ode.qmd)
+- [高階線形方程式の解空間](ode/linear-theory.qmd)
+- [ロンスキアンと一次独立性](ode/wronskian.qmd)
+- [定数係数線形微分方程式](ode/linear-ode.qmd)　[図解]{.math-visual-tag}
+- [未定係数法と定数変化法](ode/particular.qmd)　[図解]{.math-visual-tag}
+- [オイラー型微分方程式](ode/euler-ode.qmd)
+- [級数解法とフロベニウス法](ode/frobenius.qmd)
+- [連立線形微分方程式と基本行列](ode/fundamental.qmd)
+- [行列指数関数と時間発展](ode/exponential.qmd)　[図解]{.math-visual-tag}
+- [相平面と平衡点の安定性](ode/phase-plane.qmd)　[操作実験]{.math-visual-tag}
+- [周期係数とフロケ理論](ode/floquet.qmd)
 
 ## 偏微分方程式
 
+[この分野の目次](pde/index.qmd)
+
 初期分布と境界条件を指定し、波の伝播、熱の拡散、静的な場を比較する。
 
-- [偏微分方程式の分類](pde-types.qmd)
-- [初期条件と境界条件](pde.qmd)　[図解]{.math-visual-tag}
-- [特性曲線法と移流](characteristics.qmd)　[図解]{.math-visual-tag}
-- [変数分離と固有モード](separate-pde.qmd)　[操作実験]{.math-visual-tag}
-- [スツルム・リウヴィル理論](sturm.qmd)　[図解]{.math-visual-tag}
-- [波動方程式とダランベールの解](wave-equation.qmd)　[操作実験]{.math-visual-tag}
-- [熱伝導方程式と熱核](heat.qmd)　[操作実験]{.math-visual-tag}
-- [ラプラス方程式と最大値原理](laplace-equation.qmd)　[図解]{.math-visual-tag}
-- [ポアソン方程式と基本解](poisson-equation.qmd)
-- [ヘルムホルツ方程式と固有振動](helmholtz.qmd)
-- [グリーン関数と境界値問題](green-boundary.qmd)　[図解]{.math-visual-tag}
-- [円柱座標と球座標での変数分離](separate-curved.qmd)
+- [偏微分方程式の分類](pde/pde-types.qmd)
+- [初期条件と境界条件](pde/pde.qmd)　[図解]{.math-visual-tag}
+- [特性曲線法と移流](pde/characteristics.qmd)　[図解]{.math-visual-tag}
+- [変数分離と固有モード](pde/separate-pde.qmd)　[操作実験]{.math-visual-tag}
+- [スツルム・リウヴィル理論](pde/sturm.qmd)　[図解]{.math-visual-tag}
+- [波動方程式とダランベールの解](pde/wave-equation.qmd)　[操作実験]{.math-visual-tag}
+- [熱伝導方程式と熱核](pde/heat.qmd)　[操作実験]{.math-visual-tag}
+- [ラプラス方程式と最大値原理](pde/laplace-equation.qmd)　[図解]{.math-visual-tag}
+- [ポアソン方程式と基本解](pde/poisson-equation.qmd)
+- [ヘルムホルツ方程式と固有振動](pde/helmholtz.qmd)
+- [グリーン関数と境界値問題](pde/green-boundary.qmd)　[図解]{.math-visual-tag}
+- [円柱座標と球座標での変数分離](pde/separate-curved.qmd)
 
 ## 幾何学・位相数学
 
+[この分野の目次](topology/index.qmd)
+
 距離や角度を保つ変換と、連続に変形しても保たれる性質を調べる。
 
-- [ユークリッド空間と等長変換](euclidean.qmd)
-- [極座標と回転行列](polar.qmd)　[操作実験]{.math-visual-tag}
-- [円錐曲線と軌道](conics.qmd)
-- [距離空間と位相](metric-spaces.qmd)　[図解]{.math-visual-tag}
-- [連結性とコンパクト性](connected.qmd)　[図解]{.math-visual-tag}
-- [位相・周期格子と閉曲線](topology.qmd)
-- [ホモトピーと基本群](homotopy.qmd)
-- [境界とホモロジー](homology.qmd)
+- [ユークリッド空間と等長変換](topology/euclidean.qmd)
+- [極座標と回転行列](topology/polar.qmd)　[操作実験]{.math-visual-tag}
+- [円錐曲線と軌道](topology/conics.qmd)
+- [距離空間と位相](topology/metric-spaces.qmd)　[図解]{.math-visual-tag}
+- [連結性とコンパクト性](topology/connected.qmd)　[図解]{.math-visual-tag}
+- [位相・周期格子と閉曲線](topology/topology.qmd)
+- [ホモトピーと基本群](topology/homotopy.qmd)
+- [境界とホモロジー](topology/homology.qmd)
 
 ## 微分幾何学
 
+[この分野の目次](differential-geometry/index.qmd)
+
 曲がった面で長さや向きを比較し、測地線と曲率を計算する。微分形式で保存則を表す。
 
-- [曲線と曲面の微分幾何学](curves.qmd)　[図解]{.math-visual-tag}
-- [多様体・接空間と正則値](manifold.qmd)　[操作実験]{.math-visual-tag}
-- [接空間と余接空間](cotangent.qmd)
-- [テンソル場と座標変換](tensor-fields.qmd)
-- [計量テンソルと線素](metric.qmd)　[図解]{.math-visual-tag}
-- [接続と共変微分](connection.qmd)
-- [クリストッフェル記号](christoffel.qmd)
-- [平行移動と測地線](geodesic.qmd)　[操作実験]{.math-visual-tag}
-- [リーマン曲率テンソル](riemann.qmd)
-- [リッチテンソルとスカラー曲率](ricci.qmd)
-- [微分形式と外微分](forms.qmd)
-- [一般化されたストークスの定理](stokes.qmd)
-- [リー微分と流れ](lie-derivative.qmd)
-- [シンプレクティック幾何学](symplectic.qmd)　[図解]{.math-visual-tag}
+- [曲線と曲面の微分幾何学](differential-geometry/curves.qmd)　[図解]{.math-visual-tag}
+- [多様体・接空間と正則値](differential-geometry/manifold.qmd)　[操作実験]{.math-visual-tag}
+- [接空間と余接空間](differential-geometry/cotangent.qmd)
+- [テンソル場と座標変換](differential-geometry/tensor-fields.qmd)
+- [計量テンソルと線素](differential-geometry/metric.qmd)　[図解]{.math-visual-tag}
+- [接続と共変微分](differential-geometry/connection.qmd)
+- [クリストッフェル記号](differential-geometry/christoffel.qmd)
+- [平行移動と測地線](differential-geometry/geodesic.qmd)　[操作実験]{.math-visual-tag}
+- [リーマン曲率テンソル](differential-geometry/riemann.qmd)
+- [リッチテンソルとスカラー曲率](differential-geometry/ricci.qmd)
+- [微分形式と外微分](differential-geometry/forms.qmd)
+- [一般化されたストークスの定理](differential-geometry/stokes.qmd)
+- [リー微分と流れ](differential-geometry/lie-derivative.qmd)
+- [シンプレクティック幾何学](differential-geometry/symplectic.qmd)　[図解]{.math-visual-tag}
 
 ## 群論・表現論
 
+[この分野の目次](groups/index.qmd)
+
 対称操作を行列で表し、回転や量子状態の合成に現れる規則を導く。
 
-- [群・部分群と商群](groups.qmd)
-- [準同型と同型定理](homomorphism.qmd)
-- [群作用と軌道](actions.qmd)　[図解]{.math-visual-tag}
-- [群の表現](representation.qmd)
-- [既約表現とシューアの補題](irreducible.qmd)
-- [指標と直交関係](characters.qmd)
-- [リー群とリー代数](lie.qmd)
-- [指数写像と交換関係](generators.qmd)
-- [三次元回転群 SO(3)](rotations.qmd)　[操作実験]{.math-visual-tag}
-- [ユニタリ群と特殊ユニタリ群](unitary-groups.qmd)
-- [SU(2) とスピノル](spinors.qmd)　[図解]{.math-visual-tag}
-- [角運動量の合成とクレブシュ・ゴルダン係数](coupling.qmd)
+- [群・部分群と商群](groups/groups.qmd)
+- [準同型と同型定理](groups/homomorphism.qmd)
+- [群作用と軌道](groups/actions.qmd)　[図解]{.math-visual-tag}
+- [群の表現](groups/representation.qmd)
+- [既約表現とシューアの補題](groups/irreducible.qmd)
+- [指標と直交関係](groups/characters.qmd)
+- [リー群とリー代数](groups/lie.qmd)
+- [指数写像と交換関係](groups/generators.qmd)
+- [三次元回転群 SO(3)](groups/rotations.qmd)　[操作実験]{.math-visual-tag}
+- [ユニタリ群と特殊ユニタリ群](groups/unitary-groups.qmd)
+- [SU(2) とスピノル](groups/spinors.qmd)　[図解]{.math-visual-tag}
+- [角運動量の合成とクレブシュ・ゴルダン係数](groups/coupling.qmd)
 
 ## 確率論・統計学
 
+[この分野の目次](probability/index.qmd)
+
 観測のばらつきを確率で表し、限られた測定から未知量を推定する。粒子のランダムな運動と拡散を結び付ける。
 
-- [確率の公理と条件付き確率](probability.qmd)
-- [確率変数と確率分布](random-variable.qmd)
-- [期待値・分散・共分散](expectation.qmd)
-- [二項分布とポアソン分布](counts.qmd)　[図解]{.math-visual-tag}
-- [正規分布と多変量正規分布](normal.qmd)　[図解]{.math-visual-tag}
-- [母関数と特性関数](generating.qmd)
-- [大数の法則と中心極限定理](limit-laws.qmd)
-- [推定と最尤法](likelihood.qmd)　[図解]{.math-visual-tag}
-- [ベイズの定理とベイズ推定](bayes.qmd)
-- [ランダムウォーク](random-walk.qmd)　[操作実験]{.math-visual-tag}
-- [マルコフ過程](markov.qmd)　[図解]{.math-visual-tag}
-- [ブラウン運動と確率微分方程式](brownian.qmd)
+- [確率の公理と条件付き確率](probability/probability.qmd)
+- [確率変数と確率分布](probability/random-variable.qmd)
+- [期待値・分散・共分散](probability/expectation.qmd)
+- [二項分布とポアソン分布](probability/counts.qmd)　[図解]{.math-visual-tag}
+- [正規分布と多変量正規分布](probability/normal.qmd)　[図解]{.math-visual-tag}
+- [母関数と特性関数](probability/generating.qmd)
+- [大数の法則と中心極限定理](probability/limit-laws.qmd)
+- [推定と最尤法](probability/likelihood.qmd)　[図解]{.math-visual-tag}
+- [ベイズの定理とベイズ推定](probability/bayes.qmd)
+- [ランダムウォーク](probability/random-walk.qmd)　[操作実験]{.math-visual-tag}
+- [マルコフ過程](probability/markov.qmd)　[図解]{.math-visual-tag}
+- [ブラウン運動と確率微分方程式](probability/brownian.qmd)
 
 ## 関数解析
 
+[この分野の目次](functional-analysis/index.qmd)
+
 波形を無限次元のベクトルとして扱い、作用素の定義域が固有値や時間発展に与える影響を調べる。
 
-- [ノルム空間とバナッハ空間](banach.qmd)
-- [ヒルベルト空間](hilbert.qmd)
-- [正規直交基底と完全性](basis.qmd)　[操作実験]{.math-visual-tag}
-- [線形作用素と定義域](linear-operator.qmd)
-- [有界作用素と非有界作用素](bounded.qmd)　[図解]{.math-visual-tag}
-- [随伴作用素と自己共役性](adjoint.qmd)
-- [固有値とスペクトル](spectrum.qmd)
-- [スペクトル定理と関数計算](spectral-theorem.qmd)
-- [射影作用素と測定](projectors.qmd)　[図解]{.math-visual-tag}
-- [ブラ・ケット記法](dirac.qmd)
+- [ノルム空間とバナッハ空間](functional-analysis/banach.qmd)
+- [ヒルベルト空間](functional-analysis/hilbert.qmd)
+- [正規直交基底と完全性](functional-analysis/basis.qmd)　[操作実験]{.math-visual-tag}
+- [線形作用素と定義域](functional-analysis/linear-operator.qmd)
+- [有界作用素と非有界作用素](functional-analysis/bounded.qmd)　[図解]{.math-visual-tag}
+- [随伴作用素と自己共役性](functional-analysis/adjoint.qmd)
+- [固有値とスペクトル](functional-analysis/spectrum.qmd)
+- [スペクトル定理と関数計算](functional-analysis/spectral-theorem.qmd)
+- [射影作用素と測定](functional-analysis/projectors.qmd)　[図解]{.math-visual-tag}
+- [ブラ・ケット記法](functional-analysis/dirac.qmd)
 
 ## 摂動法・漸近解析
 
+[この分野の目次](asymptotics/index.qmd)
+
 弱い非線形性、薄い境界層、波の短い波長を手がかりに、近似が成立する範囲を調べる。
 
-- [正則摂動法](regular.qmd)
-- [永年項と近似の破綻](secular.qmd)　[図解]{.math-visual-tag}
-- [リンステット・ポアンカレ法](lindstedt.qmd)
-- [多重尺度法](scales.qmd)　[図解]{.math-visual-tag}
-- [平均法](average.qmd)　[図解]{.math-visual-tag}
-- [特異摂動と境界層](layer.qmd)　[操作実験]{.math-visual-tag}
-- [WKB近似](wkb.qmd)　[図解]{.math-visual-tag}
-- [ラプラス法・鞍点法・停留位相法](saddle.qmd)
+- [正則摂動法](asymptotics/regular.qmd)
+- [永年項と近似の破綻](asymptotics/secular.qmd)　[図解]{.math-visual-tag}
+- [リンステット・ポアンカレ法](asymptotics/lindstedt.qmd)
+- [多重尺度法](asymptotics/scales.qmd)　[図解]{.math-visual-tag}
+- [平均法](asymptotics/average.qmd)　[図解]{.math-visual-tag}
+- [特異摂動と境界層](asymptotics/layer.qmd)　[操作実験]{.math-visual-tag}
+- [WKB近似](asymptotics/wkb.qmd)　[図解]{.math-visual-tag}
+- [ラプラス法・鞍点法・停留位相法](asymptotics/saddle.qmd)
 
 ## 物理量の扱い
 
+[この分野の目次](quantities/index.qmd)
+
 単位をそろえて模型と実物を比べ、測定値から物理量とその不確かさを求める。
 
-- [単位系と物理定数](units.qmd)
-- [次元解析と無次元化](dimensions.qmd)　[操作実験]{.math-visual-tag}
-- [バッキンガムのΠ定理と相似則](similarity.qmd)
-- [有効数字と測定の不確かさ](uncertainty.qmd)　[図解]{.math-visual-tag}
-- [誤差伝播と最小二乗法](propagation.qmd)　[図解]{.math-visual-tag}
+- [単位系と物理定数](quantities/units.qmd)
+- [次元解析と無次元化](quantities/dimensions.qmd)　[操作実験]{.math-visual-tag}
+- [バッキンガムのΠ定理と相似則](quantities/similarity.qmd)
+- [有効数字と測定の不確かさ](quantities/uncertainty.qmd)　[図解]{.math-visual-tag}
+- [誤差伝播と最小二乗法](quantities/propagation.qmd)　[図解]{.math-visual-tag}
+
+<!-- /volumes -->

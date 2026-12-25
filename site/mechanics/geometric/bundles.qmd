@@ -1,0 +1,53 @@
+---
+title: 接束と余接束
+subtitle: 第Ⅴ編　対称性と幾何学的力学　第2章
+---
+
+::: {.chapter-guide}
+**前提**　座標変換と仕事
+
+**到達目標**　速度と運動量の変換則を仮想仕事から導く
+
+[数学の補足　接空間と余接空間](../../math/differential-geometry/cotangent.qmd)　／　[応用](#application)
+:::
+
+**角度の代わりに弧長を使うと、角速度と角運動量はどう変わるか。**
+
+各配置 $q$ で許される速度の空間を $T_qQ$ と書く。配置と速度を対にして全配置で集めたものが接束 $TQ$ である。変位に数を対応させる線形汎関数は余接空間 $T_q^*Q$ に属し、これらを集めると余接束 $T^*Q$ になる。
+
+$s=\ell\theta$ なら $\dot s=\ell\dot\theta$。仕事 $F_s\delta s=Q_\theta\delta\theta$ から $Q_\theta=\ell F_s$ である。同様に運動量と変位の組合せ $p_s\,ds=p_\theta\,d\theta$ を保つには $p_s=p_\theta/\ell$ とする。
+
+## 速度と運動量の変換則を仮想仕事から導く {#application}
+
+座標を伸ばすと速度成分は大きく、運動量成分は小さくなる。一般にも $v'=Jv$ なら $p'=J^{-T}p$ で $p'^Tv'=p^Tv$ を保つ。ここで $J$ は座標変換のヤコビ行列である。
+
+## 実験　速度と運動量の倍率を変える {#lab-dual}
+
+単位質量の単振動 $q=\cos t$ を $Q=aq$ で記述する。倍率を1.5から2へ動かすと、二つの振幅の積はどうなるだろうか。
+
+<div class="analytical-demo" data-analytical="dual" role="group" aria-label="速度と運動量の倍率を変える"></div>
+<script src="../labs/mechanics-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+破線は変換前の $v=p=-\sin t$、実線は変換後の $av$ と $p/a$。振幅の積は1である。時刻ごとの積は $\sin^2t$ となり、倍率を変えても曲線上の同じ時刻で一致する。
+
+## 理解を確かめる
+
+$Q=3q$ のとき共役運動量 $P$ は。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$P=p/3$。積 $P\dot Q$ は元の $p\dot q$ と同じになる。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅴ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第1章　配置空間と多様体](configuration.qmd)　／　[第3章　ラグランジアンとルジャンドル変換](legendre.qmd)
+
+<!-- /neighbors -->
+:::

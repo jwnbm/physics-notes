@@ -1,0 +1,388 @@
+:root {
+  --bs-body-color: #192b33;
+  --bs-link-color: #036a73;
+  --bs-link-hover-color: #054e56;
+}
+
+main.content {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#title-block-header h1 {
+  line-height: 1.3;
+}
+
+main.content h2 {
+  border-bottom-color: #cbdce1;
+  margin-top: 2rem;
+}
+
+.book-start p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.book-start a {
+  border-radius: .35rem;
+  background: #e7f3f3;
+  color: #045960;
+  padding: .45rem .85rem;
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.book-start a:first-child {
+  color: white;
+  background: #036a73;
+}
+
+.book-start a:hover,
+.book-start a:focus-visible {
+  text-decoration: underline;
+}
+
+.chapter-list p {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  gap: 1.2rem;
+  margin: 0;
+  padding: .85rem .6rem;
+  border-bottom: 1px solid #dae5e8;
+  color: #415962;
+  font-size: .95rem;
+  line-height: 1.65;
+}
+
+.chapter-list p:is(:hover, :focus-within) {
+  background: #f2f8f8;
+}
+
+.chapter-list a {
+  color: #036a73;
+  font-weight: 600;
+  text-underline-offset: .22em;
+  text-decoration-color: #91c0c1;
+}
+
+@media (max-width: 767px) {
+  .quarto-secondary-nav .breadcrumb-item:not(:last-child),
+  .quarto-secondary-nav .breadcrumb-item::before {
+    display: none;
+  }
+
+  .quarto-secondary-nav .breadcrumb-item:last-child {
+    padding-left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 65vw;
+  }
+
+  main.content:has(.book-start) h2 {
+    font-size: 1.15rem;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .book-start p {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+  }
+
+  .book-start a:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .chapter-list p {
+    grid-template-columns: 1fr;
+    gap: .2rem;
+    padding-inline: 0;
+  }
+}
+
+.principle { --section-color: #05675f; }
+.chapter-guide, .learning-map {
+  margin: 1rem 0 1.5rem;
+  padding: .85rem 1rem;
+  background: #f2f8f8;
+  border-left: .24rem solid #087267;
+  border-radius: .2rem;
+  line-height: 1.65;
+}
+.chapter-guide {font-size: .94rem;}
+.chapter-guide p, .learning-map p {margin-bottom: .4rem;}
+.chapter-guide strong, .learning-map strong {color: #095855;}
+.chapter-guide p:last-child, .learning-map p:last-child {margin-bottom: 0;}
+.learning-map .route {
+  padding: .8rem;
+  margin-top: .85rem;
+  background: white;
+  border: 1px solid #c1d8de;
+  border-radius: .4rem;
+}
+.assumptions { --section-color: #95500d; }
+.math-step { --section-color: #434ea1; }
+
+main.content .theorem {
+  margin: 1.35rem 0;
+  padding: .9rem clamp(.8rem, 3vw, 1.25rem);
+  border: 1px solid #a9c3d6;
+  border-left: 4px solid #235681;
+  border-radius: .25rem;
+  background: #f5f9fd;
+  font-style: normal;
+  scroll-margin-top: 5rem;
+  break-inside: avoid;
+}
+
+main.content .theorem:not(.definition) {
+  border-color: #a9cec8;
+  border-left-color: #05675f;
+  background: #f3faf8;
+}
+
+main.content .theorem:not(.definition) .theorem-title {
+  color: #05675f;
+}
+
+main.content .theorem .theorem-title {
+  display: block;
+  margin-bottom: .5rem;
+  color: #194d79;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+main.content .theorem > :last-child {
+  margin-bottom: 0;
+}
+
+main.content .theorem + .proof {
+  margin: 0 0 1.5rem;
+  padding-left: clamp(.8rem, 3vw, 1.25rem);
+  border-left: 3px solid #a9cec8;
+}
+
+main.content .proof-title {
+  color: #05675f;
+  font-weight: 700;
+  font-style: normal;
+}
+
+main.content :is(.principle, .assumptions, .math-step) > h2,
+main.content h2:is(.principle, .assumptions, .math-step) {
+  color: var(--section-color);
+  border-left: 4px solid currentColor;
+  border-bottom: 0;
+  padding: .45em .65em;
+  background: color-mix(in srgb, currentColor 6%, white);
+  line-height: 1.45;
+}
+
+.fall-lab, .motion-lab, .resonance-chart, .energy-lab, .collision-lab {
+  display: block;
+  width: 100%;
+  height: 680px;
+  border: 0;
+  border-radius: .65rem;
+  box-shadow: 0 0 0 1px #a7c0c8;
+  background: #f5f9fa;
+}
+
+.drag-lab { height: 800px; }
+.motion-lab { height: 770px; }
+.two-body-lab, .rolling-lab, .central-force-lab, .coupled-lab, .runge-lenz-lab, .advanced-lab {
+  display: block;
+  width: 100%;
+  height: 875px;
+  border: 0;
+  border-radius: .65rem;
+  background: #f5f9fa;
+}
+.rotation-experiment { container-type: inline-size; }
+.rolling-lab { height: 1090px; }
+.advanced-experiment { container-type: inline-size; }
+.advanced-lab { height: 750px; }
+@container (width <= 600px) {
+  .advanced-lab { height: min(735px, 242px + 106cqw); }
+}
+.coupled-experiment { container-type: inline-size; }
+.runge-lenz-experiment { container-type: inline-size; }
+.runge-lenz-lab { height: 705px; }
+@container (width < 660px) {
+  .runge-lenz-lab { height: 925px; }
+}
+@container (width <= 600px) {
+  .runge-lenz-lab { height: 865px; }
+}
+.coupled-lab { height: 835px; }
+@container (width <= 600px) {
+  .coupled-lab { height: min(815px, 320px + 108cqw); }
+}
+.central-force-lab { height: 975px; }
+@container (width <= 600px) {
+  .rolling-lab { height: min(1060px, 565px + 98cqw); }
+  .central-force-lab { height: min(950px, 252px + 160cqw); }
+}
+@container (width >= 700px) {
+  .central-force-lab { height: 590px; }
+}
+.projectile-lab { height: 840px; }
+.resonance-chart { height: 590px; }
+.energy-lab { height: 480px; }
+#sec-plane-collision { container-type: inline-size; }
+.collision-lab { height: min(635px, 342px + 35cqw); }
+@container (width < 560px) {
+  .collision-lab { height: min(815px, 385px + 140cqw); }
+}
+
+.math.display {
+  display: block;
+  overflow-x: auto;
+}
+
+main.content table {
+  display: block;
+  overflow-x: auto;
+}
+
+main.content figure:has(.lecture-figure),
+main.content [data-diagram] {
+  width: min(100%, 31rem);
+  margin: 1.5rem auto;
+  break-inside: avoid;
+}
+
+.lecture-figure,
+[data-diagram] {
+  background: #f5f9fa;
+  border-radius: .65rem;
+}
+
+main.content img.lecture-figure,
+[data-diagram] svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+main.content figure:has(.lecture-figure) figcaption {
+  color: #39576a;
+  line-height: 1.6;
+  text-align: left;
+}
+
+[data-diagram] svg {
+  font: 18px system-ui, sans-serif;
+}
+
+[data-diagram] > div {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  padding: .65rem;
+  border-top: 1px solid #cedde3;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-diagram] input {
+  flex: 1;
+  min-width: 0;
+  height: 2.5rem;
+  accent-color: #00686b;
+  cursor: pointer;
+}
+
+[data-diagram] span {
+  min-width: 6.5em;
+  text-align: right;
+}
+
+[data-diagram] button {
+  padding: .35rem .8rem;
+  background: #00686b;
+  color: white;
+  border-radius: .4rem;
+  border: none;
+  min-height: 2.5rem;
+}
+
+@media (max-width: 576px) {
+  .resonance-chart { height: 555px; }
+  .math.display { font-size: .9em; }
+  main.content table { font-size: .9rem; }
+}
+
+@media (max-width: 1250px) {
+  .fall-lab { height: 750px; }
+  .drag-lab { height: 890px; }
+  .motion-lab { height: 840px; }
+  .projectile-lab { height: 920px; }
+}
+.pendulum-panel { container-type: inline-size; }
+.analytical-lab {
+  width: 100%;
+  height: 490px;
+  border: 1px solid #a7c0c8;
+  border-radius: .6rem;
+}
+
+@container (max-width: 482px) {
+  .analytical-lab { height: 665px; }
+}
+
+.study-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, 40%)), 1fr));
+  gap: 1rem;
+  margin-block: 1.75rem;
+}
+
+.study-path {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: #f2f8f8;
+  border-top: 3px solid #036a73;
+}
+
+.study-path:nth-child(2) {
+  background: #fff7ed;
+  border-color: #95500d;
+}
+
+.study-path:nth-child(3) {
+  background: #f4f5fd;
+  border-color: #434ea1;
+}
+
+.study-path strong {
+  font-size: 1.15rem;
+}
+
+.study-path p:last-child {
+  margin: auto 0 0;
+}
+
+.reading-links {
+  border-top: 1px solid #a7c0c8;
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+
+.reading-links p {
+  margin-bottom: .45rem;
+}
+.math-visual-tag {
+  color: #075e58;
+  background: #e0f2ef;
+  border-radius: .25rem;
+  padding: .12em .45em;
+  font-size: .78em;
+  white-space: nowrap;
+}

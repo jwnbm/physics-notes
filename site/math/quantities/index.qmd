@@ -1,0 +1,17 @@
+---
+title: 物理量の扱い
+---
+
+<!-- chapters -->
+
+単位をそろえて模型と実物を比べ、測定値から物理量とその不確かさを求める。
+
+- [単位系と物理定数](units.qmd)
+- [次元解析と無次元化](dimensions.qmd)　[操作実験]{.math-visual-tag}
+- [バッキンガムのΠ定理と相似則](similarity.qmd)
+- [有効数字と測定の不確かさ](uncertainty.qmd)　[図解]{.math-visual-tag}
+- [誤差伝播と最小二乗法](propagation.qmd)　[図解]{.math-visual-tag}
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

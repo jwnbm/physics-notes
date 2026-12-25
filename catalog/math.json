@@ -1,0 +1,861 @@
+{
+  "id": "math",
+  "title": "物理数学",
+  "volumes": [
+    {
+      "id": "linear-algebra",
+      "title": "線形代数",
+      "chapters": [
+        {
+          "id": "vectors",
+          "title": "ベクトルと成分",
+          "intro": "力のつり合いから解の自由度を数え、固有方向を見つけて連成振動を分ける。観測値への当てはめや複素振幅の扱いにも進む。"
+        },
+        {
+          "id": "spaces",
+          "title": "ベクトル空間と線形写像"
+        },
+        {
+          "id": "matrix",
+          "title": "行列・行列式と階数"
+        },
+        {
+          "id": "systems",
+          "title": "連立一次方程式と解の自由度"
+        },
+        {
+          "id": "projection",
+          "title": "内積空間と直交化"
+        },
+        {
+          "id": "eigen",
+          "title": "固有値と固有ベクトル・対角化"
+        },
+        {
+          "id": "polynomial",
+          "title": "ケーリー・ハミルトンの定理と最小多項式"
+        },
+        {
+          "id": "jordan",
+          "title": "ジョルダン標準形と時間発展"
+        },
+        {
+          "id": "quadratic",
+          "title": "二次形式と正定値性"
+        },
+        {
+          "id": "hermitian",
+          "title": "複素ベクトル空間と随伴"
+        },
+        {
+          "id": "unitary",
+          "title": "正規行列とユニタリ対角化"
+        },
+        {
+          "id": "factorizations",
+          "title": "行列の分解と特異値"
+        },
+        {
+          "id": "matrix-functions",
+          "title": "行列関数とスペクトル分解"
+        },
+        {
+          "id": "tensors",
+          "title": "テンソルと座標変換"
+        }
+      ]
+    },
+    {
+      "id": "calculus",
+      "title": "微分積分学",
+      "chapters": [
+        {
+          "id": "limits",
+          "title": "極限と連続性",
+          "intro": "### 1変数の微分積分学\n\n速度から位置を復元し、近似や積分が成り立つ条件を確かめる。"
+        },
+        {
+          "id": "calculus",
+          "title": "微分と導関数"
+        },
+        {
+          "id": "elementary",
+          "title": "初等関数の微分"
+        },
+        {
+          "id": "mean-value",
+          "title": "平均値の定理とその応用"
+        },
+        {
+          "id": "taylor",
+          "title": "テイラー展開と近似誤差"
+        },
+        {
+          "id": "integral",
+          "title": "定積分と微積分の基本定理"
+        },
+        {
+          "id": "techniques",
+          "title": "積分の計算法"
+        },
+        {
+          "id": "improper",
+          "title": "広義積分"
+        },
+        {
+          "id": "parameters",
+          "title": "パラメータを含む積分"
+        },
+        {
+          "id": "limits-many",
+          "title": "多変数関数の極限と連続性",
+          "intro": "### 多変数の微分積分学\n\n固定する変数を選び、拘束のある系の平衡点を探す。"
+        },
+        {
+          "id": "derivatives",
+          "title": "偏微分と高階偏微分"
+        },
+        {
+          "id": "partial",
+          "title": "全微分と連鎖律"
+        },
+        {
+          "id": "jacobian",
+          "title": "ヤコビ行列と逆関数定理"
+        },
+        {
+          "id": "implicit",
+          "title": "陰関数定理と拘束条件"
+        },
+        {
+          "id": "extrema",
+          "title": "多変数のテイラー展開と極値"
+        },
+        {
+          "id": "multipliers",
+          "title": "条件付き極値と未定乗数法"
+        },
+        {
+          "id": "multiple",
+          "title": "二重積分と三重積分",
+          "intro": "### 重積分と変数変換\n\n積分する領域と座標を選び、質量や慣性モーメントを求める。"
+        },
+        {
+          "id": "coordinates",
+          "title": "重積分の変数変換"
+        },
+        {
+          "id": "moments",
+          "title": "重積分の応用"
+        },
+        {
+          "id": "fields",
+          "title": "スカラー場とベクトル場",
+          "intro": "### ベクトル解析\n\n力のする仕事、面を横切る流れ、境界を巡る循環を結び付ける。"
+        },
+        {
+          "id": "line-integral",
+          "title": "線積分と保存力"
+        },
+        {
+          "id": "surface",
+          "title": "面積分と流束"
+        },
+        {
+          "id": "operators",
+          "title": "発散・回転・ラプラシアン"
+        },
+        {
+          "id": "vector-fields",
+          "title": "ベクトル解析の積分定理"
+        }
+      ]
+    },
+    {
+      "id": "real-analysis",
+      "title": "実解析学",
+      "chapters": [
+        {
+          "id": "completeness",
+          "title": "実数の完備性",
+          "intro": "近似の列が何に収束するかを調べ、極限と微分・積分を交換する条件を確かめる。"
+        },
+        {
+          "id": "series",
+          "title": "数列と級数の収束"
+        },
+        {
+          "id": "absolute",
+          "title": "絶対収束と条件収束"
+        },
+        {
+          "id": "function-series",
+          "title": "関数列と関数項級数"
+        },
+        {
+          "id": "uniform",
+          "title": "各点収束と一様収束"
+        },
+        {
+          "id": "power-series",
+          "title": "べき級数と収束半径"
+        },
+        {
+          "id": "termwise",
+          "title": "項別微分と項別積分"
+        },
+        {
+          "id": "measure",
+          "title": "測度とルベーグ積分"
+        },
+        {
+          "id": "convergence",
+          "title": "収束定理と極限操作の交換"
+        }
+      ]
+    },
+    {
+      "id": "complex-analysis",
+      "title": "複素関数論",
+      "chapters": [
+        {
+          "id": "complex-plane",
+          "title": "複素数と複素平面",
+          "intro": "振動の位相を複素数で扱い、特異点の情報から実積分や二次元の場を求める。"
+        },
+        {
+          "id": "complex",
+          "title": "複素指数関数と振動"
+        },
+        {
+          "id": "branches",
+          "title": "複素初等関数と対数の枝"
+        },
+        {
+          "id": "holomorphic",
+          "title": "正則関数と複素微分"
+        },
+        {
+          "id": "harmonic-functions",
+          "title": "調和関数と共役調和関数"
+        },
+        {
+          "id": "contour",
+          "title": "複素線積分"
+        },
+        {
+          "id": "cauchy-theorem",
+          "title": "コーシーの積分定理"
+        },
+        {
+          "id": "cauchy-formula",
+          "title": "コーシーの積分公式"
+        },
+        {
+          "id": "laurent",
+          "title": "テイラー展開とローラン展開"
+        },
+        {
+          "id": "singularities",
+          "title": "孤立特異点の分類"
+        },
+        {
+          "id": "residues",
+          "title": "留数定理と実積分"
+        },
+        {
+          "id": "conformal",
+          "title": "等角写像と複素ポテンシャル"
+        }
+      ]
+    },
+    {
+      "id": "transforms",
+      "title": "フーリエ解析・積分変換",
+      "chapters": [
+        {
+          "id": "orthogonality",
+          "title": "関数の内積と直交関数系",
+          "intro": "音や振動を波の重ね合わせに分け、衝撃を与えたときの応答から任意の外力に対する運動を求める。"
+        },
+        {
+          "id": "real-fourier",
+          "title": "フーリエ級数と対称性"
+        },
+        {
+          "id": "fourier",
+          "title": "複素フーリエ級数と振動数"
+        },
+        {
+          "id": "gibbs",
+          "title": "フーリエ級数の収束とギブス現象"
+        },
+        {
+          "id": "transform",
+          "title": "フーリエ変換と逆変換"
+        },
+        {
+          "id": "parseval",
+          "title": "パーセバルの等式とプランシュレルの定理"
+        },
+        {
+          "id": "spectra",
+          "title": "畳み込みと相関関数"
+        },
+        {
+          "id": "delta",
+          "title": "ディラックのデルタ関数と超関数"
+        },
+        {
+          "id": "laplace-transform",
+          "title": "ラプラス変換と逆変換"
+        },
+        {
+          "id": "response",
+          "title": "グリーン関数と応答関数"
+        }
+      ]
+    },
+    {
+      "id": "special-functions",
+      "title": "特殊関数",
+      "chapters": [
+        {
+          "id": "gamma",
+          "title": "ガンマ関数と階乗",
+          "intro": "積分や境界値問題に現れる関数を、定義、漸化式、グラフ、適用例から調べる。"
+        },
+        {
+          "id": "beta",
+          "title": "ベータ関数と定積分"
+        },
+        {
+          "id": "erf",
+          "title": "誤差関数と拡散"
+        },
+        {
+          "id": "legendre",
+          "title": "ルジャンドル多項式"
+        },
+        {
+          "id": "associated",
+          "title": "ルジャンドル陪関数"
+        },
+        {
+          "id": "spherical",
+          "title": "球面調和関数"
+        },
+        {
+          "id": "bessel",
+          "title": "ベッセル関数と円形膜"
+        },
+        {
+          "id": "modified-bessel",
+          "title": "変形ベッセル関数"
+        },
+        {
+          "id": "hermite",
+          "title": "エルミート多項式"
+        },
+        {
+          "id": "laguerre",
+          "title": "ラゲール多項式"
+        },
+        {
+          "id": "hypergeometric",
+          "title": "超幾何関数"
+        },
+        {
+          "id": "elliptic",
+          "title": "楕円積分と楕円関数"
+        }
+      ]
+    },
+    {
+      "id": "variations",
+      "title": "変分法",
+      "chapters": [
+        {
+          "id": "functional",
+          "title": "汎関数と第一変分",
+          "intro": "道や場の形を少し変えたときの変化を計算し、停留条件と最小条件を区別する。"
+        },
+        {
+          "id": "variation",
+          "title": "オイラー・ラグランジュ方程式と最速降下曲線"
+        },
+        {
+          "id": "endpoints",
+          "title": "変分の基本補題と自然境界条件"
+        },
+        {
+          "id": "constraints-variation",
+          "title": "拘束条件付き変分問題"
+        },
+        {
+          "id": "second-variation",
+          "title": "第二変分と極小条件"
+        },
+        {
+          "id": "field-variation",
+          "title": "多変数関数と場の変分"
+        },
+        {
+          "id": "functional-derivative",
+          "title": "汎関数微分と応答"
+        }
+      ]
+    },
+    {
+      "id": "ode",
+      "title": "常微分方程式",
+      "chapters": [
+        {
+          "id": "ode-types",
+          "title": "常微分方程式の分類と解",
+          "intro": "力の法則と初期値から時間変化を求める。解の一意性、共振、平衡点や周期軌道の安定性を調べる。"
+        },
+        {
+          "id": "ode",
+          "title": "初期値問題と線形化"
+        },
+        {
+          "id": "separation",
+          "title": "変数分離法"
+        },
+        {
+          "id": "integrating-factor",
+          "title": "1階線形方程式と積分因子"
+        },
+        {
+          "id": "substitutions",
+          "title": "同次形・ベルヌーイ型・リッカチ型"
+        },
+        {
+          "id": "exact-ode",
+          "title": "完全微分方程式と積分因子"
+        },
+        {
+          "id": "linear-theory",
+          "title": "高階線形方程式の解空間"
+        },
+        {
+          "id": "wronskian",
+          "title": "ロンスキアンと一次独立性"
+        },
+        {
+          "id": "linear-ode",
+          "title": "定数係数線形微分方程式"
+        },
+        {
+          "id": "particular",
+          "title": "未定係数法と定数変化法"
+        },
+        {
+          "id": "euler-ode",
+          "title": "オイラー型微分方程式"
+        },
+        {
+          "id": "frobenius",
+          "title": "級数解法とフロベニウス法"
+        },
+        {
+          "id": "fundamental",
+          "title": "連立線形微分方程式と基本行列"
+        },
+        {
+          "id": "exponential",
+          "title": "行列指数関数と時間発展"
+        },
+        {
+          "id": "phase-plane",
+          "title": "相平面と平衡点の安定性"
+        },
+        {
+          "id": "floquet",
+          "title": "周期係数とフロケ理論"
+        }
+      ]
+    },
+    {
+      "id": "pde",
+      "title": "偏微分方程式",
+      "chapters": [
+        {
+          "id": "pde-types",
+          "title": "偏微分方程式の分類",
+          "intro": "初期分布と境界条件を指定し、波の伝播、熱の拡散、静的な場を比較する。"
+        },
+        {
+          "id": "pde",
+          "title": "初期条件と境界条件"
+        },
+        {
+          "id": "characteristics",
+          "title": "特性曲線法と移流"
+        },
+        {
+          "id": "separate-pde",
+          "title": "変数分離と固有モード"
+        },
+        {
+          "id": "sturm",
+          "title": "スツルム・リウヴィル理論"
+        },
+        {
+          "id": "wave-equation",
+          "title": "波動方程式とダランベールの解"
+        },
+        {
+          "id": "heat",
+          "title": "熱伝導方程式と熱核"
+        },
+        {
+          "id": "laplace-equation",
+          "title": "ラプラス方程式と最大値原理"
+        },
+        {
+          "id": "poisson-equation",
+          "title": "ポアソン方程式と基本解"
+        },
+        {
+          "id": "helmholtz",
+          "title": "ヘルムホルツ方程式と固有振動"
+        },
+        {
+          "id": "green-boundary",
+          "title": "グリーン関数と境界値問題"
+        },
+        {
+          "id": "separate-curved",
+          "title": "円柱座標と球座標での変数分離"
+        }
+      ]
+    },
+    {
+      "id": "topology",
+      "title": "幾何学・位相数学",
+      "chapters": [
+        {
+          "id": "euclidean",
+          "title": "ユークリッド空間と等長変換",
+          "intro": "距離や角度を保つ変換と、連続に変形しても保たれる性質を調べる。"
+        },
+        {
+          "id": "polar",
+          "title": "極座標と回転行列"
+        },
+        {
+          "id": "conics",
+          "title": "円錐曲線と軌道"
+        },
+        {
+          "id": "metric-spaces",
+          "title": "距離空間と位相"
+        },
+        {
+          "id": "connected",
+          "title": "連結性とコンパクト性"
+        },
+        {
+          "id": "topology",
+          "title": "位相・周期格子と閉曲線"
+        },
+        {
+          "id": "homotopy",
+          "title": "ホモトピーと基本群"
+        },
+        {
+          "id": "homology",
+          "title": "境界とホモロジー"
+        }
+      ]
+    },
+    {
+      "id": "differential-geometry",
+      "title": "微分幾何学",
+      "chapters": [
+        {
+          "id": "curves",
+          "title": "曲線と曲面の微分幾何学",
+          "intro": "曲がった面で長さや向きを比較し、測地線と曲率を計算する。微分形式で保存則を表す。"
+        },
+        {
+          "id": "manifold",
+          "title": "多様体・接空間と正則値"
+        },
+        {
+          "id": "cotangent",
+          "title": "接空間と余接空間"
+        },
+        {
+          "id": "tensor-fields",
+          "title": "テンソル場と座標変換"
+        },
+        {
+          "id": "metric",
+          "title": "計量テンソルと線素"
+        },
+        {
+          "id": "connection",
+          "title": "接続と共変微分"
+        },
+        {
+          "id": "christoffel",
+          "title": "クリストッフェル記号"
+        },
+        {
+          "id": "geodesic",
+          "title": "平行移動と測地線"
+        },
+        {
+          "id": "riemann",
+          "title": "リーマン曲率テンソル"
+        },
+        {
+          "id": "ricci",
+          "title": "リッチテンソルとスカラー曲率"
+        },
+        {
+          "id": "forms",
+          "title": "微分形式と外微分"
+        },
+        {
+          "id": "stokes",
+          "title": "一般化されたストークスの定理"
+        },
+        {
+          "id": "lie-derivative",
+          "title": "リー微分と流れ"
+        },
+        {
+          "id": "symplectic",
+          "title": "シンプレクティック幾何学"
+        }
+      ]
+    },
+    {
+      "id": "groups",
+      "title": "群論・表現論",
+      "chapters": [
+        {
+          "id": "groups",
+          "title": "群・部分群と商群",
+          "intro": "対称操作を行列で表し、回転や量子状態の合成に現れる規則を導く。"
+        },
+        {
+          "id": "homomorphism",
+          "title": "準同型と同型定理"
+        },
+        {
+          "id": "actions",
+          "title": "群作用と軌道"
+        },
+        {
+          "id": "representation",
+          "title": "群の表現"
+        },
+        {
+          "id": "irreducible",
+          "title": "既約表現とシューアの補題"
+        },
+        {
+          "id": "characters",
+          "title": "指標と直交関係"
+        },
+        {
+          "id": "lie",
+          "title": "リー群とリー代数"
+        },
+        {
+          "id": "generators",
+          "title": "指数写像と交換関係"
+        },
+        {
+          "id": "rotations",
+          "title": "三次元回転群 SO(3)"
+        },
+        {
+          "id": "unitary-groups",
+          "title": "ユニタリ群と特殊ユニタリ群"
+        },
+        {
+          "id": "spinors",
+          "title": "SU(2) とスピノル"
+        },
+        {
+          "id": "coupling",
+          "title": "角運動量の合成とクレブシュ・ゴルダン係数"
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "title": "確率論・統計学",
+      "chapters": [
+        {
+          "id": "probability",
+          "title": "確率の公理と条件付き確率",
+          "intro": "観測のばらつきを確率で表し、限られた測定から未知量を推定する。粒子のランダムな運動と拡散を結び付ける。"
+        },
+        {
+          "id": "random-variable",
+          "title": "確率変数と確率分布"
+        },
+        {
+          "id": "expectation",
+          "title": "期待値・分散・共分散"
+        },
+        {
+          "id": "counts",
+          "title": "二項分布とポアソン分布"
+        },
+        {
+          "id": "normal",
+          "title": "正規分布と多変量正規分布"
+        },
+        {
+          "id": "generating",
+          "title": "母関数と特性関数"
+        },
+        {
+          "id": "limit-laws",
+          "title": "大数の法則と中心極限定理"
+        },
+        {
+          "id": "likelihood",
+          "title": "推定と最尤法"
+        },
+        {
+          "id": "bayes",
+          "title": "ベイズの定理とベイズ推定"
+        },
+        {
+          "id": "random-walk",
+          "title": "ランダムウォーク"
+        },
+        {
+          "id": "markov",
+          "title": "マルコフ過程"
+        },
+        {
+          "id": "brownian",
+          "title": "ブラウン運動と確率微分方程式"
+        }
+      ]
+    },
+    {
+      "id": "functional-analysis",
+      "title": "関数解析",
+      "chapters": [
+        {
+          "id": "banach",
+          "title": "ノルム空間とバナッハ空間",
+          "intro": "波形を無限次元のベクトルとして扱い、作用素の定義域が固有値や時間発展に与える影響を調べる。"
+        },
+        {
+          "id": "hilbert",
+          "title": "ヒルベルト空間"
+        },
+        {
+          "id": "basis",
+          "title": "正規直交基底と完全性"
+        },
+        {
+          "id": "linear-operator",
+          "title": "線形作用素と定義域"
+        },
+        {
+          "id": "bounded",
+          "title": "有界作用素と非有界作用素"
+        },
+        {
+          "id": "adjoint",
+          "title": "随伴作用素と自己共役性"
+        },
+        {
+          "id": "spectrum",
+          "title": "固有値とスペクトル"
+        },
+        {
+          "id": "spectral-theorem",
+          "title": "スペクトル定理と関数計算"
+        },
+        {
+          "id": "projectors",
+          "title": "射影作用素と測定"
+        },
+        {
+          "id": "dirac",
+          "title": "ブラ・ケット記法"
+        }
+      ]
+    },
+    {
+      "id": "asymptotics",
+      "title": "摂動法・漸近解析",
+      "chapters": [
+        {
+          "id": "regular",
+          "title": "正則摂動法",
+          "intro": "弱い非線形性、薄い境界層、波の短い波長を手がかりに、近似が成立する範囲を調べる。"
+        },
+        {
+          "id": "secular",
+          "title": "永年項と近似の破綻"
+        },
+        {
+          "id": "lindstedt",
+          "title": "リンステット・ポアンカレ法"
+        },
+        {
+          "id": "scales",
+          "title": "多重尺度法"
+        },
+        {
+          "id": "average",
+          "title": "平均法"
+        },
+        {
+          "id": "layer",
+          "title": "特異摂動と境界層"
+        },
+        {
+          "id": "wkb",
+          "title": "WKB近似"
+        },
+        {
+          "id": "saddle",
+          "title": "ラプラス法・鞍点法・停留位相法"
+        }
+      ]
+    },
+    {
+      "id": "quantities",
+      "title": "物理量の扱い",
+      "chapters": [
+        {
+          "id": "units",
+          "title": "単位系と物理定数",
+          "intro": "単位をそろえて模型と実物を比べ、測定値から物理量とその不確かさを求める。"
+        },
+        {
+          "id": "dimensions",
+          "title": "次元解析と無次元化"
+        },
+        {
+          "id": "similarity",
+          "title": "バッキンガムのΠ定理と相似則"
+        },
+        {
+          "id": "uncertainty",
+          "title": "有効数字と測定の不確かさ"
+        },
+        {
+          "id": "propagation",
+          "title": "誤差伝播と最小二乗法"
+        }
+      ]
+    }
+  ]
+}

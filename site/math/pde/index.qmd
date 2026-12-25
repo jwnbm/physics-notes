@@ -1,0 +1,24 @@
+---
+title: 偏微分方程式
+---
+
+<!-- chapters -->
+
+初期分布と境界条件を指定し、波の伝播、熱の拡散、静的な場を比較する。
+
+- [偏微分方程式の分類](pde-types.qmd)
+- [初期条件と境界条件](pde.qmd)　[図解]{.math-visual-tag}
+- [特性曲線法と移流](characteristics.qmd)　[図解]{.math-visual-tag}
+- [変数分離と固有モード](separate-pde.qmd)　[操作実験]{.math-visual-tag}
+- [スツルム・リウヴィル理論](sturm.qmd)　[図解]{.math-visual-tag}
+- [波動方程式とダランベールの解](wave-equation.qmd)　[操作実験]{.math-visual-tag}
+- [熱伝導方程式と熱核](heat.qmd)　[操作実験]{.math-visual-tag}
+- [ラプラス方程式と最大値原理](laplace-equation.qmd)　[図解]{.math-visual-tag}
+- [ポアソン方程式と基本解](poisson-equation.qmd)
+- [ヘルムホルツ方程式と固有振動](helmholtz.qmd)
+- [グリーン関数と境界値問題](green-boundary.qmd)　[図解]{.math-visual-tag}
+- [円柱座標と球座標での変数分離](separate-curved.qmd)
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

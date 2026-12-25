@@ -1,0 +1,217 @@
+---
+title: 角運動量と力のモーメント
+subtitle: 第Ⅰ編　ニュートン力学　第9章
+---
+
+::: {.chapter-guide}
+**前提**　外積と運動量
+
+**到達目標**　基準点を選び、力のモーメントと角運動量の変化を結ぶ
+
+[数学の補足　ベクトルと成分](../../math/linear-algebra/vectors.qmd)　／　[発展　回転と保存量](../geometric/momentum.qmd)
+:::
+
+ドアを開けるとき、蝶番のすぐ近くを押すより、取っ手を押す方が軽い力で済む。取っ手に手をかけても、蝶番に向かって押してはドアは開かない。同じ大きさの力でも、どこに、どの向きに加えるかで回転の変わり方が違う。
+
+[第7章](particles.qmd)では、系に働く外力の合力から重心の運動を求めた。今度は力の作用点にも注目し、回転を変える働きを運動方程式から導く。
+
+## 物理的な原理　力のモーメント {.principle}
+
+### 回転の向きを決める
+
+慣性系に固定した点 O を原点とする。紙面の右を $+x$、上を $+y$、紙面から手前に向かう方向を $+z$ とする。右手の親指を $+z$ に向けると、残りの指は反時計回りに曲がる。この回転を正とする。
+
+::: {#def-torque}
+## 力のモーメント
+
+点 O から力の作用点への位置ベクトルを $\mathbf r$ とする。力 $\mathbf F$ の O まわりの**力のモーメント**（トルク）を、次の[外積](../../math/linear-algebra/vectors.qmd#def-cross-product)で定義する。
+
+$$
+\boldsymbol{\tau}_O=\mathbf r\times\mathbf F.
+$$
+
+単位は $\mathrm{N\,m}$ である。
+:::
+
+位置と力がともに $xy$ 平面内にあるとき、モーメントは $z$ 成分だけをもつ。
+
+$$
+\tau_z=xF_y-yF_x.
+$$ {#eq-torque-z}
+
+例えば、蝶番を通る軸から右へ $r$ だけ離れた点 $(r,0)$ を押すと、$\tau_z=rF_y$ となる。力の $x$ 成分はどれだけ大きくてもこの軸まわりのモーメントに寄与しない。
+
+### 力の向きと作用線
+
+::: {#def-lever-arm}
+## 作用線と腕の長さ
+
+力の作用点を通り、力の向きに平行な直線を力の**作用線**という。点 O から作用線へ下ろした垂線の長さ $d$ を、O に関する**腕の長さ**という。
+:::
+
+$\mathbf r$ から $\mathbf F$ へ反時計回りに測った角を $\varphi$、それぞれの大きさを $r,F$ とする。腕の長さは $d=r|\sin\varphi|$ だから、
+
+$$
+\tau_z=rF\sin\varphi,\qquad |\tau_z|=Fd.
+$$
+
+図では、軸から $0.40\,\mathrm m$ の位置に大きさ $10\,\mathrm N$ の力を加える。青い棒を固定して、緑の力の向きだけを変えてみよう。
+
+<div data-diagram="torque"></div>
+<script src="../../assets/js/diagrams.js" defer></script>
+
+破線が作用線、赤茶色の線分が腕の長さを表す。$\varphi=90^\circ$ でモーメントは $+4.0\,\mathrm{N\,m}$、$270^\circ$ で $-4.0\,\mathrm{N\,m}$ になる。$0^\circ$ と $180^\circ$ では作用線が O を通り、腕の長さはゼロになる。
+
+同じ大きさのモーメントを軸から $0.10\,\mathrm m$ の位置で得るには、直角に押しても $40\,\mathrm N$ が必要になる。取っ手を蝶番から離すと小さな力で済むのは、このためである。
+
+## 数学的な扱い　質点の角運動量 {.math-step}
+
+::: {#def-angular-momentum}
+## 角運動量
+
+位置 $\mathbf r$ にある質点の運動量を $\mathbf p=m\mathbf v$ とする。点 O まわりの**角運動量**を
+
+$$
+\mathbf L_O=\mathbf r\times\mathbf p
+$$
+
+と定義する。単位は $\mathrm{kg\,m^2/s}$ である。
+:::
+
+### 直線運動にも角運動量がある
+
+質点が直線 $y=b$ 上を右向きに一定の速さで進むとする。$b>0$ とし、運動量を $(p,0)$ と書く。O まわりの角運動量は
+
+$$
+L_z=xp_y-yp_x=-bp
+$$
+
+となる。質点が O に近づいている間も、遠ざかっている間も値は変わらない。
+
+![同じ質点を二つの時刻に描いた。位置ベクトルは変わっても、O から運動量の矢印を延長した直線までの距離は一定である。](../figures/angular-momentum.svg){.lecture-figure fig-alt="原点の上方を右向きに進む質点。原点から軌道に下ろした垂線の長さは b で、角運動量の z 成分は負になる。"}
+
+負号は、O から質点を見た方向が時計回りに変わることを表す。同じ運動でも軌道上の点を原点に選べば $L_z=0$ になる。角運動量を比較するときは、どの点のまわりで測ったかをそろえる必要がある。
+
+### モーメントと角運動量の関係
+
+O が慣性系に固定されているので、$\dot{\mathbf r}=\mathbf v$ である。外積を成分ごとに積の微分法で微分し、[運動量の時間変化率](momentum.qmd#eq-impulse)に運動方程式を使うと、
+
+$$
+\begin{aligned}
+\frac{d\mathbf L_O}{dt}
+&=\dot{\mathbf r}\times\mathbf p
+  +\mathbf r\times\dot{\mathbf p}\\
+&=\mathbf v\times m\mathbf v
+  +\mathbf r\times\mathbf F_{\rm net}\\
+&=\boldsymbol{\tau}_{O,\rm net}.
+\end{aligned}
+$$ {#eq-angular-rate}
+
+第1項が消えるのは、速度と運動量が平行だからである。**角運動量の時間変化率は、同じ点のまわりの力のモーメントの和に等しい。**
+
+例えば、質点が常に O に向かう力だけを受けるとき、力の作用線は常に O を通る。運動量の向きは変わっても、O まわりの角運動量は変わらない。これは惑星の軌道を考えるときにも使える。
+
+## 質点系の角運動量保存則
+
+慣性系の固定点まわりの外力のモーメントの総和がゼロなら、その点まわりの全角運動量ベクトルは変化しない。これが**角運動量保存則**である。
+
+### 内力のモーメントが消える条件
+
+質点系の全角運動量は、同じ点 O まわりの角運動量の和 $\mathbf L_O=\sum_i\mathbf r_i\times\mathbf p_i$ である。各質点について @eq-angular-rate を足し合わせる。
+
+B が A に及ぼす力を $\mathbf F$ とすれば、A が B に及ぼす力は $-\mathbf F$ である。この一対の内力のモーメントを足すと、
+
+$$
+\begin{aligned}
+&\mathbf r_A\times\mathbf F
++\mathbf r_B\times(-\mathbf F)\\
+&\quad=(\mathbf r_A-\mathbf r_B)\times\mathbf F.
+\end{aligned}
+$$
+
+[全運動量](momentum.qmd#def-total-momentum)を扱ったときには、力が等大で逆向きなら和はゼロになった。モーメントには作用点も入る。ここでは各対の内力が二つの質点を結ぶ直線に沿うと仮定する。このとき右辺はゼロになり、外力のモーメントの和だけが残る。
+
+$$
+\frac{d\mathbf L_O}{dt}
+=\boldsymbol{\tau}_{O,\rm ext}.
+$$ {#eq-external-torque}
+
+**外力のモーメントの和がゼロなら、全角運動量は保存される。** 特に $\tau_{z,\rm ext}=0$ なら $L_z$ は一定である。他の成分にも同じ条件が成り立つかは別に調べる。
+
+### 合力がゼロでも回転は変わる
+
+ハンドルの右端 $x=+R$ に上向きの力 $F$、左端 $x=-R$ に下向きの力 $F$ を加える。合力はゼロだが、@eq-torque-z より
+
+$$
+\tau_z=RF+(-R)(-F)=2RF.
+$$
+
+両方の力が反時計回りのモーメントを与える。重心の速度を変えずに角運動量を変えられる例である。
+
+## 重心まわりの角運動量を取り出す
+
+[重心の分解](particles.qmd)と同じ記号で外積を展開する。$\sum m_i\boldsymbol\rho_i=0$ とその時間微分によって交差項が消え、
+
+$$
+\begin{aligned}
+\mathbf L_O&=\sum_i m_i(\mathbf R+\boldsymbol\rho_i)\times(\dot{\mathbf R}+\dot{\boldsymbol\rho}_i)\\
+&=\mathbf R\times M\dot{\mathbf R}+\sum_i m_i\boldsymbol\rho_i\times\dot{\boldsymbol\rho}_i .
+\end{aligned}
+$$
+
+飛びながら回転する円板では、第一項が重心の運動、第二項が自転を表す。質点が固定点からの中心力だけを受けると、力のモーメントはゼロ。短時間に動径が掃く三角形の面積を時間で割ると $|\mathbf r\times\mathbf v|/2=|\mathbf L_O|/(2m)$ なので、面積速度も一定になる。
+
+## この章の要点
+
+固定した原点まわりの外力のモーメントがゼロなら、全角運動量の大きさも向きも変わらない。
+
+::: {.callout-note collapse="true"}
+## 自習　力の作用線と回転
+
+長さ0.4 mの柄の先に20 Nを加える。柄となす角が30度と90度のときのモーメントは？
+
+**解き方**　有効な腕は $0.4\sin\theta$ m。モーメントは順に4と8 N mになる。
+
+**条件を変えると**　柄に沿う力ではモーメントはゼロでも合力は残る。並進のつり合いも別に調べる。
+
+**[さらに確かめる](../examples/physical-pendulum.qmd)**　重心と支点の距離が復元モーメントにどう入るかを確かめる。
+:::
+
+## 理解を確かめる
+
+中心に向かって引かれる物体の速さが増しても、中心まわりの角運動量が変わらないのはなぜか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+力の作用線が中心を通るので、中心まわりの力のモーメントはゼロである。半径が半分になれば、速度の接線成分は2倍になる。
+:::
+
+::: {.reading-links}
+[例9　中心力を受ける質点の運動](../examples/central-force.qmd)　／　[極座標と回転行列](../../math/topology/polar.qmd)
+
+<!-- neighbors -->
+
+[第Ⅰ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第8章　衝突と散乱の基礎](collisions.qmd)　／　[第10章　単振動と微小振動](oscillations.qmd)
+
+<!-- /neighbors -->
+:::
+
+<script>
+{
+  const sections = {
+    "def-angular-velocity": "planar.html",
+    "def-inertia-moment": "planar.html",
+    "def-rigid-body": "planar.html",
+    "eq-axial-momentum": "planar.html",
+    "eq-disk-inertia": "planar.html",
+    "eq-rigid-rotation": "planar.html",
+    "eq-rotation-energy": "planar.html",
+    "sec-parallel-axis": "planar.html"
+};
+  const id = location.hash.slice(1);
+  if (Object.hasOwn(sections, id)) location.replace(sections[id] + location.search + location.hash);
+}
+</script>

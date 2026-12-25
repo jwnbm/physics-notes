@@ -1,0 +1,64 @@
+---
+title: 行列関数とスペクトル分解
+subtitle: 物理数学　線形代数
+---
+
+**振動数の二乗を表す行列から、振動数そのものを表す行列をどう作るか。**
+
+## 固有値ごとに関数を計算する
+
+::: {#def-math-matrix-functions}
+## 行列関数
+
+正規行列の[スペクトル分解](unitary.qmd)を $A=\sum_\lambda\lambda P_\lambda$ とする。固有値上の関数 $f$ に対し $f(A)=\sum_\lambda f(\lambda)P_\lambda$ と定める。
+:::
+
+::: {#prp-math-matrix-functions}
+## 積の保存
+
+固有値上の関数 $f,g$ に対し $f(A)g(A)=(fg)(A)$。
+:::
+
+::: {.proof}
+二つの和を掛ける。異なる固有値の射影の積はゼロで、$P_\lambda^2=P_\lambda$ だから、$\sum_\lambda f(\lambda)g(\lambda)P_\lambda$ が残る。特にべき関数では通常の行列の累乗と一致する。
+:::
+
+例えば $f(z)=e^z$ なら、べき級数 $\sum_{k=0}^{\infty}A^k/k!$ と一致する。成分ごとに指数を取ると零行列の指数が単位行列にならず、この定義と異なる。
+
+## 正の平方根と対数
+
+[連成振動](eigen.qmd)の無次元行列 $A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ では固有値は $1,3$。$I=P_1+P_3$、$A=P_1+3P_3$ を解くと
+
+$$
+P_1=(3I-A)/2,\qquad P_3=(A-I)/2.
+$$
+
+従って正定値な平方根は $S=P_1+\sqrt3 P_3$。$P_1P_3=0$ なので $S^2=P_1+3P_3=A$。$\ddot x=-Ax$ の静止初期条件の解は $x(t)=\cos(tS)x(0)$ であり、各射影に沿って角振動数 $1,\sqrt3$ の余弦が現れる。
+
+正定値エルミート行列には実対数を固有値ごとに使える。この例では $\log A=(\log 3)P_3$。指数を取ると $P_1+3P_3$ に戻る。固有値ゼロには有限の対数が存在せず、負の値で複素対数を使うなら枝の選択が必要である。
+
+## 重根と微分係数
+
+対角化できない $J=\lambda I+N$ で $N^2=0$ とする。$\lambda$ の近くで解析的な $f$ をテイラー展開すれば $f(J)=f(\lambda)I+f'(\lambda)N$。固有値での値だけでは非対角成分が決まらない。[行列指数関数と時間発展](../ode/exponential.qmd)では $f(z)=e^{tz}$ としてこの項が時間にどう影響するかを調べる。
+
+## 理解を確かめる
+
+上の $A$ に対して $\cos(tS)$ を二度微分し、運動方程式と初期条件を確かめよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\cos(tS)=P_1\cos t+P_3\cos(\sqrt3t)$。二階微分は $-P_1\cos t-3P_3\cos(\sqrt3t)=-A\cos(tS)$。時刻0で値は $I$、一階微分は零行列なので、任意の初期変位と初速度ゼロを再現する。
+:::
+
+**力学で使う**　[ラックス対と戸田格子](../../mechanics/integrable/toda.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[行列の分解と特異値](factorizations.qmd)　／　[テンソルと座標変換](tensors.qmd)
+
+<!-- /neighbors -->
+:::

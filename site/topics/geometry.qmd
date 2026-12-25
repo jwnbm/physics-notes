@@ -1,0 +1,17 @@
+---
+title: 幾何と運動
+---
+
+振り子の角度を一周させると、元の状態に戻るのか。
+
+角度の両端を同一視すると配置空間は円になる。そこに運動量の軸を加えると円筒になり、往復と回転を異なる曲線として描ける。
+
+## 読む順序
+
+[多様体・接空間と正則値](../math/differential-geometry/manifold.qmd) → [配置空間と多様体](../mechanics/geometric/configuration.qmd) → [振り子と不変トーラス](../mechanics/integrable/pendula.qmd)
+
+## 確かめる問い
+
+振り子を二つに増やすと、二つの角度の組はどんな面を作るだろうか。
+
+[分野横断テーマに戻る](index.qmd)

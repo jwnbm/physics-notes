@@ -1,0 +1,86 @@
+---
+title: ラプラス変換と逆変換
+subtitle: 物理数学　フーリエ解析・積分変換
+---
+
+**外力を入れる前に物体が既に動いていたとき、初期値をどこに入れて振動を解けばよいか。**
+
+## 片側ラプラス変換と収束域
+
+::: {#def-math-laplace-transform}
+## 片側ラプラス変換
+
+$t\ge0$ の関数に対して**ラプラス変換**を
+
+$$
+F(s)=\mathcal L[f](s)=\int_0^\infty e^{-st}f(t)\,dt
+$$
+
+と定める。$s$ は複素数である。
+:::
+
+::: {#prp-math-laplace-transform}
+## 絶対収束を保証する条件
+
+区分的に連続で十分大きい $t$ で $|f(t)|\le Me^{at}$ なら $\operatorname{Re}s>a$ で絶対収束する。
+:::
+
+::: {.proof}
+有限区間では区分的連続性から積分できる。残りの積分は $Me^{-(\operatorname{Re}s-a)t}$ の積分で抑えられ、指数の係数が負なので有限になる。
+:::
+
+例えば $e^{bt}$ の変換は $1/(s-b)$、収束域は $\operatorname{Re}s>\operatorname{Re}b$。式を別の領域へ延長しても元の積分がそこで収束するとは限らない。
+
+十分滑らかで導関数にも同様の増大条件があれば、部分積分の下端から初期値が残る。
+
+$$
+\begin{aligned}
+\mathcal L[f']&=sF-f(0),\\
+\mathcal L[f'']&=s^2F-sf(0)-f'(0).
+\end{aligned}
+$$
+
+## 逆変換と初期値問題
+
+$\ddot x+\omega^2x=a$、$x(0)=x_0,\ \dot x(0)=v_0$ とする。$\omega>0$、$a$ は定数。変換後は $(s^2+\omega^2)X=sx_0+v_0+a/s$。部分分数分解すると
+
+$$
+X=\left(x_0-\frac a{\omega^2}\right)\frac{s}{s^2+\omega^2}
++\frac{v_0}{s^2+\omega^2}+\frac a{\omega^2s}.
+$$
+
+複素指数の変換で $b=\pm i\omega$ を使い和と差を取れば、余弦と正弦の変換はそれぞれ $s/(s^2+\omega^2),\ \omega/(s^2+\omega^2)$。従って逆変換は
+
+$$
+x(t)=\frac a{\omega^2}
++\left(x_0-\frac a{\omega^2}\right)\cos\omega t
++\frac{v_0}{\omega}\sin\omega t.
+$$
+
+より一般には収束域内の実数 $\gamma$ を選ぶ。$F(\gamma+i\omega)$ は負の時刻でゼロに延長した $e^{-\gamma t}f(t)$ のフーリエ変換なので、逆変換が適用できる点で
+
+$$
+f(t)=\frac1{2\pi i}\int_{\gamma-i\infty}^{\gamma+i\infty}e^{st}F(s)\,ds.
+$$
+
+積分は上下対称に打ち切った極限で読む。これがブロムウィッチの逆変換公式である。
+
+## 理解を確かめる
+
+$T>0$ とし、時刻 $T$ から作用する一定入力 $aH(t-T)$ の変換を求めよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\operatorname{Re}s>0$ で $a\int_T^\infty e^{-st}dt=ae^{-sT}/s$。一般にも $H(t-T)f(t-T)$ は変数 $u=t-T$ で $e^{-sT}F(s)$ に変わる。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[ディラックのデルタ関数と超関数](delta.qmd)　／　[グリーン関数と応答関数](response.qmd)
+
+<!-- /neighbors -->
+:::

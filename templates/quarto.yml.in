@@ -1,0 +1,51 @@
+project:
+  type: website
+  output-dir: _site
+  post-render:
+    - python ../generators/redirects.py
+  resources:
+    - assets/js/*.js
+    - assets/images/*.svg
+    - mechanics/labs/*.html
+    - mechanics/labs/*.js
+    - math/labs/*.js
+
+lang: ja
+
+website:
+  title: 物理ノート
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    left:
+      - text: 分野
+        menu:
+          - text: 力学
+            href: mechanics/index.qmd
+          - text: 学習マップ
+            href: map.qmd
+          - text: 分野横断テーマ
+            href: topics/index.qmd
+      - text: 物理数学
+        href: math/index.qmd
+      - text: 計算物理学
+        href: computational/index.qmd
+      - text: 数理実験室
+        href: experiments/index.qmd
+      - text: 資料
+        menu:
+          - glossary/index.qmd
+          - research/index.qmd
+          - references/index.qmd
+  sidebar:
+{{SIDEBARS}}
+
+format:
+  html:
+    theme: cosmo
+    css: [assets/css/style.css, assets/css/experiments.css]
+    html-math-method: mathjax
+    toc: true
+    toc-title: このページの目次
+    code-copy: true

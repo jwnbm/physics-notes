@@ -1,0 +1,268 @@
+---
+title: ヤコビの最終乗式
+subtitle: 第Ⅻ編　力学の逆問題とデータ駆動科学　第4章
+---
+
+::: {.chapter-guide}
+**前提**　変分法と流れの発散
+
+**到達目標**　不変密度からラグランジアンを復元し共役運動量の違いを調べる
+
+[数学の補足　完全微分方程式と積分因子](../../math/ode/exact-ode.qmd)　／　[実験　同じ単振動でも位相面積は決まるか](#lab-weighted-orbit)
+:::
+
+**減衰振動の位相図では点群の面積が縮む。それでも、重みを付ければ保存する面積を作れるだろうか。**
+
+[第Ⅲ編第14章](../analytical/phase.qmd#lab-hamilton)では正準変数 $(q,p)$ の面積が保存した。ここでは運動方程式から出発し、まず $(q,v)$ で面積の変化を調べる。運動量が $mv$ と限らないことが鍵になる。
+
+## 流れと一緒に運ばれる密度 {#multiplier .principle}
+
+一般の一階方程式 $\dot x_i=f_i(t,x)$ を考える。初期位置 $x_0$ を時刻 $t$ の位置へ送る写像のヤコビ行列式を $D(t)=\det(\partial x(t)/\partial x_0)$ とする。微小体積が何倍になるかを表す数である。
+
+$$
+\dot D=(\operatorname{div} f)D,\qquad
+\operatorname{div}f=\sum_i\frac{\partial f_i}{\partial x_i}.
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　微小時間の体積比を求める
+
+今の位置から短い時間 $h$ だけ進める写像の微分は $I+h\,\partial_x f+O(h^2)$。行列式で一次に効くのは対角成分の和なので、
+
+$$
+\begin{aligned}
+D(t+h)&=[1+h\,\operatorname{tr}(\partial_x f)+O(h^2)]D(t),\\
+\frac{D(t+h)-D(t)}{h}&=(\operatorname{div} f)D(t)+O(h).
+\end{aligned}
+$$
+
+$h\to0$ とすれば上式が得られる。
+:::
+
+各点にゼロでない重み $M(t,x)$ を付け、$M(t,x(t))D(t)$ が一定になるようにしたい。積を微分し $D$ で割ると
+
+$$
+\boxed{\partial_t M+\operatorname{div}(Mf)=0}
+\quad\Longleftrightarrow\quad
+\frac{d}{dt}\log|M(t,x(t))|=-\operatorname{div}f.
+$$
+
+この方程式を満たす滑らかな $M$ を**ヤコビの最終乗式**（Jacobi last multiplier、最終乗数とも呼ぶ）という。正の $M$ なら、流れとともに動く領域にわたる重み付き体積 $\int M\,d^nx$ が保存する。正準方程式では発散がゼロなので $M=1$ を選べる。$M$ 自身が第一積分とは限らない。
+
+## 第一積分を得る二つの方法 {#quadrature}
+
+### 二つの乗式の比を取る
+
+同じ系で $M_1,M_2$ がともに乗式なら、対数微分の右辺は同じだから
+
+$$
+\frac{d}{dt}\log\left|\frac{M_1}{M_2}\right|
+=-\operatorname{div}f+\operatorname{div}f=0.
+$$
+
+したがって比 $M_1/M_2$ は第一積分である。定数倍の乗式では定数しか得られない。逆に第一積分 $I$ が分かれば、$I\ne0$ の領域で $IM$ も乗式になる。
+
+### 平面で最後の一つを積分する
+
+時間に陽に依存しない平面の系 $\dot x=P(x,y),\ \dot y=Q(x,y)$ に、時間に依存しない乗式があるとする。軌道に沿って $P\,dy-Q\,dx=0$ である。これに $M$ を掛けると、
+
+$$
+dI=-MQ\,dx+MP\,dy
+$$
+
+を満たす $I$ を局所的に作れる。実際、混合偏微分が一致する条件 $\partial_y(-MQ)=\partial_x(MP)$ が、ちょうど乗式の方程式である。単連結な領域で滑らかなら経路によらず積分できる。
+
+例えば $\dot x=x,\ \dot y=-2y$ では発散が $-1$。$x>0$ で $M=x$ を選べば $\dot M/M=1$ となり、
+
+$$
+dI=2xy\,dx+x^2\,dy=d(x^2y).
+$$
+
+こうして $I=x^2y$ を得る。実際に $x=x_0e^t,\ y=y_0e^{-2t}$ を代入しても一定になる。別の乗式 $M_2=1/(xy)$ を $xy\ne0$ で使えば、比 $M/M_2$ から同じ量が出る。
+
+より一般に、自律的な $n$ 次元の系で $n-2$ 個の独立な第一積分と時間に依存しない最終乗式が分かっていれば、正則な場所で残り二変数に帰着できる。既知の積分を座標に取り、体積密度に座標変換のヤコビ行列式の絶対値を掛ければ、上と同じ積分で最後の独立な第一積分を局所的に求められる。ここでの $n$ は状態空間の次元で、[第Ⅵ編第2章](../integrable/integrability.qmd#liouville)の自由度とは数え方が違う。
+
+## 運動方程式からラグランジアンを作る {#recover-lagrangian .math-step}
+
+一自由度の $\ddot q=F(t,q,v)$ を $\dot q=v,\ \dot v=F$ と書く。$q,v$ は独立な変数なので発散は $F_v$ である。したがって乗式の条件は
+
+$$
+M_t+vM_q+FM_v+F_vM=0.
+$$
+
+これが、$L_{vv}=M$ として運動を再現するラグランジアンを局所的に作れる条件になる。$L_{vv}$ は速度に関する二階偏微分であり、[第3章](inverse-noether.qmd#generalized)で変換を復元した行列の一自由度版である。
+
+::: {.callout-note collapse="true"}
+## 途中式　二度積分した後に残る関数を決める
+
+固定した基準速度 $v_*$ から積分して
+
+$$
+L_0=\int_{v_*}^v(v-s)M(t,q,s)\,ds
+$$
+
+と置けば $(L_0)_{vv}=M$。オイラー＝ラグランジュ式を目標の形と比べると、
+
+$$
+\begin{aligned}
+\frac d{dt}(L_0)_v-(L_0)_q
+&=M(\ddot q-F)+R,\\
+R&=(L_0)_{vt}+v(L_0)_{vq}-(L_0)_q+MF.
+\end{aligned}
+$$
+
+$v$ で微分すると $(L_0)_{vq}$ と $-(L_0)_{qv}$ が消え、$R_v=M_t+vM_q+(MF)_v=0$ となる。よって $R$ は $t,q$ だけの関数である。$L=L_0+\int_{q_*}^q R(t,s)\,ds$ とすれば余分な $R$ が消える。$M\ne0$ なので元の方程式が戻る。
+:::
+
+## 実験　同じ単振動でも位相面積は決まるか {#lab-weighted-orbit}
+
+[第Ⅲ編第5章の単振動](../analytical/lagrange.qmd#lab-shift-momentum)に戻ろう。無次元の方程式 $\dot x=v,\ \dot v=-x$ の流れは発散がゼロで、$x^2+v^2$ は一定である。そこで $\alpha\ge0$ として
+
+$$
+M=1+\alpha(x^2+v^2)
+$$
+
+を選べば、流れに沿って変わらない正の最終乗式になる。$L_{vv}=M$ を速度について二度積分し、全時間微分を除くと
+
+$$
+L_\alpha=\frac{v^2}{2}+\alpha\left(\frac{v^4}{12}+\frac{x^2v^2}{2}\right)+A(x).
+$$
+
+このとき $\dot p-L_x=M\dot v+\alpha xv^2-A'(x)$ である。これが $M(\dot v+x)$ になるように $A'(x)=-x-\alpha x^3$ を選ぶと、
+
+$$
+\begin{aligned}
+L_\alpha&=\frac{v^2-x^2}{2}
++\alpha\left(\frac{v^4}{12}+\frac{x^2v^2}{2}-\frac{x^4}{4}\right),\\
+p&=v+\alpha\left(\frac{v^3}{3}+x^2v\right).
+\end{aligned}
+$$
+
+$M>0$ なのでどの $\alpha$ でも運動は $x=\cos t,\ v=-\sin t$ のままである。$\alpha$ を 0 から 1 に変えたとき、右の軌道が囲む面積も[正準変換のとき](../analytical/canonical.qmd#lab-bend-orbit)と同じように保たれるだろうか。
+
+<div class="analytical-demo" data-analytical="weighted-orbit" role="group" aria-label="同じ単振動を与える二つのラグランジアンの位相面積"></div>
+
+上段の実空間と左の速度平面は変わらない。右では破線の円が実線の閉曲線に変わる。運動量の式を微分すると $dx\wedge dp=M\,dx\wedge dv$ だから、左の単位円板の各部分は半径に応じて異なる倍率で広がる。極座標で積分してみよう。
+
+$$
+\frac{\text{右の面積}}{\text{左の面積}}
+=\frac{1}{\pi}\int_0^{2\pi}\int_0^1(1+\alpha r^2)r\,dr\,d\theta
+=1+\frac{\alpha}{2}.
+$$
+
+$\alpha=1$ では、橙の点が動く円周上で $M=2$ でも、内部を含む面積比は $1.5$ である。表示した面積比は一周期を400等分した多角形から計算した。$I=(x^2+v^2)/2$ とおくと、表示したハミルトニアンは $H=pv-L_\alpha=I+\alpha I^2$ となる。
+
+ここで比べたのは、**同じ運動方程式に対する二つの正準運動量の選び方**である。$\alpha$ を固定して時間を進めれば、それぞれの正準位相空間で面積は保存される。従って面積比が 1 から外れることは[リウヴィルの定理](../analytical/phase.qmd#lab-twist-cloud)と両立する。
+
+### 同じ形のハミルトニアンで、なぜ回転の速さが違うのか
+
+点群が巻き付く実験で $b=2\alpha$ とおくと、そこでも $H=I+\alpha I^2$ となった。ただし、あちらの $I$ は正準座標 $(x,p)$ で作った半径の二乗の半分であり、ここでは $(x,v)$ から作っている。この違いを正準方程式で確かめよう。
+
+ここでは $x$ を固定すると $\partial p/\partial v=M=1+2\alpha I$ である。従って
+
+$$
+\dot x=\left.\frac{\partial H}{\partial p}\right|_x
+=\frac{\left.\partial H/\partial v\right|_x}
+       {\left.\partial p/\partial v\right|_x}
+=\frac{(1+2\alpha I)v}{1+2\alpha I}=v.
+$$
+
+点群の実験で外側の点ほど速く回る原因になった係数が、ここでは速度を正準運動量に換算するときに消える。ハミルトニアンから運動を読み取るには、どの変数が正準対なのかも指定する必要がある。
+
+## 変分問題の逆問題とヘルムホルツ条件 {#helmholtz}
+
+自由粒子なら $M=1$ と $M=1+3v^2$ がともに解で、無次元の $L_1=v^2/2$、$L_2=v^2/2+v^4/4$ を与える。後者の運動量は $v+v^3$。二階微分が異なるので全微分を加えるだけでは移り合わず、同じ軌道でも $(q,v)$ での二形式 $dq\wedge dp=M\,dq\wedge dv$ は異なる。
+
+多自由度では非退化な対称行列 $M_{ij}$ を求める。$F_i=M_{ij}(\ddot q_j-f_j)$ として、ヘルムホルツ条件は線形化 $D_F$ が形式的自己共役であること、すなわち台が内部にある任意の変分 $u,v$ について $\int u^T D_F[v]dt=\int v^T D_F[u]dt$ と表せる。これは作用の二階変分の対称性に対応する。速度微分だけでも $\partial_{v_k}M_{ij}=\partial_{v_j}M_{ik}$ が必要で、各成分を別々に積分するだけでは足りない。
+
+参考　[力学系の逆問題とヘルムホルツ条件](https://arxiv.org/abs/1404.1961)。
+
+## 実験　減衰で縮む面積を補う {#lab-last-multiplier}
+
+[減衰振動](../examples/damped.qmd)を質量1、固有角振動数1の単位系で書く。$\gamma$ は減衰率とする。
+
+$$
+\ddot q+2\gamma\dot q+q=0,\qquad
+F_v=-2\gamma.
+$$
+
+$D(0)=M(0)=1$ とすると、$D=e^{-2\gamma t}$、$M=e^{2\gamma t}$ である。初期の単位正方形を同じ運動方程式で動かし、二辺のベクトルの行列式から面積を計算する。グラフの緑は面積 $D$、橙は重みを掛けた $MD$ である。
+
+<div class="analytical-demo" data-analytical="last-multiplier" role="group" aria-label="減衰振動の面積と重み付き面積"></div>
+<script src="../labs/phase-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+$\gamma=0$ では二つの線が重なる。減衰率を上げると通常の面積は縮み、重み付き面積だけが一定に残る。この例では
+
+$$
+L=\frac{e^{2\gamma t}}2(v^2-q^2),\qquad
+p=L_v=e^{2\gamma t}v
+$$
+
+と選べる。実際に $dL_v/dt-L_q=e^{2\gamma t}(\ddot q+2\gamma\dot q+q)$ である。時刻を固定して変数を替えると $dq\,dp=e^{2\gamma t}dq\,dv$ となる。正準面積が保存しても、力学的エネルギーの変化率は $-2\gamma v^2$ である。
+
+## 三つの見方をつなぐ
+
+$0\le\gamma<1$ の場合、$Q=e^{\gamma t}q$ と置くと、$\ddot Q+(1-\gamma^2)Q=0$ となる。よって次の量は第一積分である。
+
+$$
+I=\frac{e^{2\gamma t}}{2}
+\left[(v+\gamma q)^2+(1-\gamma^2)q^2\right].
+$$
+
+これで $I\ne0$ なら $IM$ も最終乗式と分かる。一方、逆ネーターの定理によれば、$I$ から得る変換は $\delta q=I_v/L_{vv}=v+\gamma q$。$\gamma=0$ では通常の調和振動子のエネルギーと、その時間発展を生む変換に戻る。
+
+## 例題　同じ運動に対する二つの最終乗式
+
+$q>0$ で $\ddot q=\dot q^2/q$ とする。$v=\dot q$ とおくと流れの発散は $2v/q$。時刻に依存しない $M(q)$ なら
+
+$$
+vM'(q)+\frac{2v}qM(q)=0\quad\Longrightarrow\quad M_1=q^{-2}.
+$$
+
+一方、$v\ne0$ で $M_2=v^{-2}$ とすると $\partial_q(M_2v)+\partial_v(M_2v^2/q)=0$。比 $M_1/M_2=(v/q)^2$ は一定になる。直接 $d(v/q)/dt=0$ も確かめられるので、初期の符号を使えば $q(t)=q_0\exp(v_0t/q_0)$。静止解は $M_2$ の定義域から外れるが、元の式では正しい解である。
+
+## リー対称性の行列式から乗式を作る
+
+時間を含む座標 $(t,q,v)$ で流れを $X=(1,v,F)$ とする。二つの対称ベクトル場 $Y_i$ が $[X,Y_i]=b_i X$ を満たすとき、$\Delta=\det(X,Y_1,Y_2)$ の各列を $X$ に沿って微分する。$DY_i\,X=DX\,Y_i+b_iX$ の第二項は同じ列が重なり消える。三列すべてに $DX$ が作用した寄与の和は $\operatorname{tr}(DX)\Delta$ なので
+
+$$
+X\Delta=(\operatorname{div}X)\Delta,\qquad M=1/\Delta\quad(\Delta\ne0).
+$$
+
+これが[リー対称性からの構成](https://arxiv.org/abs/0706.1008)である。例えば自由粒子 $F=0$ で $Y_1=\partial_q,\ Y_2=t\partial_q+\partial_v$ を使うと $\Delta=1$。第二の場を $q\partial_q+v\partial_v$ に替えれば $\Delta=v$ となり、乗式の比から速度の保存が得られる。$v=0$ では最初の組を使う。
+
+::: {.callout-note collapse="true"}
+## 自習　面積が半分になる時間
+
+$\gamma=0.1$ の減衰振動で初期面積の半分になる時刻は？
+
+**解き方**　発散は $-2\gamma$ なので $e^{-0.2t}=1/2$。$t=5\log 2\simeq3.47$ で乗式は2倍になる。
+
+**条件を変えると**　$\gamma=0$ では半減時間は存在せず、乗式を1に選べる。
+
+**[さらに確かめる](#lab-last-multiplier)**　重み付きの面積が一定か確かめる。
+:::
+
+## 理解を確かめる
+
+$\gamma>0$ のとき、平衡点 $(q,v)=(0,0)$ でも滑らかでゼロでない、時間に依存しない乗式を選べるだろうか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+平衡点では $v=F=0$ なので、時間に依存しない乗式の式は $-2\gamma M=0$ になる。したがってそのような乗式はない。実験では $M_t=2\gamma M$ がこの項を打ち消している。
+:::
+
+ラグランジアンの構成と散逸系への応用は、Nucci と Tamizhmani の [Lagrangians for dissipative nonlinear oscillators](https://arxiv.org/abs/0809.0022) を参照。
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅻ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第3章　逆ネーターの定理](inverse-noether.qmd)　／　[第5章　保存量の探索法](search.qmd)
+
+<!-- /neighbors -->
+:::

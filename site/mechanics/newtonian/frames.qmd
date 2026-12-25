@@ -1,0 +1,221 @@
+---
+title: 非慣性系と回転座標系
+subtitle: 第Ⅰ編　ニュートン力学　第15章
+---
+
+::: {.chapter-guide}
+**前提**　回転する単位ベクトル
+
+**到達目標**　座標軸の回転から遠心力とコリオリ力を導く
+
+[数学の補足　極座標と回転行列](../../math/topology/polar.qmd)　／　[発展　加速する車両の中で円盤を回す](#moving-origin)
+:::
+
+回転する円盤の中心から、水平にボールを滑らせる。地上のカメラには直線、円盤に固定したカメラには曲線が映る。どちらの映像にも同じ運動方程式を使えるだろうか。[例13](../examples/turntable.qmd)で二つの映像を比べてみよう。
+
+座標軸そのものが慣性系に対して回る座標系を**回転座標系**という。円盤に固定したカメラは、この座標系でのボールの位置を記録する。
+
+## ガリレイ変換 {.principle}
+
+::: {#def-galilean}
+## ガリレイ変換
+
+慣性系 S に対し、座標軸を平行に保ち一定速度 $\mathbf V$ で進む系を S′ とする。時刻ゼロに原点を一致させたとき、同じ出来事を
+
+$$
+t'=t,\qquad \mathbf r'=\mathbf r-\mathbf Vt
+$$
+
+と書き換える変換を**ガリレイ変換**という。
+:::
+
+時間で1回微分すると $\mathbf v'=\mathbf v-\mathbf V$、もう1回微分すると $\mathbf a'=\mathbf a$ となる。ニュートン力学では、質量が同じで、力を相対位置や相対速度で表せるなら、運動方程式は二つの慣性系で同じ形になる。例えば空気抵抗を計算するときは、物体と空気の速度の両方から $\mathbf V$ を引く。
+
+### 保存則は観測者によって変わるか {#sec-frame-energy}
+
+全質量 $M$ が一定の系で、全運動量を $\mathbf P$、運動エネルギーの和を $K$ とする。各質点の速度を置き換えて足すと、
+
+$$
+\begin{aligned}
+\mathbf P' &=\mathbf P-M\mathbf V,\\
+K'&=\sum_i\frac{m_i}{2}|\mathbf v_i-\mathbf V|^2\\
+&=K-\mathbf V\cdot\mathbf P+\frac12MV^2.
+\end{aligned}
+$$
+
+二つの時刻の差をとると $\Delta K'=\Delta K-\mathbf V\cdot\Delta\mathbf P$ である。[第8章の衝突](collisions.qmd)のように $\Delta\mathbf P=\mathbf0$ なら、衝突で失う運動エネルギーの値は両者で一致する。外力から力積を受ける系ではこの結論は一般には使えない。
+
+特に $\mathbf V=\mathbf P/M$ が一定なら S′ は重心系で、$K'=K-P^2/(2M)$ となる。[例7](../examples/two-body.qmd)の地上と重心系でのエネルギー差をこの式からも確かめよう。
+
+## 加速する観測者 {.assumptions}
+
+::: {#def-non-inertial}
+## 非慣性系と慣性力
+
+慣性系に対して原点が加速するか、軸が回転する座標系を**非慣性系**という。座標系の運動によって加速度の変換に生じる項を、質量を掛けて運動方程式の力の側に移したものを**慣性力**という。
+:::
+
+まず軸は回転しないとする。原点の位置を $\mathbf R(t)$ とすると $\mathbf r=\mathbf R+\mathbf r'$ だから、
+
+$$
+m\mathbf a'=\mathbf F-m\mathbf A,\qquad
+\mathbf A=\ddot{\mathbf R}.
+$$
+
+上向きに加速するかごで人が床に対して静止しているとき、上向きを正として $0=N-mg-mA$ である。床が人を押す力 $N$ は $mg$ より大きい。[例14](../examples/elevator.qmd)では、上昇中に減速したときと下降中に減速したときを比べられる。$-m\mathbf A$ に対する反作用を床に加えてはいけない。この項の由来は原点の加速度である。
+
+## 回転する座標軸での微分 {.math-step}
+
+回転系の正規直交基底を $\mathbf e'_i$、その角速度ベクトルを $\boldsymbol\Omega$ とする。[無限小回転](../../math/topology/polar.qmd#sec-infinitesimal)から $\dot{\mathbf e}'_i=\boldsymbol\Omega\times\mathbf e'_i$ である。任意のベクトル $\mathbf B=\sum_i B'_i\mathbf e'_i$ を慣性系で微分すると、
+
+$$
+\begin{aligned}
+\left(\frac{d\mathbf B}{dt}\right)_{\rm S}
+&=\sum_i\dot B'_i\mathbf e'_i+\sum_i B'_i\dot{\mathbf e}'_i\\
+&=\left(\frac{d\mathbf B}{dt}\right)_{\rm S'}
++\boldsymbol\Omega\times\mathbf B .
+\end{aligned}
+$$ {#eq-transport}
+
+右辺の第1項は回転系で成分だけを微分したもの、第2項は基底そのものの変化である。以下では各ベクトルを同じ基底にそろえて足す。
+
+### 速度と加速度
+
+$\mathbf r'$ を移動原点からのベクトル、$\mathbf v',\mathbf a'$ をその回転系内での速度、加速度とする。位置に @eq-transport を使うと、
+
+$$
+\mathbf v=\dot{\mathbf R}+\mathbf v'+\boldsymbol\Omega\times\mathbf r'.
+$$
+
+さらに $\mathbf v'$ と $\boldsymbol\Omega\times\mathbf r'$ の両方を微分すると、それぞれから $\boldsymbol\Omega\times\mathbf v'$ が一つずつ出る。慣性系の運動方程式に代入して整理すれば、
+
+$$
+\begin{aligned}
+m\mathbf a'={}&\mathbf F-m\mathbf A\\
+&-2m\boldsymbol\Omega\times\mathbf v'\\
+&-m\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r')\\
+&-m\dot{\boldsymbol\Omega}\times\mathbf r'.
+\end{aligned}
+$$ {#eq-rotating-motion}
+
+::: {.callout-note collapse="true"}
+## 途中式　コリオリ項の係数が2になる理由
+
+慣性系での時間微分を $D$ と略す。回転系のベクトルを微分するときは基底の回転も数える。
+
+$$
+\begin{aligned}
+D\mathbf v'&=\mathbf a'+\boldsymbol\Omega\times\mathbf v',\\
+D\mathbf r'&=\mathbf v'+\boldsymbol\Omega\times\mathbf r',\\
+D(\boldsymbol\Omega\times\mathbf r')&=\dot{\boldsymbol\Omega}\times\mathbf r'+\boldsymbol\Omega\times D\mathbf r'\\
+&=\dot{\boldsymbol\Omega}\times\mathbf r'+\boldsymbol\Omega\times\mathbf v'\\
+&\quad+\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r').
+\end{aligned}
+$$
+
+一行目と最後の展開から同じ $\boldsymbol\Omega\times\mathbf v'$ が一つずつ出る。$m\mathbf a=\mathbf F$ で $\mathbf a'$ 以外の項を右辺に移すため、符号は負になる。
+:::
+
+| 慣性力 | 消える条件の例 | 向き |
+|:---|:---|:---|
+| 並進による項 | 原点が等速直線運動 | 原点の加速度と逆向き |
+| コリオリ力 | 回転系で静止 | 相対速度と回転軸の両方に垂直 |
+| 遠心力 | 回転軸上 | 軸から外向き |
+| オイラー力 | 角速度ベクトルが一定 | 角加速度と位置の外積の逆向き |
+
+半径 $\rho$ の位置で円盤に固定された物体を考えよう。等速回転なら、慣性系では内向きの実際の力 $m\Omega^2\rho$ が円運動を生む。回転系ではその力と外向きの遠心力がつり合う。慣性系の式に遠心力まで加えると同じ効果を二重に数えてしまう。
+
+### 力が軌道を曲げても速さが変わらない場合
+
+コリオリ力は常に $\mathbf v'$ に垂直なので、その仕事率はゼロである。一定角速度で回る系では、遠心力には $U_{\rm cf}=-m\Omega^2\rho^2/2$ という位置エネルギーを割り当てられる。原点が固定され、実際の力も回転系で時間に依存しない保存力なら、$m|\mathbf v'|^2/2+U+U_{\rm cf}$ が一定になる。
+
+## 地球上の運動とフーコーの振り子
+
+地表の小さな範囲で、東・北・上を $x,y,z$ 軸にとる。緯度 $\lambda$ では自転角速度の成分は $(0,\Omega\cos\lambda,\Omega\sin\lambda)$ となる。遠心力を現地で測る有効重力に含め、速度の鉛直成分を無視すれば、コリオリ加速度の水平成分は
+
+$$
+(a_x,a_y)=(2\Omega\sin\lambda\,v_y,-2\Omega\sin\lambda\,v_x).
+$$
+
+北半球で北へ進む物体は東へ、東へ進む物体は南へ曲がる。南半球では符号が反転する。
+
+長さ $\ell$ の小振幅の振り子に適用し、$\omega_0^2=g/\ell$、$f=\Omega\sin\lambda$ とおく。水平変位 $z_{\rm h}=x+iy$ を使って二つの式をまとめると、
+
+$$
+\ddot z_{\rm h}+2if\dot z_{\rm h}+\omega_0^2z_{\rm h}=0.
+$$
+
+$z_{\rm h}=e^{-ift}u$ とおけば $\ddot u+(\omega_0^2+f^2)u=0$ である。速い往復に遅い回転 $e^{-ift}$ が重なる。これが**フーコーの振り子**で観測する振動面の回転である。北極では地上から見て一恒星日に時計回りに一周し、赤道ではこの回転は消える。
+
+### 同じ振り子を二つの座標系から見る {#foucault-view}
+
+北極の真上から振り子を見下ろそう。初めは床の三角印に向かっておもりが往復する。地球が反時計回りに $90^\circ$ 自転したとき、外から見る人と床に立つ人には、それぞれ何が回って見えるだろうか。
+
+<div id="foucault" class="analytical-demo"></div>
+<script src="../labs/foucault.js" defer></script>
+
+青い直線は振動面と水平面の交線、橙色の球はおもり、緑の三角印と破線は床に固定した目印である。見比べやすいように、自転一周あたりの往復を24回に減らした模式アニメーションで、両図の時刻と縮尺は同じである。
+
+外から見ると、振動面は横向きのまま、床の三角印が右から上へ移る。床と一緒に回ると、三角印は右に留まり、振動面が横向きから縦向きに変わる。北極では $f=\Omega$ なので、外から見たおもりの位置 $u$ を床の座標で表すには、床の回転と逆向きに角度 $\Omega t$ だけ回せばよい。これが式の因子 $e^{-i\Omega t}$ である。
+
+## 適用範囲と限界
+
+最後の計算は地球を一定角速度で回る球とし、水平面での微小振動を自転角速度の一次までで考えた。$f^2$ の補正だけでは二次の効果全体を評価できない。振幅の大きさ、支点の異方性、空気抵抗による振動面の変化も区別する必要がある。
+
+## 地上で物体を放すと東にずれる理由
+
+原点を地表に固定し、重力を現地の有効重力とする。飛行距離が地球半径に比べ十分短く $\Omega t\ll1$ とする。初速度 $\mathbf v_0$ の投射ではコリオリ項に零次の速度 $\mathbf v_0-gt\mathbf e_z$ を代入して二度積分すれば、放物運動からのずれは
+
+$$
+\Delta\mathbf r=-t^2\boldsymbol\Omega\times\mathbf v_0+\frac{gt^3}{3}\boldsymbol\Omega\times\mathbf e_z.
+$$
+
+高さ $H$ から静かに放す場合は $\Delta x=\Omega g\cos\lambda\,(2H/g)^{3/2}/3$。北半球でも南半球でも東向きで、極ではゼロである。緯度45度、高さ100 m、$\Omega\simeq7.29\times10^{-5}\,\mathrm{s^{-1}}$ では約1.55 cm。空気抵抗を無視した値である。水平に投げた場合は第一項も効き、着地位置を求めるには鉛直のずれによる着地時刻の変化も加える。
+
+## 加速する車両の中で円盤を回す {#moving-origin}
+
+車両の原点が加速度 $\mathbf A$ で進み、円盤に固定した軸が角速度 $\boldsymbol\Omega$ で回る。原点の速度に $\mathbf v'+\boldsymbol\Omega\times\mathbf r'$ を加え、もう一度微分すると
+
+$$
+\mathbf a=\mathbf A+\mathbf a'+2\boldsymbol\Omega\times\mathbf v'+\dot{\boldsymbol\Omega}\times\mathbf r'+\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r').
+$$
+
+半径 $R$ の位置で手を放し、水平な実在力が消えた瞬間を考える。$\mathbf v'=0$、一定角速度なら $\mathbf a'=-\mathbf A+\Omega^2\mathbf r'$。車両の加速方向にある点では二項が相殺しても、反対側では加算される。動き始めた後はコリオリ項も復活する。
+
+## この章の要点
+
+観測する座標軸も回転する場合、ベクトルの成分に加えて基底の時間変化を数える。
+
+::: {.callout-note collapse="true"}
+## 自習　回転座標で静止する条件
+
+角速度2 rad/sの円盤上で半径0.5 m、質量1 kgの物体を静止させる。必要な水平力は？
+
+**解き方**　慣性系では中心向きに $m\Omega^2r=2$ N。回転系では同じ力が遠心力を打ち消す。
+
+**条件を変えると**　放した瞬間には相対速度がゼロでコリオリ力もゼロ。その後の速度を使って力を更新する必要がある。
+
+**[さらに確かめる](../examples/turntable.qmd)**　放した直後とその後で二つの座標系の軌跡を見比べる。
+:::
+
+## 理解を確かめる
+
+上昇中のエレベーターが停止直前に減速する。体重計の値は静止時と比べてどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+上向きを正にとると加速度は負である。足が床から離れない限り、支持力 $N=m(g+a)$ は静止時の $mg$ より小さい。
+:::
+
+::: {.reading-links}
+[例14　エレベーターと体重計](../examples/elevator.qmd)　／　[極座標と回転行列](../../math/topology/polar.qmd)
+
+<!-- neighbors -->
+
+[第Ⅰ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第14章　万有引力とケプラー問題](gravitation.qmd)　／　[第16章　剛体の平面運動](planar.qmd)
+
+<!-- /neighbors -->
+:::

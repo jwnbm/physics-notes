@@ -1,0 +1,79 @@
+---
+title: 円柱座標と球座標での変数分離
+subtitle: 物理数学　偏微分方程式
+---
+
+**円形膜や球の中の波を分けると、なぜ正弦関数だけでは足りないのか。**
+
+## 円柱座標での変数分離
+
+[直交曲線座標](../calculus/operators.qmd#scale-factors)の尺度因子 $(1,r,1)$ を使うと、円柱座標でのヘルムホルツ方程式は
+
+$$
+\frac1r(rU_r)_r+\frac1{r^2}U_{\phi\phi}+U_{zz}+k^2U=0.
+$$
+
+::: {#def-math-separate-curved}
+## 円柱座標での分離解
+
+$U=R(r)\Phi(\phi)Z(z)$ と置く。
+:::
+
+::: {#prp-math-separate-curved}
+## 方位角の周期性と動径方程式
+
+軸方向に $Z''=-k_z^2Z$ とする。方位角の一つのモードは整数 $m$ を使って $e^{im\phi}$ と書け、対応する動径関数は
+
+$$
+r^2R''+rR'+[(k^2-k_z^2)r^2-m^2]R=0.
+$$
+:::
+
+::: {.proof}
+$Z''=-k_z^2Z$ を分離し、残りを $R\Phi$ で割って $r^2$ 倍すると角度だけの項は $\Phi''/\Phi$ になる。 周期 $2\pi$ のフーリエ基底 $e^{im\phi}$ では $\Phi''=-m^2\Phi$ なので、代入して整理すると表示式を得る。
+:::
+
+$k^2>k_z^2$ なら $s=r\sqrt{k^2-k_z^2}$ によって[ベッセル方程式](../special-functions/bessel.qmd)になる。$k^2<k_z^2$ では二次項の符号が変わり、[変形ベッセル方程式](../special-functions/modified-bessel.qmd)になる。二次元の円形膜では $k_z=0$ として、中心で有限な解と外周の固定条件から波数を選ぶ。
+
+## 球座標での角度と動径の分離
+
+球座標で $U=R(r)Y(\theta,\phi)$ とし、尺度因子 $(1,r,r\sin\theta)$ を用いる。$r^2/U$ を掛けて角度部分を反対側へ移すと
+
+$$
+\frac{(r^2 R')'}R+k^2r^2=-\frac{\Delta_{S^2}Y}{Y}=\lambda,
+$$
+
+$$
+\Delta_{S^2}Y=\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,Y_\theta)
++\frac{Y_{\phi\phi}}{\sin^2\theta}.
+$$
+
+$Y=\Theta(\theta)e^{im\phi}$ として $x=\cos\theta$ に替えると、$\Theta(\theta)=P(x)$ は
+
+$$
+(1-x^2)P''-2xP'+\left(\lambda-\frac{m^2}{1-x^2}\right)P=0.
+$$
+
+両極で滑らかな一価の角度関数を選ぶと $\lambda=\ell(\ell+1)$、$\ell=0,1,\ldots,\ |m|\le\ell$ となる。[ルジャンドル陪関数](../special-functions/associated.qmd)と方位角の指数関数を組み合わせたものが[球面調和関数](../special-functions/spherical.qmd)である。$k=0$ では動径方程式は[オイラー型](../ode/euler-ode.qmd)になり、$r^\ell$ と $r^{-\ell-1}$ が二本の解となる。
+
+## 理解を確かめる
+
+$k=0,\ \ell=1$ で球面 $r=a$ の値を $U_0\cos\theta$ に指定する。中心で有限な内側の解と無限遠でゼロの外側の解を求めよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+角度関数は $m=0$ の $\cos\theta$。内側は $r^{-2}$ を除き $U_0(r/a)\cos\theta$、外側は $r$ を除き $U_0(a/r)^2\cos\theta$。球面で値は同じだが法線微分は一般には異なる。
+:::
+
+**力学で使う**　[ハミルトン＝ヤコビ方程式と変数分離](../../mechanics/integrable/separation.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[グリーン関数と境界値問題](green-boundary.qmd)
+
+<!-- /neighbors -->
+:::

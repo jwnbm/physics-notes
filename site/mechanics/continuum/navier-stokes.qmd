@@ -1,0 +1,66 @@
+---
+title: ナビエ・ストークス方程式
+subtitle: 第Ⅸ編　連続体力学　第15章
+---
+
+::: {.chapter-guide}
+**前提**　せん断応力と境界条件
+
+**到達目標**　粘性項を含む流れの速度分布を求める
+
+[数学の補足　初期条件と境界条件](../../math/pde/pde.qmd)　／　[発展　慣性項と粘性項の比](reynolds.qmd)
+:::
+
+**管の壁に近い流体ほど遅いのはなぜか。**
+
+ニュートン流体の運動量の式に粘性応力の効果を組み込んだものが**ナビエ・ストークス方程式**である。隣り合う層の速度が違うと、粘性によって層の間で運動量が移る。
+
+## 応力に速度勾配を加える
+
+非圧縮ニュートン流体で粘度 $\eta$ が一定とする。応力は $\sigma_{ij}=-p\delta_{ij}+\eta(\partial_i v_j+\partial_j v_i)$。発散を取ると $\partial_i(\nabla\cdot\mathbf v)=0$ により
+
+$$
+\rho\frac{D\mathbf v}{Dt}=-\nabla p+\eta\nabla^2\mathbf v+\rho\mathbf b.
+$$
+
+静止した固体壁では通常、流速をゼロと置く。動粘度 $\nu=\eta/\rho$ は面積を時間で割った次元をもつ。
+
+## 二枚の平行な板の間
+
+壁を $y=\pm h$ として、十分発達した定常流 $\mathbf v=(u(y),0,0)$ を考える。$G=-dp/dx>0$ とし体積力を無視する。移流項もゼロなので $\eta u''=-G$。中心で $u'(0)=0$、壁で $u(h)=0$ を使い二度積分すると
+
+$$
+u(y)=\frac{G}{2\eta}(h^2-y^2),\qquad Q=\int_{-h}^h u\,dy=\frac{2Gh^3}{3\eta}.
+$$
+
+<div class="analytical-demo" data-analytical="channel" role="group" aria-label="平行平板間の流れ"></div>
+
+左の印は同時に同じ断面を出た粒子で、右図は速度分布。$h=G=1$ の無次元量で、粘度を変えるたびに別の定常解を比較する。流れ始めの過渡現象は含めていない。
+
+<script src="../labs/dynamics-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+## この章の要点
+
+粘性が速度の違いをならし、壁を通じて運動量を受け渡す。
+
+## 理解を確かめる
+
+壁間隔を半分にして圧力勾配と粘度を保つ。単位幅あたりの流量は？
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$Q$ は $h^3$ に比例するため $1/8$。中心速度は $1/4$ になる。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅸ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第14章　渦度と循環](vorticity.qmd)　／　[第16章　レイノルズ数と相似則](reynolds.qmd)
+
+<!-- /neighbors -->
+:::

@@ -1,0 +1,178 @@
+---
+title: 拘束系と未定乗数法
+subtitle: 第Ⅲ編　解析力学　第7章
+---
+
+::: {.chapter-guide}
+**前提**　仮想変位と拘束条件
+
+**到達目標**　未定乗数から拘束力を読み、速度拘束の違いを説明する
+
+[数学の補足　拘束条件付き変分問題](../../math/variations/constraints-variation.qmd)　／　[研究　速度拘束とスケートの進路](#skate)
+:::
+
+**座標を減らしたときに消えた拘束力をどう求めるか。**
+
+静止位置だけを求める場合は、[条件付き極値と未定乗数法](../../math/calculus/multipliers.qmd)で、棒と糸の違いを比較できる。
+
+糸の長さなど、許される位置や速度に条件がある系を**拘束系**という。条件を式として残し、それぞれに未知の係数を掛けて運動方程式に組み込み、運動と係数を同時に求める方法が**未定乗数法**である。
+
+振り子の糸がどこでたるむかを知りたいとき、張力そのものを求める必要がある。ここでは余分な座標を残し、拘束を守るために必要な力を未知数に加える。
+
+## 未定乗数法 {.principle}
+
+位置と時刻に対する等式 $f(q,t)=0$ で表せる拘束を**ホロノミック拘束**という。理想拘束で勾配がゼロにならないとき、仮想変位は $\sum_a f_{q_a}\delta q_a=0$ を満たす。したがって拘束の一般化力を $\lambda f_{q_a}$ と書ける。
+
+拡張したラグランジアン $L'=L+\lambda f$ で $\lambda$ も変数として変分すると
+
+$$
+\frac{d}{dt}L_{\dot q_a}-L_{q_a}=\lambda f_{q_a},
+\qquad f=0.
+$$
+
+$f$ を定数倍すれば乗数の値は変わる。物理的に意味をもつのは力に換算した積である。
+
+## 円の頂点で糸は張っているか {.math-step}
+
+鉛直面内で $f=(x^2+y^2-\ell^2)/2$ とすれば拘束力は $\lambda(x,y)$。張力の大きさは $R=-\lambda\ell$ である。$f=0$ を二回微分すると $\mathbf r\cdot\ddot{\mathbf r}=-v^2$ なので、運動方程式と $\mathbf r$ の内積から
+
+$$
+-mv^2=-mgy+\lambda\ell^2,\qquad
+R=m(v^2/\ell+g\cos\theta).
+$$
+
+::: {.callout-note collapse="true"}
+## 途中式　拘束を二度微分して乗数を消す
+
+長さ一定の条件を微分すると $\mathbf r\cdot\dot{\mathbf r}=0$。もう一度、積の微分を使う。
+
+$$
+\begin{aligned}
+0&=\dot{\mathbf r}\cdot\dot{\mathbf r}+\mathbf r\cdot\ddot{\mathbf r},\\
+m\mathbf r\cdot\ddot{\mathbf r}&=\mathbf r\cdot[(0,-mg)+\lambda\mathbf r]\\
+&=-mgy+\lambda\ell^2.
+\end{aligned}
+$$
+
+左辺は $-mv^2$ だから、$\lambda\ell^2=mgy-mv^2$。両辺を $-\ell$ で割り、$y=-\ell\cos\theta$ を入れると張力が得られる。
+:::
+
+頂点では $R=m(v^2/\ell-g)$。$v^2<g\ell$ なら円運動を保つのに押す力が必要になる。糸には出せない力なので、張った糸のモデルをそのまま使えない。
+
+## 実験　円を一周するのに必要な力 {#lab-constraints}
+
+$m=g=\ell=1$ として、頂点を速さ $v_0$ で通る**剛体棒**の運動を考える。頂点から測った角を $\psi$ とすると、下がった高さは $1-\cos\psi$ だから
+$$
+v^2=v_0^2+2(1-\cos\psi),\qquad R=v^2-\cos\psi.
+$$
+棒の力は緑が中心向き、橙が外向きである。小さい力も見えるように矢印の長さを $\sqrt{|R|}$ に比例させた。再生では等しい角度ごとに状態を比較する。
+
+<div class="analytical-demo" data-analytical="constraints" role="group" aria-label="円を一周するのに必要な力"></div>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+頂点で $v_0$ を1の前後に動かそう。$R<0$ の区間では棒が押している。同じ軌道を糸で保つことはできない。グラフは糸がたるんだ後の自由落下を含まない。
+
+## 速度の拘束が残る場合
+
+車輪の向き $\theta$ が変わる平面運動で、横滑りしない条件は $-\sin\theta\,\dot x+\cos\theta\,\dot y=0$ となる。向きを変えて進めば横方向にも到達できる。一般にこの条件は配置だけの等式には積分できず、非ホロノミック拘束の例になる。
+
+この種の理想拘束では[ダランベールの原理](dalembert.qmd)で許される仮想変位を制限する。速度条件を作用に乗数で加える変分問題とは、一般に異なる運動方程式になる。
+
+## 転がる円板の拘束はなぜ積分できないか {#nonholonomic}
+
+直立した半径 $a$ の円板の向きを $\theta$、車輪の回転角を $\phi$ とする。滑りなしなら
+
+$$
+\dot x=a\cos\theta\,\dot\phi,\qquad \dot y=a\sin\theta\,\dot\phi.
+$$
+
+向きを固定して距離 $d$ 進み、向きを90度変え、同じだけ後退し、向きを戻す。初めの向きが $x$ 軸なら角度は両方戻るが、位置は $(d,-d)$ だけ変わる。許される二方向 $X=\partial_\theta,\ Y=\partial_\phi+a\cos\theta\,\partial_x+a\sin\theta\,\partial_y$ の交換子は
+
+$$
+[X,Y]=-a\sin\theta\,\partial_x+a\cos\theta\,\partial_y.
+$$
+
+これはその場で許されない横方向を向く。従って二つの位置拘束の接空間としては表せない。理想拘束には各時刻の許容仮想変位にダランベールの原理を適用する。速度拘束を作用に直接加えて経路ごと変分すると一般には別の方程式になる。
+
+速度から運動量が一意に逆算できない場合の扱いは、正準方程式とポアソン括弧を学んだ後の[ディラックの拘束理論](dirac.qmd#dirac)に進もう。
+
+## チャプリギンそりの向きがそろう理由 {#sleigh}
+
+平面上を動く剛体に、刃の向きには滑れても横には滑れない接点を一つ設けた模型が**チャプリギンそり**である。
+
+刃の接点から進行軸に沿って距離 $a>0$ に重心があるそりを考える。接点速度は刃に沿って $u$、角速度は $\omega$。重心速度の前後・横成分は $(u,a\omega)$。横反力を $R$ とし、回転する基底を微分すると
+
+$$
+m(\dot u-a\omega^2)=0,\quad m(a\dot\omega+u\omega)=R,\quad I_G\dot\omega=-aR.
+$$
+
+従って $\dot u=a\omega^2$、$(I_G+ma^2)\dot\omega=-mau\omega$。前進中は回転が弱まり、後退中は小さな回転が増幅される。一方 $mu^2/2+(I_G+ma^2)\omega^2/2$ の微分はゼロ。姿勢が落ち着く過程で回転のエネルギーが並進に移る。重心を刃の真上に置いた次の例と比較しよう。
+
+参考　[Realizing nonholonomic dynamics as limit of friction forces](https://arxiv.org/abs/1603.00369), §4。
+
+## 研究の最前線　速度拘束とスケートの進路 {#skate}
+
+**同じ横滑り禁止条件から、なぜ二通りの運動が出るのか。**
+
+斜面の下向きを $x$ 軸とし、刃に沿う単位ベクトルを $\mathbf e=(\cos\theta,\sin\theta)$、横向きを $\mathbf n=(-\sin\theta,\cos\theta)$ とする。刃の中央に重心があり、理想的な横反力がそこに作用するモデルを考える。並進速度は $\dot{\mathbf r}=u\mathbf e$ だから
+
+$$
+\ddot{\mathbf r}=\dot u\,\mathbf e+u\dot\theta\,\mathbf n.
+$$
+
+斜面角を $\alpha$ とすると、[ダランベールの原理](dalembert.qmd)で刃の方向に投影した式と重心まわりの回転の式は
+
+$$
+m\dot u=mg\sin\alpha\cos\theta,\qquad I\ddot\theta=0.
+$$
+
+横反力が刃の向きを変えるモーメントを持たないことが決め手である。
+
+### 同じ拘束を作用に加えると
+
+許された経路全体に対する停留条件を課す方法を **vakonomic 力学** と呼ぶ。$L$ に $\lambda\mathbf n\cdot\dot{\mathbf r}$ を足すと、$\partial_\theta\mathbf n=-\mathbf e$ より $I\ddot\theta=-\lambda u$ が現れる。横滑りを禁じる式は同じでも、変分の取り方が異なる。例えば $u\ne0$ なら、乗数の値が向きの変化に効き得る。
+
+**研究との接点**　Abanov と Khesin は斜面のスケートを例に、抵抗を含むモデルから極限を取る方法と二つの運動の関係を検討した。さらに、牽引車につなぐ台車の数を増やした極限を、そりにひもが付いた系に結び付けている。実物をモデル化するときには、どの方向の抵抗が大きいかまで指定しよう。
+
+### この節の参考文献
+
+- [文献 1](../../research/index.qmd#refpaper-skate)　Alexander G. Abanov, Boris Khesin（2026）　[掲載論文](https://doi.org/10.1007/s00332-026-10286-4)　[arXiv:2511.00629v2](https://arxiv.org/abs/2511.00629v2)
+
+## この章の要点
+
+未定乗数は拘束を保つ条件から決める。糸が押す力を要求する解は、張った糸のモデルでは実現できない。
+
+::: {.callout-note collapse="true"}
+## 自習　糸が緩む境目
+
+単位系 $m=g=\ell=1$ で頂点の速さが0.8なら糸で円軌道を保てるか。
+
+**解き方**　内向きに $T+1=v^2$ だから $T=-0.36$。糸は押せないので円軌道を保てない。
+
+**条件を変えると**　剛体の棒なら圧縮力を伝えられる。幾何学的拘束が同じでも可能な反力が違う。
+
+**[さらに確かめる](#lab-constraints)**　頂点速度を0.8、1、1.2と変え、必要な反力の符号を確認する。
+:::
+
+## 理解を確かめる
+
+水平な直線上を滑らずに転がる半径 $a$ の車輪で、前進方向に回転角を取ると $\dot x=a\dot\phi$ となる。これは積分できるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+回転角を累積して測れば $x-a\phi$ が一定になる。[斜面を転がる剛体](../examples/rolling.qmd)でも進行方向が固定されている。
+:::
+
+軌道全体に条件を課すときは、[拘束条件付き変分問題](../../math/variations/constraints-variation.qmd)で乗数の時間依存性を調べよう。
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第6章　ラグランジュ力学の応用](applications.qmd)　／　[第8章　対称性とネーターの定理](noether.qmd)
+
+<!-- /neighbors -->
+:::

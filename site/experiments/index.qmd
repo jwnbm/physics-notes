@@ -1,0 +1,14 @@
+---
+title: 数理実験室
+---
+
+一度に変える条件を一つ選び、予想を書いてから動かしてみよう。
+
+| 問い | 操作する量 | 観察する量 |
+|---|---|---|
+| [振り子をどこから見るか](../mechanics/newtonian/frames.qmd) | 観測する座標系 | 振動面の向き |
+| [共振はどこで起きるか](../mechanics/waves/drive.qmd#lab-peaks) | 減衰 | ピークの位置 |
+| [座標を変えると面積はどうなるか](../math/calculus/coordinates.qmd#lab-polarGrid) | 半径 | 格子の面積 |
+| [長時間の軌道を信頼できるか](../computational/time-integration/symplectic.qmd) | 時間刻み | 位相のずれ |
+
+[運動の例](../mechanics/examples/index.qmd)　／　[力学の数理実験集](../mechanics/experiments.qmd)　／　[物理数学の図と操作実験](../math/index.qmd)

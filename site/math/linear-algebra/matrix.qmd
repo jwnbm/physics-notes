@@ -1,0 +1,86 @@
+---
+title: 行列・行列式と階数
+subtitle: 物理数学　線形代数
+---
+
+**力のつり合いから、二つの未知量を別々に決められるのはいつか。**
+
+## 行と列の役割
+
+::: {#def-math-matrix}
+## 逆行列
+
+正方行列 $A$ に対して $BA=AB=I$ を満たす $B$ を逆行列という。
+:::
+
+::: {#prp-math-matrix}
+## 逆行列の一意性
+
+同じ行列に二つの異なる逆行列は存在しない。
+:::
+
+::: {.proof}
+$B,C$ がどちらも逆行列なら、積の結合則から $B=B(AC)=(BA)C=C$ である。
+:::
+
+二本の糸が水平となす角を左右とも30度とする。重さ10 Nの物体を支える張力 $T_1,T_2$ を、右向きと上向きの成分に分けると
+
+$$
+\underbrace{\begin{pmatrix}-\sqrt3/2&\sqrt3/2\\1/2&1/2\end{pmatrix}}_A\binom{T_1}{T_2}=\binom{0}{10}.
+$$
+
+行はつり合いの条件、列は各糸に単位張力を与えたときの力である。一行目より $T_1=T_2$、二行目より各10 N。行列の積 $AB$ の第 $j$ 列は $B$ の第 $j$ 列を $A$ で変換したものなので、変換は右から先に行う。
+
+## 行列式と逆行列
+
+二列の張る平行四辺形の符号付き面積は底辺と高さの積から $ad-bc$ になる。次の積を実際に掛けると非対角項が消える。
+
+$$
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad A\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=(ad-bc)I.
+$$
+
+$\det A\ne0$ なら右の行列因子を行列式で割って逆行列を得る。例の行列式は $-\sqrt3/2$。両方の糸が水平なら第二行がゼロで、鉛直の荷重を支えられない。
+
+## 独立な条件の数
+
+ベクトルの線形結合がゼロになるのが全係数ゼロの場合だけなら線形独立という。独立な列の最大本数が階数で、独立な行の最大本数にも等しい。掃き出しでゼロでない行を数えればよい。
+
+$$
+\begin{pmatrix}1&2&0\\2&4&0\\0&1&1\end{pmatrix}\longrightarrow\begin{pmatrix}1&2&0\\0&0&0\\0&1&1\end{pmatrix}.
+$$
+
+第二行から第一行の2倍を引いた。階数は2で、同次方程式には一つの自由度が残る。[保存量の独立性](../../mechanics/integrable/independence.qmd)では微分を並べた行列に同じ操作を行う。
+
+## 操作実験　行列式の符号と面積 {#lab-mapGrid}
+
+写像 $(u,v)\mapsto(u+v/2,bv)$ で、上辺を示す点と縦の矢印はどう動くか。
+
+<div class="analytical-demo" data-analytical="mapGrid" role="group" aria-label="行列式の符号と面積"></div>
+
+<script src="../labs/math-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+$b=0.6$ では面積が0.6になり、$b=0$ で線分につぶれる。$b=-0.6$ では面積は同じでも矢印の向きが逆になる。
+
+## 理解を確かめる
+
+二本の糸がともに鉛直なら張力は一意か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+水平の式が消え、和が10 Nという一条件だけになる。非負の組は無数にある。
+:::
+
+**力学で使う**　[拘束系のハミルトン力学](../../mechanics/analytical/dirac.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[ベクトル空間と線形写像](spaces.qmd)　／　[連立一次方程式と解の自由度](systems.qmd)
+
+<!-- /neighbors -->
+:::

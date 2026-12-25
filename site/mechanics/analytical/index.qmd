@@ -1,0 +1,142 @@
+---
+title: 解析力学の目次
+subtitle: 第Ⅲ編　全20章
+toc-depth: 2
+---
+
+振り子の棒の力を消す工夫から始めて、対称性、位相空間、弦の波までをたどる。まず動きを見たいときは[単振り子の実験](lagrange.qmd#pendulum-lab)を開こう。
+
+::: {.book-start}
+[第1章から読む](intro.qmd) [実験から読む](#experiments) [導出をたどる](#derivations) [学習マップ](../map.qmd)
+:::
+
+<!-- chapters -->
+
+## 第1部　ニュートン力学から解析力学へ
+
+::: {.chapter-list}
+[第1章　解析力学への導入](intro.qmd) 振り子の位置を決めるのに、いくつの数が必要か。
+
+[第2章　拘束と仮想仕事](virtual-work.qmd) 棒の張力が仮想仕事をしないのはなぜか。
+
+[第3章　ダランベールの原理](dalembert.qmd) 拘束力を消して運動方程式を導くにはどうするか。
+
+:::
+
+## 第2部　作用原理とラグランジュ力学
+
+::: {.chapter-list}
+[第4章　変分法と作用原理](action.qmd) 運動の途中だけを少し変えると、作用はどう変わるか。
+
+[第5章　ラグランジュ力学](lagrange.qmd) 座標を変えても方程式の形が保たれるのはなぜか。
+
+[第6章　ラグランジュ力学の応用](applications.qmd) 振り子の支点が動くと運動はどう変わるか。
+
+[第7章　拘束系と未定乗数法](constraints.qmd) 座標を減らしたときに消えた拘束力をどう求めるか。
+
+[第8章　対称性とネーターの定理](noether.qmd) なぜ並進には運動量、回転には角運動量が対応するのか。
+
+[第9章　散逸系の解析力学](dissipation.qmd) 摩擦で失われるエネルギーをどう表すか。
+
+:::
+
+## 第3部　ラグランジュ力学による運動の解析
+
+::: {.chapter-list}
+[第10章　微小振動と基準振動](modes.qmd) 二つの物体が一つの振動数で揺れる条件は何か。
+
+[第11章　中心力問題と自由度の削減](central.qmd) 角度を消したあと、動径の運動には何が残るか。
+
+[第12章　剛体の解析力学](top.qmd) コマの傾きが往復する範囲をどう決めるか。
+
+:::
+
+## 第4部　ハミルトン力学
+
+::: {.chapter-list}
+[第13章　ハミルトンの正準方程式](hamilton.qmd) 位置と運動量から次の瞬間の状態をどう決めるか。
+
+[第14章　位相空間とリウヴィルの定理](phase.qmd) 軌道の束が変形しても保たれる量は何か。
+
+[第15章　ポアソン括弧と無限小変換](brackets.qmd) 軌道の向きの保存を位相空間の式からどう読めるか。
+
+[第16章　正準変換](canonical.qmd) 座標を変えても正準方程式の形を保つには何が必要か。
+
+[第17章　ハミルトン＝ヤコビ理論](jacobi.qmd) 軌道の族を一つの関数にまとめられるか。
+
+[第18章　作用・角変数](angles.qmd) 位相平面の楕円をどうすれば等速の角度で表せるか。
+
+:::
+
+## 第5部　解析力学の拡張
+
+::: {.chapter-list}
+[第19章　拘束系のハミルトン力学](dirac.qmd) 運動量から速度を一意に戻せないとき、何が必要か。
+
+[第20章　連続体と場の解析力学](fields.qmd) 弦のどの点にも運動方程式を与えるには、何を変分すればよいか。
+
+:::
+
+<!-- /chapters -->
+
+## 研究の最前線
+
+::: {.chapter-list}
+[速度拘束とスケートの進路](constraints.qmd#skate) 同じ横滑り禁止条件から、なぜ二通りの運動が出るのか。
+
+[接触ハミルトン力学と散逸系の対称性](dissipation.qmd#contact) 摩擦があっても、対称性から一定の量を作れるか。
+:::
+
+[全9題と参考文献](../../research/index.qmd)
+
+## 実験から読む {#experiments}
+
+### 同じ運動を位相空間で追う {#phase-experiments}
+
+次の六つの実験では、橙の点を追いながら、時間を進めたときの変化と、同じ瞬間を別の座標で表したときの変化を比べる。
+
+| 実験 | 見比べるもの |
+|:---|:---|
+| [自由粒子](action.qmd#lab-free-momentum) | 同じ速度から得られる二つの運動量 |
+| [ばねの折り返し点](lagrange.qmd#lab-shift-momentum) | 速度がゼロになる位置と共役運動量がゼロになる位置 |
+| [振り子のエネルギー等高線](hamilton.qmd#lab-pendulum-level) | 往復と回転を分ける軌道 |
+| [リウヴィルの定理](phase.qmd#lab-twist-cloud) | 時間とともに巻き付く点群の形と面積 |
+| [正準変換](canonical.qmd#lab-bend-orbit) | 座標を変えても面積の等しい二つの閉曲線 |
+| [ヤコビの最終乗式](../inverse/last-multiplier.qmd#lab-weighted-orbit) | 同じ単振動を表す、面積の異なる二つの閉曲線 |
+
+### ほかの実験
+
+- [角度一つで二つの座標を動かす](intro.qmd#lab-intro)
+- [仮想変位を反転させる](virtual-work.qmd#lab-virtual-work)
+- [経路を変えて作用の曲率を比べる](action.qmd#lab-action)
+- [単振り子の運動と位相軌道](lagrange.qmd#pendulum-lab)
+- [回転対称性を崩すと何が変わるか](noether.qmd#lab-noether)
+- [円を一周するのに必要な力](constraints.qmd#lab-constraints)
+- [二つの基準振動を混ぜる](modes.qmd#lab-modes)
+- [楕円の運動と動径の折り返し点](central.qmd#lab-central)
+- [点群を動かして面積を測る](phase.qmd#lab-hamilton)
+- [動く矢印の差と保存量の関係](brackets.qmd#lab-brackets)
+- [二通りの拡大で面積を比べる](canonical.qmd#lab-canonical)
+- [楕円上の運動を等速の角度に変える](angles.qmd#lab-jacobi)
+- [定在波でもエネルギーは流れるか](fields.qmd#lab-fields)
+- [閉じる軌道と閉じない軌道](../integrable/integrability.qmd#lab-integrability)
+- [保存量から別の解を作る](../inverse/inverse-noether.qmd#lab-inverse-noether)
+- [減衰で縮む面積を補う](../inverse/last-multiplier.qmd#lab-last-multiplier)
+
+## 導出をたどる {#derivations}
+
+- [ガリレイ対称性から自由粒子のラグランジアンを導き、位置エネルギーを引く理由を考える](action.qmd#why-lagrangian)
+- [チャプリギンそりの速度拘束](constraints.qmd#sleigh)
+- [場のネーター定理と運動量流](fields.qmd#field-momentum)
+
+- [停留経路が極小になる条件](action.qmd#second-variation)と[座標変換の連鎖律](lagrange.qmd#covariance)
+- [境界項と保存則](noether.qmd#boundary-examples)から[速度拘束](constraints.qmd#nonholonomic)と[ディラック括弧](dirac.qmd#dirac)へ
+- [シンプレクティック形式](phase.qmd#two-form)、[ヤコビ恒等式](brackets.qmd#jacobi-proof)、[四つの母関数](canonical.qmd#four-functions)
+
+## 保存量から先へ {#integrals}
+
+[運動量写像](../geometric/momentum.qmd)で対称性を整理し、[可積分系](../integrable/index.qmd)で独立な保存量を数える。保存量から対称性を復元する道筋は[逆問題](../inverse/index.qmd)にまとめた。[位相円筒](../integrable/pendula.qmd#cylinder)と[不変トーラス](../integrable/pendula.qmd#torus)で振り子の数を変えてみよう。
+
+::: {.reading-links}
+[ホーム](../../index.qmd)　／　[運動の例](../examples/index.qmd)　／　[物理数学](../../math/index.qmd)　／　[計算物理学](../../computational/index.qmd)　／　[第Ⅳ編　力学系と安定性へ](../dynamical-systems/index.qmd)
+:::

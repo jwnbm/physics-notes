@@ -1,0 +1,60 @@
+---
+title: 物質表示と空間表示
+subtitle: 第Ⅸ編　連続体力学　第2章
+---
+
+::: {.chapter-guide}
+**前提**　座標変換と速度
+
+**到達目標**　物質点を追う記述と空間に固定した記述を変換する
+
+[数学の補足　ヤコビ行列と逆関数定理](../../math/calculus/jacobian.qmd)　／　[発展　状態を追う流れ](../dynamical-systems/state.qmd)
+:::
+
+**流れる水に付けた印と、橋の下の流速計は何を測るか。**
+
+## 一つのラベルを追う
+
+初期位置 $\mathbf X$ を物質点の名前にし、時刻 $t$ の位置を $\mathbf x=\boldsymbol\chi(\mathbf X,t)$ と書く。ラベルを固定した時間微分が速度である。このように同じ物質点を追う記述を**物質表示**（ラグランジュ表示）という。
+
+一方、橋の下の観測点に今いる粒子の速度を $\mathbf v(\mathbf x,t)$ と書くのが**空間表示**（オイラー表示）である。変形が一対一なら
+
+$$
+\mathbf v(\mathbf x,t)=\partial_t\boldsymbol\chi(\mathbf X,t)\big|_{\mathbf X=\boldsymbol\chi^{-1}(\mathbf x,t)}.
+$$
+
+## 一様に伸ばす棒
+
+$x=(1+at)X$、$1+at>0$ とする。物質点の速度は $aX$ で一定だが、固定した場所では $v(x,t)=ax/(1+at)$ と時間で変わる。後から来る粒子ほど小さな $X$ から出発したためである。
+
+<div class="analytical-demo" data-analytical="stretch" role="group" aria-label="伸びる棒と速度分布"></div>
+
+長さ1の棒の印を追い、右図の速度分布の傾きと比べよう。橙の印は $X=1/2$。左端を固定しても全部の印が同じ速さで動くわけではない。
+
+<script src="../labs/dynamics-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+## この章の要点
+
+同じ運動を粒子のラベルと現在位置の二通りで記述する。
+
+## 理解を確かめる
+
+無次元量 $a=1,t=1$ で $x=1$ にいる点の初期位置と速度は？
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$X=x/(1+at)=1/2$、$v=aX=1/2$。初めに $x=1$ にいた点はすでに $x=2$ にいる。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅸ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第1章　連続体モデルと物質点](model.qmd)　／　[第3章　物質微分と輸送定理](transport.qmd)
+
+<!-- /neighbors -->
+:::

@@ -1,0 +1,99 @@
+---
+title: ビリアル定理
+subtitle: 第Ⅷ編　多体問題と天体力学　第2章
+---
+
+::: {.chapter-guide}
+**前提**　時間平均と運動量
+
+**到達目標**　境界項を吟味して運動とポテンシャルの平均を結ぶ
+
+[数学の補足　平均法](../../math/asymptotics/average.qmd)　／　[発展　ラグランジュ＝ヤコビ恒等式　系の広がりを測る](#lj)
+:::
+
+**瞬間ごとに変動するエネルギーの平均はどう決まるか。**
+
+$G=\sum_i\mathbf r_i\cdot\mathbf p_i$ とする。運動量が $m_i\mathbf v_i$ のとき
+
+$$
+\dot G=2T+\sum_i\mathbf r_i\cdot\mathbf F_i.
+$$
+
+時間 $s$ にわたり平均すれば左辺は $[G(s)-G(0)]/s$。周期運動の一周期や、$G$ が有界な場合の長時間極限ではゼロになる。各平均が存在すれば、$2\langle T\rangle=-\langle\sum_i\mathbf r_i\cdot\mathbf F_i\rangle$ となる。運動エネルギーの平均を力と位置の内積の平均に結び付けるこの関係を**ビリアル定理**という。
+
+## 同次性を使う
+
+$U(\lambda\mathbf r)=\lambda^k U(\mathbf r)$ を $\lambda=1$ で微分すれば $\sum_i\mathbf r_i\cdot\nabla_iU=kU$。従って $2\langle T\rangle=k\langle U\rangle$。ばねなら $k=2$、万有引力なら $k=-1$ である。
+
+[楕円軌道](../newtonian/gravitation.qmd)では $E=-\alpha/(2a)$ なので $\langle U\rangle=2E=-\alpha/a$。従って $\langle1/r\rangle=1/a$ になる。
+
+## 実験　近点からどこまで平均するか {#lab-virial}
+
+$m=GM=a=1$ とし、離心近点角を $u$ とする。近点からの時間は $t=u-e\sin u$、距離は $r=1-e\cos u$。$dt=r\,du$ が積分を簡単にする。
+
+$$
+-\langle U\rangle_t=\frac1t\int_0^t\frac{ds}{r(s)}=\frac ut,\qquad 2\langle T\rangle_t=2E-2\langle U\rangle_t=-1+\frac{2u}t.
+$$
+
+<div class="analytical-demo" data-analytical="virial" role="group" aria-label="実験　近点からどこまで平均するか"></div>
+<script src="../labs/advanced-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+出発時は $u/t$ の極限 $1/(1-e)$ を使う。二つの曲線は一周後だけでなく遠点でも一致する。近点と遠点では速度が動径に垂直で、平均に残る端点の項がどちらでもゼロになるためである。
+
+距離そのものはどうか。同じ重みで積分すると
+
+$$
+\langle r\rangle=\frac1{2\pi}\int_0^{2\pi}(1-e\cos u)^2\,du=1+\frac{e^2}{2}.
+$$
+
+## ラグランジュ＝ヤコビ恒等式　系の広がりを測る {#lj}
+
+外力のない系で重心を原点に取り、$I=\sum_i m_i|\mathbf r_i|^2$ とする。$I$ はある回転軸までの距離ではなく、重心までの距離を使う。$\dot I=2G$ だから同次次数 $k$ のポテンシャルなら
+
+$$
+\frac12\ddot I=2T-kU=2E-(k+2)U.
+$$
+
+これがラグランジュ＝ヤコビ恒等式である。時間平均する前の式なので、まだ定常的でない集団の収縮・膨張にも使える。
+
+**例題**　万有引力では $k=-1$、$U<0$。$E>0$ なら $\ddot I>4E$ だから、衝突のない区間で二度積分すると
+
+$$
+I(t)\ge I(0)+\dot I(0)t+2Et^2\qquad(t\ge0).
+$$
+
+将来にわたり解が続けば系全体を有限の領域に閉じ込められない。ただし二体の束縛対と一つの脱出天体でもこの条件を満たす。全粒子がばらばらになるとは限らない。逆に $E<0$ でも、強く束縛した対があれば第三体が逃げ得る。
+
+::: {.callout-note collapse="true"}
+## 自習　時間平均と角度平均の重み
+
+$a=1,\ e=0.6$ で、離心近点角を等間隔に平均した距離と、時間平均した距離は？
+
+**解き方**　$r=1-e\cos u$ の角度平均は1。時間平均では重み $dt/du=r$ が掛かり $1+e^2/2=1.18$。
+
+**条件を変えると**　円では両者が一致する。楕円では遠点側の長い滞在時間が効く。
+
+**[さらに確かめる](#lab-virial)**　同じ再生時間で近点と遠点のどちらが長い弧を進むかを見る。
+:::
+
+## 理解を確かめる
+
+この結果から $\langle r\rangle=a$ といえるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+逆数の平均と平均の逆数は一般に異なる。離心率が正なら遠点側に長く滞在する。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅷ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第1章　多体系と重心運動](many.qmd)　／　[第3章　三体問題とラグランジュ点](three-body.qmd)
+
+<!-- /neighbors -->
+:::

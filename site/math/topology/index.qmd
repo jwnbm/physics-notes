@@ -1,0 +1,20 @@
+---
+title: 幾何学・位相数学
+---
+
+<!-- chapters -->
+
+距離や角度を保つ変換と、連続に変形しても保たれる性質を調べる。
+
+- [ユークリッド空間と等長変換](euclidean.qmd)
+- [極座標と回転行列](polar.qmd)　[操作実験]{.math-visual-tag}
+- [円錐曲線と軌道](conics.qmd)
+- [距離空間と位相](metric-spaces.qmd)　[図解]{.math-visual-tag}
+- [連結性とコンパクト性](connected.qmd)　[図解]{.math-visual-tag}
+- [位相・周期格子と閉曲線](topology.qmd)
+- [ホモトピーと基本群](homotopy.qmd)
+- [境界とホモロジー](homology.qmd)
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

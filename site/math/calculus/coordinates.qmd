@@ -1,0 +1,96 @@
+---
+title: 重積分の変数変換
+subtitle: 物理数学　微分積分学
+---
+
+**同じ角度だけ開いた扇形を細く切ると、なぜ外側ほど面積が大きくなるのか。**
+
+## 変数変換とヤコビアンの絶対値
+
+::: {#def-math-coordinates}
+## 面積倍率
+
+二次元の滑らかな変数変換 $F$ に対し $|\det DF|$ を局所的な面積倍率という。
+:::
+
+::: {#prp-math-coordinates}
+## 合成による倍率の積
+
+二つの変数変換を続けたときの面積倍率は、最初の倍率と写った点での次の倍率の積に等しい。
+:::
+
+::: {.proof}
+連鎖律で得た $D(G\circ F)(p)=DG(F(p))DF(p)$ に行列式の積の公式を使い、絶対値を取る。
+:::
+
+平面の座標を $(x,y)=F(u,v)$ で取り替える。小長方形の二辺は一次近似で $F_u\,du$ と $F_v\,dv$ に移る。これらの張る平行四辺形の面積は $|\det DF|\,du\,dv$。向きが反転しても面積は負にならない。これが[ヤコビ行列](jacobian.qmd)の行列式の絶対値を使う理由である。
+
+$F$ が領域の内部で一対一かつ連続微分可能で、ヤコビアン $\det DF$ が非零のとき、積分可能な $f$ に対する**変数変換公式**は
+
+$$
+\iint_{F(D)} f(x,y)\,dx\,dy
+=\iint_D f(F(u,v))|\det DF|\,du\,dv.
+$$
+
+三次元でも同様に三辺が張る平行六面体の体積を使う。座標が重なる場合は領域を分け、同じ部分を何度も数えないようにする。
+
+## 極座標と円柱座標
+
+$x=r\cos\phi,\ y=r\sin\phi$ と置く。半径方向の幅は $dr$、円周方向の幅は $r\,d\phi$ で直交する。従って極座標では $dA=r\,dr\,d\phi$。高さ $z$ を加えた**円柱座標**では $dV=r\,dr\,d\phi\,dz$ となる。例えば $a<r<b$ の円筒の高さが $H$ なら
+
+$$
+V=H\int_0^{2\pi}d\phi\int_a^b r\,dr
+=\pi H(b^2-a^2).
+$$
+
+## 球座標の体積要素 {#spherical}
+
+ここから $r$ は原点からの距離、$\theta$ は正の $z$ 軸からの角度、$\phi$ は方位角とする。球座標では
+
+$$
+(x,y,z)=(r\sin\theta\cos\phi,r\sin\theta\sin\phi,r\cos\theta).
+$$
+
+子午線上の円の半径は $r$、緯線上の円の半径は $r\sin\theta$ である。互いに直交する三辺の長さ $dr,r\,d\theta,r\sin\theta\,d\phi$ を掛けて
+
+$$
+dV=r^2\sin\theta\,dr\,d\theta\,d\phi.
+$$
+
+全方向を一度ずつ覆う範囲は $0\le\theta\le\pi,\ 0\le\phi<2\pi$。原点と極軸で角度の一意性が失われるが、これらの集合の体積はゼロである。被積分関数がそこで発散するなら別途収束を確認する。
+
+球対称の密度 $\rho(r)$ なら角度積分は $2\pi[-\cos\theta]_0^\pi=4\pi$。従って半径 $R$ 内の質量は $4\pi\int_0^R\rho(r)r^2dr$ となる。[球対称の重力場](../../mechanics/newtonian/gravitation.qmd)ではこの内側の質量が現れる。
+
+## 操作実験　小長方形が扇形の帯になる {#lab-polarGrid}
+
+幅 $\Delta r=0.3$、高さ $\Delta\theta=0.2$ の領域を $(r\cos\theta,r\sin\theta)$ へ写す。角度と半径のどちらで面積が変わるか。
+
+<div class="analytical-demo" data-analytical="polarGrid" role="group" aria-label="小長方形が扇形の帯になる"></div>
+
+<script src="../labs/math-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+角度はラジアンで測る。円弧に挟まれた帯の面積は $[(r+0.3)^2-r^2]\,0.2/2$。面積比は中央の半径 $r+0.15$ で、内半径0.8では0.95になる。
+
+## 理解を確かめる
+
+$\rho(r)=C/r^2$（$C>0$）は原点で発散する。半径 $R$ の球の質量も発散するか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+半径 $\varepsilon$ の小球を除けば $M_\varepsilon=4\pi C(R-\varepsilon)$。$\varepsilon\to0$ で $4\pi CR$ に収束する。体積要素の $r^2$ が密度の発散を打ち消す。
+:::
+
+**力学で使う**　[多体系と重心運動](../../mechanics/celestial/many.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[二重積分と三重積分](multiple.qmd)　／　[重積分の応用](moments.qmd)
+
+<!-- /neighbors -->
+:::

@@ -1,0 +1,148 @@
+---
+title: 中心力による散乱
+subtitle: 第Ⅷ編　多体問題と天体力学　第6章
+---
+
+::: {.chapter-guide}
+**前提**　中心力と角運動量
+
+**到達目標**　衝突径数から散乱角と微分断面積を求める
+
+[数学の補足　ヤコビ行列と逆関数定理](../../math/calculus/jacobian.qmd)　／　[発展　重心系から実験室系へ](#lab-frame)
+:::
+
+**入射位置の小さな差が散乱角をどう変えるか。**
+
+ここで扱う**中心力**は、力の中心を通る直線に沿い、大きさが中心からの距離だけで決まる力である。
+
+斥力 $U=\alpha/r$、換算質量 $m$、無限遠の速さ $v$、衝突径数 $b$ とする。$E=mv^2/2,\ L=mvb$。動径の折り返し点では $E=\alpha/r+L^2/(2mr^2)$ となる。
+
+## 双曲線の漸近線
+
+$u=1/r$ の軌道方程式は $u''+u=-m\alpha/L^2$ なので、近点を角度ゼロに取れば $u=(m\alpha/L^2)(e\cos\phi-1)$。エネルギーから $e^2=1+(2Eb/\alpha)^2$。無限遠で $\cos\phi_\infty=1/e$、散乱角は $\chi=\pi-2\phi_\infty$ だから
+
+$$
+b=\frac{\alpha}{2E}\cot\frac\chi2.
+$$
+
+入射環の面積 $2\pi b|db|$ と散乱先の立体角 $2\pi\sin\chi\,|d\chi|$ の比を取ると
+
+$$
+\frac{d\sigma}{d\Omega}=\frac b{\sin\chi}\left|\frac{db}{d\chi}\right|=\left(\frac{\alpha}{4E}\right)^2\frac1{\sin^4(\chi/2)}.
+$$
+
+これが重心系のラザフォード散乱式である。実験室系へは各粒子の重心系速度に重心速度をベクトルとして加える。
+
+## 実験　近点距離と衝突径数を区別する {#lab-scattering}
+
+$2E=m=\alpha=1$ とする。折り返し点の式を $2r^2$ 倍すると $r^2-2r-b^2=0$。正の根は $r_{\min}=1+\sqrt{1+b^2}$ となり、入射漸近線と力の中心の距離 $b$ より必ず大きい。
+
+$e=\sqrt{1+b^2}$ として双曲線を次のように表す。時間の原点は近点通過時に取った。
+
+$$
+x=e+\cosh u,\quad y=b\sinh u,\quad r=1+e\cosh u,\quad t=u+e\sinh u.
+$$
+
+実際、$x\,dy/du-y\,dx/du=br$ なので角運動量 $L=b$ より $dt/du=r$ となる。
+
+<div class="analytical-demo" data-analytical="scattering" role="group" aria-label="実験　近点距離と衝突径数を区別する"></div>
+<script src="../labs/advanced-labs.js" defer></script>
+
+
+破線は入射・出射の漸近線、青い点が力の中心である。再生範囲は $-6\le t\le6$。右の角度は無限遠での速度の向きから決まり、再生中は一定である。$b=1$ で直角に曲がることを確かめよう。
+
+## 小角散乱が多い理由
+
+入射方向からわずかしか曲がらない散乱を**小角散乱**という。
+
+$\chi\ll1$ をラジアンで測ると $b\simeq\alpha/(E\chi)$。$\chi$ が小さいほど入射環の半径が大きくなり、同じ角度幅に対応する $|db|$ も増える。角度 $\chi_0$ 以上に散乱される断面積は
+
+$$
+\sigma(\chi\ge\chi_0)=\int_0^{b(\chi_0)}2\pi b\,db=\pi\left(\frac{\alpha}{2E}\right)^2\cot^2\frac{\chi_0}2.
+$$
+
+遮蔽のない長距離力では $\chi_0\to0$ で発散する。実験値と比べる際は検出器の最小角度を指定する必要がある。
+
+## 一般の中心力で散乱角を積分する {#deflection}
+
+$U(\infty)=0$ とし、遠方から到来して再び無限遠へ出る軌道を選ぶ。$E=mv^2/2,\ L=mvb$ を使ってエネルギー保存則を解くと
+
+$$
+\dot r^2=v^2\left(1-\frac{b^2}{r^2}-\frac{U(r)}E\right),\qquad \dot\phi=\frac{vb}{r^2}.
+$$
+
+括弧の最も外側の単純な正根を $r_*$ とする。出射枝で二式を割り、時間反転の対称性から入射枝と合わせると、斥力側を正とする偏向角は
+
+$$
+\chi(b)=\pi-2\int_{r_*}^\infty\frac{b\,dr}{r^2\sqrt{1-b^2/r^2-U(r)/E}}.
+$$
+
+$U=0$ なら $u=b/r$ として積分が $\int_0^1 du/\sqrt{1-u^2}=\pi/2$ になり、偏向はゼロ。数値計算では $r=r_* /(1-s^2)$ とすると $0\le s<1$ になり、下端の平方根の特異性を $dr/ds$ の因子 $s$ が相殺する。
+
+**別解が必要な場合**　重根では軌道が不安定な円軌道に巻き付き、積分が発散し得る。到達可能な折り返し点がなければ捕獲も考える。同じ観測角にいくつかの $b_j$ が対応するなら、各入射環の寄与 $b_j|db_j/d\chi|/\sin\chi$ を足す。
+
+## 重心系から実験室系へ {#lab-frame}
+
+質量 $m_1$ の粒子が速さ $v$ で $x$ 方向から静止した質量 $m_2$ の標的に弾性衝突する。相対運動の質量は $m_1m_2/(m_1+m_2)$。重心速度 $V=m_1v/(m_1+m_2)$ を引くと、入射粒子の速さは $w=m_2v/(m_1+m_2)$。重心系で角 $\chi$ だけ曲げてから速度を戻す。
+
+$$
+\mathbf v'_1=(V+w\cos\chi,w\sin\chi),\qquad\theta=\operatorname{atan2}(\sin\chi,\cos\chi+m_1/m_2).
+$$
+
+<div class="analytical-demo" data-analytical="velocityTriangle" role="group" aria-label="実験室系と重心系での散乱角"></div>
+
+<script src="../../assets/js/study-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+左の青は重心速度、緑は重心系の出射速度、橙は実験室系の出射速度である。$v=1$ として、右で重心系の角度と実験室系の角度を比較する。$m_1>m_2$ では速度の先端が描く円に原点から引いた接線が上限を与え、$\sin\theta_{\max}=m_2/m_1$。等質量なら $\theta=\chi/2$ だが、正面衝突で入射粒子が止まる瞬間の角度は定義できない。
+
+二乗して $v^2$ で割り、初期エネルギーから差し引くと標的への移行率は
+
+$$
+\frac{K'_2}{K_1}=1-\frac{V^2+w^2+2Vw\cos\chi}{v^2}=\frac{4m_1m_2}{(m_1+m_2)^2}\sin^2\frac\chi2.
+$$
+
+軸対称な散乱で同じ粒子数を数えるため、実験室系の微分断面積は各枝の $(d\sigma/d\Omega)_{\rm cm}\,|\sin\chi\,d\chi/(\sin\theta\,d\theta)|$ の和になる。入射粒子が重ければ同じ $\theta$ に二つの $\chi$ が対応し得る。
+
+## 硬球と逆二乗力の比較
+
+二つの硬球の半径の和を $a$ とする。接触時の法線と入射方向の鋭角を $\gamma$ とすると $b=a\sin\gamma$。滑らかな弾性衝突では法線成分だけが反転するので $\chi=\pi-2\gamma$。従って
+
+$$
+b=a\cos(\chi/2),\qquad \frac{d\sigma}{d\Omega}=\frac{a^2}{4},\qquad \sigma=\pi a^2.
+$$
+
+一方、逆二乗力では大きな $b$ でもわずかに曲がる。ポテンシャルの符号を反転すると、非衝突の双曲線散乱で偏向の向きは逆になり、同じ $|b|,E,|\alpha|$ なら角度の絶対値は同じである。引力の正面入射では中心の特異点に達し得るため別扱いとする。
+
+::: {.callout-note collapse="true"}
+## 自習　角度の下限と断面積
+
+$\alpha=2E=1$ で90度以上に散乱する入射粒子は、どの範囲から来るか。
+
+**解き方**　$b=\cot(\chi/2)$ より $0\le b\le1$。入射円板の面積は $\pi$。
+
+**条件を変えると**　下限を60度に下げると半径 $\sqrt3$、面積 $3\pi$ に増える。
+
+**[さらに確かめる](#lab-scattering)**　衝突径数を1から1.75付近まで動かして角度を確かめる。
+:::
+
+## 理解を確かめる
+
+正面衝突に近づくと角度はどうなるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$b\to0$ で $\chi\to\pi$。反対向きにはね返る。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[第Ⅷ編の目次](index.qmd)　／　[力学の学習マップ](../map.qmd)
+
+[第5章　軌道遷移と重力アシスト](transfer.qmd)　／　[第7章　摂動と近点移動](perturb.qmd)
+
+<!-- /neighbors -->
+:::

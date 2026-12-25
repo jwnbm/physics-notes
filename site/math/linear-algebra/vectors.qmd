@@ -1,0 +1,160 @@
+---
+title: ベクトルと成分
+subtitle: 物理数学　線形代数
+---
+
+::: {#def-vector}
+## スカラーとベクトル
+
+単位を固定したとき、座標軸の向きを変えても変わらない一つの実数で表せる量を**スカラー**という。ここでは、始点の位置によらず、大きさと向きが等しい矢印を同一視したものを**ベクトル**という。大きさがゼロの**零ベクトル**には向きを定めない。
+:::
+
+単位を決めれば、質量や速さは一つの数値で表せる。一方、変位や力には向きの情報も必要になる。以下では、空間に固定した直交座標系を用いる。
+
+## 成分と大きさ
+
+::: {#def-components}
+## 単位ベクトルと成分
+
+大きさが 1 のベクトルを**単位ベクトル**という。各座標軸の正の向きを向いた単位ベクトルを $\mathbf e_x,\mathbf e_y,\mathbf e_z$ と書く。ベクトル $\mathbf A$ を
+
+$$
+\mathbf A=A_x\mathbf e_x+A_y\mathbf e_y+A_z\mathbf e_z
+$$
+
+と表したとき、係数 $A_x,A_y,A_z$ をそれぞれの軸に沿った**成分**という。まとめて $\mathbf A=(A_x,A_y,A_z)$ と書く。
+:::
+
+各成分には符号がある。三平方の定理から、ベクトルの大きさは
+
+$$
+|\mathbf A|=\sqrt{A_x^2+A_y^2+A_z^2}
+$$
+
+である。軸の正の向きを逆に取るとその軸の成分の符号が反転するが、大きさは変わらない。
+
+![右に5、下に3進むベクトルでは、上向きを正とする軸の成分は負になる。](../figures/components.svg){.lecture-figure fig-alt="ベクトル A の終点は (5, −3)。右向きの成分と下向きの成分が直角をなす。"}
+
+## 和と等式
+
+::: {#def-vector-sum}
+## ベクトルの和と等しさ
+
+同じ座標系で表した二つのベクトル $\mathbf A,\mathbf B$ の**和**を、対応する成分どうしを足したベクトルと定める。各軸 $i=x,y,z$ について
+
+$$
+(\mathbf A+\mathbf B)_i=A_i+B_i.
+$$
+
+すべての対応する成分が等しいとき、二つのベクトルは**等しい**といい、$\mathbf A=\mathbf B$ と書く。
+:::
+
+![最初のベクトルの先端に次のベクトルの始点を置く。最初の始点と最後の終点を結んだ矢印が和を表す。](../figures/vector-sum.svg){.lecture-figure fig-alt="A と B を順につないだ矢印と、同じ始点と終点を結ぶ平行四辺形の対角線 A+B。"}
+
+一つの軸上で、正方向に大きさ $P$、負方向に大きさ $Q$ の力が働くとする。合力の成分は $P-Q$、合力の大きさは $|P-Q|$ になる。$P<Q$ なら、合力は負方向を向く。
+
+::: {#prp-math-vectors}
+## 平行四辺形の法則
+
+二つの変位 $u,v$ について $\|u+v\|^2+\|u-v\|^2=2\|u\|^2+2\|v\|^2$。
+:::
+
+::: {.proof}
+各成分で $(u_i+v_i)^2+(u_i-v_i)^2=2u_i^2+2v_i^2$。直交座標で全成分について足すと、左辺は二本の対角線の長さの二乗和になる。
+:::
+
+## 外積
+
+::: {#def-cross-product}
+## ベクトルの外積
+
+右手系の直交座標で、二つのベクトル $\mathbf A,\mathbf B$ の**外積** $\mathbf C=\mathbf A\times\mathbf B$ を次の成分で定める。
+
+$$
+\begin{aligned}
+C_x&=A_yB_z-A_zB_y,\\
+C_y&=A_zB_x-A_xB_z,\\
+C_z&=A_xB_y-A_yB_x.
+\end{aligned}
+$$
+:::
+
+外積は両方のベクトルに垂直で、大きさは二つのベクトルを辺とする平行四辺形の面積 $|\mathbf A||\mathbf B|\sin\theta$ に等しい。ここで $\theta$ は $0$ から $\pi$ までのなす角である。平行な二つのベクトルの外積はゼロになる。
+
+右手の指を $\mathbf A$ から $\mathbf B$ へ小さい方の角を通って曲げると、親指が外積の向きを指す。例えば $\mathbf e_x\times\mathbf e_y=\mathbf e_z$ である。順序を入れ替えると $\mathbf B\times\mathbf A=-\mathbf A\times\mathbf B$ になる。
+
+[角運動量と力のモーメント](../../mechanics/newtonian/rotation.qmd)では、位置と力の外積を使って、力が物体を回す向きを表す。
+
+### 三つのベクトルの積
+
+外積を二度とるときは、括弧の位置に注意する。成分の定義を代入して整理すると、次の**ベクトル三重積**の公式が得られる。
+
+$$
+\mathbf a\times(\mathbf b\times\mathbf c)
+=\mathbf b(\mathbf a\cdot\mathbf c)
+-\mathbf c(\mathbf a\cdot\mathbf b).
+$$ {#eq-triple-product}
+
+::: {.callout-note collapse="true"}
+## 途中式　三重積の第1成分を計算する
+
+内側の外積の $y,z$ 成分を先に書く。外側の外積の $x$ 成分は
+
+$$
+\begin{aligned}
+[\mathbf a\times(\mathbf b\times\mathbf c)]_x&=a_y(b_xc_y-b_yc_x)\\
+&\quad-a_z(b_zc_x-b_xc_z)\\
+&=b_x(a_yc_y+a_zc_z)\\
+&\quad-c_x(a_yb_y+a_zb_z).
+\end{aligned}
+$$
+
+$b_xa_xc_x-c_xa_xb_x=0$ を加えると $b_x(\mathbf a\cdot\mathbf c)-c_x(\mathbf a\cdot\mathbf b)$ になる。添字を巡回させれば残りの二成分も得られる。
+:::
+
+一方、内積と外積を組み合わせた**スカラー三重積**では、三つのベクトルを巡回させても値が変わらない。
+
+$$
+\mathbf a\cdot(\mathbf b\times\mathbf c)
+=\mathbf b\cdot(\mathbf c\times\mathbf a)
+=\mathbf c\cdot(\mathbf a\times\mathbf b).
+$$
+
+[万有引力と軌道](../../mechanics/newtonian/gravitation.qmd#sec-runge-lenz)では、これらの公式を使って保存量から軌道の式を導く。
+
+## 時間微分
+
+基底ベクトルが時間に依存しないとき、ベクトルの微分は成分ごとに計算できる。
+
+$$
+\frac{d\mathbf r}{dt}
+=\left(\frac{dx}{dt},\frac{dy}{dt},\frac{dz}{dt}\right).
+$$
+
+したがって $m\ddot{\mathbf r}=\mathbf F$ という一つのベクトル方程式は、各軸に沿った三つのスカラー方程式と同じ内容を表す。
+
+[力学で位置・速度・加速度の定義に戻る](../../mechanics/newtonian/kinematics.qmd)
+
+## 理解を確かめる
+
+固定した直交座標で位置が $\mathbf r(t)=(3t,4t-t^2)$ のとき、$t=2$ での速度と速さを求めよ。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+成分ごとに微分すると $\mathbf v=(3,4-2t)$。$t=2$ で速度は $(3,0)$、速さはその大きさ 3 となる。
+:::
+
+**力学で使う**　[ニュートンの運動法則](../../mechanics/newtonian/newton.qmd)　／　[角運動量と力のモーメント](../../mechanics/newtonian/rotation.qmd)
+
+::: {.reading-links}
+[第6章　運動量と力積](../../mechanics/newtonian/momentum.qmd)　／　[例3　放物運動](../../mechanics/examples/projectile.qmd)
+
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[ベクトル空間と線形写像](spaces.qmd)
+
+<!-- /neighbors -->
+:::

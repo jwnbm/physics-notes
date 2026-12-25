@@ -1,0 +1,24 @@
+---
+title: 特殊関数
+---
+
+<!-- chapters -->
+
+積分や境界値問題に現れる関数を、定義、漸化式、グラフ、適用例から調べる。
+
+- [ガンマ関数と階乗](gamma.qmd)　[操作実験]{.math-visual-tag}
+- [ベータ関数と定積分](beta.qmd)　[操作実験]{.math-visual-tag}
+- [誤差関数と拡散](erf.qmd)　[操作実験]{.math-visual-tag}
+- [ルジャンドル多項式](legendre.qmd)　[操作実験]{.math-visual-tag}
+- [ルジャンドル陪関数](associated.qmd)　[操作実験]{.math-visual-tag}
+- [球面調和関数](spherical.qmd)　[操作実験]{.math-visual-tag}
+- [ベッセル関数と円形膜](bessel.qmd)　[操作実験]{.math-visual-tag}　[図解]{.math-visual-tag}
+- [変形ベッセル関数](modified-bessel.qmd)　[操作実験]{.math-visual-tag}
+- [エルミート多項式](hermite.qmd)　[操作実験]{.math-visual-tag}
+- [ラゲール多項式](laguerre.qmd)　[操作実験]{.math-visual-tag}
+- [超幾何関数](hypergeometric.qmd)　[操作実験]{.math-visual-tag}
+- [楕円積分と楕円関数](elliptic.qmd)　[操作実験]{.math-visual-tag}
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

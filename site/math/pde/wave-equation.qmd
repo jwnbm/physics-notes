@@ -1,0 +1,81 @@
+---
+title: 波動方程式とダランベールの解
+subtitle: 物理数学　偏微分方程式
+---
+
+**長い弦の一部を山形に持ち上げて静かに離す。山の頂点はどちらへ動くか。**
+
+## 波動方程式と進行波
+
+::: {#def-math-wave-equation}
+## 一次元波動方程式
+
+張力 $T$、線密度 $\rho$ が一定の弦の微小横振動を考える。[弦に働く力](../../mechanics/newtonian/waves.qmd)から $u_{tt}=c^2u_{xx}$、$c=\sqrt{T/\rho}$ とする。まず端の反射のない無限に長い弦を扱う。
+:::
+
+::: {#prp-math-wave-equation}
+## 進行波への分解
+
+無限直線上の二階連続微分可能な解は $u=F(x-ct)+G(x+ct)$ と書ける。
+:::
+
+::: {.proof}
+$\xi=x-ct,\ \eta=x+ct$ と変数を替え $u=U(\xi,\eta)$ と書けば
+
+$$
+u_{tt}-c^2u_{xx}=-4c^2U_{\xi\eta}.
+$$
+
+従って $U_\xi$ は $\eta$ に依存せず、積分して $u=F(x-ct)+G(x+ct)$。第1項は右へ、第2項は左へ速さ $c$ で進む。
+:::
+
+## ダランベールの解
+
+初期形 $u(x,0)=f(x)$、初速度 $u_t(x,0)=g(x)$ を与えると、$F+G=f,\ -cF'+cG'=g$。最初の式を微分して両式を解けば $F'=(f'-g/c)/2,\ G'=(f'+g/c)/2$。積分して評価点を戻すと
+
+$$
+\begin{aligned}
+u(x,t)={}&\tfrac12[f(x-ct)+f(x+ct)]\\
+&+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds.
+\end{aligned}
+$$
+
+これを**ダランベールの解**という。$f$ が二階、$g$ が一階連続微分可能なら直接微分して検算できる。$g=0$ では初期の山の半分ずつが左右に分かれる。端から距離 $d$ の点には端での変化は $d/c$ より早く届かない。
+
+## 反射と定在波
+
+半直線の固定端 $x=0$ では $f,g$ を奇関数に延長すれば、端で二波が打ち消し合う。両端固定の長さ $L$ の弦ではさらに周期 $2L$ で延長する。$f=A\sin(n\pi x/L)$、$g=0$ なら加法定理から $u=f(x)\cos(n\pi ct/L)$ を得る。節が動かないこの振動を**定在波**という。
+
+## 操作実験　初期波形を左右に分ける {#lab-travelWaves}
+
+初期変位 $f(x)=e^{-x^2}$、初速度ゼロのとき、原点の変位はどのように減るか。
+
+<div class="analytical-demo" data-analytical="travelWaves" role="group" aria-label="初期波形を左右に分ける"></div>
+
+<script src="../labs/math-labs.js" defer></script>
+<script src="../../assets/js/plot.js" defer></script>
+<script src="../../assets/js/analytical-labs.js" defer></script>
+
+左の青は $f(x+ct)/2$、橙は $f(x-ct)/2$。右はその和で、破線は初期形。$c=1$ なら時刻1で原点の変位は $e^{-1}$。波形が左右に運ばれた結果である。
+
+## 理解を確かめる
+
+初期変位がゼロで、初速度が $|x|<a$ で $v_0$、その外でゼロのとき、無限弦の中央の変位を求めよう。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+積分区間 $[-ct,ct]$ のうち速度が非零の長さは $2\min(ct,a)$。従って $u(0,t)=v_0\min(t,a/c)$。不連続な初速度なので波面上では滑らかな古典解を仮定せず、区分的な解として読む。
+:::
+
+**力学で使う**　[連続体と波動](../../mechanics/newtonian/waves.qmd)　／　[波動方程式と初期値](../../mechanics/waves/wave.qmd)　／　[弾性波と縦波・横波](../../mechanics/continuum/elastic-waves.qmd)
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[スツルム・リウヴィル理論](sturm.qmd)　／　[熱伝導方程式と熱核](heat.qmd)
+
+<!-- /neighbors -->
+:::

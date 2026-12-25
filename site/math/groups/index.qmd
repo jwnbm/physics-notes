@@ -1,0 +1,24 @@
+---
+title: 群論・表現論
+---
+
+<!-- chapters -->
+
+対称操作を行列で表し、回転や量子状態の合成に現れる規則を導く。
+
+- [群・部分群と商群](groups.qmd)
+- [準同型と同型定理](homomorphism.qmd)
+- [群作用と軌道](actions.qmd)　[図解]{.math-visual-tag}
+- [群の表現](representation.qmd)
+- [既約表現とシューアの補題](irreducible.qmd)
+- [指標と直交関係](characters.qmd)
+- [リー群とリー代数](lie.qmd)
+- [指数写像と交換関係](generators.qmd)
+- [三次元回転群 SO(3)](rotations.qmd)　[操作実験]{.math-visual-tag}
+- [ユニタリ群と特殊ユニタリ群](unitary-groups.qmd)
+- [SU(2) とスピノル](spinors.qmd)　[図解]{.math-visual-tag}
+- [角運動量の合成とクレブシュ・ゴルダン係数](coupling.qmd)
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

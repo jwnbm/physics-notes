@@ -1,0 +1,54 @@
+---
+title: テンソルと座標変換
+subtitle: 物理数学　線形代数
+---
+
+## 同じ応力を回転した軸から見る
+
+::: {#def-math-tensors}
+## 直交座標の変換
+
+同じベクトルの旧成分 $v$ と新成分 $v'$ を $v'=Qv$ で結ぶ。$Q^{-1}=Q^T$ のとき直交変換という。
+:::
+
+::: {#prp-math-tensors}
+## 二階テンソルの変換則
+
+面の法線 $n$ と面力 $t$ が $t=\sigma n$ を満たすとき、新成分を結ぶ行列は $\sigma'=Q\sigma Q^T$ となる。
+:::
+
+::: {.proof}
+$t'=Qt=Q\sigma Q^Tn'$ が任意の単位法線で成り立つ。各座標方向の法線を順に選べば全列が決まり、$\sigma'_{ij}=\sum_{k,l}Q_{ik}Q_{jl}\sigma_{kl}$ となる。
+:::
+
+これが直交基底における二階テンソルの変換則である。[慣性テンソル](../../mechanics/newtonian/rigid-body.qmd)も同じ形で変換する。添字が二つあっても、両方の軸にこの変換が作用するとは限らないので、まず何を何に写す量か確かめよう。
+
+## 縮約してスカラーを作る
+
+上付きと下付きの添字を一つずつ選び、同じ値にして和を取る操作を**縮約**という。正規直交基底では例えば対角成分の和が、軸を回しても変わらない数（**スカラー**）になる。
+
+$\mathrm{tr}(Q\sigma Q^T)=\mathrm{tr}(\sigma Q^T Q)=\mathrm{tr}\,\sigma$。二つのテンソルでも $A:B=\sum_{ij}A_{ij}B_{ij}=\mathrm{tr}(A^TB)$ は軸によらない。[変形の仕事率](../../mechanics/continuum/energy.qmd)の式にこの組が現れる。
+
+## 理解を確かめる
+
+一方向だけの応力 $\sigma=\mathrm{diag}(s,0)$ がある。法線が45度なら垂直応力は？
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\mathbf n=(1,1)^T/\sqrt2$ なので面力は $\sigma\mathbf n=(s,0)^T/\sqrt2$。垂直応力は $\mathbf n^T\sigma\mathbf n=s/2$。接線方向の単位ベクトル $(-1,1)^T/\sqrt2$ との内積は $-s/2$ だから、せん断応力の大きさは $|s|/2$ である。
+:::
+
+**力学で使う**　[剛体の三次元運動](../../mechanics/newtonian/rigid-body.qmd)　／　[等方調和振動子とフラドキンテンソル](../../mechanics/integrable/fradkin.qmd)　／　[応力テンソルと運動量保存](../../mechanics/continuum/stress.qmd)
+
+::: {.reading-links}
+[連続体力学](../../mechanics/continuum/index.qmd)　／　[計算物理学](../../computational/index.qmd)
+
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[行列関数とスペクトル分解](matrix-functions.qmd)
+
+<!-- /neighbors -->
+:::

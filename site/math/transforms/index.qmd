@@ -1,0 +1,22 @@
+---
+title: フーリエ解析・積分変換
+---
+
+<!-- chapters -->
+
+音や振動を波の重ね合わせに分け、衝撃を与えたときの応答から任意の外力に対する運動を求める。
+
+- [関数の内積と直交関数系](orthogonality.qmd)　[図解]{.math-visual-tag}
+- [フーリエ級数と対称性](real-fourier.qmd)
+- [複素フーリエ級数と振動数](fourier.qmd)　[操作実験]{.math-visual-tag}
+- [フーリエ級数の収束とギブス現象](gibbs.qmd)　[操作実験]{.math-visual-tag}
+- [フーリエ変換と逆変換](transform.qmd)　[図解]{.math-visual-tag}
+- [パーセバルの等式とプランシュレルの定理](parseval.qmd)
+- [畳み込みと相関関数](spectra.qmd)　[図解]{.math-visual-tag}
+- [ディラックのデルタ関数と超関数](delta.qmd)　[図解]{.math-visual-tag}
+- [ラプラス変換と逆変換](laplace-transform.qmd)
+- [グリーン関数と応答関数](response.qmd)　[図解]{.math-visual-tag}
+
+<!-- /chapters -->
+
+[分野の目次へ戻る](../index.qmd)

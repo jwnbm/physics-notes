@@ -1,0 +1,67 @@
+---
+title: ラプラス法・鞍点法・停留位相法
+subtitle: 物理数学　摂動法・漸近解析
+---
+
+**大きなパラメータを含む積分で、寄与が狭い範囲に集中するのはなぜか。**
+
+## ラプラス法で山の幅を測る
+
+::: {#def-math-saddle}
+## 非退化な最大点
+
+閉区間の内部で $f'(a)=0$ かつ $f''(a)<0$ となる点を非退化な局所最大点という。
+:::
+
+::: {#thm-math-saddle}
+## ラプラス法の主要項
+
+有限区間で滑らかな実関数 $f$ が内部の一点 $a$ だけで最大になり、$f''(a)<0$ とする。滑らかな $g$ で $g(a)\ne0$ なら、$\lambda\to+\infty$ で
+
+$$
+\int g(x)e^{\lambda f(x)}\,dx
+\sim g(a)e^{\lambda f(a)}
+\sqrt{\frac{2\pi}{\lambda |f''(a)|}}.
+$$
+:::
+
+::: {.proof}
+最大点以外の閉区間部分 $|x-a|\ge\delta$ では $f(x)\le f(a)-c$ となる $c>0$ があるので寄与は指数的に小さい。$f(x)$ を二次まで展開し、$u=\sqrt{\lambda |f''(a)|}(x-a)$ とおくとガウス積分が残る。実際、十分小さな近傍では $f(x)-f(a)\le-|f''(a)|(x-a)^2/4$。変数変換後、$e^{\lambda f(a)}$ を除いた被積分関数は $g(a)e^{-u^2/2}$ に各点収束し、$\max|g|e^{-u^2/4}$ で抑えられる。優収束定理とガウス積分から主張を得る。
+:::
+
+幅は $\lambda^{-1/2}$。例えば $n!=\int_0^\infty t^ne^{-t}dt$ に $t=nx$ を入れると $f=\log x-x$ の山は 1 にあり、$n!\sim\sqrt{2\pi n}(n/e)^n$ が得られる。
+
+## 鞍点法で積分路を選ぶ
+
+複素指数 $e^{\lambda f(z)}$ では $f'(z_0)=0$ の近くで $z-z_0=e^{i\theta}s$ とおく。$f''(z_0)e^{2i\theta}$ が負の実数になる向きなら、二次項はガウス型に減衰する。積分要素には $e^{i\theta}$ が残る。[積分路の変形](../complex-analysis/cauchy-theorem.qmd)では特異点を横切らず、遠方の寄与も確認する。
+
+## 停留位相法で波を足す
+
+実位相 $\phi$ で $\phi'\ne0$ の範囲は $e^{i\lambda\phi}=(e^{i\lambda\phi})'/(i\lambda\phi')$ による部分積分で相殺がわかる。内部の唯一の停留点 $a$ が非退化なら、二次の振動積分から主要項は
+
+$$
+g(a)e^{i\lambda\phi(a)+i\pi\,\operatorname{sgn}(\phi''(a))/4}
+\sqrt{\frac{2\pi}{\lambda|\phi''(a)|}}.
+$$
+
+位相差 $\pm\pi/4$ は二次項が減衰する向きへの回転に対応する。波束の位相 $kx-\omega(k)t$ では $x/t=\omega'(k)$ を満たす波が残る。
+
+## 理解を確かめる
+
+$\int_{-1}^1 e^{-\lambda x^4}\,dx$ の主要な幅はどう変わるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+二階微分もゼロなので二次近似は使えない。$u=\lambda^{1/4}x$ とおけば幅は $\lambda^{-1/4}$ となる。
+:::
+
+::: {.reading-links}
+<!-- neighbors -->
+
+[この分野の目次](index.qmd)　／　[物理数学の目次](../index.qmd)
+
+[WKB近似](wkb.qmd)
+
+<!-- /neighbors -->
+:::
