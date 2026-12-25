@@ -4,6 +4,7 @@ project:
   resources:
     - labs/*.html
     - diagrams.js
+    - foucault.js
     - analytical-labs.js
     - advanced-labs.js
     - geometry-labs.js

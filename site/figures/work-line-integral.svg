@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" width="420" height="210" fill="none" stroke-linejoin="round" stroke-linecap="round" font-family="system-ui, sans-serif" font-size="18">
+<title>経路 C 上の一点での力と微小変位</title>
+<path d="M34 173 C78 173 88 116 155 116 S285 252 382 64" stroke="#193442" stroke-width="2.5" fill="none"/>
+<path d="M332.7 136.7 L336.63 132.4" stroke="#193442" stroke-width="2.5" fill="none"/>
+<path d="M343.2 125.2 L339.79 135.29 L333.46 129.51 Z" stroke="#193442" stroke-width="1" fill="#193442"/>
+<path d="M155 116 L214.7 36.4" stroke="#175e91" stroke-width="3" fill="none"/>
+<path d="M221 28 L218.40 39.17 L211.00 33.63 Z" stroke="#175e91" stroke-width="1" fill="#175e91"/>
+<path d="M155 116 L226.5 116.0" stroke="#ae4619" stroke-width="3" fill="none"/>
+<path d="M237 116 L226.50 120.62 L226.50 111.38 Z" stroke="#ae4619" stroke-width="1" fill="#ae4619"/>
+<path d="M187 116 A32 32 0 0 0 174.2 90.4" stroke="#516d7b" stroke-width="1.6" fill="none"/>
+<text x="201" y="98" fill="#193442" text-anchor="middle">θ</text>
+<text x="249" y="30" fill="#175e91" text-anchor="middle">力 F</text>
+<text x="275" y="120" fill="#ae4619" text-anchor="middle">変位 dr</text>
+<circle cx="34" cy="173" r="3.5" stroke="#193442" stroke-width="2" fill="#193442"/>
+<circle cx="155" cy="116" r="3.5" stroke="#193442" stroke-width="2" fill="#193442"/>
+<circle cx="382" cy="64" r="3.5" stroke="#193442" stroke-width="2" fill="#193442"/>
+<text x="26" y="198" fill="#193442" text-anchor="middle">A</text>
+<text x="392" y="53" fill="#193442" text-anchor="middle">B</text>
+<text x="274" y="192" fill="#193442" text-anchor="middle">経路 C</text>
+</svg>

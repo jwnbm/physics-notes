@@ -106,6 +106,7 @@ toc-depth: 2
 
 ## 導出をたどる {#derivations}
 
+- [ガリレイ対称性から自由粒子のラグランジアンを導き、位置エネルギーを引く理由を考える](action.qmd#why-lagrangian)
 - [チャプリギンそりの速度拘束](constraints.qmd#sleigh)
 - [場のネーター定理と運動量流](fields.qmd#field-momentum)
 

@@ -5,25 +5,121 @@ subtitle: 物理数学　微分幾何学
 
 **円筒を紙で作るときは伸ばさずに曲げられる。球面ではなぜ同じことができないのか。**
 
-## 曲線の曲率とねじれ
+## フレネ標構とフレネ・セレの公式 {#frenet}
 
-::: {#def-math-curves}
-## 曲率とねじれ率
+円とらせんはどちらも一定の割合で曲がる。この二つを区別するには、接線のほかにどの向きの変化を追えばよいだろうか。
 
-空間曲線 $r(s)$ を弧長 $s$ で表せば接ベクトル $T=r'$ は長さ1。$T\cdot T'=0$ だから向きの変化は接線に垂直である。曲率を $\kappa=\|T'\|$、$\kappa>0$ で主法線 $N=T'/\kappa$、従法線 $B=T\times N$ と取る。$B'$ は $B$ と $T$ の両方に垂直なので $B'=-\tau N$ と書ける。この $\tau$ がねじれ率である。
+### 弧長で測る曲がり方
+
+空間曲線 $\mathbf r(u)$ を $C^3$ 級とし、$d\mathbf r/du\ne\mathbf 0$ とする。$u$ が増す向きに弧長 $s$ を測ると、
+
+$$
+s(u)=\int_{u_0}^u\left\|\frac{d\mathbf r}{dw}\right\|\,dw,
+\qquad
+\frac{d\mathbf r}{ds}=\frac{d\mathbf r/du}{\|d\mathbf r/du\|}.
+$$
+
+こうして弧長を使えば、曲線をたどる速さによらずに向きの変化を比べられる。以下、プライムは $s$ による微分を表す。
+
+::: {#def-frenet-frame}
+## フレネ標構
+
+**単位接線**を $\mathbf T=\mathbf r'$、**曲率**を $\kappa=\|\mathbf T'\|$ とする。$\kappa>0$ の点で、**主法線**と**従法線**をそれぞれ
+
+$$
+\mathbf N=\frac{\mathbf T'}{\kappa},\qquad
+\mathbf B=\mathbf T\times\mathbf N
+$$
+
+と定める。この順序付きの組 $(\mathbf T,\mathbf N,\mathbf B)$ を**フレネ標構**という。曲線上の点を通り、$\mathbf T$ と $\mathbf N$ が張る平面を**接触平面**という。
 :::
 
-::: {#prp-math-curves}
-## 加速度の分解
+::: {#prp-frenet-orthogonal}
+## フレネ標構の正規直交性
 
-$\kappa>0$ とし、弧長が増す向きに動くとする。[フレネ標構](../mechanics/kinematics.qmd#frenet)を使うと速さ $v$ の点の加速度は $\dot v T+v^2\kappa N$ となる。
+フレネ標構は右手系の正規直交基底である。
 :::
 
 ::: {.proof}
-$\dot r=(ds/dt)T=vT$ を微分する。$\dot T=vT'=v\kappa N$ を積の微分則に代入すればよい。
+弧長の定義から $\mathbf T\cdot\mathbf T=1$ である。両辺を微分すると $2\mathbf T\cdot\mathbf T'=0$ なので、$\mathbf T$ と $\mathbf N$ は直交する。$\mathbf N$ は $\mathbf T'$ を長さで割った単位ベクトルである。従って外積 $\mathbf B$ も長さが 1 で、両者に垂直であり、外積の順序から右手系になる。
 :::
 
-半径 $R$ の円なら $r=(R\cos(s/R),R\sin(s/R),0)$ なので $\kappa=1/R$、$B$ は一定で $\tau=0$。曲率ゼロの直線ではこの式で主法線を定められない。
+反時計回りに円を進むとき、接線の向きはどちら側へ変化するか。
+
+![円の単位接線 $\mathbf T$ と主法線 $\mathbf N$。半径方向の矢印は外向きに描いている。](../figures/math-frenet.svg){.lecture-figure fig-alt="接ベクトルは左上、主法線は円の中心に向かい、半径の外向きと逆を向く。"}
+
+半径 $R$ の円では、弧長 $\Delta s$ だけ進むと接線が $\Delta s/R$ だけ回る。従って $\kappa=1/R$ で、主法線は中心を向く。一般の曲線でも $R=1/\kappa$ を**曲率半径**という。直線では $\mathbf T'=\mathbf 0$ なので、この定義では主法線も従法線も定まらない。
+
+### 接触平面の回転
+
+曲線が一つの平面に収まれば、接線が回っても接触平面の向きは変わらない。空間曲線ではどうだろうか。図の薄緑の面の向きを、一本の矢印で表してみよう。
+
+![空間曲線の一点での接触平面とフレネ標構。](../figures/frenet-frame.svg){.lecture-figure fig-alt="点 P で接線 T と主法線 N が薄緑の面を張り、従法線 B がその面に垂直に立つ。"}
+
+面に垂直な $\mathbf B$ を追えば、接触平面の向きの変化が分かる。
+
+::: {#def-math-curves}
+## ねじれ率
+
+$\kappa>0$ の区間で、**ねじれ率**を $\tau=-\mathbf B'\cdot\mathbf N$ と定める。
+:::
+
+::: {#prp-math-curves}
+## フレネ・セレの公式
+
+$\kappa>0$ の区間で、フレネ標構は次の式を満たす。
+
+$$
+\begin{aligned}
+\mathbf T'&=\kappa\mathbf N,\\
+\mathbf N'&=-\kappa\mathbf T+\tau\mathbf B,\\
+\mathbf B'&=-\tau\mathbf N.
+\end{aligned}
+$$
+:::
+
+::: {.proof}
+第一式は主法線の定義から従う。次に $\mathbf B\cdot\mathbf B=1$ と $\mathbf B\cdot\mathbf T=0$ を微分すると、
+
+$$
+\mathbf B'\cdot\mathbf B=0,\qquad
+\mathbf B'\cdot\mathbf T=-\mathbf B\cdot\mathbf T'=-\kappa\mathbf B\cdot\mathbf N=0.
+$$
+
+従って $\mathbf B'$ は $\mathbf N$ 方向の成分しか持たず、ねじれ率の定義から第三式を得る。最後に $\mathbf N=\mathbf B\times\mathbf T$ を微分すると、
+
+$$
+\mathbf N'=(-\tau\mathbf N)\times\mathbf T
++\mathbf B\times(\kappa\mathbf N)
+=\tau\mathbf B-\kappa\mathbf T.
+$$
+:::
+
+この三式は、$\kappa(s)$ と $\tau(s)$ が分かれば標構の変化を追えることを示している。実際、初めの標構を指定すれば、線形微分方程式の解の一意性から各点の $\mathbf T,\mathbf N,\mathbf B$ が決まる。さらに $\mathbf r'=\mathbf T$ を積分すれば、出発点から曲線をたどり直せる。つまり、曲率が正の区間では、曲率とねじれ率が同じ二つの曲線は回転と平行移動で重なる。
+
+### 円とらせんを比べる
+
+半径 $a>0$、一回転あたりの高さの変化が $2\pi b$ のらせんを
+$\mathbf r(u)=(a\cos u,a\sin u,bu)$ とする。$c=\sqrt{a^2+b^2}$ とおくと $ds/du=c$ なので、
+
+$$
+\begin{aligned}
+\mathbf T&=\frac{1}{c}(-a\sin u,a\cos u,b),\\
+\mathbf T'&=\frac{a}{c^2}(-\cos u,-\sin u,0),\\
+\mathbf N&=(-\cos u,-\sin u,0),\\
+\mathbf B&=\frac{1}{c}(b\sin u,-b\cos u,a).
+\end{aligned}
+$$
+
+$\mathbf B'=-(b/c^2)\mathbf N$ だから、
+
+$$
+\kappa=\frac{a}{a^2+b^2},\qquad \tau=\frac{b}{a^2+b^2}.
+$$
+
+$b=0$ なら円になり、従法線は一定である。$b\ne0$ なら、同じ曲率を持つ半径 $(a^2+b^2)/a$ の円と比べても、らせんでは接触平面が回り続ける。さらに $b$ の符号を反転すると、曲率は変わらず、ねじれ率の符号が反転する。
+
+物体がこの曲線上を速さ $v=ds/dt>0$ で進むとき、第一式から $d\mathbf T/dt=v\kappa\mathbf N$ となる。これを使って速度の変化を求めるのが、運動学の[加速度の接線成分と主法線成分](../mechanics/kinematics.qmd#frenet)である。
 
 ## 曲面の二つの基本形式
 
@@ -31,18 +127,18 @@ $\dot r=(ds/dt)T=vT$ を微分する。$\dot T=vT'=v\kappa N$ を積の微分則
 
 円筒を $r=(R\cos u,R\sin u,v)$ と書く。外向き法線で $g=\operatorname{diag}(R^2,1)$、$b=\operatorname{diag}(-R,0)$ だから $K=0$。$x=Ru$ と置けば線素は $dx^2+dv^2$ となる。球面では外向き法線 $n=r/R$ から $b=-g/R$、従って $K=1/R^2$。[曲率の内在的な計算](riemann.qmd)から分かるように、距離を保つ変形でこの値は変わらない。
 
-反時計回りに円を進むとき、接線の向きはどちら側へ変化するか。
-
-![接ベクトル $T$ の変化は中心向きである。曲率が正のとき、主法線 $N$ はこの方向に定まる。](../figures/math-frenet.svg){.lecture-figure fig-alt="接ベクトルは左上、主法線は円の中心に向かい、半径の外向きと逆を向く。"}
+ここで曲面の法線は接平面に垂直な方向であり、曲面上を走る曲線の主法線とは一般に一致しない。
 
 ## 理解を確かめる
 
-法線を反転すると主曲率とガウス曲率はどう変わるか。
+1. 曲率が正の区間全体で $\tau=0$ なら、曲線が一つの平面に収まるのはなぜか。
+2. 曲面の法線を反転すると主曲率とガウス曲率はどう変わるか。
 
 ::: {.callout-tip collapse="true"}
 ## 考え方と答え
 
-$b$ の符号だけが変わるので主曲率は両方とも符号が反転する。その積 $K$ は変わらない。球の内側から測っても $K=1/R^2$ である。
+1. $\mathbf B'=-\tau\mathbf N=\mathbf 0$ だから $\mathbf B$ は一定である。従って $(\mathbf r\cdot\mathbf B)'=\mathbf T\cdot\mathbf B=0$ となり、曲線上のすべての点が平面 $\mathbf r\cdot\mathbf B=\text{一定}$ 上にある。
+2. $b$ の符号だけが変わるので主曲率は両方とも符号が反転する。その積 $K$ は変わらない。球の内側から測っても $K=1/R^2$ である。
 :::
 
 ::: {.reading-links}

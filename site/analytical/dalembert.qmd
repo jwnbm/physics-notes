@@ -38,7 +38,20 @@ $$
 \frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j}=Q_j.
 $$
 
-$Q_j=-\partial_{q_j}U(q,t)$ なら $L=T-U$ を使って左辺にまとめられる。[作用原理](action.qmd)からも同じ式が現れる。
+### 一般化力を運動エネルギーの項とまとめる {#potential-force}
+
+一般化力が速度に依存しないポテンシャル $U(q,t)$ から $Q_j=-\partial U/\partial q_j$ と求まる場合を考えよう。右辺を左辺に移すと、
+
+$$
+\begin{aligned}
+0&=\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}
+-\frac{\partial T}{\partial q_j}+\frac{\partial U}{\partial q_j}\\
+&=\frac{d}{dt}\frac{\partial (T-U)}{\partial\dot q_j}
+-\frac{\partial (T-U)}{\partial q_j}.
+\end{aligned}
+$$
+
+位置で微分した二項をまとめると、括弧の外に負号があるため、中は $T-U$ になる。速度で微分する項にも同じ差を入れられるのは、$\partial U/\partial\dot q_j=0$ だからである。このように慣性と力の両方を一つの関数にまとめた $L=T-U$ を**ラグランジアン**という。次章では[作用の変分から同じ式を導き、差をとる理由をばねの運動で確かめる](action.qmd#why-lagrangian)。
 
 ## この章の要点
 

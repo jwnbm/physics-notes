@@ -47,6 +47,55 @@ def newton():
     f.text(272, 52, "変位 Δr", RUST)
     f.save("displacement")
 
+    f = Figure(302, "平面極座標と点 P での二つの単位ベクトル")
+    f.axes(52, 268, 14, 278, 380, "x", "y")
+    f.path("M302 268 A250 250 0 0 0 122 28", GUIDE, 1.6, "5 5")
+    f.text(318, 209, "r 一定", AXIS, "start")
+    f.path("M112 268 A60 60 0 0 0 100 232", RUST)
+    f.arrow(106, 241, 100, 232, RUST, 2)
+    f.text(132, 249, "θ", RUST)
+    f.line(52, 268, 252, 118, BLUE, 3)
+    f.text(143, 185, "r", BLUE)
+    f.arrow(252, 118, 324, 64, TEAL)
+    f.arrow(252, 118, 198, 46, RUST)
+    f.path("M264 109 l-9 -12 -12 9", AXIS, 1.5)
+    f.text(333, 55, "半径方向", TEAL)
+    f.text(207, 32, "角度方向", RUST)
+    f.dot(52, 268, INK, 3)
+    f.dot(252, 118, INK, 4)
+    f.text(35, 290, "O")
+    f.text(276, 133, "P (r, θ)", INK, "start")
+    f.save("polar-coordinates")
+
+
+def frenet_frame():
+    f = Figure(308, "空間曲線上の点 P でのフレネ標構と接触平面")
+
+    def project(t, n, b=0):
+        return round(213 + 84*t - 63*n, 2), round(190 + 37.8*t + 50.4*n - 84*b, 2)
+
+    def curve(u):
+        return project(u, 0.95*u**2 / (1 + 0.55*u**2), 0.16*u**3)
+
+    corners = [(-1.2, -0.65), (1.2, -0.65), (1.2, 1.2), (-1.2, 1.2)]
+    plane = " ".join(f"{x},{y}" for x, y in (project(*p) for p in corners))
+    f.path(f"M{plane} Z", GUIDE, 1.3, fill=PALE)
+    points = " ".join(f"{x},{y}" for x, y in (curve(i / 50) for i in range(-80, 148)))
+    f.path(f"M{points}", INK, 3)
+    f.arrow(*curve(2.84), *curve(2.96), INK, 3)
+    f.text(330, 58, "軌道", INK)
+    p = project(0, 0)
+    length = 0.84
+    f.arrow(*p, *project(length, 0), BLUE, 3.5)
+    f.arrow(*p, *project(0, length), RUST, 3.5)
+    f.arrow(*p, *project(0, 0, length), TEAL, 3.5)
+    f.dot(*p, INK, 4)
+    f.text(213, 217, "P")
+    f.text(272, 197, "T 接線", BLUE)
+    f.text(104, 276, "N 主法線", RUST)
+    f.text(213, 104, "B 従法線", TEAL)
+    f.save("frenet-frame")
+
 
 def equation():
     f = Figure(215, "水平な面上で物体を引くときの力")
@@ -207,6 +256,22 @@ def oscillations():
 
 
 def energy():
+    f = Figure(210, "経路 C 上の一点での力と微小変位")
+    f.path("M34 173 C78 173 88 116 155 116 S285 252 382 64", INK, 2.5)
+    f.arrow(332.7, 136.7, 343.2, 125.2, INK, 2.5)
+    f.arrow(155, 116, 221, 28, BLUE)
+    f.arrow(155, 116, 237, 116, RUST)
+    f.path("M187 116 A32 32 0 0 0 174.2 90.4", AXIS, 1.6)
+    f.text(201, 98, "θ")
+    f.text(249, 30, "力 F", BLUE)
+    f.text(275, 120, "変位 dr", RUST)
+    for x, y in [(34, 173), (155, 116), (382, 64)]:
+        f.dot(x, y, INK, 3.5)
+    f.text(26, 198, "A")
+    f.text(392, 53, "B")
+    f.text(274, 192, "経路 C")
+    f.save("work-line-integral")
+
     f = Figure(244, "位置エネルギーの傾きと力の向き")
     f.arrow(210, 194, 210, 23, AXIS, 1.6)
     f.arrow(25, 194, 393, 194, AXIS, 1.6)
@@ -605,6 +670,7 @@ def math_geometry():
 if __name__ == "__main__":
     OUTPUT.mkdir(parents=True, exist_ok=True)
     newton()
+    frenet_frame()
     equation()
     gravity()
     oscillations()
