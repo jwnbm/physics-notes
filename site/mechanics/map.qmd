@@ -1,0 +1,82 @@
+---
+title: 力学の学習マップ
+subtitle: 全12編132章から、今の問いに合う入口を選ぶ
+---
+
+初めてなら[力の図](newton.qmd)の前に、[何をどこから測るか](basics.qmd)を決めよう。すでに知っている現象があれば、[七つの題材](themes.qmd)から始められる。
+
+## どこからどこへ進むか
+
+::: {.learning-map}
+**出発点**　[Ⅰ　ニュートン力学](index.qmd)
+
+力のつり合い、運動方程式、エネルギーと運動量を使えるようになったら、下のどの道にも進める。
+
+::: {.route}
+**ばねと波**　[Ⅱ　振動・波動](../waves/index.qmd) → [Ⅸ　連続体力学](../continuum/index.qmd)
+
+復元力を立て、隣の振動子への伝播から弾性波を考える。圧力や流体を調べるなら第Ⅰ編の運動量から第Ⅸ編へ進んでよい。
+:::
+
+::: {.route}
+**物体の軌道**　[中心力](central-motion.qmd) → [Ⅷ　多体問題と天体力学](../advanced/index.qmd)
+
+二体の重心と相対運動を分けてから、第三の天体や軌道のずれを調べる。カオスの予備知識は要らない。
+:::
+
+::: {.route}
+**衝突と摩擦**　[力積](momentum.qmd) → [Ⅹ　非滑らかな力学と拘束系](../contact/index.qmd)
+
+速度が跳ぶ瞬間と、接触したまま静止する区間を分ける。拘束力の扱いは[仮想仕事](../analytical/virtual-work.qmd)で深める。
+:::
+
+::: {.route}
+**作用と対称性**　[Ⅲ　解析力学](../analytical/index.qmd) → [Ⅴ　対称性と幾何学的力学](../geometry/index.qmd) → [Ⅵ　可積分系](../integrable/index.qmd)
+
+作用から正準方程式を導き、対称性で自由度を減らす。保存量から元の変換を知りたい場合は[Ⅻ　力学の逆問題とデータ駆動科学](../inverse/index.qmd)へ進む。
+:::
+
+::: {.route}
+**安定性と予測**　[Ⅳ　力学系と安定性](../systems/index.qmd) → [Ⅶ　非線形力学とカオス](../nonlinear/index.qmd)
+
+単振動を平面上の点で描ければ始められる。KAM定理の前に[不変トーラス](../integrable/pendula.qmd#torus)へ寄り道しよう。
+:::
+
+::: {.route}
+**多数の粒子と揺らぎ**　[位相面積](../analytical/phase.qmd) → [分布と回帰](../nonlinear/flow.qmd) → [Ⅺ　確率力学と統計力学への接続](../statistical/index.qmd)
+
+点群の変形を見てから粗視化を考える。ブラウン運動から始めるなら[期待値と分散](../math/expectation.qmd)を先に確かめよう。
+:::
+:::
+
+## 章をどこまで読むか
+
+- **基礎**　冒頭の前提を確認し、到達目標を自分の言葉で説明する。まず本文の例を手で解き、章末の問いに答えてみよう。
+- **応用・発展**　同じ仮定で別の初期条件を試す。特に長い証明や研究の節は、必要になったときに戻れる。
+- **数学の補足**　定義や計算を確認したら、物理数学の「力学で使う」から元の章に戻る。
+
+## 数学から引く {#math}
+
+| 調べたい物理 | 先に確かめる数学 | 力学での使い方 |
+|:---|:---|:---|
+| 速度と加速度 | [微分](../math/calculus.qmd)・[曲線の幾何](../math/curves.qmd#frenet) | [接線と主法線に分ける](kinematics.qmd#frenet) |
+| 仕事 | [線積分](../math/line-integral.qmd) | [経路に沿って力を積分する](energy.qmd#def-work) |
+| 回転 | [対称行列の対角化](../math/eigen.qmd) | [慣性主軸を選ぶ](rigid-body.qmd) |
+| 微小振動 | [二次形式](../math/quadratic.qmd) | [質量を重みにして直交化する](../waves/modes.qmd) |
+| 作用原理 | [第一変分](../math/functional.qmd) | [運動方程式を導く](../analytical/action.qmd) |
+| ネーターの定理 | [リー群](../math/lie.qmd) | [回転の運動量写像](../geometry/momentum.qmd) |
+| ハミルトン力学 | [シンプレクティック形式](../math/symplectic.qmd) | [エネルギーから矢印を決める](../geometry/hamiltonian.qmd) |
+| 可積分系 | [位相と周期格子](../math/topology.qmd) | [トーラスを作る](../analytical/integrability.qmd#glue) |
+| カオス | [測度](../math/measure.qmd) | [混合と時間平均](../nonlinear/flow.qmd#mixing) |
+| 連続体 | [テンソル](../math/tensors.qmd)・[偏微分方程式](../math/pde.qmd) | [面に働く応力](../continuum/stress.qmd) |
+
+## 以前の目次から探す
+
+従来の第Ⅰ〜Ⅵ編は順にⅠ・Ⅲ・Ⅵ・Ⅶ・Ⅷ・Ⅸ編に対応する。各章のURLは同じで、次の題材は所属する編が変わった。
+
+- 旧第Ⅲ編の[対称性の具体例](../integrable/symmetries.qmd)は第Ⅴ編、[逆ネーターの定理](../analytical/inverse-noether.qmd)・[ヤコビの最終乗式](../analytical/last-multiplier.qmd)・[保存量の探索](../integrable/search.qmd)は第Ⅻ編にある。
+- 旧第Ⅳ編の[流れと分布](../nonlinear/flow.qmd)・[固定点](../nonlinear/stability.qmd)は第Ⅳ編で基礎からたどれる。
+
+::: {.reading-links}
+[ホーム](../index.qmd)　／　[運動の例](examples.qmd)　／　[数理実験集](experiments.qmd)　／　[研究の最前線と参考文献](../research.qmd)
+:::

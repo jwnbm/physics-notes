@@ -6,7 +6,7 @@ toc-depth: 2
 
 気になる問いを選ぶと、対応する章の「研究の最前線」に移る。実験では、論文の着想を少数の変数で試せる。研究の条件や証明の範囲は、各節から原論文に戻って確認しよう。
 
-## 第Ⅱ編　解析力学
+## 第Ⅲ編　解析力学
 
 ::: {.chapter-list}
 [速度拘束とスケートの進路](analytical/constraints.qmd#skate) 同じ横滑り禁止条件から、なぜ二通りの運動が出るのか。
@@ -14,7 +14,7 @@ toc-depth: 2
 [接触ハミルトン力学と散逸系の対称性](analytical/dissipation.qmd#contact) 摩擦があっても、対称性から一定の量を作れるか。
 :::
 
-## 第Ⅲ編　対称性・保存量と可積分系
+## 第Ⅵ編　可積分系
 
 ::: {.chapter-list}
 [閉路を巡ったあとに残る幾何学的位相](integrable/adiabatic.qmd#holonomy) 装置を元の向きに戻しても、軌道の向きが元に戻らないのはなぜか。
@@ -24,7 +24,7 @@ toc-depth: 2
 [FPUT再帰と熱平衡化](integrable/toda.qmd#fput) 最初に励起したモードへ、どれだけエネルギーが戻るか。
 :::
 
-## 第Ⅳ編　非線形力学とカオス
+## 第Ⅶ編　非線形力学とカオス
 
 ::: {.chapter-list}
 [セパラトリクス通過と共鳴捕獲](nonlinear/resonance.qmd#crossing) 回転していた振り子が往復を始め、逆向きに抜け出すことはあるか。
@@ -32,7 +32,7 @@ toc-depth: 2
 [可積分性の破れとリアプノフスペクトル](nonlinear/lyapunov.qmd#near-integrable) 最大指数が小さいとき、他の方向の不安定性も一様に弱いのか。
 :::
 
-## 第Ⅴ編　多体問題と天体力学
+## 第Ⅷ編　多体問題と天体力学
 
 ::: {.chapter-list}
 [完全三体問題におけるアーノルド拡散](advanced/three-body.qmd#diffusion) 全エネルギーが一定の三体で、どの量が長時間にわたり変化するのか。

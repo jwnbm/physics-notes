@@ -3,6 +3,14 @@ title: ニュートンの運動法則
 subtitle: 第Ⅰ編　ニュートン力学　第3章
 ---
 
+::: {.chapter-guide}
+**前提**　位置・速度・加速度
+
+**到達目標**　物体ごとに力の図を描き、作用と反作用の相手を特定する
+
+[数学の補足　ベクトルと成分](../math/vectors.qmd)　／　[発展　抗力が消える位置](../contact/unilateral.qmd)
+:::
+
 机の上で滑らせた物体はやがて止まる。動き続けるにはいつでも力が必要なのだろうか。机を滑らかにして摩擦を減らしたときの変化から考えよう。
 
 ## 物理的な原理　ニュートンの三法則 {.principle}
@@ -170,7 +178,7 @@ $$
 ::: {.reading-links}
 [例14　エレベーターと体重計](elevator.qmd)　／　[ベクトルと成分](../math/vectors.qmd)
 
-[第Ⅰ編の目次](index.qmd)
+[第Ⅰ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第2章　運動学](kinematics.qmd)　／　[第4章　運動方程式と初期条件](equation.qmd)
 :::

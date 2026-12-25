@@ -68,6 +68,8 @@ $b>0$ とし $h(t)=f(bt)$ と置く。変換と面積はどう変わるか。
 $u=bt$ とすると $\widehat h(\omega)=\widehat f(\omega/b)/b$。周波数幅は $b$ 倍、面積 $\widehat h(0)$ は元の $1/b$ 倍。振幅を変えずに時間だけ縮めた結果と整合する。
 :::
 
+**力学で使う**　[波束の移動と広がり](../waves/packet.qmd)
+
 ::: {.reading-links}
 [フーリエ級数の収束とギブス現象](gibbs.qmd)　／　[物理数学の目次](index.qmd)　／　[パーセバルの等式とプランシュレルの定理](parseval.qmd)
 :::

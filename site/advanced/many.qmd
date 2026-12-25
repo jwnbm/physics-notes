@@ -1,7 +1,15 @@
 ---
 title: 多体系と重心運動
-subtitle: 第Ⅴ編　多体問題と天体力学　第1章
+subtitle: 第Ⅷ編　多体問題と天体力学　第1章
 ---
+
+::: {.chapter-guide}
+**前提**　重心と相対座標
+
+**到達目標**　重心の並進を取り除き内部の自由度を数える
+
+[数学の補足　重積分の変数変換](../math/coordinates.qmd)　／　[発展　三体問題の回転系](three-body.qmd)
+:::
 
 **内部で力を及ぼし合う粒子の運動をどう分けるか。**
 
@@ -82,7 +90,7 @@ $$
 :::
 
 ::: {.reading-links}
-[第Ⅴ編の目次](index.qmd)
+[第Ⅷ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第Ⅳ編へ](../nonlinear/index.qmd)　／　[第2章　ビリアル定理](virial.qmd)
+[第Ⅶ編　非線形力学とカオスへ](../nonlinear/index.qmd)　／　[第2章　ビリアル定理](virial.qmd)
 :::

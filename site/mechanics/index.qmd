@@ -7,7 +7,7 @@ toc-depth: 2
 力から運動を予測し、保存則で結果を読み直す。質点の運動から始めて、振動、軌道、剛体、波へと進む。
 
 ::: {.book-start}
-[第1章から読む](basics.qmd) [実験から読む](#experiments) [導出をたどる](#derivations)
+[第1章から読む](basics.qmd) [実験から読む](#experiments) [導出をたどる](#derivations) [学習マップ](../mechanics/map.qmd)
 :::
 
 ## 第1部　運動の記述と運動法則
@@ -84,5 +84,5 @@ toc-depth: 2
 [エネルギー図](energy.qmd#energy-diagram)から[中心力の有効ポテンシャル](central-motion.qmd)へ進み、[ルンゲ＝レンツベクトルの保存](gravitation.qmd#sec-runge-lenz)が軌道の向きまで決める理由を調べる。
 
 ::: {.reading-links}
-[ホーム](../index.qmd)　／　[運動の例](../mechanics/examples.qmd)　／　[物理数学](../math/index.qmd)　／　[第Ⅱ編　解析力学へ](../analytical/index.qmd)
+[ホーム](../index.qmd)　／　[運動の例](../mechanics/examples.qmd)　／　[物理数学](../math/index.qmd)　／　[計算物理学](../computational/index.qmd)　／　[第Ⅱ編　振動・波動へ](../waves/index.qmd)
 :::

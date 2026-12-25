@@ -70,6 +70,8 @@ $f=a$ 一定で上の積分を計算し、静的なつり合い位置を中心�
 $r=t-s$ と置くと $a\int_0^t\sin(\omega r)/\omega\,dr=a(1-\cos\omega t)/\omega^2$。つり合い位置は $a/\omega^2$、最初の変位と速度はゼロである。
 :::
 
+**力学で使う**　[強制振動と共振](../waves/drive.qmd)
+
 ::: {.reading-links}
 [定数係数線形微分方程式](linear-ode.qmd)　／　[物理数学の目次](index.qmd)　／　[オイラー型微分方程式](euler-ode.qmd)
 :::

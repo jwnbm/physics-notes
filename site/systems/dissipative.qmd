@@ -1,0 +1,38 @@
+---
+title: 保存系と散逸系の位相図
+subtitle: 第Ⅳ編　力学系と安定性　第4章
+---
+
+::: {.chapter-guide}
+**前提**　状態空間と仕事率
+
+**到達目標**　エネルギーの変化と点群の収縮を別々に検算する
+
+[数学の補足　発散・回転・ラプラシアン](../math/operators.qmd)　／　[応用](#application)
+:::
+
+**エネルギーが減る速さと、位相面積が縮む速さは同じか。**
+
+単位質量で $\dot x=v,\ \dot v=-x-2\gamma v$ とする。$E=(x^2+v^2)/2$ を微分すると $\dot E=-2\gamma v^2$。折り返し点で損失は瞬間的にゼロとなる。
+
+一方、ベクトル場の発散は $-2\gamma$。短い時間 $dt$ の面積倍率は $1-2\gamma dt+O(dt^2)$ なので $A(t)=A(0)e^{-2\gamma t}$。面積の収縮率はどの位置でも同じである。
+
+## エネルギーの変化と点群の収縮を別々に検算する {#application}
+
+$\gamma=0$ では円、$0<\gamma<1$ では原点に巻き込む軌道になる。ここで面積を測った変数は $(x,v)$ である。[時間に依存する正準運動量](../analytical/last-multiplier.qmd#lab-last-multiplier)を使った面積と比較しよう。
+
+## 理解を確かめる
+
+$\gamma=1/2$ のとき面積が半分になる時間は。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$e^{-t}=1/2$ を解いて $t=\log2$。無次元時間である。
+:::
+
+::: {.reading-links}
+[第Ⅳ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
+
+[第3章　周期軌道と不変集合](cycles.qmd)　／　[第5章　力学系と位相空間](../nonlinear/flow.qmd)
+:::

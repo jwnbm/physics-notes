@@ -66,6 +66,8 @@ $k=0,\ \ell=1$ で球面 $r=a$ の値を $U_0\cos\theta$ に指定する。中�
 角度関数は $m=0$ の $\cos\theta$。内側は $r^{-2}$ を除き $U_0(r/a)\cos\theta$、外側は $r$ を除き $U_0(a/r)^2\cos\theta$。球面で値は同じだが法線微分は一般には異なる。
 :::
 
+**力学で使う**　[ハミルトン＝ヤコビ方程式と変数分離](../integrable/separation.qmd)
+
 ::: {.reading-links}
 [グリーン関数と境界値問題](green-boundary.qmd)　／　[物理数学の目次](index.qmd)
 :::

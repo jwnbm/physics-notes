@@ -6,11 +6,17 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[1] / "site"
 BOOKS = {
     "mechanics": ("Ⅰ", 18),
-    "analytical": ("Ⅱ", 20),
-    "integrable": ("Ⅲ", 15),
-    "nonlinear": ("Ⅳ", 10),
-    "advanced": ("Ⅴ", 7),
-    "continuum": ("Ⅵ", 17),
+    "waves": ("Ⅱ", 17),
+    "analytical": ("Ⅲ", 20),
+    "systems": ("Ⅳ", 5),
+    "geometry": ("Ⅴ", 13),
+    "integrable": ("Ⅵ", 11),
+    "nonlinear": ("Ⅶ", 8),
+    "advanced": ("Ⅷ", 7),
+    "continuum": ("Ⅸ", 17),
+    "contact": ("Ⅹ", 5),
+    "statistical": ("Ⅺ", 5),
+    "inverse": ("Ⅻ", 6),
 }
 
 
@@ -21,6 +27,67 @@ def chapters(folder):
 
 
 class ChapterNavigationTests(unittest.TestCase):
+    def test_learning_map_and_chapter_guides_link_both_ways(self):
+        roadmap = (SITE / "mechanics/map.qmd").read_text(encoding="utf-8")
+        visited = set()
+        for folder in BOOKS:
+            self.assertIn(f"({'' if folder == 'mechanics' else '../'+folder+'/'}index.qmd)", roadmap)
+            for _, _, path in chapters(folder):
+                with self.subTest(chapter=path):
+                    self.assertNotIn(path, visited)
+                    visited.add(path)
+                    source = path.read_text(encoding="utf-8")
+                    guide = source.split("::: {.chapter-guide}")[1].split(":::")[0]
+                    self.assertIn("**前提**", guide)
+                    self.assertIn("**到達目標**", guide)
+                    self.assertIn("mechanics/map.qmd", source)
+                    math = re.search(r"\((\.\./math/[\w-]+\.qmd)\)", guide)[1]
+                    lesson = (path.parent / math).read_text(encoding="utf-8")
+                    self.assertIn(f"(../{path.relative_to(SITE).as_posix()})", lesson)
+                    self.assertIn("## 理解を確かめる", source)
+                    self.assertIn("## 考え方と答え", source)
+
+    def test_links_to_lessons_and_sections_resolve(self):
+        pages = [SITE / "index.qmd", SITE / "research.qmd"]
+        for folder in BOOKS:
+            pages.extend((SITE / folder).glob("*.qmd"))
+        for page in pages:
+            source = page.read_text(encoding="utf-8")
+            for name, anchor in re.findall(r"\]\(((?:[\w./-]+\.qmd)?)(?:#([\w-]+))?\)", source):
+                with self.subTest(page=page.name, name=name, anchor=anchor):
+                    target = page.parent / name if name else page
+                    self.assertTrue(target.is_file())
+                    if anchor:
+                        self.assertRegex(target.read_text(encoding="utf-8"),
+                                         r'(?:\{[^}]*#|id=")' + re.escape(anchor) + r'[\s}"]')
+
+    def test_numbered_references_follow_chapters_across_volumes(self):
+        numbers = {}
+        for folder, (volume, _) in BOOKS.items():
+            for number, _, path in chapters(folder):
+                numbers[path] = (volume, number)
+        for page, (current, _) in numbers.items():
+            source = page.read_text(encoding="utf-8")
+            for volume, number, link in re.findall(
+                r"\[(?:第([Ⅰ-Ⅻ])編)?第(\d+)章[^\]]*\]\(([\w./-]+\.qmd)(?:#[\w-]+)?\)", source
+            ):
+                target = (page.parent / link).resolve()
+                if target in numbers:
+                    with self.subTest(page=page.name, link=link):
+                        self.assertEqual((volume or current, int(number)), numbers[target])
+
+    def test_new_labs_load_the_scene_before_the_player(self):
+        for path, scene in [
+            ("waves/drive", "peaks"), ("systems/cycles", "cycle"),
+            ("geometry/bundles", "dual"), ("contact/impact", "zeno"),
+            ("statistical/correlation", "msd"), ("inverse/data", "fit"),
+        ]:
+            source = (SITE / (path + ".qmd")).read_text(encoding="utf-8")
+            self.assertIn(f'data-analytical="{scene}"', source)
+            self.assertLess(source.index("mechanics-labs.js"), source.index("analytical-labs.js"))
+            catalog = (SITE / "mechanics/experiments.qmd").read_text(encoding="utf-8")
+            self.assertIn(f"(../{path}.qmd#lab-{scene})", catalog)
+
     def test_mechanics_groups_the_volumes_and_examples(self):
         config = (SITE / "_quarto.yml").read_text(encoding="utf-8")
         group = config.split("\n      - section: 力学\n", 1)[1].split("\n      - ", 1)[0]

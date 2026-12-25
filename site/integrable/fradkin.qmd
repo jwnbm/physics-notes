@@ -1,7 +1,15 @@
 ---
 title: 等方調和振動子とフラドキンテンソル
-subtitle: 第Ⅲ編　対称性・保存量と可積分系　第11章
+subtitle: 第Ⅵ編　可積分系　第7章
 ---
+
+::: {.chapter-guide}
+**前提**　等方振動子と保存則
+
+**到達目標**　テンソルの成分から振動楕円の主軸を求める
+
+[数学の補足　テンソルと座標変換](../math/tensors.qmd)　／　[発展　隠れた対称性の比較](kepler.qmd)
+:::
 
 **楕円の傾きはどの保存量に記録されるか。**
 
@@ -82,7 +90,7 @@ $$
 <script src="../analytical-labs.js" defer></script>
 
 ::: {.reading-links}
-[第Ⅲ編の目次](index.qmd)
+[第Ⅵ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第10章　ケプラー問題の隠れた対称性](kepler.qmd)　／　[第12章　ベルトランの定理と超可積分系](bertrand.qmd)
+[第6章　ケプラー問題の隠れた対称性](kepler.qmd)　／　[第8章　ベルトランの定理と超可積分系](bertrand.qmd)
 :::

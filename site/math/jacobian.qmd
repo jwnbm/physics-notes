@@ -65,6 +65,8 @@ $x=u,\ y=v+u^2$ で単位正方形の面積はどうなるか。
 ヤコビ行列の下段は $(2u,1)$、上段は $(1,0)$ で行列式は1。上下の辺は曲がるが面積は1。
 :::
 
+**力学で使う**　[第一積分と保存量の独立性](../integrable/independence.qmd)　／　[標準写像](../nonlinear/standard.qmd)　／　[中心力による散乱](../advanced/scattering.qmd)　／　[物質表示と空間表示](../continuum/coordinates.qmd)
+
 ::: {.reading-links}
 [全微分と連鎖律](partial.qmd)　／　[物理数学の目次](index.qmd)　／　[陰関数定理と拘束条件](implicit.qmd)
 :::

@@ -66,6 +66,8 @@ $\dot x=-3x$ で二つの解の差は時間1の間に何倍になるか。
 差も同じ式を満たすので $e^{-3}$ 倍。一般の上界だけからは縮むことまでは分からない。
 :::
 
+**力学で使う**　[運動方程式と初期条件](../mechanics/equation.qmd)　／　[状態空間とベクトル場](../systems/state.qmd)
+
 ::: {.reading-links}
 [常微分方程式の分類と解](ode-types.qmd)　／　[物理数学の目次](index.qmd)　／　[変数分離法](separation.qmd)
 :::

@@ -51,6 +51,8 @@ $$
 $\cos(tS)=P_1\cos t+P_3\cos(\sqrt3t)$。二階微分は $-P_1\cos t-3P_3\cos(\sqrt3t)=-A\cos(tS)$。時刻0で値は $I$、一階微分は零行列なので、任意の初期変位と初速度ゼロを再現する。
 :::
 
+**力学で使う**　[ラックス対と戸田格子](../integrable/toda.qmd)
+
 ::: {.reading-links}
 [行列の分解と特異値](factorizations.qmd)　／　[物理数学の目次](index.qmd)　／　[テンソルと座標変換](tensors.qmd)
 :::

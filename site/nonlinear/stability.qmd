@@ -1,7 +1,15 @@
 ---
 title: 固定点と線形安定性
-subtitle: 第Ⅳ編　非線形力学とカオス　第2章
+subtitle: 第Ⅳ編　力学系と安定性　第2章
 ---
+
+::: {.chapter-guide}
+**前提**　固定点と行列の固有値
+
+**到達目標**　線形化で固定点を分類し、判定できない条件を見分ける
+
+[数学の補足　相平面と平衡点の安定性](../math/phase-plane.qmd)　／　[発展　リアプノフの直接法と吸引領域](#direct)
+:::
 
 **振り子の上端と下端では何が違うか。**
 
@@ -93,7 +101,7 @@ $0<c<2\omega_0^2$ で $V\le c$ の原点を含む連結成分はコンパクト�
 :::
 
 ::: {.reading-links}
-[第Ⅳ編の目次](index.qmd)
+[第Ⅳ編の目次](../systems/index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第1章　力学系と位相空間](flow.qmd)　／　[第3章　非線形振動](nonlinear.qmd)
+[第1章　状態空間とベクトル場](../systems/state.qmd)　／　[第3章　周期軌道と不変集合](../systems/cycles.qmd)
 :::

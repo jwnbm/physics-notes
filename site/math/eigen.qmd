@@ -136,6 +136,8 @@ $A$ の対角成分の和と行列式は固有値とどう対応するか。
 特性多項式は $\lambda^2-4\lambda+3$。跡は和 $1+3$、行列式は積 $1\cdot3$ になる。
 :::
 
+**力学で使う**　[連成振動](../mechanics/coupled.qmd)　／　[連成振動とうなり](../waves/beats.qmd)　／　[はりの曲げと座屈](../continuum/beam.qmd)
+
 ::: {.reading-links}
 [内積空間と直交化](projection.qmd)　／　[物理数学の目次](index.qmd)　／　[ケーリー・ハミルトンの定理と最小多項式](polynomial.qmd)
 :::

@@ -1,7 +1,15 @@
 ---
 title: 拘束系と未定乗数法
-subtitle: 第Ⅱ編　解析力学　第7章
+subtitle: 第Ⅲ編　解析力学　第7章
 ---
+
+::: {.chapter-guide}
+**前提**　仮想変位と拘束条件
+
+**到達目標**　未定乗数から拘束力を読み、速度拘束の違いを説明する
+
+[数学の補足　拘束条件付き変分問題](../math/constraints-variation.qmd)　／　[研究　速度拘束とスケートの進路](#skate)
+:::
 
 **座標を減らしたときに消えた拘束力をどう求めるか。**
 
@@ -159,7 +167,7 @@ $$
 軌道全体に条件を課すときは、[拘束条件付き変分問題](../math/constraints-variation.qmd)で乗数の時間依存性を調べよう。
 
 ::: {.reading-links}
-[第Ⅱ編の目次](index.qmd)
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第6章　ラグランジュ力学の応用](applications.qmd)　／　[第8章　対称性とネーターの定理](noether.qmd)
 :::

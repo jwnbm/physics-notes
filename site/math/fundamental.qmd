@@ -64,6 +64,8 @@ $$
 衝撃直後の状態差は $(0,\Delta v)^T$。これに $\Phi(t,r)$ を掛けると $((t-r)\Delta v,\Delta v)^T$。位置は衝撃時には連続で、その後のずれは経過時間に比例する。
 :::
 
+**力学で使う**　[リアプノフ指数](../nonlinear/lyapunov.qmd)
+
 ::: {.reading-links}
 [級数解法とフロベニウス法](frobenius.qmd)　／　[物理数学の目次](index.qmd)　／　[行列指数関数と時間発展](exponential.qmd)
 :::

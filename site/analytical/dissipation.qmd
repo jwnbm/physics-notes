@@ -1,7 +1,15 @@
 ---
 title: 散逸系の解析力学
-subtitle: 第Ⅱ編　解析力学　第9章
+subtitle: 第Ⅲ編　解析力学　第9章
 ---
+
+::: {.chapter-guide}
+**前提**　減衰振動と作用
+
+**到達目標**　散逸力を含む運動のエネルギー収支を調べる
+
+[数学の補足　1階線形方程式と積分因子](../math/integrating-factor.qmd)　／　[研究　接触ハミルトン力学と散逸系の対称性](#contact)
+:::
 
 [減衰振動](../mechanics/driven.qmd)を一般化座標で書こう。抵抗を外力として扱う方法と、時間を含む作用を使う方法を比べる。
 
@@ -90,7 +98,7 @@ $b=3\,\mathrm{kg/s}$、速さが毎秒 2 m のときの損失率は？
 :::
 
 ::: {.reading-links}
-[第Ⅱ編の目次](index.qmd)
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第8章　対称性とネーターの定理](noether.qmd)　／　[第10章　微小振動と基準振動](modes.qmd)
 :::

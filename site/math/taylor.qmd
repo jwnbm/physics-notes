@@ -90,6 +90,8 @@ $\sqrt{1+x}$ を二次まで求め、$x=0.1$ に使おう。
 導関数の原点での値は $1/2,-1/4$。$1+x/2-x^2/8=1.04875$ を得る。
 :::
 
+**力学で使う**　[単振動と微小振動](../mechanics/oscillations.qmd)　／　[離散系から連続系へ](../waves/limit.qmd)　／　[ベルトランの定理と超可積分系](../integrable/bertrand.qmd)　／　[潮汐力と軌道共鳴](../advanced/tides.qmd)
+
 ::: {.reading-links}
 [平均値の定理とその応用](mean-value.qmd)　／　[物理数学の目次](index.qmd)　／　[定積分と微積分の基本定理](integral.qmd)
 :::

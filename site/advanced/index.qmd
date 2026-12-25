@@ -1,13 +1,13 @@
 ---
 title: 多体問題と天体力学の目次
-subtitle: 第Ⅴ編　全7章
+subtitle: 第Ⅷ編　全7章
 toc-depth: 2
 ---
 
 多体運動の座標を選び、重力による潮汐や軌道変更を調べる。軌道を数値的に追う方法は[計算物理学](../computational/index.qmd)で扱う。
 
 ::: {.book-start}
-[第1章から読む](many.qmd) [実験から読む](#experiments) [導出をたどる](#derivations)
+[第1章から読む](many.qmd) [実験から読む](#experiments) [導出をたどる](#derivations) [学習マップ](../mechanics/map.qmd)
 :::
 
 ## 第1部　多体系と時間平均
@@ -61,5 +61,5 @@ toc-depth: 2
 - [一般の中心力での散乱積分](scattering.qmd#deflection)と[後退誤差解析](../computational/symplectic.qmd#modified)
 
 ::: {.reading-links}
-[ホーム](../index.qmd)　／　[運動の例](../mechanics/examples.qmd)　／　[物理数学](../math/index.qmd)　／　[第Ⅵ編　連続体力学へ](../continuum/index.qmd)
+[ホーム](../index.qmd)　／　[運動の例](../mechanics/examples.qmd)　／　[物理数学](../math/index.qmd)　／　[計算物理学](../computational/index.qmd)　／　[第Ⅸ編　連続体力学へ](../continuum/index.qmd)
 :::

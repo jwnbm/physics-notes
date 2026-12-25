@@ -1,7 +1,15 @@
 ---
 title: 作用・角変数
-subtitle: 第Ⅱ編　解析力学　第18章
+subtitle: 第Ⅲ編　解析力学　第18章
 ---
+
+::: {.chapter-guide}
+**前提**　周期運動と正準変換
+
+**到達目標**　閉軌道の面積を作用に換え、角変数の進みを求める
+
+[数学の補足　位相・周期格子と閉曲線](../math/topology.qmd)　／　[実験　楕円上の運動を等速の角度に変える](#lab-jacobi)
+:::
 
 **楕円を一周する運動を、一定の速さで進む角度に置き換えよう。**
 
@@ -43,13 +51,13 @@ $m=1,\ \omega=2$ とする。$q=\sqrt J\sin\varphi,\ p=2\sqrt J\cos\varphi$ を�
 
 角度が $90^\circ$ ずつ進むたびに、位相平面では交互に $p=0$、$q=0$ を通る。$J$ を大きくすると楕円は広がるが、角度の進み方は変わらない。$360^\circ$ と $0^\circ$ は同じ角度を表す。
 
-二つの角度が異なる速さで進むと、軌道はいつ閉じるだろうか。[第Ⅲ編第6章の実験](integrability.qmd#lab-integrability)で、振動数比が有理数の場合と無理数の場合を比べよう。
+二つの角度が異なる速さで進むと、軌道はいつ閉じるだろうか。[第Ⅵ編第2章の実験](integrability.qmd#lab-integrability)で、振動数比が有理数の場合と無理数の場合を比べよう。
 
 ## 多自由度への拡張
 
 独立な二つの調和振動子では $H=\omega_1J_1+\omega_2J_2$。正準方程式から $\dot J_i=-\partial_{\varphi_i}H=0$、$\dot\varphi_i=\partial_{J_i}H=\omega_i$ となる。両方の作用が正なら角度二つの組は円の直積を動く。同じ点に戻るには $\omega_1 T,\omega_2 T$ がともに $2\pi$ の整数倍になる必要がある。
 
-[二つの振り子の実験](../integrable/pendula.qmd#torus)で振動数比を変えよう。一般の系でいつこの座標が使えるかは[第Ⅲ編](../integrable/index.qmd)で考える。
+[二つの振り子の実験](../integrable/pendula.qmd#torus)で振動数比を変えよう。一般の系でいつこの座標が使えるかは[第Ⅵ編](../integrable/index.qmd)で考える。
 
 ## この章の要点
 
@@ -78,7 +86,7 @@ $H(J)=J^2/2$ で $J=1,2$ の二つの軌道の周期を求めよう。
 :::
 
 ::: {.reading-links}
-[第Ⅱ編の目次](index.qmd)
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第17章　ハミルトン＝ヤコビ理論](jacobi.qmd)　／　[第19章　拘束系のハミルトン力学](dirac.qmd)
 :::

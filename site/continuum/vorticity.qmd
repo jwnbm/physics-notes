@@ -1,7 +1,15 @@
 ---
 title: 渦度と循環
-subtitle: 第Ⅵ編　連続体力学　第14章
+subtitle: 第Ⅸ編　連続体力学　第14章
 ---
+
+::: {.chapter-guide}
+**前提**　循環と速度場
+
+**到達目標**　渦度の面積分と循環を対応させる
+
+[数学の補足　一般化されたストークスの定理](../math/stokes.qmd)　／　[発展　循環と面積分](../math/stokes.qmd)
+:::
 
 **円を描いて流れる水は、どこでも自転しているか。**
 
@@ -38,7 +46,7 @@ $$
 :::
 
 ::: {.reading-links}
-[第Ⅵ編の目次](index.qmd)
+[第Ⅸ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第13章　ベルヌーイの定理](bernoulli.qmd)　／　[第15章　ナビエ・ストークス方程式](navier-stokes.qmd)
 :::

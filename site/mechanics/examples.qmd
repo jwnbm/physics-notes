@@ -6,6 +6,8 @@ title: 運動の例
 
 [第8章の平面衝突](collisions.qmd#sec-plane-collision)・[第12章の連成振動](coupled.qmd#sec-coupled-lab)・[第14章の軌道](gravitation.qmd#sec-orbit-lab)は本文中でも実験できる。
 
+[同じ現象を別の理論で見る](themes.qmd)　／　[数理実験集](experiments.qmd)　／　[学習マップ](map.qmd)
+
 ## 落下と経路
 
 | 運動 | 実験で確かめること |

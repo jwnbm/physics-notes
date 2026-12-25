@@ -66,6 +66,8 @@ $$
 $a^2/\tau$ を保つから $\tau$ は4分の1にする。[拡散の有限差分法](../computational/differences.qmd)でも空間刻みの二乗と時間刻みの比が現れる。
 :::
 
+**力学で使う**　[ランダムウォークとブラウン運動](../statistical/diffusion.qmd)
+
 ::: {.reading-links}
 [ベイズの定理とベイズ推定](bayes.qmd)　／　[物理数学の目次](index.qmd)　／　[マルコフ過程](markov.qmd)
 :::

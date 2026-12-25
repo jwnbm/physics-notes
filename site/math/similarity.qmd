@@ -53,6 +53,8 @@ $$
 $UL$ を保つので流速は 5 倍。$\rho U^2L^2$ は同じだから抵抗力は実物と等しい。速度を上げて圧縮性が無視できなくなる場合は前提を見直す。
 :::
 
+**力学で使う**　[レイノルズ数と相似則](../continuum/reynolds.qmd)
+
 ::: {.reading-links}
 [次元解析と無次元化](dimensions.qmd)　／　[物理数学の目次](index.qmd)　／　[有効数字と測定の不確かさ](uncertainty.qmd)
 :::

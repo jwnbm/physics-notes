@@ -3,6 +3,14 @@ title: 単振動と微小振動
 subtitle: 第Ⅰ編　ニュートン力学　第10章
 ---
 
+::: {.chapter-guide}
+**前提**　復元力と二階微分
+
+**到達目標**　平衡点付近の曲率から微小振動の周期を予測する
+
+[数学の補足　テイラー展開と近似誤差](../math/taylor.qmd)　／　[発展　振幅に依存する周期](../waves/duffing.qmd)
+:::
+
 振り子を少し傾けて手を放すと、糸の長さでほぼ決まる周期で往復する。ばねを使っていないのに、なぜ[ばねの単振動](harmonic.qmd)と同じ形の運動が現れるのだろうか。
 
 ## 物理的な原理　平衡点の安定性 {.principle}
@@ -158,7 +166,7 @@ $$
 ::: {.reading-links}
 [連成振動の実験](coupled.qmd#sec-coupled-lab)　／　[定数係数の2階線形微分方程式](../math/linear-ode.qmd)
 
-[第Ⅰ編の目次](index.qmd)
+[第Ⅰ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第9章　角運動量と力のモーメント](rotation.qmd)　／　[第11章　減衰振動と強制振動](driven.qmd)
 :::

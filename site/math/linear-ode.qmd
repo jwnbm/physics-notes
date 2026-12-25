@@ -156,6 +156,8 @@ $x'''+2x''+x'=0$ の一般解を求め、長時間後に残る成分を説明し
 $P(z)=z(z+1)^2$。根は0と二重の $-1$ なので $x=C_0+(C_1+C_2t)e^{-t}$。指数減衰が $t$ の増加に勝つため $C_0$ が残る。元の式に $x$ 自体が現れず、定数を足しても解になることと一致する。
 :::
 
+**力学で使う**　[減衰振動と強制振動](../mechanics/driven.qmd)　／　[減衰振動と減衰時間](../waves/decay.qmd)　／　[流体の安定性と乱流への導入](../continuum/turbulence.qmd)　／　[静止摩擦とスティックスリップ](../contact/friction.qmd)　／　[滑りから転がりへの移行](../contact/rolling.qmd)
+
 ::: {.reading-links}
 [ロンスキアンと一次独立性](wronskian.qmd)　／　[物理数学の目次](index.qmd)　／　[未定係数法と定数変化法](particular.qmd)
 

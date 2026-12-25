@@ -1,13 +1,21 @@
 ---
 title: 対称性と保存則の具体例
-subtitle: 第Ⅲ編　対称性・保存量と可積分系　第2章
+subtitle: 第Ⅴ編　対称性と幾何学的力学　第9章
 ---
+
+::: {.chapter-guide}
+**前提**　ネーターの定理
+
+**到達目標**　回転や拡大に対応する保存量の成立条件を調べる
+
+[数学の補足　群作用と軌道](../math/actions.qmd)　／　[発展　群作用から簡約空間へ](#reduction)
+:::
 
 **時間と座標を同時に動かすと何が保存するか。**
 
 ある変換を施しても運動の法則が変わらない性質が**対称性**である。運動に沿って値が一定になる量が**保存量**で、その値が変わらないという主張が**保存則**である。
 
-[第Ⅱ編第8章](../analytical/noether.qmd#general-noether)の規約 $Q=p\cdot\xi-H\tau-B$ で、どの変換でどの項が効くかを比べよう。
+[第Ⅲ編第8章](../analytical/noether.qmd#general-noether)の規約 $Q=p\cdot\xi-H\tau-B$ で、どの変換でどの項が効くかを比べよう。
 
 | 変換 | $(\tau,\xi)$ | 境界項 $B$ | $Q$ |
 |---|---|---|---|
@@ -112,7 +120,7 @@ $$
 :::
 
 ::: {.reading-links}
-[第Ⅲ編の目次](index.qmd)
+[第Ⅴ編の目次](../geometry/index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第1章　第一積分と保存量の独立性](independence.qmd)　／　[第3章　逆ネーターの定理](../analytical/inverse-noether.qmd)
+[第8章　運動量写像](../geometry/momentum.qmd)　／　[第10章　シンプレクティック簡約](../geometry/reduction.qmd)
 :::

@@ -1,13 +1,21 @@
 ---
 title: 逆ネーターの定理
-subtitle: 第Ⅲ編　対称性・保存量と可積分系　第3章
+subtitle: 第Ⅻ編　力学の逆問題とデータ駆動科学　第3章
 ---
+
+::: {.chapter-guide}
+**前提**　正準方程式と対称性
+
+**到達目標**　保存量から無限小変換と境界項を復元する
+
+[数学の補足　指数写像と交換関係](../math/generators.qmd)　／　[発展　ルンゲ＝レンツベクトルは何を動かすか](#hidden)
+:::
 
 **保存量を先に見つけたとき、それを生む対称性をどう作ればよいか。**
 
 ここでも例に使う**ルンゲ＝レンツベクトル**は、ケプラー問題で近点の方向と離心率を記録する保存量である。逆ネーターの定理を使うと、その各成分を出発点にして対応する変換を求められる。
 
-[第8章](noether.qmd)では、並進や回転を仮定して保存量を導いた。ここでは順序を逆にする。力学の第一積分から、作用を境界項まで保つ無限小変換を構成しよう。速度に依存する変換も許すことが重要になる。
+[第Ⅲ編第8章](noether.qmd)では、並進や回転を仮定して保存量を導いた。ここでは順序を逆にする。力学の第一積分から、作用を境界項まで保つ無限小変換を構成しよう。速度に依存する変換も許すことが重要になる。
 
 ## 第一積分を生成子として使う {#inverse .principle}
 
@@ -39,7 +47,7 @@ $$
 \end{aligned}
 $$
 
-最後の二項は保存条件で消える。したがって $\delta L_H=dB/dt$ で、境界項は $B=pG_p-G$ である。第8章の式に戻してみると
+最後の二項は保存条件で消える。したがって $\delta L_H=dB/dt$ で、境界項は $B=pG_p-G$ である。第Ⅲ編第8章の式に戻してみると
 
 $$
 p\,\delta q-B=pG_p-(pG_p-G)=G.
@@ -108,7 +116,7 @@ $$
 
 ## ルンゲ＝レンツベクトルは何を動かすか {#hidden}
 
-[第15章](brackets.qmd#lenz-bracket)の $\mathbf A$ を使い、一定ベクトル $\mathbf n$ に対して $G=\mathbf n\cdot\mathbf A$ とおく。$G$ に含まれる $1/r$ は運動量の微分では定数だから
+[第Ⅲ編第15章](brackets.qmd#lenz-bracket)の $\mathbf A$ を使い、一定ベクトル $\mathbf n$ に対して $G=\mathbf n\cdot\mathbf A$ とおく。$G$ に含まれる $1/r$ は運動量の微分では定数だから
 
 $$
 \begin{aligned}
@@ -157,7 +165,7 @@ $\partial_tG=p$、$\{G,H\}=-p$ だから保存する。$\delta q=t,\ \delta p=m$
 任意の経路と解軌道での条件の違いは、Gorni と Zampieri の [On-flow and strong solutions to Killing-type equations](https://arxiv.org/abs/1403.0506) を参照。
 
 ::: {.reading-links}
-[第Ⅲ編の目次](../integrable/index.qmd)
+[第Ⅻ編の目次](../inverse/index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第2章　対称性と保存則の具体例](../integrable/symmetries.qmd)　／　[第4章　ヤコビの最終乗式](last-multiplier.qmd)
+[第2章　周期からポテンシャルを推定する](../inverse/period.qmd)　／　[第4章　ヤコビの最終乗式](last-multiplier.qmd)
 :::

@@ -57,6 +57,8 @@ $$
 $-dU=-kr\,dr$ で角度の項はない。接ベクトル $\dot r\partial_r+\dot\theta\partial_\theta$ に作用させると $-kr\dot r$。半径一定なら角速度によらずゼロになる。
 :::
 
+**力学で使う**　[接束と余接束](../geometry/bundles.qmd)
+
 ::: {.reading-links}
 [多様体・接空間と正則値](manifold.qmd)　／　[物理数学の目次](index.qmd)　／　[テンソル場と座標変換](tensor-fields.qmd)
 :::

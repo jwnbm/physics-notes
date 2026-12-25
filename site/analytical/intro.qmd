@@ -1,7 +1,15 @@
 ---
 title: 解析力学への導入
-subtitle: 第Ⅱ編　解析力学　第1章
+subtitle: 第Ⅲ編　解析力学　第1章
 ---
+
+::: {.chapter-guide}
+**前提**　振り子の力と加速度
+
+**到達目標**　拘束を満たす独立な座標を数え、張力を消去する
+
+[数学の補足　陰関数定理と拘束条件](../math/implicit.qmd)　／　[実験　角度一つで二つの座標を動かす](#lab-intro)
+:::
 
 **振り子の位置を決めるのに、いくつの数が必要か。**
 
@@ -95,7 +103,7 @@ $$
 :::
 
 ::: {.reading-links}
-[第Ⅱ編の目次](index.qmd)
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第Ⅰ編へ](../mechanics/index.qmd)　／　[第2章　拘束と仮想仕事](virtual-work.qmd)
+[第Ⅱ編　振動・波動へ](../waves/index.qmd)　／　[第2章　拘束と仮想仕事](virtual-work.qmd)
 :::

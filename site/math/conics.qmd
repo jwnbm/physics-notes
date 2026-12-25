@@ -60,6 +60,8 @@ $$
 両距離を足して $2a=10$。引くと $2ae=6$ なので $a=5,\ e=0.6$。$p=a(1-e^2)=3.2$。近点で $3.2/1.6=2$ に戻る。
 :::
 
+**力学で使う**　[万有引力とケプラー問題](../mechanics/gravitation.qmd)　／　[ケプラー問題の隠れた対称性](../integrable/kepler.qmd)　／　[軌道遷移と重力アシスト](../advanced/transfer.qmd)　／　[軌道から力を復元する](../inverse/force.qmd)
+
 ::: {.reading-links}
 [極座標と回転行列](polar.qmd)　／　[物理数学の目次](index.qmd)　／　[距離空間と位相](metric-spaces.qmd)
 :::

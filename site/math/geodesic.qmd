@@ -67,6 +67,8 @@ $$
 $\ddot\phi+2\cot\theta\,\dot\theta\dot\phi=0$ に $\sin^2\theta$ を掛けると $d(\sin^2\theta\,\dot\phi)/dt=0$。これに $mR^2$ を掛けたものが極軸まわりの角運動量である。
 :::
 
+**力学で使う**　[幾何学的位相とホロノミー](../geometry/holonomy.qmd)
+
 ::: {.reading-links}
 [クリストッフェル記号](christoffel.qmd)　／　[物理数学の目次](index.qmd)　／　[リーマン曲率テンソル](riemann.qmd)
 :::

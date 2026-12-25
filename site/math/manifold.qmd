@@ -64,6 +64,8 @@ $F(x,y,z)=(x^2+y^2+z^2,z)$ の値 $(1,0)$ と $(1,1)$ を比べよう。
 前者は赤道で階数2、後者は北極で二行が平行になり階数1。正則値の次元公式は後者には使えない。
 :::
 
+**力学で使う**　[配置空間と多様体](../geometry/configuration.qmd)　／　[シンプレクティック簡約](../geometry/reduction.qmd)
+
 ::: {.reading-links}
 [曲線と曲面の微分幾何学](curves.qmd)　／　[物理数学の目次](index.qmd)　／　[接空間と余接空間](cotangent.qmd)
 :::

@@ -77,6 +77,8 @@ $F(x,t)=xt$ で $x=t^2$ とする。$t=2$ での偏微分と全微分の時間�
 $F_t=x=4$、$dF/dt=x+t\dot x=12$。経路の寄与が8である。
 :::
 
+**力学で使う**　[拘束と仮想仕事](../analytical/virtual-work.qmd)　／　[ダランベールの原理](../analytical/dalembert.qmd)　／　[ラグランジュ力学の応用](../analytical/applications.qmd)　／　[ハミルトンの正準方程式](../analytical/hamilton.qmd)　／　[物質微分と輸送定理](../continuum/transport.qmd)
+
 ::: {.reading-links}
 [偏微分と高階偏微分](derivatives.qmd)　／　[物理数学の目次](index.qmd)　／　[ヤコビ行列と逆関数定理](jacobian.qmd)
 :::

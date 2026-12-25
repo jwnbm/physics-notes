@@ -1,0 +1,48 @@
+---
+title: 強制振動と共振
+subtitle: 第Ⅱ編　振動・波動　第3章
+---
+
+::: {.chapter-guide}
+**前提**　粘性減衰と仕事率
+
+**到達目標**　変位と吸収仕事率が最大になる条件を比較する
+
+[数学の補足　未定係数法と定数変化法](../math/particular.qmd)　／　[応用](#application)
+:::
+
+**音叉をどの振動数で駆動すると、最もよくエネルギーを渡せるか。**
+
+力 $F_0\cos\omega t$ を加え、過渡項が消えた後に $x=A\cos(\omega t-\delta)$ と置く。運動方程式の余弦と正弦の係数を比べると $F_0\cos\delta=m(\omega_0^2-\omega^2)A$、$F_0\sin\delta=2m\gamma\omega A$ となる。
+
+二乗して足すと $A=F_0/(m\sqrt{(\omega_0^2-\omega^2)^2+4\gamma^2\omega^2})$。分母の極小から、$\gamma<\omega_0/\sqrt2$ なら変位のピークは $\sqrt{\omega_0^2-2\gamma^2}$ にある。
+
+## 変位と吸収仕事率が最大になる条件を比較する {#application}
+
+平均入力は $\langle F\dot x\rangle=F_0\omega A\sin\delta/2=m\gamma\omega^2A^2$。$\gamma>0$ なら $\omega=\omega_0$ で最大になる。[強制振動の実験](../mechanics/forced.qmd)で力と速度の位相を比べよう。
+
+## 実験　変位と仕事率のピークを比べる {#lab-peaks}
+
+質量、固有角振動数、駆動力の振幅を1とする。減衰率を0.4から0.8へ上げると、二つのピークのどちらが原点に近づくだろうか。
+
+<div class="analytical-demo" data-analytical="peaks" role="group" aria-label="変位と仕事率のピークを比べる"></div>
+<script src="../mechanics-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+上の定常解を描いた。破線が最大の位置、橙の点が選んだ振動数である。再生では独立に求めた定常応答を順に表示する。減衰率0.8では変位振幅は静的な極限で最大になり、平均仕事率の山は角振動数1に残る。
+
+## 理解を確かめる
+
+$\omega=\omega_0$ で変位は力よりどれだけ遅れるか。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\cos\delta=0,\ \sin\delta>0$ なので四分の一周期遅れる。速度は力と同位相である。
+:::
+
+::: {.reading-links}
+[第Ⅱ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
+
+[第2章　減衰振動と減衰時間](decay.qmd)　／　[第4章　複素振幅と周波数応答](response.qmd)
+:::

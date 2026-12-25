@@ -58,6 +58,8 @@ $g$ はベクトル $v$ に $w\mapsto g(v,w)$ という一形式を対応させ�
 逆計量の角度成分が $1/r^2$ なので $\operatorname{grad}f=r^{-2}\partial_\phi$。$\partial_\phi$ の長さは $r$ だから勾配の長さは $1/r$ である。
 :::
 
+**力学で使う**　[ラグランジアンとルジャンドル変換](../geometry/legendre.qmd)
+
 ::: {.reading-links}
 [テンソル場と座標変換](tensor-fields.qmd)　／　[物理数学の目次](index.qmd)　／　[接続と共変微分](connection.qmd)
 :::

@@ -117,6 +117,8 @@ $$
 $\mathbf r=R(\cos\omega t,\sin\omega t)$ を微分すると速度は $R\omega(-\sin\omega t,\cos\omega t)$。もう一度微分すると加速度は $-\omega^2\mathbf r$。半径の時間変化はゼロでも、単位基底が回るため加速度は消えない。
 :::
 
+**力学で使う**　[中心力と二体問題](../mechanics/central-motion.qmd)　／　[非慣性系と回転座標系](../mechanics/frames.qmd)
+
 ::: {.reading-links}
 [ユークリッド空間と等長変換](euclidean.qmd)　／　[物理数学の目次](index.qmd)　／　[円錐曲線と軌道](conics.qmd)
 

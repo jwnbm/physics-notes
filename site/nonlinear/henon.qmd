@@ -1,7 +1,15 @@
 ---
 title: エノン＝ハイレス系
-subtitle: 第Ⅳ編　非線形力学とカオス　第9章
+subtitle: 第Ⅶ編　非線形力学とカオス　第7章
 ---
+
+::: {.chapter-guide}
+**前提**　エネルギー面と断面
+
+**到達目標**　エネルギーによって規則領域とカオス領域が変わる様子を読む
+
+[数学の補足　多変数のテイラー展開と極値](../math/extrema.qmd)　／　[発展　カオスを数値で測る](lyapunov.qmd)
+:::
 
 **エネルギーを上げると断面の島はどう変わるか。**
 
@@ -58,7 +66,7 @@ $$
 <script src="../analytical-labs.js" defer></script>
 
 ::: {.reading-links}
-[第Ⅳ編の目次](index.qmd)
+[第Ⅶ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第8章　リアプノフ指数](lyapunov.qmd)　／　[第10章　標準写像](standard.qmd)
+[第6章　リアプノフ指数](lyapunov.qmd)　／　[第8章　標準写像](standard.qmd)
 :::

@@ -1,13 +1,13 @@
 ---
 title: 連続体力学の目次
-subtitle: 第Ⅵ編　全17章
+subtitle: 第Ⅸ編　全17章
 toc-depth: 2
 ---
 
 一つの粒子を追う記述から、場所ごとの密度・速度・応力を使う記述へ進む。固体と流体が共有する保存則を導き、材料の応答を表す式を変えて二つの運動を比べよう。
 
 ::: {.book-start}
-[第1章から読む](model.qmd) [実験から読む](#experiments) [導出をたどる](#derivations)
+[第1章から読む](model.qmd) [実験から読む](#experiments) [導出をたどる](#derivations) [学習マップ](../mechanics/map.qmd)
 :::
 
 ## 第1部　連続体の一般論
@@ -74,5 +74,5 @@ toc-depth: 2
 MIT OpenCourseWare, [Applications of Continuum Mechanics to Earth, Atmospheric, and Planetary Sciences（2006年春学期）](https://ocw.mit.edu/courses/12-005-applications-of-continuum-mechanics-to-earth-atmospheric-and-planetary-sciences-spring-2006/pages/lecture-notes/)。変形、応力、保存則を地球物理の問題に適用する講義ノートである。
 
 ::: {.reading-links}
-[第Ⅴ編](../advanced/index.qmd)　／　[物理数学](../math/index.qmd)　／　[計算物理学](../computational/index.qmd)
+[ホーム](../index.qmd)　／　[運動の例](../mechanics/examples.qmd)　／　[物理数学](../math/index.qmd)　／　[計算物理学](../computational/index.qmd)　／　[第Ⅹ編　非滑らかな力学と拘束系へ](../contact/index.qmd)
 :::

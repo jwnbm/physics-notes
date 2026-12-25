@@ -82,6 +82,8 @@ $\rho(r)=C/r^2$（$C>0$）は原点で発散する。半径 $R$ の球の質量�
 半径 $\varepsilon$ の小球を除けば $M_\varepsilon=4\pi C(R-\varepsilon)$。$\varepsilon\to0$ で $4\pi CR$ に収束する。体積要素の $r^2$ が密度の発散を打ち消す。
 :::
 
+**力学で使う**　[多体系と重心運動](../advanced/many.qmd)
+
 ::: {.reading-links}
 [二重積分と三重積分](multiple.qmd)　／　[物理数学の目次](index.qmd)　／　[重積分の応用](moments.qmd)
 :::

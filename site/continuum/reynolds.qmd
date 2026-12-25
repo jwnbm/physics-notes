@@ -1,7 +1,15 @@
 ---
 title: レイノルズ数と相似則
-subtitle: 第Ⅵ編　連続体力学　第16章
+subtitle: 第Ⅸ編　連続体力学　第16章
 ---
+
+::: {.chapter-guide}
+**前提**　慣性項と粘性項
+
+**到達目標**　模型実験と実物でそろえる無次元量を決める
+
+[数学の補足　バッキンガムのΠ定理と相似則](../math/similarity.qmd)　／　[発展　層流が不安定になるとき](turbulence.qmd)
+:::
 
 **小さな模型で実物と同じ流れを作るには何を合わせるか。**
 
@@ -38,7 +46,7 @@ $U=\mathrm{Re}\,\nu/L$ なので4倍。幾何学的相似と無次元の初期�
 [相似則](../math/similarity.qmd)では、模型と実物で流速をどう変えればよいかを求める。
 
 ::: {.reading-links}
-[第Ⅵ編の目次](index.qmd)
+[第Ⅸ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第15章　ナビエ・ストークス方程式](navier-stokes.qmd)　／　[第17章　流体の安定性と乱流への導入](turbulence.qmd)
 :::

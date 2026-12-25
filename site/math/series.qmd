@@ -58,6 +58,8 @@ $$
 $n>N$ では $1/n^2\le\int_{n-1}^n x^{-2}dx$。従って残りは $E_1\int_N^\infty x^{-2}dx=E_1/N$ 以下。100項で残りは第1モードのエネルギーの1%以下になる。
 :::
 
+**力学で使う**　[衝突写像とゼノ現象](../contact/impact.qmd)
+
 ::: {.reading-links}
 [実数の完備性](completeness.qmd)　／　[物理数学の目次](index.qmd)　／　[絶対収束と条件収束](absolute.qmd)
 :::

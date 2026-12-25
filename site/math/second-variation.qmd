@@ -65,6 +65,8 @@ $T=5\pi/(2\omega)$ のとき作用を減らす正弦モードは何本あるか�
 $n\pi/T<\omega$ すなわち $n<5/2$ で負になる。正整数では $n=1,2$ の2本で、これらの張る空間上で第二変分は負定値である。
 :::
 
+**力学で使う**　[試行経路を変えて作用の曲率を測る](../analytical/action.qmd#lab-action)
+
 ::: {.reading-links}
 [拘束条件付き変分問題](constraints-variation.qmd)　／　[物理数学の目次](index.qmd)　／　[多変数関数と場の変分](field-variation.qmd)
 :::

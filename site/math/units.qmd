@@ -49,6 +49,8 @@ $$
 $\hbar$ はエネルギーと時間の積の次元を持つ。したがって $\tau=\hbar/\Gamma$ である。
 :::
 
+**力学で使う**　[力学の基本概念](../mechanics/basics.qmd)
+
 ::: {.reading-links}
 [物理数学の目次](index.qmd)　／　[次元解析と無次元化](dimensions.qmd)
 :::

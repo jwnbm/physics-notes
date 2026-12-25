@@ -1,7 +1,15 @@
 ---
 title: ラックス対と戸田格子
-subtitle: 第Ⅲ編　対称性・保存量と可積分系　第15章
+subtitle: 第Ⅵ編　可積分系　第11章
 ---
+
+::: {.chapter-guide}
+**前提**　行列の交換子と格子振動
+
+**到達目標**　ラックス方程式から固有値の保存を説明する
+
+[数学の補足　行列関数とスペクトル分解](../math/matrix-functions.qmd)　／　[研究　FPUT再帰と熱平衡化](#fput)
+:::
 
 **非線形な粒子列にどうやって保存量を見つけるか。**
 
@@ -158,7 +166,7 @@ $N=16$、初期変位 $x_j=2\sin(j\pi/17)$、初速度はゼロ。まず $\beta=
 :::
 
 ::: {.reading-links}
-[第Ⅲ編の目次](index.qmd)
+[第Ⅵ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第14章　剛体の自由回転と可積分性](euler.qmd)　／　[第Ⅳ編　非線形力学とカオスへ](../nonlinear/index.qmd)
+[第10章　剛体の自由回転と可積分性](euler.qmd)　／　[第Ⅶ編　非線形力学とカオスへ](../nonlinear/index.qmd)
 :::

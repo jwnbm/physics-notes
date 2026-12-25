@@ -73,6 +73,8 @@ $m=k=1,\ b=0.2,\ \Omega=1,\ F_0=1$ なら $Z$ は？
 $Z=1/(0.2i)=-5i$。実際の定常解は $5\sin t$ である。
 :::
 
+**力学で使う**　[単振動と位相](../waves/spring.qmd)　／　[複素振幅と周波数応答](../waves/response.qmd)　／　[反射・透過・干渉](../waves/boundary.qmd)
+
 ::: {.reading-links}
 [複素数と複素平面](complex-plane.qmd)　／　[物理数学の目次](index.qmd)　／　[複素初等関数と対数の枝](branches.qmd)
 :::

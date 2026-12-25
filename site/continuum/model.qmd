@@ -1,7 +1,15 @@
 ---
 title: 連続体モデルと物質点
-subtitle: 第Ⅵ編　連続体力学　第1章
+subtitle: 第Ⅸ編　連続体力学　第1章
 ---
+
+::: {.chapter-guide}
+**前提**　密度と空間尺度
+
+**到達目標**　連続体近似が有効な平均化の長さを選ぶ
+
+[数学の補足　次元解析と無次元化](../math/dimensions.qmd)　／　[発展　格子を連続体とみなす誤差](../waves/limit.qmd)
+:::
 
 **水一滴をどこまで細かく分けてよいか。**
 
@@ -38,7 +46,7 @@ $$
 :::
 
 ::: {.reading-links}
-[第Ⅵ編の目次](index.qmd)
+[第Ⅸ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第Ⅴ編へ](../advanced/index.qmd)　／　[第2章　物質表示と空間表示](coordinates.qmd)
+[第Ⅷ編　多体問題と天体力学へ](../advanced/index.qmd)　／　[第2章　物質表示と空間表示](coordinates.qmd)
 :::

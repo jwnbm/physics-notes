@@ -1,7 +1,15 @@
 ---
 title: 拘束系のハミルトン力学
-subtitle: 第Ⅱ編　解析力学　第19章
+subtitle: 第Ⅲ編　解析力学　第19章
 ---
+
+::: {.chapter-guide}
+**前提**　ルジャンドル変換と括弧
+
+**到達目標**　速度を復元できないときの拘束と整合条件を調べる
+
+[数学の補足　行列・行列式と階数](../math/matrix.qmd)　／　[発展　ディラックの拘束理論　運動量が独立でない例](#dirac)
+:::
 
 **発展**　[正準方程式](hamilton.qmd#legendre)では速度から運動量への変換を逆に解いた。速度についてのヘッセ行列 $\partial^2 L/\partial\dot q_i\partial\dot q_j$ が特異なら、その操作をそのまま使えない。
 
@@ -62,7 +70,7 @@ $$
 :::
 
 ::: {.reading-links}
-[第Ⅱ編の目次](index.qmd)
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第18章　作用・角変数](angles.qmd)　／　[第20章　連続体と場の解析力学](fields.qmd)
 :::

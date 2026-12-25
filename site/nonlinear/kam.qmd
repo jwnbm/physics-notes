@@ -1,7 +1,15 @@
 ---
 title: KAM定理と不変トーラス
-subtitle: 第Ⅳ編　非線形力学とカオス　第6章
+subtitle: 第Ⅶ編　非線形力学とカオス　第4章
 ---
+
+::: {.chapter-guide}
+**前提**　不変トーラスと共鳴
+
+**到達目標**　摂動後も残るトーラスと共鳴領域を見分ける
+
+[数学の補足　位相・周期格子と閉曲線](../math/topology.qmd)　／　[発展　共鳴網と遷移鎖](#network)
+:::
 
 **小さな相互作用を加えると、どのトーラスが残るか。**
 
@@ -101,7 +109,7 @@ $\alpha=1.501$ とし、全正整数 $q$ で $\min_p\vert q\alpha-p\vert\ge0.01/
 :::
 
 ::: {.reading-links}
-[第Ⅳ編の目次](index.qmd)
+[第Ⅶ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第5章　摂動論と共鳴](resonance.qmd)　／　[第7章　分岐とカオス](chaos.qmd)
+[第3章　摂動論と共鳴](resonance.qmd)　／　[第5章　分岐とカオス](chaos.qmd)
 :::

@@ -1,7 +1,15 @@
 ---
 title: 連続体と場の解析力学
-subtitle: 第Ⅱ編　解析力学　第20章
+subtitle: 第Ⅲ編　解析力学　第20章
 ---
+
+::: {.chapter-guide}
+**前提**　固定端変分と波動方程式
+
+**到達目標**　弦の作用密度から波動方程式と保存流を導く
+
+[数学の補足　多変数関数と場の変分](../math/field-variation.qmd)　／　[発展　場のネーター定理と運動量流](#field-momentum)
+:::
 
 **弦のどの点にも運動方程式を与えるには、何を変分すればよいか。**
 
@@ -126,7 +134,7 @@ $$
 [場の変分](../math/field-variation.qmd)で、時間と空間の部分積分を一つずつ確認できる。
 
 ::: {.reading-links}
-[第Ⅱ編の目次](index.qmd)
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第19章　拘束系のハミルトン力学](dirac.qmd)　／　[第Ⅲ編　対称性・保存量と可積分系へ](../integrable/index.qmd)
+[第19章　拘束系のハミルトン力学](dirac.qmd)　／　[第Ⅳ編　力学系と安定性へ](../systems/index.qmd)
 :::

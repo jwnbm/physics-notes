@@ -69,6 +69,8 @@ $F(s)=\int_0^\infty s e^{-sx}\,dx$ を $s\ge0$ で調べる。$s=0$ で右微分
 $s>0$ では $[-e^{-sx}]_0^\infty=1$ だが $F(0)=0$。連続ですらない。$s=0$ で被積分関数を微分すると1になり、無限区間で積分できない。
 :::
 
+**力学で使う**　[周期からポテンシャルを推定する](../inverse/period.qmd)
+
 ::: {.reading-links}
 [広義積分](improper.qmd)　／　[物理数学の目次](index.qmd)　／　[多変数関数の極限と連続性](limits-many.qmd)
 :::

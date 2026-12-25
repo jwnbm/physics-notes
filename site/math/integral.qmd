@@ -91,6 +91,8 @@ $0\le t\le 2$ 秒で速度の数値が $v(t)=2-2t$（$\mathrm{m/s}$）なら、�
 変位は $[2t-t^2]_0^2=0$。$t=1$ で速度が負に変わるので、距離は $[2t-t^2]_0^1-[2t-t^2]_1^2=2\,\mathrm m$ となる。
 :::
 
+**力学で使う**　[運動量と力積](../mechanics/momentum.qmd)
+
 ::: {.reading-links}
 [テイラー展開と近似誤差](taylor.qmd)　／　[物理数学の目次](index.qmd)　／　[積分の計算法](techniques.qmd)
 :::

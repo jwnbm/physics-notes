@@ -65,6 +65,8 @@ $$
 積分変数を $u=t-\tau$ と置けば $e^{-i\omega\tau}\hat f(\omega)$。絶対値は変わらない。
 :::
 
+**力学で使う**　[速度相関と拡散係数](../statistical/correlation.qmd)
+
 ::: {.reading-links}
 [パーセバルの等式とプランシュレルの定理](parseval.qmd)　／　[物理数学の目次](index.qmd)　／　[ディラックのデルタ関数と超関数](delta.qmd)
 

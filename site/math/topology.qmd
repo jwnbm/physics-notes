@@ -47,6 +47,8 @@ $$
 $t=1.3,\ s=2.2$ なので $0.2a+0.3b=(0.7,0.3)$。元の点との差は $2a+b$。
 :::
 
+**力学で使う**　[作用・角変数](../analytical/angles.qmd)　／　[振り子と不変トーラス](../integrable/pendula.qmd)　／　[球面振り子とモノドロミー](../integrable/spherical.qmd)　／　[KAM定理と不変トーラス](../nonlinear/kam.qmd)
+
 ::: {.reading-links}
 [連結性とコンパクト性](connected.qmd)　／　[物理数学の目次](index.qmd)　／　[ホモトピーと基本群](homotopy.qmd)
 :::

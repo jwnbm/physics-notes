@@ -53,6 +53,8 @@ $\iota$ は境界から内部を含む多様体への包含写像であり、$\i
 境界のない球面で $\int d\alpha=0$ のはずだが、$\int\omega=4\pi R^2>0$。従って大域的には書けない。局所的な表示が可能でも全体では条件が変わる。
 :::
 
+**力学で使う**　[渦度と循環](../continuum/vorticity.qmd)
+
 ::: {.reading-links}
 [微分形式と外微分](forms.qmd)　／　[物理数学の目次](index.qmd)　／　[リー微分と流れ](lie-derivative.qmd)
 :::

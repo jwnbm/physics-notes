@@ -53,6 +53,8 @@ $(2xy+1)dx+(x^2+2y)dy=0$ で保存される関数を求めよう。
 $M_y=N_x=2x$。$M$ を $x$ で積分すると $U=x^2y+x+g(y)$。$U_y=N$ から $g'=2y$ なので $U=x^2y+x+y^2$ と取れる。
 :::
 
+**力学で使う**　[ヤコビの最終乗式](../analytical/last-multiplier.qmd)
+
 ::: {.reading-links}
 [同次形・ベルヌーイ型・リッカチ型](substitutions.qmd)　／　[物理数学の目次](index.qmd)　／　[高階線形方程式の解空間](linear-theory.qmd)
 :::

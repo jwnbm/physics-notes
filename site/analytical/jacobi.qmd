@@ -1,7 +1,15 @@
 ---
 title: ハミルトン＝ヤコビ理論
-subtitle: 第Ⅱ編　解析力学　第17章
+subtitle: 第Ⅲ編　解析力学　第17章
 ---
+
+::: {.chapter-guide}
+**前提**　母関数と偏微分
+
+**到達目標**　主関数の変数分離から軌道の族を得る
+
+[数学の補足　初期条件と境界条件](../math/pde.qmd)　／　[発展　分離定数と対称性](../integrable/separation.qmd)
+:::
 
 **軌道を一本ずつ積分せずに、運動を一つの関数にまとめられるか。**
 
@@ -67,7 +75,7 @@ $m=2,\ a=4,\ \beta_x=1$ で $t=3$ の位置は？
 :::
 
 ::: {.reading-links}
-[第Ⅱ編の目次](index.qmd)
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第16章　正準変換](canonical.qmd)　／　[第18章　作用・角変数](angles.qmd)
 :::

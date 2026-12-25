@@ -50,6 +50,8 @@ $A_i v=e_i\times v$ と取る。$[A_x,A_y]=A_z$ と巡回関係があり、$J_i=
 左と右の $A$ から交差項 $h^2AB/2,\ h^2BA/2$ が一つずつ出る。純粋な項も合わせて二次は $h^2(A+B)^2/2$。従って指数 $e^{h(A+B)}$ との差は $O(h^3)$ に小さくなる。
 :::
 
+**力学で使う**　[対称性とネーターの定理](../analytical/noether.qmd)　／　[運動量写像](../geometry/momentum.qmd)　／　[逆ネーターの定理](../analytical/inverse-noether.qmd)
+
 ::: {.reading-links}
 [リー群とリー代数](lie.qmd)　／　[物理数学の目次](index.qmd)　／　[三次元回転群 SO(3)](rotations.qmd)
 :::

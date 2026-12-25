@@ -80,6 +80,8 @@ $\mathcal H_S=0$ なら最初の二式は通常の正準方程式になる。[�
 前者では括弧は0でラグランジュ部分空間を張る。後者では括弧が1で、二方向が有向面積を持つ。
 :::
 
+**力学で使う**　[正準変換](../analytical/canonical.qmd)　／　[ハミルトンベクトル場](../geometry/hamiltonian.qmd)　／　[リウヴィル可積分性](../analytical/integrability.qmd)
+
 ::: {.reading-links}
 [リー微分と流れ](lie-derivative.qmd)　／　[物理数学の目次](index.qmd)
 :::

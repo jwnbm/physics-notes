@@ -51,6 +51,8 @@ $\alpha=x\,dy-y\,dx$ の単位円上での反時計回りの積分は？
 $d\alpha=2dx\wedge dy$ なので $2\pi$。角度を直接代入しても同じ値になる。
 :::
 
+**力学で使う**　[位相空間とリウヴィルの定理](../analytical/phase.qmd)　／　[シンプレクティック多様体](../geometry/form.qmd)　／　[速度拘束と許される経路](../contact/velocity.qmd)
+
 ::: {.reading-links}
 [リッチテンソルとスカラー曲率](ricci.qmd)　／　[物理数学の目次](index.qmd)　／　[一般化されたストークスの定理](stokes.qmd)
 :::

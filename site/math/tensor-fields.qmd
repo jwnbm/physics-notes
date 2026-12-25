@@ -50,6 +50,8 @@ $B=dq^1\otimes dq^2+dq^2\otimes dq^1$ なら $B(v,v)$ はいくらか。変換�
 二項とも $v^1v^2$ なので合計 $2v^1v^2$。$dq^1=dQ^1/2$ より $B'_{12}=1/2$。第1成分の倍率2と打ち消し合う。
 :::
 
+**力学で使う**　[変形とひずみ](../continuum/strain.qmd)
+
 ::: {.reading-links}
 [接空間と余接空間](cotangent.qmd)　／　[物理数学の目次](index.qmd)　／　[計量テンソルと線素](metric.qmd)
 :::

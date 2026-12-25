@@ -158,6 +158,8 @@ $$
 連鎖律から $\dot x=-A\omega\sin(\omega t+\phi)$。もう一度微分すると $\ddot x=-A\omega^2\cos(\omega t+\phi)=-\omega^2 x$。位相 $\phi$ によらず、変位と逆向きに加速する。
 :::
 
+**力学で使う**　[分散関係と群速度](../waves/dispersion.qmd)
+
 ::: {.reading-links}
 [極限と連続性](limits.qmd)　／　[物理数学の目次](index.qmd)　／　[初等関数の微分](elementary.qmd)
 

@@ -67,6 +67,8 @@ $R$ が $x,y,z$ 軸を巡回して $e_x\mapsto e_y\mapsto e_z\mapsto e_x$ と移
 全成分が等しいベクトルが固定されるので軸は $(1,1,1)/\sqrt3$。跡は0なので $\cos\theta=-1/2$。この軸の正方向に右ねじで $2\pi/3$ 回すと公式から $e_x$ が $e_y$ へ移る。
 :::
 
+**力学で使う**　[剛体の解析力学](../analytical/top.qmd)　／　[リー群とリー代数](../geometry/rotations.qmd)　／　[剛体の自由回転と可積分性](../integrable/euler.qmd)
+
 ::: {.reading-links}
 [指数写像と交換関係](generators.qmd)　／　[物理数学の目次](index.qmd)　／　[ユニタリ群と特殊ユニタリ群](unitary-groups.qmd)
 :::

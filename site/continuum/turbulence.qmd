@@ -1,7 +1,15 @@
 ---
 title: 流体の安定性と乱流への導入
-subtitle: 第Ⅵ編　連続体力学　第17章
+subtitle: 第Ⅸ編　連続体力学　第17章
 ---
+
+::: {.chapter-guide}
+**前提**　基底流と摂動
+
+**到達目標**　流れの安定性と乱流遷移を区別する
+
+[数学の補足　定数係数線形微分方程式](../math/linear-ode.qmd)　／　[発展　初期値のずれが成長する速さ](../nonlinear/lyapunov.qmd)
+:::
 
 **平均流速だけで運動量の輸送を予測できるか。**
 
@@ -46,7 +54,7 @@ $$
 速度の揺らぎの積を平均する意味は、[分散と共分散](../math/expectation.qmd)で確認できる。
 
 ::: {.reading-links}
-[第Ⅵ編の目次](index.qmd)
+[第Ⅸ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第16章　レイノルズ数と相似則](reynolds.qmd)　／　[計算物理学へ](../computational/index.qmd)
+[第16章　レイノルズ数と相似則](reynolds.qmd)　／　[第Ⅹ編　非滑らかな力学と拘束系へ](../contact/index.qmd)
 :::

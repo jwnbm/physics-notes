@@ -3,6 +3,14 @@ title: 仕事とエネルギー
 subtitle: 第Ⅰ編　ニュートン力学　第5章
 ---
 
+::: {.chapter-guide}
+**前提**　力と変位の内積
+
+**到達目標**　経路に沿って仕事を求め、力学的エネルギーの収支を立てる
+
+[数学の補足　線積分と保存力](../math/line-integral.qmd)　／　[発展　エネルギー図の読み方](#energy-diagram)
+:::
+
 [第4章の最後](equation.qmd#eq-speed-position)では、一定の力を受ける直線運動で、力と変位の積が $\tfrac12 mv^2$ の変化に等しいことを見た。力の大きさや向きが途中で変わる場合には、経路を短く区切り、各区間で力が進行方向にどれだけ働いたかを足し合わせる。
 
 ## 物理的な原理　仕事と仕事率 {.principle}
@@ -390,7 +398,7 @@ $$
 ::: {.reading-links}
 [例18　最速降下曲線](brachistochrone.qmd)　／　[内積・線積分と勾配](../math/line-integral.qmd)
 
-[第Ⅰ編の目次](index.qmd)
+[第Ⅰ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第4章　運動方程式と初期条件](equation.qmd)　／　[第6章　運動量と力積](momentum.qmd)
 :::

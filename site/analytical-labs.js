@@ -734,7 +734,8 @@
     ?? window.specialScenes?.(helpers)[key]
     ?? window.mathScenes?.(helpers)[key]
     ?? window.dynamicsScenes?.(helpers)[key]
-    ?? window.phaseScenes?.(helpers)[key];
+    ?? window.phaseScenes?.(helpers)[key]
+    ?? window.mechanicsScenes?.(helpers)[key];
   const angles = ['intro','virtual-work','constraints'].includes(key);
   const steps = angles ? 360 : key==='torus' ? 1200 : 1000;
   function position(t) {

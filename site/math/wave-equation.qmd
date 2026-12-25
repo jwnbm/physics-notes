@@ -67,6 +67,8 @@ $$
 積分区間 $[-ct,ct]$ のうち速度が非零の長さは $2\min(ct,a)$。従って $u(0,t)=v_0\min(t,a/c)$。不連続な初速度なので波面上では滑らかな古典解を仮定せず、区分的な解として読む。
 :::
 
+**力学で使う**　[連続体と波動](../mechanics/waves.qmd)　／　[波動方程式と初期値](../waves/wave.qmd)　／　[弾性波と縦波・横波](../continuum/elastic-waves.qmd)
+
 ::: {.reading-links}
 [スツルム・リウヴィル理論](sturm.qmd)　／　[物理数学の目次](index.qmd)　／　[熱伝導方程式と熱核](heat.qmd)
 :::

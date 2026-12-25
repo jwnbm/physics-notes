@@ -1,7 +1,15 @@
 ---
 title: 第一積分と保存量の独立性
-subtitle: 第Ⅲ編　対称性・保存量と可積分系　第1章
+subtitle: 第Ⅵ編　可積分系　第1章
 ---
+
+::: {.chapter-guide}
+**前提**　保存量と勾配
+
+**到達目標**　微分の階数から独立な第一積分の数を判定する
+
+[数学の補足　ヤコビ行列と逆関数定理](../math/jacobian.qmd)　／　[発展　保存量の候補を探す](search.qmd)
+:::
 
 **同じ運動から何個の独立な情報を取り出せるか。**
 
@@ -74,7 +82,7 @@ $dH=p\,dp+q\,dq$ なので原点だけである。ここでは正則な閉曲線
 :::
 
 ::: {.reading-links}
-[第Ⅲ編の目次](index.qmd)
+[第Ⅵ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第Ⅱ編へ](../analytical/index.qmd)　／　[第2章　対称性と保存則の具体例](symmetries.qmd)
+[第Ⅴ編　対称性と幾何学的力学へ](../geometry/index.qmd)　／　[第2章　リウヴィル可積分性](../analytical/integrability.qmd)
 :::

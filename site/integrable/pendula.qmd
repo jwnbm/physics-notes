@@ -1,7 +1,15 @@
 ---
 title: 振り子と不変トーラス
-subtitle: 第Ⅲ編　対称性・保存量と可積分系　第7章
+subtitle: 第Ⅵ編　可積分系　第3章
 ---
+
+::: {.chapter-guide}
+**前提**　振り子と角変数
+
+**到達目標**　位相円筒を組み合わせ、周期軌道と準周期軌道を区別する
+
+[数学の補足　位相・周期格子と閉曲線](../math/topology.qmd)　／　[発展　セパラトリクスを時刻の関数として解く](#homoclinic)
+:::
 
 **振り子を一つ増やすと、円がなぜトーラスになるのか。**
 
@@ -115,7 +123,7 @@ $t\to-\infty$ で $(-\pi,0)$ から出て、$t\to+\infty$ で $(\pi,0)$ へ入�
 <script src="../analytical-labs.js" defer></script>
 
 ::: {.reading-links}
-[第Ⅲ編の目次](index.qmd)
+[第Ⅵ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第6章　リウヴィル可積分性](../analytical/integrability.qmd)　／　[第8章　作用・角変数と断熱不変量](adiabatic.qmd)
+[第2章　リウヴィル可積分性](../analytical/integrability.qmd)　／　[第4章　作用・角変数と断熱不変量](adiabatic.qmd)
 :::

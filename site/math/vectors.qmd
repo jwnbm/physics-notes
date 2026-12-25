@@ -145,6 +145,8 @@ $$
 成分ごとに微分すると $\mathbf v=(3,4-2t)$。$t=2$ で速度は $(3,0)$、速さはその大きさ 3 となる。
 :::
 
+**力学で使う**　[ニュートンの運動法則](../mechanics/newton.qmd)　／　[角運動量と力のモーメント](../mechanics/rotation.qmd)
+
 ::: {.reading-links}
 [物理数学の目次](index.qmd)　／　[ベクトル空間と線形写像](spaces.qmd)
 

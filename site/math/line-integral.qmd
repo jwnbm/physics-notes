@@ -163,6 +163,8 @@ $\mathbf F=(-ky,-kx)$ が保存力か調べ、$(0,0)$ から $(a,b)$ までの�
 $U_x=ky$ から $U=kxy+C(y)$。$U_y=kx$ を満たすには $C'(y)=0$ でよい。従って保存力で、仕事は $-kab$。先に $x$ 軸上を進み、次に鉛直に進んでも $0+\int_0^b(-ka)dy=-kab$ となる。
 :::
 
+**力学で使う**　[仕事とエネルギー](../mechanics/energy.qmd)　／　[ベルヌーイの定理](../continuum/bernoulli.qmd)
+
 ::: {.reading-links}
 [スカラー場とベクトル場](fields.qmd)　／　[物理数学の目次](index.qmd)　／　[面積分と流束](surface.qmd)
 

@@ -61,6 +61,8 @@ $r=2+\eta$ として小さなずれの緩和時間を見積もれ。
 右辺を $r=2$ で微分すると $-\varepsilon$。$\eta'\simeq-\varepsilon\eta$ だから緩和時間は $1/\varepsilon$。
 :::
 
+**力学で使う**　[作用・角変数と断熱不変量](../integrable/adiabatic.qmd)　／　[ビリアル定理](../advanced/virial.qmd)
+
 ::: {.reading-links}
 [多重尺度法](scales.qmd)　／　[物理数学の目次](index.qmd)　／　[特異摂動と境界層](layer.qmd)
 :::

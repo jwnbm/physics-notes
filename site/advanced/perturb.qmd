@@ -1,7 +1,15 @@
 ---
 title: 摂動と近点移動
-subtitle: 第Ⅴ編　多体問題と天体力学　第7章
+subtitle: 第Ⅷ編　多体問題と天体力学　第7章
 ---
+
+::: {.chapter-guide}
+**前提**　ケプラー軌道と摂動
+
+**到達目標**　中心力の補正が一周ごとに生む近点のずれを見積もる
+
+[数学の補足　正則摂動法](../math/regular.qmd)　／　[発展　ガウスの惑星方程式　摂動加速度を六要素の変化へ](#gauss)
+:::
 
 **逆二乗則をわずかに変えると何が失われるか。**
 
@@ -94,7 +102,7 @@ $m\beta/L^2=0.001$ とする。一次近似で一周のずれは何度か。
 :::
 
 ::: {.reading-links}
-[第Ⅴ編の目次](index.qmd)
+[第Ⅷ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第6章　中心力による散乱](scattering.qmd)　／　[第Ⅵ編　連続体力学へ](../continuum/index.qmd)
+[第6章　中心力による散乱](scattering.qmd)　／　[第Ⅸ編　連続体力学へ](../continuum/index.qmd)
 :::

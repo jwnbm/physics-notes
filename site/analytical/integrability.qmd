@@ -1,11 +1,19 @@
 ---
 title: リウヴィル可積分性
-subtitle: 第Ⅲ編　対称性・保存量と可積分系　第6章
+subtitle: 第Ⅵ編　可積分系　第2章
 ---
+
+::: {.chapter-guide}
+**前提**　独立性とポアソン括弧
+
+**到達目標**　独立で可換な積分を数え、不変トーラスが現れる条件を述べる
+
+[数学の補足　シンプレクティック幾何学](../math/symplectic.qmd)　／　[発展　証明　なぜ正則な共通等位面はトーラスになるか](#period-lattice)
+:::
 
 **二つの振動を重ねた軌道がいつまでも閉じないとき、運動方程式は解けていないのだろうか。**
 
-[第18章の作用・角変数](angles.qmd)を二自由度に広げよう。各振動のエネルギーは一定でも、二つの位相が同時に出発点へ戻るとは限らない。ここで区別したいのは、運動を積分で求められることと、軌道が周期的であることだ。
+[第Ⅲ編第18章の作用・角変数](angles.qmd)を二自由度に広げよう。各振動のエネルギーは一定でも、二つの位相が同時に出発点へ戻るとは限らない。ここで区別したいのは、運動を積分で求められることと、軌道が周期的であることだ。
 
 ## 保存量を数える前に {#first-integrals .principle}
 
@@ -177,13 +185,13 @@ $\omega=(2,3)$ の直線流が初めて同時に出発点に戻る時刻は？
 ::: {.callout-tip collapse="true"}
 ## 考え方と答え
 
-$H=H_x+H_y$ なので独立なのは二つだけである。等振動数ならさらに $L_z=xp_y-yp_x$ が保存し、一般の点で三つ目の独立な量になる。[第8章の実験](noether.qmd#lab-noether)で比を1からずらして確認しよう。
+$H=H_x+H_y$ なので独立なのは二つだけである。等振動数ならさらに $L_z=xp_y-yp_x$ が保存し、一般の点で三つ目の独立な量になる。[第Ⅲ編第8章の実験](noether.qmd#lab-noether)で比を1からずらして確認しよう。
 :::
 
 定理の証明はケンブリッジ大学の講義ノート [Integrable Systems の定理1.2.2](https://www.damtp.cam.ac.uk/user/md327/ISlecture_notes_2026.pdf#page=10)を参照。
 
 ::: {.reading-links}
-[第Ⅲ編の目次](../integrable/index.qmd)
+[第Ⅵ編の目次](../integrable/index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第5章　保存量の探索法](../integrable/search.qmd)　／　[第7章　振り子と不変トーラス](../integrable/pendula.qmd)
+[第1章　第一積分と保存量の独立性](../integrable/independence.qmd)　／　[第3章　振り子と不変トーラス](../integrable/pendula.qmd)
 :::

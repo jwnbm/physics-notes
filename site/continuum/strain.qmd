@@ -1,7 +1,15 @@
 ---
 title: 変形とひずみ
-subtitle: 第Ⅵ編　連続体力学　第7章
+subtitle: 第Ⅸ編　連続体力学　第7章
 ---
+
+::: {.chapter-guide}
+**前提**　変位場と偏微分
+
+**到達目標**　剛体回転と微小ひずみを区別する
+
+[数学の補足　テンソル場と座標変換](../math/tensor-fields.qmd)　／　[発展　ひずみから応力を決める](elasticity.qmd)
+:::
 
 **小さな回転と、形の変化をどう区別するか。**
 
@@ -38,7 +46,7 @@ $\mathbf u=(-ay,ax)$ は微小回転で対称部分がゼロ。一方、$\mathbf
 :::
 
 ::: {.reading-links}
-[第Ⅵ編の目次](index.qmd)
+[第Ⅸ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第6章　連続体のエネルギー保存](energy.qmd)　／　[第8章　フックの法則と弾性定数](elasticity.qmd)
 :::

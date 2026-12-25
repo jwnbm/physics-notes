@@ -1,7 +1,15 @@
 ---
 title: 完全流体とオイラー方程式
-subtitle: 第Ⅵ編　連続体力学　第12章
+subtitle: 第Ⅸ編　連続体力学　第12章
 ---
+
+::: {.chapter-guide}
+**前提**　物質微分と圧力
+
+**到達目標**　粘性を無視した速度場の方程式を立てる
+
+[数学の補足　発散・回転・ラプラシアン](../math/operators.qmd)　／　[発展　循環の時間変化](vorticity.qmd)
+:::
 
 **曲がる流線の内側と外側のどちらが高圧か。**
 
@@ -42,7 +50,7 @@ $$
 :::
 
 ::: {.reading-links}
-[第Ⅵ編の目次](index.qmd)
+[第Ⅸ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第11章　静止流体と圧力](pressure.qmd)　／　[第13章　ベルヌーイの定理](bernoulli.qmd)
 :::

@@ -65,6 +65,8 @@ $u(0,t)=u(L,t)=0$ をすべての $t\ge0$ で課すなら、時刻0で連続な�
 減衰時間は $1/(\kappa k^2)$ なので1/4、周期は $2\pi/(ck)$ なので半分。
 :::
 
+**力学で使う**　[ハミルトン＝ヤコビ理論](../analytical/jacobi.qmd)　／　[ナビエ・ストークス方程式](../continuum/navier-stokes.qmd)
+
 ::: {.reading-links}
 [偏微分方程式の分類](pde-types.qmd)　／　[物理数学の目次](index.qmd)　／　[特性曲線法と移流](characteristics.qmd)
 

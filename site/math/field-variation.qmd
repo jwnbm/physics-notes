@@ -60,6 +60,8 @@ $$
 $P=T(x)\nabla u$ なので $-\nabla\cdot(T\nabla u)=p$。積の微分により $-T\Delta u-\nabla T\cdot\nabla u=p$ となる。係数を微分の外へ出せるのは一定の場合である。
 :::
 
+**力学で使う**　[連続体と場の解析力学](../analytical/fields.qmd)
+
 ::: {.reading-links}
 [第二変分と極小条件](second-variation.qmd)　／　[物理数学の目次](index.qmd)　／　[汎関数微分と応答](functional-derivative.qmd)
 :::

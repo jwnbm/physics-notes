@@ -59,6 +59,8 @@ $$
 $\theta=au$ とおくと $u''+u-a^2u^3/6=O(a^4)$。$A=1,\ \varepsilon=-a^2/6$ に相当し、$\omega=1-a^2/16+O(a^4)$。周期は $2\pi(1+a^2/16+O(a^4))$ となり、[楕円積分](elliptic.qmd)からも求められる。
 :::
 
+**力学で使う**　[非線形振動と振幅依存性](../waves/duffing.qmd)　／　[非線形振動](../nonlinear/nonlinear.qmd)
+
 ::: {.reading-links}
 [永年項と近似の破綻](secular.qmd)　／　[物理数学の目次](index.qmd)　／　[多重尺度法](scales.qmd)
 :::

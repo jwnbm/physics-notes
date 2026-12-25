@@ -1,13 +1,13 @@
 ---
 title: 解析力学の目次
-subtitle: 第Ⅱ編　全20章
+subtitle: 第Ⅲ編　全20章
 toc-depth: 2
 ---
 
 振り子の棒の力を消す工夫から始めて、対称性、位相空間、弦の波までをたどる。まず動きを見たいときは[単振り子の実験](lagrange.qmd#pendulum-lab)を開こう。
 
 ::: {.book-start}
-[第1章から読む](intro.qmd) [実験から読む](#experiments) [導出をたどる](#derivations)
+[第1章から読む](intro.qmd) [実験から読む](#experiments) [導出をたどる](#derivations) [学習マップ](../mechanics/map.qmd)
 :::
 
 ## 第1部　ニュートン力学から解析力学へ
@@ -129,10 +129,10 @@ toc-depth: 2
 - [境界項と保存則](noether.qmd#boundary-examples)から[速度拘束](constraints.qmd#nonholonomic)と[ディラック括弧](dirac.qmd#dirac)へ
 - [シンプレクティック形式](phase.qmd#two-form)、[ヤコビ恒等式](brackets.qmd#jacobi-proof)、[四つの母関数](canonical.qmd#four-functions)
 
-## 第Ⅲ編へ　対称性・保存量と可積分系 {#integrals}
+## 保存量から先へ {#integrals}
 
-[対称性・保存量と可積分系の目次](../integrable/index.qmd)から、第一積分の独立性、逆ネーターの定理、ヤコビの最終乗式へ進む。振り子の実験は[位相円筒](../integrable/pendula.qmd#cylinder)と[不変トーラス](../integrable/pendula.qmd#torus)で比較できる。
+[運動量写像](../geometry/momentum.qmd)で対称性を整理し、[可積分系](../integrable/index.qmd)で独立な保存量を数える。保存量から対称性を復元する道筋は[逆問題](../inverse/index.qmd)にまとめた。[位相円筒](../integrable/pendula.qmd#cylinder)と[不変トーラス](../integrable/pendula.qmd#torus)で振り子の数を変えてみよう。
 
 ::: {.reading-links}
-[ホーム](../index.qmd)　／　[運動の例](../mechanics/examples.qmd)　／　[物理数学](../math/index.qmd)　／　[第Ⅲ編　対称性・保存量と可積分系へ](../integrable/index.qmd)
+[ホーム](../index.qmd)　／　[運動の例](../mechanics/examples.qmd)　／　[物理数学](../math/index.qmd)　／　[計算物理学](../computational/index.qmd)　／　[第Ⅳ編　力学系と安定性へ](../systems/index.qmd)
 :::

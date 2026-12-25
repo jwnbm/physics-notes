@@ -39,6 +39,8 @@ $\mathrm{tr}(Q\sigma Q^T)=\mathrm{tr}(\sigma Q^T Q)=\mathrm{tr}\,\sigma$。二�
 $\mathbf n=(1,1)^T/\sqrt2$ なので面力は $\sigma\mathbf n=(s,0)^T/\sqrt2$。垂直応力は $\mathbf n^T\sigma\mathbf n=s/2$。接線方向の単位ベクトル $(-1,1)^T/\sqrt2$ との内積は $-s/2$ だから、せん断応力の大きさは $|s|/2$ である。
 :::
 
+**力学で使う**　[剛体の三次元運動](../mechanics/rigid-body.qmd)　／　[等方調和振動子とフラドキンテンソル](../integrable/fradkin.qmd)　／　[応力テンソルと運動量保存](../continuum/stress.qmd)
+
 ::: {.reading-links}
 [行列関数とスペクトル分解](matrix-functions.qmd)　／　[物理数学の目次](index.qmd)
 

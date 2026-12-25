@@ -1,0 +1,41 @@
+---
+title: 力学の数理実験集
+subtitle: 各編の代表的な実験と確かめ方
+---
+
+予想してから再生し、一つの条件だけを動かそう。数値計算を使う実験では、理論式が分かっている場合にまず一致を調べる。
+
+## 動きを予想する
+
+| 実験 | 変えるもの | 見るもの |
+|:---|:---|:---|
+| [Ⅰ　フーコーの振り子](frames.qmd#foucault-view) | 自転角 | 床と振動面の相対角 |
+| [Ⅱ　共振](../waves/drive.qmd#lab-peaks) | 抵抗の強さ | 変位と平均仕事率のピーク |
+| [Ⅲ　振り子の回転](../analytical/hamilton.qmd#lab-pendulum-level) | エネルギー | 折り返しとセパラトリクス |
+| [Ⅳ　極限周期軌道](../systems/cycles.qmd#lab-cycle) | 初期半径 | 一周後の半径のずれ |
+
+## 変わらない量を探す
+
+| 実験 | 変えるもの | 見るもの |
+|:---|:---|:---|
+| [Ⅴ　余接空間](../geometry/bundles.qmd#lab-dual) | 座標の倍率 | 運動量と速度の積 |
+| [Ⅵ　断熱不変量](../integrable/adiabatic.qmd#lab-adiabatic) | 硬さを変える時間 | 作用変数の変化 |
+| [Ⅶ　標準写像](../nonlinear/standard.qmd) | 摂動の強さ | 島と周囲の点列 |
+| [Ⅷ　天体の軌道](../advanced/index.qmd#experiments) | 位置と初速度 | 許される運動の範囲 |
+
+## モデルを確かめる
+
+| 実験 | 変えるもの | 見るもの |
+|:---|:---|:---|
+| [Ⅸ　連続体](../continuum/index.qmd#experiments) | 材料や境界の条件 | 変形と流れ |
+| [Ⅹ　跳ね返る球](../contact/impact.qmd#lab-zeno) | 反発係数 | 衝突間隔と残り時間 |
+| [Ⅺ　ブラウン運動](../statistical/correlation.qmd#lab-msd) | 緩和時間 | 二乗則から一次則への移行 |
+| [Ⅻ　力の同定](../inverse/data.qmd#lab-fit) | 二つの観測の独立性 | 一意に決まる係数の組 |
+
+## 数値解の見分け方
+
+[オイラー法](../computational/euler.qmd)で得た軌道が広がったら、[シンプレクティック積分法](../computational/symplectic.qmd)と同じ初期条件で比べる。[誤差と検証](../computational/errors.qmd)を参考に、刻みを半分にしたときの差も記録しよう。
+
+::: {.reading-links}
+[学習マップ](map.qmd)　／　[七つの題材](themes.qmd)　／　[19の運動の例](examples.qmd)　／　[研究案内と参考文献](../research.qmd)
+:::

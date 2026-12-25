@@ -1,0 +1,38 @@
+---
+title: 減衰振動と減衰時間
+subtitle: 第Ⅱ編　振動・波動　第2章
+---
+
+::: {.chapter-guide}
+**前提**　単振動と指数関数
+
+**到達目標**　振幅の記録から減衰率を測る
+
+[数学の補足　定数係数線形微分方程式](../math/linear-ode.qmd)　／　[応用](#application)
+:::
+
+**振幅が半分になると、エネルギーも半分になるか。**
+
+速度に比例する抵抗 $-2m\gamma\dot x$ を加える。特性方程式 $s^2+2\gamma s+\omega_0^2=0$ の根は $-\gamma\pm\sqrt{\gamma^2-\omega_0^2}$ である。$0<\gamma<\omega_0$ なら振幅は $e^{-\gamma t}$ に比例し、角振動数は $\omega_d=\sqrt{\omega_0^2-\gamma^2}$ になる。
+
+同じ向きの極大を一周期 $T_d$ ごとに測ると $x_n/x_{n+1}=e^{\gamma T_d}$。対数を取れば $\gamma=\log(x_n/x_{n+1})/T_d$ を得る。極大では速度がゼロなのでエネルギーは $kx_n^2/2$ である。
+
+## 振幅の記録から減衰率を測る {#application}
+
+[減衰振動](../mechanics/damped.qmd)を過減衰にすると極大の列が消える。このとき周期を使う測定法は適用できない。臨界減衰では重根から $(A+Bt)e^{-\omega_0t}$ が現れる。
+
+## 理解を確かめる
+
+2秒ごとに極大が半分になる。減衰率と一周期後のエネルギー比は。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$\gamma=(\log2)/2\ \mathrm{s}^{-1}$、エネルギー比は $1/4$。
+:::
+
+::: {.reading-links}
+[第Ⅱ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
+
+[第1章　単振動と位相](spring.qmd)　／　[第3章　強制振動と共振](drive.qmd)
+:::

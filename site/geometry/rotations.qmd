@@ -1,0 +1,38 @@
+---
+title: リー群とリー代数
+subtitle: 第Ⅴ編　対称性と幾何学的力学　第6章
+---
+
+::: {.chapter-guide}
+**前提**　行列の積と外積
+
+**到達目標**　姿勢の時間微分から物体系での角速度を求める
+
+[数学の補足　三次元回転群 SO(3)](../math/rotations.qmd)　／　[応用](#application)
+:::
+
+**回転行列の九成分から独立な角速度三成分をどう取り出すか。**
+
+物体に固定した座標を空間座標へ送る行列を $R$ とする。$R^TR=1,\ \det R=1$ を満たす回転の集合は積と逆が滑らかなリー群 $SO(3)$ である。
+
+直交条件を微分すると $\dot R^TR+R^T\dot R=0$ となる。従って $R^T\dot R$ は反対称行列であり、$R^T\dot R\,a=\Omega\times a$ となるベクトル $\Omega$ が一意にある。これが物体系の角速度である。
+
+## 姿勢の時間微分から物体系での角速度を求める {#application}
+
+反対称行列の空間が単位元での接空間、すなわちリー代数である。$\widehat a\,v=a\times v$ と書けば $[\widehat a,\widehat b]v=(a\times b)\times v$。回転の順序による差が外積として現れる。
+
+## 理解を確かめる
+
+物体に固定された点 $a$ の空間での速度は何か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+原点が静止していれば $\dot R a=R(\Omega\times a)$ である。
+:::
+
+::: {.reading-links}
+[第Ⅴ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
+
+[第5章　ハミルトンベクトル場](hamiltonian.qmd)　／　[第7章　群作用と対称性](action.qmd)
+:::

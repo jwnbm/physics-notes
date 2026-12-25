@@ -108,6 +108,8 @@ $$
 $\zeta=b/(2\sqrt{mk})$ の分母が 2 倍になるので $b$ も 2 倍にする。時間の尺度 $\sqrt{m/k}$ も 2 倍になる。
 :::
 
+**力学で使う**　[連続体モデルと物質点](../continuum/model.qmd)
+
 ::: {.reading-links}
 [単位系と物理定数](units.qmd)　／　[物理数学の目次](index.qmd)　／　[バッキンガムのΠ定理と相似則](similarity.qmd)
 

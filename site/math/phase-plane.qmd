@@ -70,6 +70,8 @@ $\dot x=-y+ax(x^2+y^2),\ \dot y=x+ay(x^2+y^2)$ の原点の安定性は $a$ で�
 $r^2=x^2+y^2$ を微分すれば $2r\dot r=2ar^4$。$r>0$ では $\dot r=ar^3$ だから $a<0$ で漸近安定、$a=0$ で半径一定、$a>0$ で不安定。線形化はいずれも固有値 $\pm i$ で同じになる。
 :::
 
+**力学で使う**　[固定点と線形安定性](../nonlinear/stability.qmd)　／　[周期軌道と不変集合](../systems/cycles.qmd)　／　[分岐とカオス](../nonlinear/chaos.qmd)
+
 ::: {.reading-links}
 [行列指数関数と時間発展](exponential.qmd)　／　[物理数学の目次](index.qmd)　／　[周期係数とフロケ理論](floquet.qmd)
 :::

@@ -53,6 +53,8 @@ $x^2=\varepsilon$ の正の解を $\varepsilon=0$ から整数べきで展開で
 $x_0=0$ なので整数べきで始めると $x^2$ は少なくとも二次になり、一次の項と一致しない。実際の解は $\sqrt{\varepsilon}$ である。
 :::
 
+**力学で使う**　[摂動と近点移動](../advanced/perturb.qmd)
+
 ::: {.reading-links}
 [物理数学の目次](index.qmd)　／　[永年項と近似の破綻](secular.qmd)
 :::

@@ -1,7 +1,15 @@
 ---
 title: フックの法則と弾性定数
-subtitle: 第Ⅵ編　連続体力学　第8章
+subtitle: 第Ⅸ編　連続体力学　第8章
 ---
+
+::: {.chapter-guide}
+**前提**　応力とひずみ
+
+**到達目標**　一軸試験の結果と等方弾性定数を結ぶ
+
+[数学の補足　二次形式と正定値性](../math/quadratic.qmd)　／　[発展　弾性定数と波の速さ](elastic-waves.qmd)
+:::
 
 **棒を引くと細くなる効果をどう測るか。**
 
@@ -42,7 +50,7 @@ $120/(2\times1.2)=50$ GPa。体積弾性率は約66.7 GPaである。
 :::
 
 ::: {.reading-links}
-[第Ⅵ編の目次](index.qmd)
+[第Ⅸ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第7章　変形とひずみ](strain.qmd)　／　[第9章　弾性波と縦波・横波](elastic-waves.qmd)
 :::

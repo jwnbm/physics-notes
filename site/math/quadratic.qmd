@@ -121,6 +121,8 @@ $U=x^2+y^4$ と $x^2-y^4$ を原点の二次項で区別できるか。
 ともに二次項は $x^2$。$x=0$ に沿った四次項から、前者は極小、後者は鞍点と分かる。
 :::
 
+**力学で使う**　[基準振動と固有値問題](../waves/modes.qmd)　／　[微小振動と基準振動](../analytical/modes.qmd)　／　[フックの法則と弾性定数](../continuum/elasticity.qmd)
+
 ::: {.reading-links}
 [ジョルダン標準形と時間発展](jordan.qmd)　／　[物理数学の目次](index.qmd)　／　[複素ベクトル空間と随伴](hermitian.qmd)
 :::

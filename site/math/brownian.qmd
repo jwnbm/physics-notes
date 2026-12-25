@@ -55,6 +55,8 @@ $$
 $d(X^2)=2X\sqrt{2D}\,dW+2Ddt$。左端の $X$ と次の増分は独立で増分の平均はゼロだから、確率積分の期待値はゼロ。従って $E[X_t^2]=2Dt$ となる。
 :::
 
+**力学で使う**　[ランジュバン方程式と揺動散逸](../statistical/langevin.qmd)
+
 ::: {.reading-links}
 [マルコフ過程](markov.qmd)　／　[物理数学の目次](index.qmd)
 :::

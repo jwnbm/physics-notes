@@ -59,6 +59,8 @@ $\varepsilon=0.01,\ A=2$ のとき、一次の予測で位相差が 1 ラジア�
 $\delta=0.015$ より $t=1/\delta\simeq67$。無摂動の約11周期に相当する。
 :::
 
+**力学で使う**　[摂動論と共鳴](../nonlinear/resonance.qmd)
+
 ::: {.reading-links}
 [正則摂動法](regular.qmd)　／　[物理数学の目次](index.qmd)　／　[リンステット・ポアンカレ法](lindstedt.qmd)
 :::

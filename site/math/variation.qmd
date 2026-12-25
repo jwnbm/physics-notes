@@ -85,6 +85,8 @@ $$
 $dx/du=a(1-\cos u),\ dy/du=a\sin u$ より $ds/du=2a\sin(u/2)$。速さは $\sqrt{2gy}=2\sqrt{ag}\sin(u/2)$ だから $dt/du=\sqrt{a/g}$。始点では右側から極限を取り、積分すると $\pi\sqrt{a/g}$ となる。これは最下点までの所要時間で、[サイクロイド振り子](../mechanics/brachistochrone.qmd)の周期の4分の1である。
 :::
 
+**力学で使う**　[ラグランジュ力学](../analytical/lagrange.qmd)
+
 ::: {.reading-links}
 [汎関数と第一変分](functional.qmd)　／　[物理数学の目次](index.qmd)　／　[変分の基本補題と自然境界条件](endpoints.qmd)
 

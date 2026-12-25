@@ -80,6 +80,8 @@ $U=(y-x^2)^2-x^6$ の原点は極小点か。両座標軸と曲線 $y=x^2$ を�
 原点のヘッセ行列は $\operatorname{diag}(0,2)$ で退化している。軸上では $x^4(1-x^2)$ と $y^2$ で原点付近は非負だが、曲線上では $-x^6$。任意に近くに正負の値があり、鞍点である。
 :::
 
+**力学で使う**　[中心力問題と自由度の削減](../analytical/central.qmd)　／　[エノン＝ハイレス系](../nonlinear/henon.qmd)　／　[三体問題とラグランジュ点](../advanced/three-body.qmd)　／　[片側拘束と離陸](../contact/unilateral.qmd)
+
 ::: {.reading-links}
 [陰関数定理と拘束条件](implicit.qmd)　／　[物理数学の目次](index.qmd)　／　[条件付き極値と未定乗数法](multipliers.qmd)
 :::

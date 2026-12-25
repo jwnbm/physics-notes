@@ -69,6 +69,8 @@ $t y'+y=1$ は $t\ne0$ でのみ $y'+y/t=1/t$ と割れる。元の式は $(ty)'
 切る直前は $v(T)=(F_0/b)(1-e^{-T/\tau})$。有限な力の切替で速度は連続だから、以後はこの値を初期値にして $F=0$ とする。従って $v(T+\tau)=v(T)/e$ である。
 :::
 
+**力学で使う**　[散逸系の解析力学](../analytical/dissipation.qmd)
+
 ::: {.reading-links}
 [変数分離法](separation.qmd)　／　[物理数学の目次](index.qmd)　／　[同次形・ベルヌーイ型・リッカチ型](substitutions.qmd)
 :::

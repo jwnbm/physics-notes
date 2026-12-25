@@ -1,0 +1,38 @@
+---
+title: シンプレクティック多様体
+subtitle: 第Ⅴ編　対称性と幾何学的力学　第4章
+---
+
+::: {.chapter-guide}
+**前提**　余接空間と外微分
+
+**到達目標**　正準一形式から位相空間の面積形式を作る
+
+[数学の補足　微分形式と外微分](../math/forms.qmd)　／　[応用](#application)
+:::
+
+**一般化座標を変えても測り方が変わらない面積はどれか。**
+
+余接束で $\vartheta=\sum_i p_i\,dq^i$ と置く。この正準一形式は位相空間の変位から配置の変位だけを取り出し、運動量を作用させる。従って座標の取り方に依存しない。
+
+$\omega=-d\vartheta=\sum_i dq^i\wedge dp_i$ を得る。$d^2=0$ から閉じており、すべての変位と組み合わせてゼロになるベクトルはゼロだけである。この閉性と非退化性をもつ二形式を備えた空間をシンプレクティック多様体という。
+
+## 正準一形式から位相空間の面積形式を作る {#application}
+
+一自由度では $\omega$ は向き付き面積を測る。[単振動の円を曲げる実験](../analytical/canonical.qmd#lab-bend-orbit)の $Q=q,\ P=p+aq^2$ に対し $dQ\wedge dP=dq\wedge dp$ となる。
+
+## 理解を確かめる
+
+$Q=2q,\ P=2p$ は正準変換か。
+
+::: {.callout-tip collapse="true"}
+## 考え方と答え
+
+$dQ\wedge dP=4\,dq\wedge dp$ となるため正準変換ではない。
+:::
+
+::: {.reading-links}
+[第Ⅴ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
+
+[第3章　ラグランジアンとルジャンドル変換](legendre.qmd)　／　[第5章　ハミルトンベクトル場](hamiltonian.qmd)
+:::

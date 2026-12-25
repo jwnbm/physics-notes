@@ -4,7 +4,9 @@
 
 教材を追加・改訂する方は [執筆ガイド](docs/authoring.md) と [作業の引き継ぎ・検証手順](docs/handoff.md) を参照してください。
 
-物理の基本法則から具体的な現象を導く日本語の講義ノートです。力学はニュートン力学、解析力学、対称性・保存量と可積分系、非線形力学とカオス、多体問題と天体力学、連続体力学の全6編87章です。19件の運動の例、[物理数学](site/math/index.qmd)の16分野185項目、独立した[計算物理学](site/computational/index.qmd)の全13章を参照しながら、章内の実験で式の予測を確かめられます。
+物理の基本法則から具体的な現象を導く日本語の講義ノートです。力学は基礎力学、力学の数学的構造、個別の物理系、力学の発展に分かれ、全12編132章です。[学習マップ](site/mechanics/map.qmd)で前提を調べ、[七つの題材](site/mechanics/themes.qmd)から同じ現象を異なる理論で読み比べられます。
+
+[19件の運動の例](site/mechanics/examples.qmd)と[数理実験集](site/mechanics/experiments.qmd)では式の予測を確認できます。[物理数学](site/math/index.qmd)は16分野185項目、[計算物理学](site/computational/index.qmd)は全13章です。
 
 [振り子と不変トーラス](site/integrable/pendula.qmd)では、位相円筒やトーラス上の軌跡で振り子の運動を追います。[対称性と保存則](site/analytical/noether.qmd)では、回転するポテンシャルを例にネーターの定理を確かめます。
 

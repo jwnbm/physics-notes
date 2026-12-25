@@ -1,7 +1,15 @@
 ---
 title: 標準写像
-subtitle: 第Ⅳ編　非線形力学とカオス　第10章
+subtitle: 第Ⅶ編　非線形力学とカオス　第8章
 ---
+
+::: {.chapter-guide}
+**前提**　反復写像と三角関数
+
+**到達目標**　ヤコビアンで面積保存を確かめ、島と拡散を区別する
+
+[数学の補足　ヤコビ行列と逆関数定理](../math/jacobian.qmd)　／　[発展　摂動後に残るトーラス](kam.qmd)
+:::
 
 **面積を保ちながら点の間隔は広がるか。**
 
@@ -64,7 +72,7 @@ $(q,p)=(\pi,0)$ が楕円型である $K$ の範囲は何か。
 <script src="../analytical-labs.js" defer></script>
 
 ::: {.reading-links}
-[第Ⅳ編の目次](index.qmd)
+[第Ⅶ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第9章　エノン＝ハイレス系](henon.qmd)　／　[第Ⅴ編　多体問題と天体力学へ](../advanced/index.qmd)
+[第7章　エノン＝ハイレス系](henon.qmd)　／　[第Ⅷ編　多体問題と天体力学へ](../advanced/index.qmd)
 :::

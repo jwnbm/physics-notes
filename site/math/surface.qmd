@@ -65,6 +65,8 @@ $z=h(x,y)$ で与えられる屋根の上向き面を、鉛直に降る雨 $\mat
 $\mathbf r=(x,y,h)$ から $\mathbf r_x\times\mathbf r_y=(-h_x,-h_y,1)$。雨との内積は $-V$ なので流束は $-VA$。傾きによる面積の増加と法線成分の減少が相殺する。
 :::
 
+**力学で使う**　[連続体のエネルギー保存](../continuum/energy.qmd)
+
 ::: {.reading-links}
 [線積分と保存力](line-integral.qmd)　／　[物理数学の目次](index.qmd)　／　[発散・回転・ラプラシアン](operators.qmd)
 :::

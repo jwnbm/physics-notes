@@ -53,6 +53,8 @@ $b=0$ とし、時刻0で力積 $J$、半周期後で再び同じ向きの力積
 $\omega=\sqrt{k/m}$、$T=\pi/\omega$ とする。$t>T$ で変位は $J[\sin\omega t+\sin(\omega t-\pi)]/(m\omega)=0$。最初の衝撃による速度が $-J/m$ になった瞬間、次の力積で停止する。
 :::
 
+**力学で使う**　[グリーン関数と応答理論](../waves/impulse.qmd)
+
 ::: {.reading-links}
 [ラプラス変換と逆変換](laplace-transform.qmd)　／　[物理数学の目次](index.qmd)
 :::

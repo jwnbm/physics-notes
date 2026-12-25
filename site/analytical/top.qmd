@@ -1,7 +1,15 @@
 ---
 title: 剛体の解析力学
-subtitle: 第Ⅱ編　解析力学　第12章
+subtitle: 第Ⅲ編　解析力学　第12章
 ---
+
+::: {.chapter-guide}
+**前提**　慣性主軸と角速度
+
+**到達目標**　剛体の姿勢を座標で表し、保存量で運動を絞る
+
+[数学の補足　三次元回転群 SO(3)](../math/rotations.qmd)　／　[発展　回転行列から角速度を読む](../geometry/rotations.qmd)
+:::
 
 [コマの歳差運動](../mechanics/precession.qmd)で軸の傾きがほとんど一定に見える条件を探そう。固定点のある対称コマでは、二つの循環座標から傾きだけの方程式を作れる。
 
@@ -57,7 +65,7 @@ $\theta=\pi/2,\ j=6,\ I=2$ を SI 単位で与える。歳差角速度は？
 :::
 
 ::: {.reading-links}
-[第Ⅱ編の目次](index.qmd)
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第11章　中心力問題と自由度の削減](central.qmd)　／　[第13章　ハミルトンの正準方程式](hamilton.qmd)
 :::

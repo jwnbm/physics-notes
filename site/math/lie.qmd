@@ -45,6 +45,8 @@ $X=\partial_x,\ Y=x\partial_y$ なら交換子は？
 $X(Yf)=f_y+xf_{xy}$、$Y(Xf)=xf_{yx}$ なので $[X,Y]=\partial_y$。
 :::
 
+**力学で使う**　[ポアソン括弧と無限小変換](../analytical/brackets.qmd)　／　[オイラー・ポアンカレ方程式](../geometry/euler.qmd)　／　[リー・ポアソン方程式](../geometry/poisson.qmd)
+
 ::: {.reading-links}
 [指標と直交関係](characters.qmd)　／　[物理数学の目次](index.qmd)　／　[指数写像と交換関係](generators.qmd)
 :::

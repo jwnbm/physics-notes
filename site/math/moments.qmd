@@ -74,6 +74,8 @@ $$
 すべての質量要素が軸から距離 $R$ にあるので $I_z=R^2\int dm=MR^2$。円板の2倍となり角加速度は半分になる。
 :::
 
+**力学で使う**　[質点系と重心運動](../mechanics/particles.qmd)　／　[剛体の平面運動](../mechanics/planar.qmd)
+
 ::: {.reading-links}
 [重積分の変数変換](coordinates.qmd)　／　[物理数学の目次](index.qmd)　／　[スカラー場とベクトル場](fields.qmd)
 :::

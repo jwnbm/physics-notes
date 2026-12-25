@@ -1,7 +1,15 @@
 ---
 title: 拘束と仮想仕事
-subtitle: 第Ⅱ編　解析力学　第2章
+subtitle: 第Ⅲ編　解析力学　第2章
 ---
+
+::: {.chapter-guide}
+**前提**　仕事と内積
+
+**到達目標**　時刻を固定して許された仮想変位を作る
+
+[数学の補足　全微分と連鎖律](../math/partial.qmd)　／　[実験　仮想変位を反転させる](#lab-virtual-work)
+:::
 
 **棒の力を計算せずに振り子の運動を求められるのはなぜか。**
 
@@ -84,7 +92,7 @@ $mg\ell=2$、下向きから $\theta=\pi/6$ として $\delta\theta=0.1$ のと�
 :::
 
 ::: {.reading-links}
-[第Ⅱ編の目次](index.qmd)
+[第Ⅲ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
 [第1章　解析力学への導入](intro.qmd)　／　[第3章　ダランベールの原理](dalembert.qmd)
 :::

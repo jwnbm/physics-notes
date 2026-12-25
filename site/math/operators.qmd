@@ -82,6 +82,8 @@ $f=1/r$ のラプラシアンと、半径 $R$ の球を貫く $\nabla f$ の外�
 $r>0$ で $r^2f'=-1$ は定数なので $\Delta f=0$。球面では $4\pi R^2 f'(R)=-4\pi$。原点を除いた球殻なら内面の外向き法線は中心を向き、寄与 $4\pi$ が加わって合計ゼロになる。
 :::
 
+**力学で使う**　[保存系と散逸系の位相図](../systems/dissipative.qmd)　／　[質量保存と連続の式](../continuum/continuity.qmd)　／　[完全流体とオイラー方程式](../continuum/euler.qmd)
+
 ::: {.reading-links}
 [面積分と流束](surface.qmd)　／　[物理数学の目次](index.qmd)　／　[ベクトル解析の積分定理](vector-fields.qmd)
 :::

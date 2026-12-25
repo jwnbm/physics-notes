@@ -72,6 +72,8 @@ $L=1$ として $y=\varepsilon\sin(n\pi x)$ の振幅を負から正へ動かす
 $\eta'=(n\pi/L)\cos(n\pi x/L)$ で二乗積分は $n^2\pi^2/(2L)$。従って係数は第1モードの $n^2$ 倍である。近似には $|\varepsilon|n\pi/L\ll1$ が必要になる。
 :::
 
+**力学で使う**　[変分法と作用原理](../analytical/action.qmd)
+
 ::: {.reading-links}
 [物理数学の目次](index.qmd)　／　[オイラー・ラグランジュ方程式と最速降下曲線](variation.qmd)
 :::

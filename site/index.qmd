@@ -9,47 +9,51 @@ toc: false
 
 ## 力学
 
-:::: {.study-paths}
-::: {.study-path}
-**[第Ⅰ編　ニュートン力学](mechanics/index.qmd)**
+[学習マップで道順を選ぶ](mechanics/map.qmd)　／　[一つの現象を多角的に読む](mechanics/themes.qmd)　／　[数理実験集](mechanics/experiments.qmd)
 
-全18章。力の図から運動方程式を立て、保存則を使って天体の軌道や波の伝わり方を調べます。
+### 基礎力学
 
-[第1章から始める](mechanics/basics.qmd)
+::: {.chapter-list}
+[第Ⅰ編　ニュートン力学](mechanics/index.qmd) 全18章。力から運動を予測し、保存則で結果を読み直す。
+
+[第Ⅱ編　振動・波動](waves/index.qmd) 全17章。一つのばねから始め、二つの振動数の重ね合わせ、波束の伝播、孤立波までを追う。
+
+[第Ⅲ編　解析力学](analytical/index.qmd) 全20章。振り子の棒の力を消す工夫から始めて、対称性、位相空間、弦の波までをたどる。
+
 :::
 
-::: {.study-path}
-**[第Ⅱ編　解析力学](analytical/index.qmd)**
+### 力学の数学的構造
 
-全20章。単振り子から作用原理を学び、対称性と保存則を結びつけます。
+::: {.chapter-list}
+[第Ⅳ編　力学系と安定性](systems/index.qmd) 全5章。一つの状態を点で描き、点の進む向き、軌道の安定性、集団の時間発展を順に読む。
 
-[振り子の自由度から始める](analytical/intro.qmd)
+[第Ⅴ編　対称性と幾何学的力学](geometry/index.qmd) 全13章。振り子の速度と運動量が別の変換則に従う理由から、回転対称性を使って自由度を減らす方法へ進む。
+
+[第Ⅵ編　可積分系](integrable/index.qmd) 全11章。独立で両立する保存量を数え、規則的な運動が周期軌道や不変トーラスに乗る条件を調べる。
+
+[第Ⅶ編　非線形力学とカオス](nonlinear/index.qmd) 全8章。振幅が変わると周期も変わる。
+
 :::
 
-::: {.study-path}
-**[第Ⅲ編　対称性・保存量と可積分系](integrable/index.qmd)**
+### 個別の物理系
 
-全15章。[二つの振り子](integrable/pendula.qmd#torus)で、不変トーラスがどう現れるかを見ます。
+::: {.chapter-list}
+[第Ⅷ編　多体問題と天体力学](advanced/index.qmd) 全7章。多体運動の座標を選び、重力による潮汐や軌道変更を調べる。
+
+[第Ⅸ編　連続体力学](continuum/index.qmd) 全17章。一つの粒子を追う記述から、場所ごとの密度・速度・応力を使う記述へ進む。
+
+[第Ⅹ編　非滑らかな力学と拘束系](contact/index.qmd) 全5章。離陸、衝突、滑りの瞬間を見つけ、どの運動方程式や拘束条件をいつ使うか決める。
+
 :::
 
-::: {.study-path}
-**[第Ⅳ編　非線形力学とカオス](nonlinear/index.qmd)**
+### 力学の発展
 
-全10章。[標準写像](nonlinear/standard.qmd)で、規則的な軌道と複雑な点群を比較します。
+::: {.chapter-list}
+[第Ⅺ編　確率力学と統計力学への接続](statistical/index.qmd) 全5章。一つの軌道から集団の分布へ視点を移し、揺らぎの大きさと拡散係数を測る。
+
+[第Ⅻ編　力学の逆問題とデータ駆動科学](inverse/index.qmd) 全6章。観測した軌道や保存量から出発し、力や作用をどこまで絞れるか、別の初期条件で確かめる。
+
 :::
-
-::: {.study-path}
-**[第Ⅴ編　多体問題と天体力学](advanced/index.qmd)**
-
-全7章。天体の運動や散乱を調べます。
-:::
-
-::: {.study-path}
-**[第Ⅵ編　連続体力学](continuum/index.qmd)**
-
-全17章。微小な部分の運動から[弾性波](continuum/elastic-waves.qmd)と[粘性流](continuum/navier-stokes.qmd)を調べます。
-:::
-::::
 
 ### [運動の例](mechanics/examples.qmd)
 

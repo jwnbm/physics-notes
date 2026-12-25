@@ -49,6 +49,8 @@ $gx=hx$ は $h^{-1}g\in G_x$ と同値なので、$x$ を同じ点へ移す全�
 辺の中点は4点の軌道を作るので $8/4=2$。中心はすべての操作で動かず軌道が1点だから固定部分群は群全体で8元になる。
 :::
 
+**力学で使う**　[群作用と対称性](../geometry/action.qmd)　／　[対称性と保存則の具体例](../integrable/symmetries.qmd)
+
 ::: {.reading-links}
 [準同型と同型定理](homomorphism.qmd)　／　[物理数学の目次](index.qmd)　／　[群の表現](representation.qmd)
 :::

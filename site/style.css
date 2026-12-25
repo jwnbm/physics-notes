@@ -105,6 +105,25 @@ main.content h2 {
 }
 
 .principle { --section-color: #05675f; }
+.chapter-guide, .learning-map {
+  margin: 1rem 0 1.5rem;
+  padding: .85rem 1rem;
+  background: #f2f8f8;
+  border-left: .24rem solid #087267;
+  border-radius: .2rem;
+  line-height: 1.65;
+}
+.chapter-guide {font-size: .94rem;}
+.chapter-guide p, .learning-map p {margin-bottom: .4rem;}
+.chapter-guide strong, .learning-map strong {color: #095855;}
+.chapter-guide p:last-child, .learning-map p:last-child {margin-bottom: 0;}
+.learning-map .route {
+  padding: .8rem;
+  margin-top: .85rem;
+  background: white;
+  border: 1px solid #c1d8de;
+  border-radius: .4rem;
+}
 .assumptions { --section-color: #95500d; }
 .math-step { --section-color: #434ea1; }
 

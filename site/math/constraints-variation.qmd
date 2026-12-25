@@ -67,6 +67,8 @@ $\lambda$ は単位長さあたりの一様な横荷重と同じ役割をもつ�
 $y_*'=6A(L-2x)/L^3$ なので $J[y_*]=6TA^2/L^3$。微分すると $12TA/L^3=\lambda$。乗数は拘束量を少し増やすためのエネルギーの変化率でもある。
 :::
 
+**力学で使う**　[拘束系と未定乗数法](../analytical/constraints.qmd)
+
 ::: {.reading-links}
 [変分の基本補題と自然境界条件](endpoints.qmd)　／　[物理数学の目次](index.qmd)　／　[第二変分と極小条件](second-variation.qmd)
 :::

@@ -61,6 +61,8 @@ $x_i=1,2\,\mathrm{cm}$ で $F_i=2,5\,\mathrm N$、どちらも $\sigma_i=0.2\,\m
 $\hat k=(2+10)/(1+4)=2.4\,\mathrm{N/cm}$。$u_{\hat k}=0.2/\sqrt5\,\mathrm{N/cm}$ なので、SI では約 $(240\pm9)\,\mathrm{N/m}$ となる。
 :::
 
+**力学で使う**　[観測データと運動方程式の同定](../inverse/data.qmd)
+
 ::: {.reading-links}
 [有効数字と測定の不確かさ](uncertainty.qmd)　／　[物理数学の目次](index.qmd)
 :::

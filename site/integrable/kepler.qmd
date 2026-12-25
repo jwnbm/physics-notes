@@ -1,7 +1,15 @@
 ---
 title: ケプラー問題の隠れた対称性
-subtitle: 第Ⅲ編　対称性・保存量と可積分系　第10章
+subtitle: 第Ⅵ編　可積分系　第6章
 ---
+
+::: {.chapter-guide}
+**前提**　中心力とポアソン括弧
+
+**到達目標**　保存ベクトルから軌道の向きと対称性を読み取る
+
+[数学の補足　円錐曲線と軌道](../math/conics.qmd)　／　[研究　ケプラー問題の速度円と球面の大円](#hodograph)
+:::
 
 **近点を指すベクトルをどう発見できるか。**
 
@@ -21,7 +29,7 @@ $$
 
 ## エネルギーを固定した変換
 
-[第Ⅱ編第15章](../analytical/brackets.qmd#lenz-bracket)の括弧によると、負エネルギーで $\mathbf D=\mathbf A/\sqrt{-2mH}$ は $\{D_i,D_j\}=\epsilon_{ijk}L_k$ を満たす。$\mathbf A$ が $x$ 方向、$\mathbf L$ が $z$ 方向の状態で、生成子を $D_y$ とすると
+[第Ⅲ編第15章](../analytical/brackets.qmd#lenz-bracket)の括弧によると、負エネルギーで $\mathbf D=\mathbf A/\sqrt{-2mH}$ は $\{D_i,D_j\}=\epsilon_{ijk}L_k$ を満たす。$\mathbf A$ が $x$ 方向、$\mathbf L$ が $z$ 方向の状態で、生成子を $D_y$ とすると
 
 $$
 \frac{dL_z}{ds}=-D_x,\qquad \frac{dD_x}{ds}=L_z.
@@ -65,7 +73,7 @@ $$
 
 ## 成分計算から三つのリー代数へ
 
-以下の $\{L_i,F\}$ は生成子を左に置いた作用である。[第Ⅱ編の規約](../analytical/brackets.qmd)で状態を正に回すときの変化は $\{F,L_i\}=-\{L_i,F\}$。同じ回転の計算でも、括弧の順序で符号が変わる。
+以下の $\{L_i,F\}$ は生成子を左に置いた作用である。[第Ⅲ編の規約](../analytical/brackets.qmd)で状態を正に回すときの変化は $\{F,L_i\}=-\{L_i,F\}$。同じ回転の計算でも、括弧の順序で符号が変わる。
 
 $L_i=\epsilon_{iab}r_ap_b$ と基本括弧から $\{L_i,r_j\}=-\epsilon_{iaj}r_a=\epsilon_{ijk}r_k$、$\{L_i,p_j\}=\epsilon_{ijb}p_b$。例えば $L_z$ の作用は $(x,y)\mapsto(y,-x)$ で、運動量の成分も同じように変わる。積の規則から
 
@@ -147,9 +155,9 @@ $m=\alpha=1,\ E=-1/2,\ L=0.8$ とする。$J_r$ と離心率は？
 :::
 
 ::: {.reading-links}
-[第Ⅲ編の目次](index.qmd)
+[第Ⅵ編の目次](index.qmd)　／　[力学の学習マップ](../mechanics/map.qmd)
 
-[第9章　ハミルトン＝ヤコビ方程式と変数分離](separation.qmd)　／　[第11章　等方調和振動子とフラドキンテンソル](fradkin.qmd)
+[第5章　ハミルトン＝ヤコビ方程式と変数分離](separation.qmd)　／　[第7章　等方調和振動子とフラドキンテンソル](fradkin.qmd)
 :::
 
 <script src="../study-labs.js" defer></script>
