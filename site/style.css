@@ -403,6 +403,15 @@ main.content figure:has(.lecture-figure) figcaption {
   text-align: right;
 }
 
+.analytical-demo .motion-track {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  margin: .5rem auto 0;
+  border-radius: .4rem;
+  background: white;
+}
+
 .lab-plots {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

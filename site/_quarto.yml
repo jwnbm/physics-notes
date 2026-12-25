@@ -6,6 +6,7 @@ project:
     - diagrams.js
     - foucault.js
     - analytical-labs.js
+    - phase-labs.js
     - advanced-labs.js
     - geometry-labs.js
     - study-labs.js

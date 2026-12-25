@@ -106,6 +106,61 @@ $$
 $v$ で微分すると $(L_0)_{vq}$ と $-(L_0)_{qv}$ が消え、$R_v=M_t+vM_q+(MF)_v=0$ となる。よって $R$ は $t,q$ だけの関数である。$L=L_0+\int_{q_*}^q R(t,s)\,ds$ とすれば余分な $R$ が消える。$M\ne0$ なので元の方程式が戻る。
 :::
 
+## 実験　同じ単振動でも位相面積は決まるか {#lab-weighted-orbit}
+
+[第Ⅱ編第5章の単振動](lagrange.qmd#lab-shift-momentum)に戻ろう。無次元の方程式 $\dot x=v,\ \dot v=-x$ の流れは発散がゼロで、$x^2+v^2$ は一定である。そこで $\alpha\ge0$ として
+
+$$
+M=1+\alpha(x^2+v^2)
+$$
+
+を選べば、流れに沿って変わらない正の最終乗式になる。$L_{vv}=M$ を速度について二度積分し、全時間微分を除くと
+
+$$
+L_\alpha=\frac{v^2}{2}+\alpha\left(\frac{v^4}{12}+\frac{x^2v^2}{2}\right)+A(x).
+$$
+
+このとき $\dot p-L_x=M\dot v+\alpha xv^2-A'(x)$ である。これが $M(\dot v+x)$ になるように $A'(x)=-x-\alpha x^3$ を選ぶと、
+
+$$
+\begin{aligned}
+L_\alpha&=\frac{v^2-x^2}{2}
++\alpha\left(\frac{v^4}{12}+\frac{x^2v^2}{2}-\frac{x^4}{4}\right),\\
+p&=v+\alpha\left(\frac{v^3}{3}+x^2v\right).
+\end{aligned}
+$$
+
+$M>0$ なのでどの $\alpha$ でも運動は $x=\cos t,\ v=-\sin t$ のままである。$\alpha$ を 0 から 1 に変えたとき、右の軌道が囲む面積も[正準変換のとき](canonical.qmd#lab-bend-orbit)と同じように保たれるだろうか。
+
+<div class="analytical-demo" data-analytical="weighted-orbit" role="group" aria-label="同じ単振動を与える二つのラグランジアンの位相面積"></div>
+
+上段の実空間と左の速度平面は変わらない。右では破線の円が実線の閉曲線に変わる。運動量の式を微分すると $dx\wedge dp=M\,dx\wedge dv$ だから、左の単位円板の各部分は半径に応じて異なる倍率で広がる。極座標で積分してみよう。
+
+$$
+\frac{\text{右の面積}}{\text{左の面積}}
+=\frac{1}{\pi}\int_0^{2\pi}\int_0^1(1+\alpha r^2)r\,dr\,d\theta
+=1+\frac{\alpha}{2}.
+$$
+
+$\alpha=1$ では、橙の点が動く円周上で $M=2$ でも、内部を含む面積比は $1.5$ である。表示した面積比は一周期を400等分した多角形から計算した。$I=(x^2+v^2)/2$ とおくと、表示したハミルトニアンは $H=pv-L_\alpha=I+\alpha I^2$ となる。
+
+ここで比べたのは、**同じ運動方程式に対する二つの正準運動量の選び方**である。$\alpha$ を固定して時間を進めれば、それぞれの正準位相空間で面積は保存される。従って面積比が 1 から外れることは[リウヴィルの定理](phase.qmd#lab-twist-cloud)と両立する。
+
+### 同じ形のハミルトニアンで、なぜ回転の速さが違うのか
+
+点群が巻き付く実験で $b=2\alpha$ とおくと、そこでも $H=I+\alpha I^2$ となった。ただし、あちらの $I$ は正準座標 $(x,p)$ で作った半径の二乗の半分であり、ここでは $(x,v)$ から作っている。この違いを正準方程式で確かめよう。
+
+ここでは $x$ を固定すると $\partial p/\partial v=M=1+2\alpha I$ である。従って
+
+$$
+\dot x=\left.\frac{\partial H}{\partial p}\right|_x
+=\frac{\left.\partial H/\partial v\right|_x}
+       {\left.\partial p/\partial v\right|_x}
+=\frac{(1+2\alpha I)v}{1+2\alpha I}=v.
+$$
+
+点群の実験で外側の点ほど速く回る原因になった係数が、ここでは速度を正準運動量に換算するときに消える。ハミルトニアンから運動を読み取るには、どの変数が正準対なのかも指定する必要がある。
+
 ## 変分問題の逆問題とヘルムホルツ条件 {#helmholtz}
 
 自由粒子なら $M=1$ と $M=1+3v^2$ がともに解で、無次元の $L_1=v^2/2$、$L_2=v^2/2+v^4/4$ を与える。後者の運動量は $v+v^3$。二階微分が異なるので全微分を加えるだけでは移り合わず、同じ軌道でも $(q,v)$ での二形式 $dq\wedge dp=M\,dq\wedge dv$ は異なる。
@@ -126,6 +181,7 @@ $$
 $D(0)=M(0)=1$ とすると、$D=e^{-2\gamma t}$、$M=e^{2\gamma t}$ である。初期の単位正方形を同じ運動方程式で動かし、二辺のベクトルの行列式から面積を計算する。グラフの緑は面積 $D$、橙は重みを掛けた $MD$ である。
 
 <div class="analytical-demo" data-analytical="last-multiplier" role="group" aria-label="減衰振動の面積と重み付き面積"></div>
+<script src="../phase-labs.js" defer></script>
 <script src="../analytical-labs.js" defer></script>
 
 $\gamma=0$ では二つの線が重なる。減衰率を上げると通常の面積は縮み、重み付き面積だけが一定に残る。この例では

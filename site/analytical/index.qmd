@@ -87,6 +87,21 @@ toc-depth: 2
 
 ## 実験から読む {#experiments}
 
+### 同じ運動を位相空間で追う {#phase-experiments}
+
+次の六つの実験では、橙の点を追いながら、時間を進めたときの変化と、同じ瞬間を別の座標で表したときの変化を比べる。
+
+| 実験 | 見比べるもの |
+|:---|:---|
+| [自由粒子](action.qmd#lab-free-momentum) | 同じ速度から得られる二つの運動量 |
+| [ばねの折り返し点](lagrange.qmd#lab-shift-momentum) | 速度がゼロになる位置と共役運動量がゼロになる位置 |
+| [振り子のエネルギー等高線](hamilton.qmd#lab-pendulum-level) | 往復と回転を分ける軌道 |
+| [リウヴィルの定理](phase.qmd#lab-twist-cloud) | 時間とともに巻き付く点群の形と面積 |
+| [正準変換](canonical.qmd#lab-bend-orbit) | 座標を変えても面積の等しい二つの閉曲線 |
+| [ヤコビの最終乗式](last-multiplier.qmd#lab-weighted-orbit) | 同じ単振動を表す、面積の異なる二つの閉曲線 |
+
+### ほかの実験
+
 - [角度一つで二つの座標を動かす](intro.qmd#lab-intro)
 - [仮想変位を反転させる](virtual-work.qmd#lab-virtual-work)
 - [経路を変えて作用の曲率を比べる](action.qmd#lab-action)

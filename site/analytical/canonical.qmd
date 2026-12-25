@@ -60,9 +60,26 @@ $$
 破線は元の単位正方形である。どちらも横方向は $Q=aq$ とし、縦方向の倍率だけを変える。「初めに戻す」で $a=1$ とし、最終倍率を2にして再生しよう。
 
 <div class="analytical-demo" data-analytical="canonical" role="group" aria-label="二通りの拡大で面積を比べる"></div>
+<script src="../phase-labs.js" defer></script>
 <script src="../analytical-labs.js" defer></script>
 
 正準変換では幅が2倍になると高さが半分になり、面積は1のままである。両軸を同じ倍率にすると面積は4になり、$\{Q,P\}=a^2$ と一致する。ここで動かしているのは座標の倍率であり、物理的な時間ではない。
+
+## 実験　単振動の円を曲げる {#lab-bend-orbit}
+
+[第5章の単振動](lagrange.qmd#lab-shift-momentum)を $x=\cos t,\ p=-\sin t$ と表す。今度は縦方向にずらす量を位置の二乗に比例させる。母関数 $F_2(x,P)=xP-ax^3/3$ から
+
+$$
+p=\partial_x F_2=P-ax^2,\qquad Q=\partial_P F_2=x
+$$
+
+を得る。すなわち $P=p+ax^2$ である。$a$ を 0 から 1 へ変えると、左右の折り返し点は同じ側へ動くだろうか。
+
+<div class="analytical-demo" data-analytical="bend-orbit" role="group" aria-label="正準変換で単振動の円を曲げて面積を比べる"></div>
+
+上段は実空間の位置、下段は同時刻の正準座標である。破線は変換前の円を示す。$a=1$ なら左右の端はともに $P=1$ へ移るが、$Q=0$ の二点は動かない。変換後のハミルトニアンは $K=[(P-aQ^2)^2+Q^2]/2$ で、曲がった軌道は $K=1/2$ の等高線である。
+
+$\{Q,P\}=1$ だから、形が変わっても面積比は 1 である。表示値は両方の軌道を一周期400分割の多角形で近似した。[ヤコビの最終乗式の実験](last-multiplier.qmd#lab-weighted-orbit)では、同じ単振動でこの比が 1 から外れる場合を調べる。
 
 ## 四つの母関数と同じ回転の四つの表現 {#four-functions}
 

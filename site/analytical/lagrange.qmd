@@ -74,6 +74,25 @@ $$
 
 $p_a=\partial L/\partial\dot q_a$ を**一般化運動量**または**正準運動量**という。$L$ に $q_a$ が陽に現れないとき、$q_a$ は循環座標であり、$\dot p_a=0$ となる。振り子では重力のため $\theta$ が式に現れる。水平面内で摩擦なく回る棒に替えると位置エネルギーは一定になり、角運動量が保存する。
 
+## 実験　折り返し点で運動量はゼロか {#lab-shift-momentum}
+
+ばねにつないだおもりを右端から静かに放す。質量、角振動数、振幅がすべて 1 となる単位を使う。$v=\dot x$ とし、[作用の両端だけを変える項](action.qmd#free-lagrangian)を加えてみよう。
+
+$$
+L_c=\frac12(v^2-x^2)+\frac{d}{dt}\left(\frac{cx^2}{2}\right)
+=\frac12(v^2-x^2)+cxv.
+$$
+
+$p=v+cx$ だから、運動方程式は $\dot v+cv=-x+cv$ となり、$c$ が消える。解は $x=\cos t,\ v=-\sin t$ である。「初めに戻す」で右端に置き、$c$ を 0 から 1 に変えよう。おもりが静止している瞬間に、右図の点はどこにあるだろうか。
+
+<div class="analytical-demo" data-analytical="shift-momentum" role="group" aria-label="全時間微分を加えた単振動の位置と速度と共役運動量"></div>
+<script src="../phase-labs.js" defer></script>
+<script src="../analytical-labs.js" defer></script>
+
+上段の位置と下段の橙の点は同期している。左の円 $x^2+v^2=1$ は右で $x^2+(p-cx)^2=1$ に傾く。右の破線は $c=0$ の円である。$c=1$ なら右端で $v=0$ でも $p=1$ となる。中心を通るときは $x=0$ なので必ず $p=v$ になる。
+
+各 $x$ で縦に $cx$ だけずらしても上下の幅は変わらない。表示した面積比は一周期を400等分した多角形で右の面積を左の面積で割った値で、常に 1 になる。この性質は[正準変換の実験](canonical.qmd#lab-bend-orbit)でさらに調べる。
+
 ## 時間に依存する座標でも式の形が保たれる理由 {#covariance}
 
 滑らかで可逆な $q_i=q_i(Q,t)$ に移り、$A_{ia}=\partial q_i/\partial Q_a$ と書く。$\dot q_i=\sum_b A_{ib}\dot Q_b+\partial_tq_i$ より

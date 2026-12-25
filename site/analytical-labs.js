@@ -733,7 +733,8 @@
     ?? window.advancedScenes?.(helpers)[key] ?? window.studyScenes?.(helpers)[key]
     ?? window.specialScenes?.(helpers)[key]
     ?? window.mathScenes?.(helpers)[key]
-    ?? window.dynamicsScenes?.(helpers)[key];
+    ?? window.dynamicsScenes?.(helpers)[key]
+    ?? window.phaseScenes?.(helpers)[key];
   const angles = ['intro','virtual-work','constraints'].includes(key);
   const steps = angles ? 360 : key==='torus' ? 1200 : 1000;
   function position(t) {
@@ -761,6 +762,15 @@
       <input type="range" min="${min}" max="${max}" step="${step}" value="${initial}">
       <output></output>
     </label>
+    ${scene.track ? `
+      <svg class="motion-track" viewBox="0 0 360 54" role="img" aria-label="実空間の位置。右向きが正">
+        <path d="M55 29H325 M65 24v10 M190 20v18 M315 24v10" stroke="#516d7b"/>
+        <g font-size="13" fill="#193442" text-anchor="middle">
+          <text x="27" y="32">位置 x</text><text x="65" y="49">−1</text>
+          <text x="190" y="49">0</text><text x="315" y="49">1</text>
+        </g>
+        <circle cy="29" r="6" fill="#c04d11"/>
+      </svg>` : ''}
     <div class="lab-plots">${scene.titles.map(title =>
       '<div><strong>'+title+'</strong><canvas width="960" height="780" role="img" aria-label="'+title+'"></canvas></div>'
     ).join('')}</div>
@@ -787,6 +797,7 @@
     yaw.oninput=draw;
   }
   const values = root.querySelector('.lab-values');
+  const marker = root.querySelector('.motion-track circle');
   const initialPhase = {action:.78, canonical:1, hamilton:.6, constraints:0, fields:.125, 'virtual-work':.65,
     integrability:.4, 'last-multiplier':.45};
   let phase=scene.start ?? initialPhase[key] ?? ({torus:.5,standard:.65,henon:.65,apsides:.6,integrators:.5}[key] ?? .12);
@@ -801,6 +812,7 @@
     if(yaw) yaw.nextElementSibling.value=yaw.value+'°';
     if(frequency) frequency.nextElementSibling.value=frequency.value;
     const numbers=scene.render(left,right,param.valueAsNumber,phase,flat,solid,yaw?.valueAsNumber*PI/180,frequency?.valueAsNumber);
+    if (marker) marker.setAttribute('cx',190+125*scene.track(phase));
     values.replaceChildren(...numbers.map(s=>{
       const el=document.createElement('span');
       el.textContent=s;
